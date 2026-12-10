@@ -99,7 +99,7 @@ Chain inside the container:
 
 **Plan 1 BRCA status:** **Complete (2026-11-02)** — open Docker path + GDC inventory verify + public RA/EA toy smokes.
 
-**Plan 2 BRCA status:** **Complete (2026-11-02)** — matching strategy ([`matching_strategy.md`](../data/matching_strategy.md)), join keys ([`longitudinal_keys.yaml`](../../src/config/longitudinal_keys.yaml)), Docker step + dashboard Plan 2 section. Zero match pairs on smoke is expected. **Next:** Plan 3 (#356) feature map on stable visit_index / join keys.
+**Plan 2 BRCA status:** **Complete (2026-11-07, PR #489)** — matching strategy ([`matching_strategy.md`](../data/matching_strategy.md)), join keys ([`longitudinal_keys.yaml`](../../src/config/longitudinal_keys.yaml)), Docker step + dashboard Plan 2 section. Zero match pairs on smoke is expected. Discover of TCGA-BRCA cases with a recurrent or metastatic sample also returned zero pairs: every case was excluded for a repeated sample type without `days_to_collection`. **Next:** Plan 3 (#356) feature map on stable visit_index / join keys. Plan 3 does not wait on a non-empty pair file.
 
 Windows walkthrough: [README § Deploy with Docker](../../README.md#5-deploy-with-docker-windows). Contract: [`docker/README.md`](../../docker/README.md). Plan: [plan 01](../plans/01-issue-354-multi-disease-dataset-inventory.md). Inventory: [`cohort_inventory.md`](../data/cohort_inventory.md).
 

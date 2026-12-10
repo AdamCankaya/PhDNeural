@@ -14,7 +14,7 @@ Executable work ships in the Compose image (`docker/Dockerfile`, `docker/entrypo
 
 All implementation work for these plans must be designed to run **inside the Bio-NAS Docker container** (`docker/Dockerfile`, `docker-compose.yml`). Prefer extending the entrypoint, `docker/requirements.txt`, compose env/volumes, and container-invoked scripts over host-only workflows. When a plan adds executable work, include Docker run/repro steps and expected mount outputs. Exceptions (e.g. interactive DUA/browser account setup) must be documented as **out-of-container**.
 
-**Plan 01 note (2026-11-02):** Plan 1 is **complete** — unified `docker/entrypoint.sh` chain (BRCA verify → **Plan 2 matching** → ADNI scaffold → RA → EA → dashboard). Alzheimer's primary remains **ADNI (LONI)** with DUA deferred; T2D/KORA skip by default. **Plan 02 (#355) BRCA slice landed** — see `docs/data/matching_strategy.md`.
+**Plan 01 note (2026-11-02):** Plan 1 is **complete** — unified `docker/entrypoint.sh` chain (BRCA verify → **Plan 2 matching** → ADNI scaffold → RA → EA → dashboard). Alzheimer's primary remains **ADNI (LONI)** with DUA deferred; T2D/KORA skip by default. **Plan 02 (#355) BRCA slice landed** — see `docs/data/matching_strategy.md`. **Next executable plan:** Plan 3 (#356) spatial–temporal feature map. Plan 3 is not started.
 
 Agent rule (always apply): [`.cursor/rules/docker-first-implementation.mdc`](../../.cursor/rules/docker-first-implementation.mdc). Compose contract: [`docker/README.md`](../../docker/README.md).
 

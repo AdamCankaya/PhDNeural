@@ -2,6 +2,8 @@
 
 > **Status: BRCA slice complete (2026-11-02)** — Plan 2 Docker step, matching strategy doc, YAML join keys, unit tests, and dashboard section landed for issue #355. RA/EA templates remain stubs.
 >
+> **Merged (2026-11-07):** BRCA slice merged in PR #489. Issue #355 is closed. Discover returned 0 match pairs; that result meets the acceptance text.
+>
 > **Follow-up (2026-11-02):** drop unranked GDC `sample_type` rows before visit ordering so mixed biospecimen lists (e.g. Blood Derived Normal + Primary) do not exclude entire smoke cases; see `matching_strategy.md` § Sample filtering and `CHANGELOG.md`.
 >
 > **Prerequisites satisfied:** [`cohort_inventory.md`](../data/cohort_inventory.md) + [`01-issue-354-multi-disease-dataset-inventory.md`](01-issue-354-multi-disease-dataset-inventory.md) (Complete); reproducible `docker compose up --build` for BRCA inventory verify + RA/EA toy NAS ([`docker/README.md`](../../docker/README.md)).
