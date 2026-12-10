@@ -4,6 +4,11 @@ All notable changes to the Bio-NAS project documentation and roadmap tooling are
 
 ## 2026-11-07
 
+### Plan 2 closeout — dashboard disclaimer and Plan 3 handoff
+
+- Empty `cohort_scope=discover` dashboard text now points at `exclusion_counts` (duplicate sample types without `days_to_collection`). It no longer says zero visit sequences mean one ranked sample remained.
+- Status pages (blog, wiki, Plan 02, ROADMAP) record PR #489 as merged and name Plan 3 (#356) as next. The feature-map spec is not written in this change.
+
 ### Plan 2 BRCA match pairs — GDC discover scope
 
 - `build_brca_longitudinal_matching.py --discover` pages open GDC `/cases` for TCGA-BRCA samples whose type is a YAML later type (Recurrent Tumor, Metastatic). No smoke manifest and no omic downloads. `summary.json` adds `cohort_scope` (`discover`, `smoke`, or `fixture`); `schema_version` stays 1.

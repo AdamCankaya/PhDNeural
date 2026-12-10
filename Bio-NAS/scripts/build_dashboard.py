@@ -119,8 +119,8 @@ def plan2_disclaimer(summary: dict | None) -> str:
         return (
             "Metadata-level GDC pairing only. cohort_scope=discover queries open TCGA-BRCA cases with a "
             "recurrent or metastatic sample. An all-zero match-pair count is not the expected smoke outcome; "
-            "see exclusion_counts."
-            + visit_note
+            "see exclusion_counts. Zero visit sequences on this scope mean those cases were excluded, "
+            "often for a repeated sample type without days_to_collection."
         )
     if scope == "fixture":
         return (

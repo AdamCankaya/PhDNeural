@@ -1,5 +1,7 @@
 # Plan 03: Map spatial dimension (sequence coordinates, CpG sites) and temporal dimension (longitudinal intervals).
 
+> **Upstream satisfied (2026-11-07):** Issue #355 is closed (PR #489). Use [`matching_strategy.md`](../data/matching_strategy.md) and [`longitudinal_keys.yaml`](../../src/config/longitudinal_keys.yaml); import those names rather than redefining them. Temporal axes are `visit_index`, `days_to_collection` when present, and `sample_type_rank` when days are missing. Smoke and discover artifacts may have `n_match_pairs=0`. The feature map documents that T=1 case. It does not block on real TCGA pairs. First files to add when this plan starts: `docs/data/feature_map_spec.md` and axis names under `src/config/`. Those files are not part of the Plan 2 closeout.
+
 ## Issue reference
 
 | Field | Value |

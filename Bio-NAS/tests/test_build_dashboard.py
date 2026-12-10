@@ -169,6 +169,8 @@ class BuildDashboardTests(unittest.TestCase):
             )
         )
         self.assertIn("not the expected smoke outcome", empty_discover)
+        self.assertIn("exclusion_counts", empty_discover)
+        self.assertNotIn("one ranked sample", empty_discover)
         self.assertIn("<dt>cohort_scope</dt><dd>discover</dd>", empty_discover)
 
     def test_pipeline_steps_table_lists_all_steps(self) -> None:
