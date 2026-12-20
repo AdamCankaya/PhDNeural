@@ -23,7 +23,11 @@ From the repository root, review the 24 parsed tasks and the proposed changes be
 .\.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3
 ~~~
 
-The 2027?28 plan maps #491?514 to task IDs in the tracked file `.bio-nas_open_issues.json`. Keep that public map aligned with any newly created task IDs and rerender both pages. Local sync state is private. Changing a summary or moving a task can change its ID. Review proposed new issues and retirements before syncing. The log of previous schedules remains in the [archive](docs/plans/archive/README.md).
+The 2027-28 plan maps #491-514 to task IDs in the tracked file `.bio-nas_open_issues.json`. Keep that public map aligned with any newly created task IDs and rerender both pages. Local sync state is private. Changing a summary or moving a task can change its ID. Review proposed new issues and retirements before syncing. The log of previous schedules remains in the [archive](docs/plans/archive/README.md).
+
+### Manual GitHub Actions sync
+
+The default dry run parses the plan offline. For a live dispatch, configure the repository variables GITHUB_OWNER, GITHUB_REPO and GITHUB_PROJECT_NUMBER as described in the wiki and use a dedicated `PHD_PROJECT_TOKEN` Actions secret with access to the target project and repository issues. The workflow uses this credential only for a live run. Never commit it. See [GitHub's guidance for automating Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/automating-projects-using-actions).
 
 Live surfaces:
 

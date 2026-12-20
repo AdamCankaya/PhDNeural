@@ -614,6 +614,9 @@ def offline_dry_run(tasks: list[PhdTask], state_path: Path) -> dict:
     """Simulate sync using parsed tasks and local state only."""
     state = load_state(state_path)
     known_ids = set(state.get("tasks", {}))
+    published = ROOT / ".bio-nas_open_issues.json"
+    if state_path.resolve() == DEFAULT_STATE_PATH.resolve() and published.exists():
+        known_ids.update(json.loads(published.read_text(encoding="utf-8")))
     created = sum(1 for t in tasks if t.task_id not in known_ids)
     skipped = len(tasks) - created
     print("OFFLINE DRY RUN — using local state only (no GitHub API calls).\n")

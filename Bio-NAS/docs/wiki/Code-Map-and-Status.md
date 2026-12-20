@@ -12,7 +12,7 @@ The existing code provides CPU engineering demonstrations and partial research s
 | src/config/disease_registry.yaml | Legacy BRCA mapping and placeholder entries | Resolve source fields and fifth-study key before use |
 | src/models/static_mtl_model.py and losses.py | Optional prototype heads | Verify ordinal dimensions, monotonicity and missing-label behavior |
 | src/pipelines/train_stacking.py | Unfinished out-of-fold predictions | Disable until implemented and tested |
-| Proposed search engine | No complete research A?E comparison yet | Matched budgets, graph checks, frozen independent models |
+| Proposed search engine | No complete research A-E comparison yet | Matched budgets, graph checks, frozen independent models |
 
 ## Next implementation priorities
 

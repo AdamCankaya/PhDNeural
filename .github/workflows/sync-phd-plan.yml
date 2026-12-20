@@ -14,8 +14,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
-  projects: write
 
 jobs:
   sync:
@@ -31,7 +29,7 @@ jobs:
 
       - name: Sync master plan to GitHub Projects
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ !inputs.dry_run && secrets.PHD_PROJECT_TOKEN || '' }}
           GITHUB_OWNER: ${{ vars.GITHUB_OWNER }}
           GITHUB_REPO: ${{ vars.GITHUB_REPO }}
           GITHUB_PROJECT_NUMBER: ${{ vars.GITHUB_PROJECT_NUMBER }}
@@ -40,6 +38,9 @@ jobs:
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
+          elif [ -z "$GITHUB_TOKEN" ]; then
+            echo "::error::Set PHD_PROJECT_TOKEN with issue and project access for live synchronization."
+            exit 1
           fi
           if [ "${{ inputs.update_existing }}" = "true" ]; then
             ARGS="$ARGS --update-existing"
@@ -52,4 +53,5 @@ jobs:
         with:
           name: phd-github-sync-state
           path: Bio-NAS/.bio-nas_phd-github-sync.json
+          include-hidden-files: true
           if-no-files-found: ignore

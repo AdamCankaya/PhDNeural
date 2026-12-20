@@ -96,6 +96,18 @@ class PhdParserTests(unittest.TestCase):
             self.assertTrue(task.goal, msg=f"{task.task_id} missing goal")
 
 
+    def test_offline_sync_recognizes_published_issues_without_private_state(self):
+        from unittest.mock import patch
+        import sync_phd_to_github as sync
+        with tempfile.TemporaryDirectory() as temp:
+            state = Path(temp) / "missing.json"
+            with patch.object(sync, "DEFAULT_STATE_PATH", state), patch("builtins.print"):
+                summary = sync.offline_dry_run(load_tasks(), state)
+                self.assertEqual(summary["created"], 0)
+                self.assertEqual(summary["skipped"], 24)
+                other = sync.offline_dry_run(load_tasks(), state.with_name("other.json"))
+                self.assertEqual(other["created"], 24)
+
     def test_published_pages_match_plan_and_issue_links(self):
         from render_master_plan_html import load_issue_map, render
         mapping = load_issue_map()
