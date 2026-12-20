@@ -1,248 +1,199 @@
-# PhD Master Roadmap: Comparative Spatio-Temporal Neural Architecture Search for Multi-Omic Disease Prediction
-
-## Executive Summary
-This three-year Ph.D. project investigates whether Biologically-Informed Neural Architecture Search (Bio-NAS)—where neural pathways are constrained by known human anatomy (e.g., Gene Regulatory Networks)—outperforms unconstrained, mathematical optimization in multi-omic disease prediction. The thesis will establish Breast Invasive Carcinoma (BRCA) as the anchor dataset before conducting a comparative A/B test across four additional, distinct pathologies, now utilizing a Spatio-Temporal framework.
-
-Active development focuses on **BRCA**, **RA**, and **epigenetic aging (EA)** using open or available public cohorts. **Alzheimer's (ADNI)** and **T2D (KORA)** remain documented in the inventory with locked primary choices but are **out of scope for implementation** until controlled-access approvals complete.
+# Adaptive biological constraints for neural architecture search
 
 ## Core Objective
-Develop a high-performance, distributed Neural Architecture Search (NAS) framework utilizing Optuna to discover optimal Spatio-Temporal Deep Learning networks across 5 distinct disease categories to model, predict, and forecast disease progression trajectories.
 
-## Dual-Track Schedule (Track × Cohort)
+Learn how much pathway structure to retain under a fixed search budget. Test whether adaptation improves prediction over a fixed biological prior, and whether genuine pathway membership contributes beyond matched sparsity. Train five independent disease models using one experimental framework.
 
-Every quarter and checklist item declares a **Track scope** and **Cohort**:
+## Research protocol
 
-| Symbol | Meaning |
-|--------|---------|
-| **Track A** | Standard NAS (unconstrained control) |
-| **Track B** | Bio-NAS (KEGG/Reactome-constrained innovation) |
-| **Shared (A+B)** | Infrastructure or modules that serve both tracks |
-| **Track A vs B** | Explicit comparative evaluation of both tracks |
-| **BRCA** | Anchor / vertical-slice cohort |
-| **Active 3** | BRCA + RA + Epigenetic Aging (near-term engineering) |
-| **Other 4** | Alzheimer's, RA, T2D, Epigenetic Aging (long-range comparative matrix) |
-| **All 5** | BRCA + Other 4 (inventory + thesis vision) |
+**Working name** — Bio-NAS. **Schedule** — Spring 2027 through Fall 2028. The 2026 acquisition demos and matching work are preliminary engineering evidence. The schedule below covers six semesters of research. All publication dates are submission targets. Acceptance, publication and institutional deadlines are outside this schedule.
 
-**Scaling gate:** Year 1–2 complete the BRCA dual-track vertical slice. Year 3 comparative-matrix work on the Other 4 is justified when BRCA holdout results show a Track B advantage (accuracy, interpretability, and/or sparsity). Negative or null BRCA results still produce a thesis contribution; they pause or narrow multi-disease Track B claims. AD/T2D join comparative work **when access exists**; until then, thesis contribution may be BRCA + RA + EA (+ documented deferral).
+[Visual timeline](phd_bio-nas_timeline_dashboard.html) · [Roadmap](docs/plans/ROADMAP.md) · [Dissertation draft](docs/dissertation/DISSERTATION_DRAFT.md)
 
-| Quarter | Track scope | Cohort focus |
-|---------|-------------|--------------|
-| Y1 Summer 2026 | Shared (A+B) | Kickoff: repo, Docker PoC, committee/wiki baseline |
-| Y1 Fall 2026 | Shared (A+B) | Active 3 inventory + matching; AD/T2D metadata-only |
-| Y1 Spring 2027 | Shared (A+B) | BRCA-first feature maps (templates for Active 3) |
-| Y1 Summer 2027 | Shared (A+B) | Active 3 vertical-slice ETL / tensors |
-| Y1 Fall 2027 | Shared (A+B) | Compute + Optuna hub for both tracks |
-| Y2 Spring 2028 | Track A + Track B modules | BRCA spatial + temporal search space |
-| Y2 Summer 2028 | Track A then Track B | BRCA dual-track Optuna studies |
-| Y2 Fall 2028 | Track A vs B | BRCA holdout, ablations, classical baselines |
-| Y3 Spring 2029 | Track A + Track B | Attribution, dashboard, taxonomy, thesis + OSS |
+| Track | Comparison | Question |
+|---|---|---|
+| A | Classical models including elastic net and tree ensembles | Is neural search justified? |
+| B | Unconstrained dense NAS | What does a standard search achieve? |
+| C | Degree-matched randomized sparse NAS | What does sparsity alone contribute? |
+| D | Strict pathway-constrained NAS | Does biological membership add value beyond C? |
+| E | Adaptive biological NAS | Does learning how much prior structure to retain improve on D? |
 
----
+**Primary contribution.** Track E searches retention under an explicit edge budget. Compare E with D on a prespecified predictive metric for each disease. Use D versus C to test biological information, E versus an adaptive randomized prior to control tuning flexibility, and fixed networks to isolate the benefit of search. Report uncertainty, calibration, learning curves, search cost, memory and interpretation stability separately. A null result remains a valid result.
 
-## Year 1: Spatio-Temporal Sourcing, Irregular Time-Step ETL, and Infrastructure
+**Five studies.** Start with breast cancer (BRCA), then the next eligible cohort. Target rheumatoid arthritis, Alzheimer’s disease, type 2 diabetes and provisionally Parkinson’s disease alongside BRCA. Epigenetic aging remains auxiliary. Select one valid endpoint and assay per disease before adding modalities. No cross-disease pooling of fitted models. Five is the target. Two or three rigorous studies require a documented committee exception.
 
-### Q2 Summer 2026: Project Kickoff & Baseline
-**Phases:** 1 | **Goal:** Establish repository, Docker-first PoC direction, and committee/wiki baseline aligned with project start.
-**Track scope:** Shared (A+B) | **Cohort:** Active 3 direction; full five-disease inventory vision documented
-Narrative quarter: formal checklist items begin Fall 2026; Summer 2026 covers repo scaffolding, compose smoke direction, and wiki/committee alignment (see project blog, July–Aug 2026).
+**Evaluation.** Group people before fitting transformations. Never use later follow-up, synthetic substitutions or target components as baseline predictors. Select architectures within development folds only. A single final test or a prospectively specified nested design supports evaluation. Neither cohort expansion nor graduation depends on the winner. Serial molecular data, temporal networks, multi-task heads, distributed compute and clinical dashboards are optional extensions.
 
-### Q3 Fall 2026: Longitudinal Multi-Omic Cohort Sourcing
-**Phases:** 1 | **Goal:** Identify and secure multi-disease datasets with repeated molecular measurements over time.
-**Track scope:** Shared (A+B) | **Cohort:** Active 3 engineering (BRCA, RA, EA); AD/T2D inventory + deferred access
-#### Step 1: Data Acquisition
-> **Progress note (2026-11-07):** Checklist item 1 (multi-disease inventory / Plan 1) is **complete**. Checklist item 2 (longitudinal matching / Plan 2) is **complete** for the BRCA slice (RA/EA remain stubs). Checklist item 3 (spatial–temporal feature map / Plan 3) is **next**.
+**Reading the schedule.** Q1, Q2 and Q3 are parser keys for Spring, Summer and Fall. Each heading identifies the actual semester. Each task has a concrete deliverable and maps to one issue. [Integrity](docs/plans/RESEARCH_INTEGRITY.md) · [Algorithm](docs/plans/ADAPTIVE_SEARCH.md) · [Framework decision](docs/plans/SHARED_FRAMEWORK.md) · [Completion criteria](docs/plans/COMPLETION_CRITERIA.md)
 
-* Identify and secure multi-disease datasets containing repeated molecular measurements over time (BRCA, Alzheimer’s, Rheumatoid Arthritis, T2D, Epigenetic Aging).
-  * Track scope: Shared (A+B) — five-disease inventory; **Active 3** open/public paths for engineering; AD/T2D documented pending DUA/agreement.
-  * Deliverables: dataset inventory table (source, access method, license/ethics, sample counts by timepoint) for all five disease categories.
-  * Acceptance: every disease has at least one candidate cohort with ≥2 timepoints documented.
-  * Dependencies: GDC/GEO/recount3 accounts; disease registry entries in `src/config/disease_registry.yaml`.
-* Source longitudinal tracking options focusing on primary vs. recurrent match points.
-  * Track scope: Shared (A+B) — **Active 3** matching rules (BRCA, RA, EA); AD/T2D placeholder rules in inventory only.
-  * Deliverables: matching strategy note (patient ID schemes, primary/recurrent or visit pairing rules) per disease.
-  * Acceptance: documented join keys and exclusion rules that preserve temporal order.
-  * Dependencies: cohort-specific clinical/metadata dictionaries.
+## Year 1: Feasibility, controls and algorithm design
 
-### Q1 Spring 2027: Spatio-Temporal Data Modalities
-**Phases:** 1 | **Goal:** Map spatial and temporal feature dimensions for multi-omic tensors.
-**Track scope:** Shared (A+B) | **Cohort:** BRCA-first (templates reusable for Active 3)
-#### Step 1: Feature Mapping
-* Map spatial dimension (sequence coordinates, CpG sites) and temporal dimension (longitudinal intervals).
-  * Track scope: Shared (A+B) — BRCA-first feature map; schema must generalize to Active 3.
-  * Deliverables: feature map spec covering spatial axes (genomic coordinates / CpG / gene indices) and temporal axes (visit index, calendar time, Δt).
-  * Acceptance: written mapping covering methylation, transcriptomics, and at least one additional omic modality.
-  * Dependencies: Level-3 matrices or equivalent processed tables from Fall 2026 sourcing.
-* Define genomic structural spacing.
-  * Track scope: Shared (A+B) — BRCA reference build; spacing config reusable across cohorts.
-  * Deliverables: spacing/binning rules (bp windows, CpG neighborhood, chromosome boundaries) used by spatial modules.
-  * Acceptance: reproducible spacing config checked into repo with unit tests for edge cases (chromosome ends, missing coords).
-  * Dependencies: reference genome build documented (e.g., GRCh38).
+### Q1 Spring 2027: S1 · Evidence and eligibility
 
-### Q2 Summer 2027: 4D Tensor Construction & Irregular Time-Step Normalization
-**Phases:** 2 | **Goal:** Construct a leakage-safe ETL pipeline producing irregular-time 4D tensors.
-**Track scope:** Shared (A+B) | **Cohort:** BRCA vertical slice; RA/EA integration on Active 3
-#### Step 1: ETL Pipeline
-* Partition data by Patient ID (80/20 train/holdout split, strict temporal isolation).
-  * Track scope: Shared (A+B) — BRCA patient-level holdout (same split for Track A and Track B).
-  * Deliverables: patient-level split files + loader that never peeks at holdout during fit.
-  * Acceptance: automated leakage tests (no patient ID overlap; no future-visit leakage into earlier steps).
-  * Dependencies: finalized cohort tables from Fall 2026 / Spring 2027 sourcing.
-* Implement Time-Delta Embedding Layer ($\Delta t$) for irregular intervals.
-  * Track scope: Shared (A+B) — BRCA Δt embedding consumed by both tracks.
-  * Deliverables: PyTorch module embedding inter-visit Δt; documented units (days/weeks) and missing-interval policy.
-  * Acceptance: unit tests for zero, irregular, and missing Δt; shapes match tensor contract.
-  * Dependencies: visit timestamps aligned to patient IDs.
-* Construct 4D tensors: (Batch, Time_Steps, Spatial_Features, Channels).
-  * Track scope: Shared (A+B) — BRCA `(B, T, S, C)` tensors feed Track A and Track B search.
-  * Deliverables: HDF5 (or equivalent) writer/reader for `(B, T, S, C)` tensors plus metadata sidecars.
-  * Acceptance: round-trip equality tests; documented channel layout per omic.
-  * Dependencies: feature map + Δt embedding from prior items.
-* Integrate Multi-Dataset Fusion for Rheumatoid Arthritis (RA).
-  * Track scope: Shared (A+B) — RA unpaired multi-omic architecture.
-  * Deliverables: Combine GSE71841 (Phenotype Anchor) and DAS28 cohorts (Severity Anchor).
-  * Acceptance: Independent PyTorch `nn.Module` encoders per modality; zero-imputation with boolean mask explicit in latent fusion layers.
-  * Dependencies: GSE71841 and DAS28 cohorts sourced.
-* Integrate Dataset Harmonization and Baseline for Epigenetic Aging.
-  * Track scope: Shared (A+B) — Epigenetic clock pipeline.
-  * Deliverables: Harmonize GSE40279, GSE87571, and GSE280465 via CpG probe intersection. 
-  * Acceptance: Address tissue-specific and age distribution biases; train an Elastic Net regression baseline to compute Epigenetic Age Acceleration (EAA).
-  * Dependencies: GEO datasets sourced.
+**Phase:** 1 | **Goal:** Show that a baseline model can answer a valid pathology question without future information.
 
-#### Step 2: MTL Integration
-* Configure MTL Loss Routing for Rheumatoid Arthritis (RA).
-  * Track scope: Shared (A+B) — Ensure custom training loop perfectly handles dataset-specific masking.
-  * Deliverables: Binary Phenotype prediction and ordinal Severity prediction routing.
-  * Acceptance: Mask Severity loss for GSE71841 (Healthy = Phenotype 0, Severity -1; RA = Phenotype 1, Severity -1). DAS28 mapped to Phenotype 1 and Severity 0-3.
-  * Dependencies: RA tensors constructed.
-* Configure MTL Loss Routing for Epigenetic Aging.
-  * Track scope: Shared (A+B) — Ordinal target discretization.
-  * Deliverables: K=4 ordinal tiers for EAA.
-  * Acceptance: Phenotype target is 0/1; Severity target is discretized EAA (0-3), or -1 if chronological age is missing.
-  * Dependencies: EAA regression baseline trained.
+#### Step 1: Research
 
-### Q3 Fall 2027: Spatio-Temporal Software Integration & Central Hub
-**Phases:** 2 | **Goal:** Provision reproducible compute and experiment orchestration.
-**Track scope:** Shared (A+B) | **Cohort:** Infra for BRCA first; study naming supports Active 3 / All 5 inventory
-#### Step 1: Infrastructure
-* Provision compute servers with `torch`, `tsai`/`sktime`, `optuna`.
-  * Track scope: Shared (A+B) — environment supports unconstrained and pathway-masked models.
-  * Deliverables: environment lockfile / Docker image pin list; smoke-test script importing stack packages.
-  * Acceptance: clean install on target host(s); GPU detection logged when available.
-  * Dependencies: cloud/HPC access; Slurm or equivalent job runner path identified.
-* Set up Dockerized PostgreSQL engine for orchestration.
-  * Track scope: Shared (A+B) — separate Optuna studies for Track A and Track B (BRCA first).
-  * Deliverables: `docker-compose` (or k8s) Postgres for Optuna/study metadata; backup/restore notes.
-  * Acceptance: Optuna RDB storage connects; one trial write/read verified.
-  * Dependencies: host networking/firewall rules; credentials in `.env` (not committed).
+* Define the endpoints and the gap in prior work
+  * Contrast BioNAS, AMBER, P-NET and the 2026 sparsity benchmark. For each disease specify the index date, outcome, prediction window, assay, unit of analysis and data rights.
+  * Deliverable — Literature matrix and five endpoint cards with unique patient counts, class balance, missingness, sites and exclusions.
 
----
+#### Step 2: Code development
 
-## Year 2: Spatio-Temporal NAS Execution & Multi-Task Forecasting
+* Build a leakage-safe BRCA baseline
+  * Separate smoke from research, validate stage fields, group by patient before fitting transformations and exclude future outcomes. Train elastic net and a fixed MLP on development folds.
+  * Deliverable — Executable BRCA baseline, split manifest, feature allowlist and passing leakage and label tests.
 
-### Q1 Spring 2028: Engineering the Spatio-Temporal Search Space
-**Phases:** 3 | **Goal:** Code modular spatial and temporal PyTorch blocks for the NAS search space.
-**Track scope:** Track A + Track B modules | **Cohort:** BRCA
-#### Step 1: Spatial Modules
-* Develop 1D-CNNs for local clusters of CpG sites and Spatial Transformers for long-range dependencies.
-  * Track scope: Track A + Track B — BRCA spatial blocks; Track A unconstrained; Track B adds pathway-masked / adjacency-constrained variants (`MaskedLinear`).
-  * Deliverables: reusable `nn.Module`s with configurable depth/width; registered in Optuna search space.
-  * Acceptance: forward-pass tests on synthetic `(B,T,S,C)` batches; parameter counts logged.
-  * Dependencies: genomic spacing config; Year 1 tensors.
-#### Step 2: Temporal Modules
-* Implement ConvLSTM/GRU blocks and Temporal Attention layers for longitudinal progression.
-  * Track scope: Track A + Track B — BRCA temporal stack shared where possible; Track B may route pathway-selected features into the same temporal blocks.
-  * Deliverables: temporal stack modules that consume Δt embeddings; optional attention over time.
-  * Acceptance: causal masking verified (no future visit leakage); gradient flow smoke test.
-  * Dependencies: spatial module outputs; Δt embedding layer.
+#### Step 3: Decision
 
-### Q2 Summer 2028: Parallel Search Optimization
-**Phases:** 3 | **Goal:** Execute large-scale distributed spatio-temporal architecture search.
-**Track scope:** Track A then Track B | **Cohort:** BRCA dual-track studies
-#### Step 1: Large Scale Search
-* Execute large-scale spatio-temporal architecture search with Causal Cross-Validation.
-  * Track scope: Track A then Track B — BRCA Optuna studies run for both tracks (control then Bio-NAS, or parallel with distinct study IDs).
-  * Deliverables: Optuna study configs, causal CV splitter, trial metrics schema (loss, AUROC/C-index as applicable).
-  * Acceptance: ≥1 full Track A study and ≥1 full Track B study complete on BRCA with reproducible seeds and stored best trials.
-  * Dependencies: Postgres Optuna storage; Slurm workers; train tensors.
-* Use Horizontally Scaled Workers via Slurm and HyperbandPruner.
-  * Track scope: Shared (A+B) — Slurm workers serve BRCA Track A and Track B studies.
-  * Deliverables: Slurm job templates; HyperbandPruner wired; worker scale-out runbook.
-  * Acceptance: ≥2 concurrent workers report trials to the same study without corruption.
-  * Dependencies: cluster account; shared storage for artifacts.
-* Integrate TensorBoard Logging into the training loop.
-  * Track scope: Shared (A+B) — TensorBoard tracking required for both tracks.
-  * Deliverables: Dynamic log paths (`runs/mtl_experiment_{disease_name}`); scalar logging for phenotype and severity metrics.
-  * Acceptance: TensorBoard logs populate correctly; conditionally skips `np.nan` severity metrics on healthy batches.
-  * Dependencies: Base training entrypoint and `evaluate_mtl_metrics` function.
+* Decide whether the five cohorts and shared framework are viable
+  * By 30 April 2027 review ADNI and KORA access, RA cohort size and Parkinson’s candidates. Approve a single-assay starting point and independent adapters. Record fallback cohorts and minimum useful precision.
+  * Deliverable — Signed decision record with primary endpoint, metric, cohort alternatives and independent test policy for each study.
 
-### Q3 Fall 2028: Structural Taxonomy & Baseline Benchmarking
-**Phases:** 3 | **Goal:** Benchmark searched architectures against baselines and ablations.
-**Track scope:** Track A vs B | **Cohort:** BRCA comparative holdout (scaling gate evidence)
-#### Step 1: Benchmarking
-* Evaluate architectures on 20% holdout trajectories.
-  * Track scope: Track A vs B — BRCA holdout metrics for best Track A and Track B architectures side-by-side.
-  * Deliverables: holdout evaluation script + metrics table for best NAS architectures.
-  * Acceptance: metrics published for frozen holdout only; confidence intervals or bootstrap noted; Track A vs Track B delta reported.
-  * Dependencies: completed Optuna studies; locked holdout split.
-* Ablation study: Spatial vs. Spatio-Temporal predictive gain.
-  * Track scope: Track A + Track B — BRCA ablations repeated per track where applicable.
-  * Deliverables: controlled ablation comparing spatial-only vs full spatio-temporal models.
-  * Acceptance: same data splits/seeds; delta metrics documented with interpretation.
-  * Dependencies: spatial and temporal modules; evaluation harness.
-* Compare with longitudinal Random Forests/XGBoost.
-  * Track scope: Track-agnostic baseline — BRCA classical baselines (shared external control for both tracks).
-  * Deliverables: classical baseline pipelines on comparable flattened/windowed features.
-  * Acceptance: baseline metrics on identical holdout; fair feature budget documented.
-  * Dependencies: tabular feature export from tensors/metadata.
+#### Step 4: Publication and writing
 
----
+* Draft the proposal and preregister the comparisons
+  * By 15 May 2027 circulate the proposal, Chapters 1–2 and an analysis protocol. Define the primary E versus D contrast and D versus C control before tuning.
+  * Deliverable — Dated protocol with effect margins, power or precision rationale, seeds, budget and stopping rules.
 
-## Year 3: Spatio-Temporal Interpretability and Clinical Interface
+### Q2 Summer 2027: S2 · The BRCA benchmark
 
-### Q1 Spring 2029: Interpretability, Interface, and Thesis Synthesis
-**Phases:** 4 | **Goal:** Attribute predictions, build clinical interface, document discovery, and finalize dissertation + OSS.
-**Track scope:** Track A + Track B | **Cohort:** BRCA first; Active 3 / Other 4 when scaling gate and access allow
-#### Step 1: Multi-dimensional Attribution
-* Implement `captum` or `shap` for multi-dimensional attribution.
-  * Track scope: Track A + Track B — BRCA attribution pipelines for both best models.
-  * Deliverables: attribution pipeline producing per-sample spatial×temporal importance tensors.
-  * Acceptance: attributions run on holdout subset without OOM; API documented.
-  * Dependencies: trained best models; captum/shap in environment.
-* Extract maps identifying CpG sites and timestamps driving disease progression predictions.
-  * Track scope: Track A + Track B — BRCA site/time maps; Track B maps checked against pathway priors.
-  * Deliverables: ranked site/time maps + export (CSV/Parquet) and summary figures.
-  * Acceptance: top-k drivers reviewable per disease trajectory example; Track B biological plausibility note drafted.
-  * Dependencies: attribution pipeline; genomic annotations.
-#### Step 2: Streamlit Dashboard
-* Build interactive `streamlit` interface.
-  * Track scope: Track A + Track B — BRCA demo app toggles Track A vs Track B predictions.
-  * Deliverables: Streamlit app loading model outputs and patient trajectories.
-  * Acceptance: local demo runbook; auth/PII constraints documented.
-  * Dependencies: inference artifacts; holdout demo cohort.
-* Render health trajectories and risk forecasting curves.
-  * Track scope: Track A + Track B — BRCA observed vs predicted curves for both tracks.
-  * Deliverables: plots for observed vs predicted risk over time with uncertainty bands if available.
-  * Acceptance: at least one end-to-end patient view from load → forecast → attribution snippet.
-  * Dependencies: Streamlit shell; attribution exports.
-#### Step 3: Synthesis
-* Document structural taxonomy discovered.
-  * Track scope: Track A + Track B — taxonomy across BRCA and Other 4 after scaling gate; if gate fails, BRCA-only dual-track taxonomy.
-  * Deliverables: taxonomy chapter/section mapping architectures to disease categories and motifs.
-  * Acceptance: peer-readable draft checked into docs with figure list.
-  * Dependencies: Year 2–3 experiment logs and benchmarks; documented BRCA Track A vs B outcome.
-* Compare slow-progressing vs. fast-acting condition architectures.
-  * Track scope: Track A + Track B — Active 3 and Other 4 dual-track comparisons when justified; else BRCA tempo analysis only.
-  * Deliverables: comparative analysis contrasting architecture preferences across disease tempos.
-  * Acceptance: quantitative table + qualitative discussion ready for thesis inclusion.
-  * Dependencies: multi-disease study results (Phases 3–4) or BRCA-only fallback analysis.
-#### Step 4: Defense
-* Finalize dissertation.
-  * Track scope: Track A + Track B — thesis reports BRCA dual-track result and any Active 3 / Other 4 extensions.
-  * Deliverables: defense draft, slides, and response-to-committee checklist.
-  * Acceptance: committee-ready PDF; all chapters cite frozen experiment IDs.
-  * Dependencies: synthesis documents; completed experiments.
-* Release the complete open-source Python framework.
-  * Track scope: Shared (A+B) — OSS release includes Track A and Track B tooling for BRCA; Active 3 configs as available.
-  * Deliverables: tagged release, install docs, example notebooks, license/citation.
-  * Acceptance: clean clone → install → smoke demo on public sample data.
-  * Dependencies: stable `src/` APIs; CI green on main.
+**Phase:** 1 | **Goal:** Measure whether pathway membership adds predictive information beyond sparse connectivity on BRCA.
+
+#### Step 1: Research
+
+* Design structural controls for the biological prior
+  * Version a gene-to-pathway mapping, resolve ambiguous identifiers, audit coverage and compare real and rewired graphs. Include fixed dense and fixed biological baselines to isolate the effect of search.
+  * Deliverable — Prior manifest, coverage report and checks for degree preservation, edge counts and information leakage.
+
+#### Step 2: Code development
+
+* Implement and benchmark Tracks A through D
+  * Build classical models, dense NAS, rewired sparse NAS and strict biological NAS on identical folds. Profile memory, runtime, trial failures and best validation performance at fixed compute checkpoints.
+  * Deliverable — Reproducible BRCA comparison, paired predictions on development folds and compute ledger.
+
+#### Step 3: Decision
+
+* Freeze the search budget and judge readiness
+  * By 31 July 2027 review D versus C across seeds. Advance when splits, graph controls and budgets are reproducible even if the estimated benefit is zero. Fix invalid comparisons before scaling.
+  * Deliverable — Budget decision, uncertainty estimates and a replication checklist for the second disease.
+
+#### Step 4: Publication and writing
+
+* Prepare Paper 1 on biological knowledge and sparsity
+  * By 15 August 2027 circulate a manuscript on the BRCA benchmark, distinguishing exploratory estimates from the planned independent evaluation. Draft Chapters 3–4.
+  * Deliverable — Internal Paper 1 draft with baseline tables, ablations and threats to validity.
+
+### Q3 Fall 2027: S3 · Adaptive constraints
+
+**Phase:** 2 | **Goal:** Demonstrate a reproducible algorithm that learns how much pathway structure to retain.
+
+#### Step 1: Research
+
+* Formalize the adaptive search objective
+  * Specify feasible graphs, prior retention, complexity, constraint violations and convergence diagnostics. Distinguish learned retention from selecting a fixed mask with more tuning.
+  * Deliverable — Algorithm specification, complexity analysis and falsifiable predictions for low-data regimes.
+
+#### Step 2: Code development
+
+* Implement Track E and replicate on a second disease
+  * Search the retention setting inside development folds, train each candidate independently and test boundary cases. Run A–E on BRCA and the next eligible disease with matched adaptive randomized controls.
+  * Deliverable — Versioned implementation, invariant tests, two independent model records and budget-matched learning curves.
+
+#### Step 3: Decision
+
+* Review the algorithm and data access with the committee
+  * By 31 October 2027 inspect stability, extra tuning cost, null findings and remaining access gaps. Freeze the algorithm or document revisions before cross-disease evaluation.
+  * Deliverable — Protocol amendment log, decision on remaining cohorts and contingency request if needed.
+
+#### Step 4: Publication and writing
+
+* Submit Paper 1 and draft the methods paper
+  * Target 15 November 2027 for submission of the BRCA benchmark using nested development estimates. Document remaining limitations. Draft Chapter 5 and Paper 2 on adaptive constraints.
+  * Deliverable — Submission record or documented delay, reproducible benchmark supplement and methods draft.
+
+## Year 2: Replication, evaluation and defense
+
+### Q1 Spring 2028: S4 · Five independent models
+
+**Phase:** 3 | **Goal:** Apply one frozen search protocol independently across the five disease studies.
+
+#### Step 1: Research
+
+* Test transfer of the protocol across diseases
+  * Compare assay coverage, pathology definitions, prevalence, sample size and site effects. Predefine within-study comparisons and sensitivity analyses for tissue and batch effects.
+  * Deliverable — Cross-disease comparability table and study-specific confounder checks.
+
+#### Step 2: Code development
+
+* Complete five isolated A–E training runs
+  * Finish adapters for breast cancer, rheumatoid arthritis, Alzheimer’s disease, type 2 diabetes and provisional Parkinson’s disease. Keep weights, transformations, search histories and outputs independent.
+  * Deliverable — Five target training reports, fitted configurations and separate manifests for every approved study.
+
+#### Step 3: Decision
+
+* Approve scope and lock model selection
+  * By 31 March 2028 verify cohort eligibility and independent evaluation readiness. If fewer than five are feasible, document alternatives and obtain written committee approval for any reduction before proceeding.
+  * Deliverable — Scope decision, signed cohort list, frozen configurations and a test-access log with no premature evaluations.
+
+#### Step 4: Publication and writing
+
+* Submit Paper 2 on adaptive biological constraints
+  * Target 15 April 2028 for the algorithm paper using development experiments and sensitivity analyses. Document adaptive versus fixed and randomized comparisons. Draft Chapter 6.
+  * Deliverable — Paper 2 submission record or revised date, methods supplement and cross-disease chapter draft.
+
+### Q2 Summer 2028: S5 · Frozen evaluation
+
+**Phase:** 3 | **Goal:** Quantify predictive benefit, search cost and uncertainty on unseen participants.
+
+#### Step 1: Research
+
+* Evaluate robustness and interpretation
+  * Prespecify learning-curve fractions, attribution stability and clinically relevant subgroup checks where precision permits. Use independent evidence for biological interpretation and avoid causal claims.
+  * Deliverable — Analysis scripts, subgroup eligibility rules and negative-control checklist finalized before opening tests.
+
+#### Step 2: Code development
+
+* Run the locked evaluation once per approved study
+  * Evaluate frozen A–E models on held-out patients or use the prespecified nested protocol for small cohorts. Compute paired uncertainty, calibration, discrimination, runtime and memory. Archive predictions under applicable access controls.
+  * Deliverable — Auditable evaluation logs, confidence intervals, effect sizes and publication-ready results tables.
+
+#### Step 3: Decision
+
+* Decide which claims the evidence supports
+  * By 31 July 2028 review missing data, multiplicity, uncertainty, disagreements across cohorts and deviations. Preserve null and adverse findings. Do not reopen model selection after test access.
+  * Deliverable — Signed claims matrix linking each conclusion to evidence, uncertainty and limitations.
+
+#### Step 4: Publication and writing
+
+* Submit Paper 3 and assemble the dissertation
+  * Target 15 August 2028 for the cross-disease analysis. Report only eligible studies, document any scope reduction and complete Chapters 6–8.
+  * Deliverable — Submission record or dated revision plan, final figures and a full draft ready for review.
+
+### Q3 Fall 2028: S6 · Defense and release
+
+**Phase:** 4 | **Goal:** Defend the contribution and leave a reproducible, appropriately licensed research record.
+
+#### Step 1: Research
+
+* Synthesize findings and limitations
+  * Explain when adaptation helped, failed or remained uncertain. Separate architecture effects from cohort and assay differences. Reconcile all research questions with the evidence.
+  * Deliverable — Completed Chapters 8–9, abstract and explicit contribution and limitation statements.
+
+#### Step 2: Code development
+
+* Reproduce the package from a clean environment
+  * Verify documented commands, tests, synthetic fixtures, experiment manifests and figure generation. Check licensing and remove restricted data from distributable artifacts.
+  * Deliverable — Versioned software release candidate, reproducibility report and approved artifact inventory.
+
+#### Step 3: Decision
+
+* Complete the committee review and defense
+  * Circulate the full draft by 15 September 2028, hold a mock defense in October and target 15 November 2028 for defense subject to graduate school deadlines.
+  * Deliverable — Committee feedback log, defense slides, examination outcome and correction checklist.
+
+#### Step 4: Publication and writing
+
+* File the dissertation and update the publication record
+  * Target 10 December 2028 for final corrections and deposit. Track reviewer responses, manuscript versions and permitted public artifacts. Confirm official deadlines separately.
+  * Deliverable — Deposit receipt when available, release tag and publication register distinguishing submitted, accepted and published work.

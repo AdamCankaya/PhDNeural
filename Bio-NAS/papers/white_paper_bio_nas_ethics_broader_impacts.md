@@ -1,22 +1,22 @@
-# Responsible Multi-Omic Neural Architecture Search: Ethical, Social, and Public-Health Considerations in the Spatio-Temporal Bio-NAS Program
+# Responsible adaptive biological architecture search for disease prediction
 
 *Breast cancer anchor cohort, controlled-access neurodegenerative data, and open reproducibility via Docker*
 
 ## Authoring note
 
-This white paper was drafted and edited with assistance from **Cursor Composer 2.5** (AI). The human author reviewed all content, verified project-specific facts against the Bio-NAS repository and master plan, and remains responsible for the arguments and citations.
+The earlier draft used **Cursor Composer 2.5**. Codex assisted with this schedule and research-design revision. The author should recheck factual claims and references before circulation.
 
 ## Introduction and Objectives
 
 ### Motivation and intellectual merit
 
-The Spatio-Temporal Dual-Track **Bio-NAS** program asks whether biologically informed neural architecture search—where connectivity is constrained by curated pathway knowledge (KEGG, Reactome) via masked linear layers—outperforms unconstrained neural architecture search on multi-omic disease trajectory prediction. The thesis design runs a rigorous **Track A (control)** versus **Track B (Bio-NAS)** comparison on a breast invasive carcinoma (BRCA) anchor cohort before scaling, under a documented **scaling gate**, to Alzheimer's disease, rheumatoid arthritis, type 2 diabetes, and epigenetic aging cohorts. Intellectual merit lies in coupling spatio-temporal deep learning (genomic “spatial” axes and longitudinal Δt embeddings) with reproducible experiment orchestration (Optuna, patient-level holdout, causal cross-validation).
+The Bio-NAS project asks whether learning how strongly to constrain network connectivity improves prediction beyond a hard pathway prior. A fixed compute budget and degree-matched randomized controls distinguish pathway membership from sparse structure. The framework targets independent studies in breast cancer, rheumatoid arthritis, Alzheimer disease, type 2 diabetes and provisionally Parkinson disease. Epigenetic aging is auxiliary. Longitudinal modeling is optional.
 
 ### Broader impacts and objectives
 
 Multi-omic machine learning touches sensitive human data, uneven cohort representation, and pathways toward clinical decision support. Even when the immediate goal is research software, stakeholders may misread pipeline smoke metrics as diagnostic evidence, re-identify participants from rich omics tables, or deploy models trained on convenience cohorts (for example TCGA) as if they were population-representative. This white paper maps **concrete Bio-NAS design choices** to ethical, social, environmental, and economic implications, and pairs each risk with mitigations already planned or implemented in the repository.
 
-Objectives of this document are to: (1) explain why Bio-NAS raises distinct governance challenges compared with tabular clinical models; (2) analyze several project-native examples—mislabeled “toy” metrics, controlled-access data handling, and equity in cohort composition, omics-linked re-identification risk, and interpretability claims; and (3) align the three-year technical roadmap with responsible outcomes. In the same spirit of transparency applied to model outputs, we note that **Composer 2.5 assisted in drafting this paper**, while factual claims about Bio-NAS were checked against project documentation (for example `docker/README.md`, `docs/data/cohort_inventory.md`, and `phd_bio_nas_master_plan.md`).
+This paper examines misinterpreted smoke metrics, data permissions, selection bias, re-identification and interpretation. Each semester includes a check on how the project protects participants and communicates uncertainty.
 
 ### Non-goals
 
@@ -24,7 +24,7 @@ Plan-1 Docker demonstrations download small **open-access** public slices (for e
 
 ### Issue 1: Toy metrics mistaken for clinical truth
 
-The epigenetic aging Docker smoke uses chronological age thresholds (for example age ≥ 50 as a binary label) solely to exercise the training pipeline; wiki text labels this a **pipeline validation label**, not clinical aging acceleration or disease status. Similarly, the static HTML dashboard and `train_toy_nas_cpu.py` distinguish clinical proxies (such as AJCC staging on BRCA smoke) from **synthetic** targets on other diseases. The dashboard builder embeds an explicit HTML notice that toy metrics **are not clinical results** (`scripts/build_dashboard.py`). BRCA toy training uses leave-one-out cross-validation on roughly five to ten joint methylation cases—variance is enormous, yet a single AUROC figure can look authoritative in a slide deck. **Implication:** Without persistent labeling discipline, funders or collaborators may over-trust metrics from tiny public slices and omit uncertainty when communicating public-health relevance. **Mitigation:** Frozen nomenclature (“smoke” versus “holdout”), dashboard disclaimers, reporting confidence intervals or bootstrap bands on holdout work (Year 2), and planned OSS release notes (Summer 2029) that separate demo artifacts from frozen experiment IDs cited in the dissertation.
+The auxiliary aging demo uses chronological age bins to exercise the pipeline. The BRCA, rheumatoid arthritis and aging examples each use a small sample, and fallback logic may generate labels from a feature. A high score in this setting can mislead readers about the strength of clinical evidence. Keep demonstration results visually distinct, retain the actual label source and reject any synthetic fallback from research runs. Before the Fall 2028 release, verify that every reported research result has a separate, reproducible experiment identifier.
 
 ### Issue 2: Data governance, privacy, and reproducibility
 
@@ -36,52 +36,52 @@ TCGA-BRCA (~1,098 cases in inventory verification) is a practical anchor but **n
 
 ### Issue 4: Re-identification, omics richness, and public-health privacy
 
-Multi-omic tensors combine hundreds of thousands of CpG or gene features with visit timestamps and clinical covariates. Even when identifiers are removed from public releases, high-dimensional profiles can support **re-identification** or kin inference when linked with auxiliary data [19]—a concern for TCGA Level-3 open tables used in Plan-1 Docker smoke (~5–10 joint BRCA cases) and, under DUAs, for ADNI blood EPIC methylation with repeated clinical waves. The welfare issue is not only confidentiality breach but loss of public trust in legitimate research reuse. **Implication:** Static dashboards, Streamlit demos, and attribution exports can become accidental disclosure channels if they ship raw case IDs, full beta matrices, or downloadable holdout rows without access control. **Mitigation:** Keep controlled cohorts off public Compose mounts; use de-identified demo identifiers in any Year 3 UI; export aggregate or top-k attribution summaries for OSS; document auth and PII constraints as a master-plan acceptance item before demos that resemble clinical workflow; align ADNI use with LONI DUA terms after approval.
+Genomic profiles can enable **re-identification** or kin inference when combined with other sources [19]. Even derived embeddings or rare subgroup combinations may disclose sensitive information. Keep identifying links and participant-level outputs in the approved environment. Review small cells, logs and model artifacts before release. Share synthetic fixtures, authorized aggregate statistics and tested scripts when data cannot be distributed.
 
 ### Issue 5: Interpretability, pathway priors, and welfare of explanation
 
-Track B constrains connectivity using KEGG and Reactome adjacency translated into **`MaskedLinear`** layers, aiming for sparsity and biologist-readable structure compared with Track A’s unconstrained search. Year 3 Captum/SHAP pipelines will rank CpG sites and timepoints driving predictions, with Track B maps checked against pathway priors. Explanations can improve **human oversight**, but they are not causal proof: pathway catalogs are incomplete, historically Eurocentric in curation, and SHAP attributions in genomics can be unstable under preprocessing shifts. Treating pretty heatmaps as mechanistic certainty risks **interpretability washing**—especially if Streamlit curves are shown to patients or families without context. **Implication:** Overconfident mechanistic narratives may harm welfare by steering attention toward wrong targets or delaying appropriate care. **Mitigation:** Label visualization outputs as **research hypotheses** requiring clinician and statistician review; pair attributions with holdout performance and ablations; use the **scaling gate** so multi-disease “Bio-NAS wins” claims wait on BRCA evidence for accuracy, interpretability, and/or sparsity.
+The main comparison tests adaptive biological constraints (E) against a hard pathway prior (D). Comparing D with matched random sparse search (C) helps identify gains from sparse structure. Classical (A) and dense NAS (B) baselines establish practical reference points. Curated labels can make a model appear interpretable even when its predictions rely on nonspecific signals. Review attribution stability across seeds, perturb the prior and test independent evidence before making a biological claim. An attribution cannot establish mechanism or justify patient treatment. Retain ambiguous and negative results.
 
 ### Global, cultural, and social context
 
-Bio-NAS spans oncologic, neurologic, autoimmune, metabolic, and aging-related cohorts drawn from **different continents and access regimes**. TCGA-BRCA is a US-heavy convenience anchor; KORA T2D is a European controlled resource; public GEO smokes for RA and epigenetic aging are small series useful for engineering but weak for global generalization. KEGG/Reactome priors embed a **curated Western biomedical canon** that may under-represent pathways shaped by ancestry, diet, or environmental exposure. Epigenetic clock harmonization (GSE40279, GSE87571, GSE280465) intersects social debates about “biological age” versus chronological age and fairness in insurance or employment—motivating the master-plan requirement to address tissue-specific and age-distribution biases before severity tiers drive multi-task losses. **Implication:** Findings may read as universal when they reflect sampling and catalog bias. **Mitigation:** Document alternates (AURORA, ROSMAP) in the inventory; plan subgroup sensitivity analyses in thesis synthesis; report null or negative **scaling gate** outcomes as valid scientific contributions that narrow public claims.
+The candidate studies span cancer, inflammatory, metabolic and neurological conditions across different recruitment settings. Data access, tissue type, assay availability and participant selection may be correlated with the outcome. Describe these limits for each study. Do not treat an average across unrelated endpoints as evidence of universal applicability. Evaluate site-only and missingness-only controls. Where subgroup counts make reliable reporting impossible, disclose the limitation while protecting identities.
 
 ### Environmental and economic factors
 
-Year 2 distributed Optuna search on Slurm carries non-trivial **energy use and institutional or cloud cost**, borne by universities or grant budgets rather than patients directly—yet carbon and compute spending are public-good questions for funders. Track B explicitly targets **computational sparsity** via pathway constraints; if sparsity improves without sacrificing holdout performance, that outcome supports both interpretability and greener large-scale search. **Mitigation:** Log trial counts and worker scale-out in experiment metadata; report sparsity and accuracy jointly; prefer pathway-constrained models when they reduce parameter count without harming holdout metrics.
+Architecture search consumes energy and researcher time. Profile a pilot, cap trials and measured compute, include failed trials in the ledger and record hardware. Compare achieved quality at common resource levels. Use distributed infrastructure only when evidence supports the expense. Report actual memory and runtime because a masked dense layer may consume the same resources as an unconstrained layer.
 
 ### Recommended safeguards summary
 
-The following actions map the issues above to accountable practice throughout the PhD timeline: (1) **Labeling discipline**—never present smoke or toy AUROC as clinical performance; keep dashboard and README disclaimers visible. (2) **Controlled data hygiene**—DUAs and KORA agreements outside Docker; credentials only in gitignored `.env`; verify ADNI only post-approval. (3) **Methodological fairness**—patient-level holdout before preprocessing, leakage tests, and planned subgroup analyses. (4) **Responsible scaling**—honor the BRCA **scaling gate** before broad Track B claims across Other 4 diseases. (5) **Safe interfaces**—Streamlit auth/PII documentation before trajectory demos; attribution as hypothesis, not diagnosis. (6) **OSS boundaries**—tagged release with `DATA_USE.md`, no patient identifiers in public artifacts, and optional automation off by default.
+Keep smoke outputs visibly separate. Verify data use agreements, retain credentials outside version control and limit patient-level artifacts to approved environments. Split participants before preprocessing. Freeze evaluation access and record exclusions. Report all planned contrasts, including unfavorable results, and review licenses before software release. The decision to expand depends on valid comparisons and available cohorts, regardless of which method wins.
 
 ## Project Plan
 
 ### Technical plan
 
-The technical plan follows the three-year Bio-NAS master roadmap, with ethics and welfare coupling at each phase.
+The six-semester program requires review of data rights, study eligibility and evaluation design before model development. A reduction from five disease studies to two or three needs written committee approval.
 
-**Year 1 (Summer 2026 – Fall 2027) — kickoff, sourcing, tensors, infrastructure.** Fall 2026 completes the five-disease **cohort inventory** with **Active 3** (BRCA, RA, EA) engineering paths and license/ethics columns (`docs/data/cohort_inventory.md`); AD/T2D remain deferred pending DUA/agreement. Summer 2027 builds leakage-safe four-dimensional tensors `(batch, time, spatial features, channels)`, Δt embeddings for irregular visits, and Fall 2027 adds Dockerized PostgreSQL for Optuna metadata. Ethics coupling: document DUAs and IRB-aware ADNI use; defer controlled dbGaP files; enforce patient-level holdout before preprocessing to reduce optimistic bias that could later harm translation efforts.
+**Year 1, Spring through Fall 2027.** Establish endpoints and permissions. Compare A through D on BRCA. Develop adaptive search and replicate it on an independent disease. Target the benchmark submission for 15 November 2027.
 
-**Year 2 (Spring 2028 – Fall 2028) — dual-track NAS and benchmarking.** Spring 2028 codes spatial and temporal modules; Summer 2028 runs large-scale Track A/B Optuna search with causal cross-validation; Fall 2028 evaluates frozen **20% holdout** trajectories, ablations, and classical baselines—the **scaling gate** evidence base. Ethics coupling: report Track A versus Track B deltas with uncertainty; if Track B does not improve interpretability or sparsity, narrow claims before Other 4 scaling.
+**Year 2, Spring through Fall 2028.** Confirm cohort scope, replicate across eligible studies and lock evaluation. Target submissions for 15 April and 15 August 2028. Complete defense and deposit subject to institutional deadlines.
 
-**Year 3 (Spring 2029) — interpretability, interface, release.** Spring 2029 implements Captum/SHAP attribution, Streamlit trajectories, cross-disease taxonomy (post–scaling gate), dissertation finalization, and tagged open-source Python with install docs and smoke boundaries. Master-plan acceptance requires **auth and PII constraints documented** before any demo resembling clinical workflow.
+Release only licensed software, synthetic examples and authorized summaries. Avoid exposing participant-level information through models, logs, plots or downloadable files.
 
 ### Anticipated outcomes
 
-**Scientific outcomes:** Quantitative evidence on whether KEGG/Reactome-constrained `MaskedLinear` Bio-NAS beats unconstrained NAS on BRCA holdout for prediction, interpretability (pathway-plausible attributions), and sparsity. **Societal outcomes:** A reproducible Docker path for **public** data only; transparent status files for controlled cohorts; attribution exports intended for **expert human review**, not autonomous triage. **Risk monitoring:** Over-interpretation of SHAP/Captum maps as causal mechanisms; performance disparities across subgroups; accidental credential commits in OSS forks—each tracked via inventory honesty, holdout discipline, and planned `DATA_USE.md` at release.
+The intended outcomes are quantitative estimates of the contribution of biological structure, uncertainty about generalization, and a reproducible algorithm. Improvements in care would require additional evidence beyond these computational experiments.
 
 ### Schedule
 
 | Period | Technical focus | Ethics and governance milestones |
 |--------|-----------------|----------------------------------|
-| Y1 Summer 2026 | Kickoff; repo/Docker/wiki baseline | Committee alignment |
-| Y1 Fall 2026 | All-5 inventory; **Active 3** PoC | License/ethics table; ADNI DUA application (in progress) |
-| Y1 Spring – Summer 2027 | Feature maps; 4D ETL | Leakage tests; controlled cohorts marked outside Docker |
-| Y1 Fall 2027 | Optuna hub | Postgres in Docker; credentials outside repo |
-| Y2 Spring – Fall 2028 | Track A/B NAS; holdout benchmarks | Scaling gate decision; causal CV documented |
-| Y3 Spring 2029 | Attribution; dashboard; thesis; OSS | PII/auth review; demo ≠ clinical product |
+| S1 Spring 2027 | Eligibility and baseline | Check rights, endpoints and leakage |
+| S2 Summer 2027 | BRCA benchmark | Verify structural controls and cost |
+| S3 Fall 2027 | Adaptive algorithm | Audit replication and Paper 1 claims |
+| S4 Spring 2028 | Independent models | Approve final scope and Paper 2 |
+| S5 Summer 2028 | Frozen evaluation | Review uncertainty and Paper 3 |
+| S6 Fall 2028 | Defense and release | Confirm licensing and privacy |
 
-Calendar authority: Bio-NAS README and `phd_bio-nas_master_plan.md` (Summer 2026 kickoff through Spring 2029).
+The current calendar follows the 2027-2028 master plan. All dates are targets.
 
 ## References
 
@@ -109,11 +109,11 @@ Calendar authority: Bio-NAS README and `phd_bio-nas_master_plan.md` (Summer 2026
 
 [12] P. H. Chuang et al., “Interpretability and explainability in machine learning for genomics and epigenomics,” *Briefings in Bioinformatics*, vol. 24, no. 1, 2023.
 
-[13] A. Cankaya, “PhDNeural Bio-NAS: Spatio-Temporal Dual-Track Multi-Omic Fusion,” GitHub repository, 2026. [Online]. Available: https://github.com/AdamCankaya/PhDNeural
+[13] A. Cankaya, "PhDNeural Bio-NAS," GitHub repository, 2026. [Online]. Available: https://github.com/AdamCankaya/PhDNeural
 
 [14] A. Cankaya, “Bio-NAS cohort inventory and Docker reproducibility documentation,” *PhDNeural/Bio-NAS*, paths `docs/data/cohort_inventory.md`, `docker/README.md`, 2026.
 
-[15] A. Cankaya, “PhD Master Roadmap: Comparative Spatio-Temporal NAS for Multi-Omic Disease Prediction,” *phd_bio-nas_master_plan.md*, Bio-NAS, 2026.
+[15] A. Cankaya, "Adaptive biological constraints for neural architecture search," phd_bio-nas_master_plan.md, Bio-NAS, 2026.
 
 [16] S. L. Wickler et al., “Environmental impacts of machine learning on biomedicine: a scoping review,” *Patterns*, vol. 4, no. 4, 2023.
 

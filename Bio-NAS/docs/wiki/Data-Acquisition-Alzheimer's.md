@@ -1,8 +1,10 @@
 # Data Acquisition Alzheimer's
 
+> **2027-2028 eligibility.** These acquisition notes describe previous engineering work. Verify all clinical endpoints against the [current study register](https://github.com/AdamCankaya/PhDNeural/blob/main/Bio-NAS/docs/data/cohort_inventory.md). Aging is auxiliary. Longitudinal work is optional.
+
 Guide for **Plan 01 Alzheimer's slice**: lock ADNI (LONI) as primary, document controlled access, and Docker-first scaffold (no live download until DUA).
 
-Plan reference: [plan 01](../plans/01-issue-354-multi-disease-dataset-inventory.md) · inventory: [`cohort_inventory.md`](../data/cohort_inventory.md).
+Plan reference: [plan 01](../plans/archive/01-issue-354-multi-disease-dataset-inventory.md) · inventory: [`cohort_inventory.md`](../data/cohort_inventory.md).
 
 Mirrors the structure of [Data Acquisition BRCA](Data-Acquisition-BRCA) where useful; ADNI is **controlled**, not open GDC.
 
@@ -76,6 +78,6 @@ Open Plan-1 verify (`scripts/verify_cohort_inventory_open.py`) covers **TCGA-BRC
 ## Related pages
 
 - [Data Acquisition BRCA](Data-Acquisition-BRCA) — open GDC template this page mirrors
-- [Plan 01](../plans/01-issue-354-multi-disease-dataset-inventory.md)
+- [Plan 01](../plans/archive/01-issue-354-multi-disease-dataset-inventory.md)
 - [Cohort inventory](../data/cohort_inventory.md)
 - [docker/README.md](../../docker/README.md)

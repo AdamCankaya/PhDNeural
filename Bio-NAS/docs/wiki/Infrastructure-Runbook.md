@@ -1,8 +1,8 @@
 # Infrastructure Runbook
 
-Operational guide for **Year 1 Fall Step 2**: distributed Optuna execution infrastructure.
+> The 2027-2028 protocol starts locally. Distributed storage, Slurm and the hub design below are optional and require measured need.
 
-Plan reference: [Y1 Spring 2027 — Infrastructure & Database Orchestration](https://github.com/AdamCankaya/PhDNeural/blob/main/Bio-NAS/phd_bio-nas_master_plan.md)
+Consult the [current schedule](Roadmap-and-Tracking) before provisioning infrastructure.
 
 ## Architecture overview
 
@@ -64,7 +64,7 @@ Workers connect via environment variables (template in `.env.example`):
 OPTUNA_STORAGE=postgresql://USER:PASSWORD@HOST:5432/DATABASE
 ```
 
-## Verification (Y1 Spring / Optuna hub)
+## Optional verification after local profiling
 
 After Intermediate Fusion modules + loaders exist (plans 07/10; early fusion is legacy only), run a **small Optuna search** (prefer a branch-phase dry run) against the Hetzner PostgreSQL hub to confirm:
 

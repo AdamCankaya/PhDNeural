@@ -9,8 +9,8 @@ This directory is the **canonical source** for the [PhDNeural GitHub Wiki](https
 3. Or publish manually:
 
    ```powershell
-   python scripts/publish_wiki.py --dry-run   # preview
-   python scripts/publish_wiki.py             # clone, sync, push
+   ..\.venv\Scripts\python.exe scripts/publish_wiki.py --dry-run   # preview
+   ..\.venv\Scripts\python.exe scripts/publish_wiki.py             # clone, sync, push
    ```
 
 ## Files

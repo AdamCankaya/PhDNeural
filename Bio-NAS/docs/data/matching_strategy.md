@@ -1,3 +1,5 @@
+> **Optional extension only.** No serial pairing is required for the 2027-2028 dissertation. Sample-type order does not prove elapsed time. Use verified dates for any temporal analysis.
+
 # Longitudinal matching strategy (Plan 02 / issue #355)
 
 This note defines **patient/sample join keys**, **visit ordering**, **exclusion rules**, and **artifact schemas** for multi-timepoint analysis. Plan 02 implements the **TCGA-BRCA (GDC metadata)** slice in Docker; RA and epigenetic aging remain documented stubs until repeated-measure cohorts are locked.

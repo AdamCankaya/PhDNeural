@@ -46,10 +46,10 @@ PHASE_CATEGORY_LABELS = {
 }
 
 PHASE_BY_NUMBER = {
-    1: "Phase 1: The Anchor (BRCA PoC)",
-    2: "Phase 2: Code Abstraction & Generalization",
-    3: "Phase 3: Scaling to the Comparative Matrix",
-    4: "Phase 4: Thesis Synthesis & Final Deliverables",
+    1: "Phase 1: Eligibility and BRCA benchmark",
+    2: "Phase 2: Adaptive biological constraints",
+    3: "Phase 3: Independent disease models and frozen evaluation",
+    4: "Phase 4: Defense and release",
 }
 
 SECTION_KIND_STEP = "step"
@@ -95,7 +95,10 @@ class PhdTask:
         return f"Step {self.step}"
 
     def issue_title(self) -> str:
-        prefix = f"[Y{self.year} {self.quarter_label}]"
+        semester = self.quarter_title.partition(" · ")[0]
+        prefix = (f"[{semester} {self.quarter_label.split(' ', 1)[-1]}]"
+                  if re.fullmatch(r"S[1-6]", semester)
+                  else f"[Y{self.year} {self.quarter_label}]")
         return f"{prefix} {self.title}"
 
     def summary(self) -> str:

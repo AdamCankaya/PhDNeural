@@ -2,33 +2,17 @@
 
 ## Research design
 
-### Why this topic (Bio-NAS)?
+### Why five tracks?
 
-Multi-omic deep learning often treats architecture as a free mathematical search problem. Biology already encodes which genes and pathways interact. The research question is whether **forcing neural synapses to respect those blueprints** (Track B) beats unconstrained NAS (Track A) on prediction, interpretability, and sparsity — i.e., *does biological etiology dictate optimal neural architecture?*
+Dense and biological networks differ in sparsity as well as membership. Compare D with C to isolate membership and E with D to test adaptability. See [Architecture Decisions](Architecture-Decisions).
 
-### Why two tracks (A vs B)?
+### When do we expand?
 
-A single Bio-NAS run cannot prove that biological constraints help; any gain might come from better tuning or compute. **Track A** is the control (standard unconstrained NAS). **Track B** is the innovation (pathway-masked Bio-NAS). Same data splits, metrics, and compute envelope make the comparison causal enough for a thesis claim.
+After a valid BRCA comparison with controlled budgets, even if the result is null. Aim for five independently trained disease models. Any two- or three-study minimum requires documented committee approval.
 
-### Why BRCA first?
+### Why is the longitudinal output empty?
 
-TCGA Breast Invasive Carcinoma is mature, multi-omic, publicly accessible via GDC, and already mapped in this repo’s disease registry. It is the **anchor / vertical slice**: prove ingestion → dual-track search → holdout evaluation end-to-end before generalizing. BRCA also has clear clinical staging for phenotype/severity MTL heads.
-
-### Why five diseases (not one, not ten)?
-
-One disease cannot show whether Track B advantages generalize across etiologies. Five categories — oncological (BRCA), neurological (Alzheimer’s), autoimmune (RA), metabolic (T2D), chromosomal/epigenetic aging — span different tempos and mechanisms while staying feasible in a three-year calendar. That set is the **comparative matrix**.
-
-### When do we scale to the Other 4?
-
-After the BRCA **Track A vs B** holdout and ablations (Y2 Summer / early Y3 interpretability). If Track B shows an advantage on accuracy, interpretability, and/or sparsity, Year 3 taxonomy and dual-track work expand to the Other 4. If not, the thesis still reports the BRCA dual-track result and narrows multi-disease Track B claims. See **Scaling gate** in the [Glossary](Glossary) and the schedule in [Roadmap and Tracking](Roadmap-and-Tracking).
-
-### What is Shared (A+B) work?
-
-Year 1 ETL, tensors, compute, and Postgres serve both tracks. Classical RF/XGBoost baselines are track-agnostic external controls. Only the search space and pathway masks differ between Track A and Track B.
-
-### Where is Track scope documented per task?
-
-Every quarter and checklist item in [`phd_bio-nas_master_plan.md`](https://github.com/AdamCankaya/PhDNeural/blob/main/Bio-NAS/phd_bio-nas_master_plan.md) includes **Track scope** and **Cohort**. Synced `phd-sync` issues inherit those nested requirements.
+The 2026 discovery run found seven candidate cases and no eligible pairs. Read the exclusion counts. Use static inputs for the main study.
 
 ## GitHub sync
 
@@ -65,11 +49,11 @@ Should not happen if issues retain `<!-- phd-sync-id: ... -->` markers. Close du
 After structural rewrites that change sync-ids:
 
 ```powershell
-python scripts/sync_phd_to_github.py --update-existing --close-stale --prune-project
-python scripts/embed_dashboard_plan.py
+..\.venv\Scripts\python.exe scripts/sync_phd_to_github.py --dry-run
+..\.venv\Scripts\python.exe scripts/embed_dashboard_plan.py
 ```
 
-This recreates/updates the **24** plan issues, closes orphans, regenerates the dashboard and master-plan HTML with issue links.
+This previews the proposed updates. Review all changed IDs before live synchronization.
 
 ### Reordering checklist items changes task IDs
 
@@ -101,7 +85,7 @@ Host `pip install -r docker/requirements.txt` is documented as a fallback in [do
 
 ### Board / Pages look out of date after plan edit
 
-1. Sync issues, then regenerate: `python scripts/embed_dashboard_plan.py`
+1. Sync issues, then regenerate: `..\.venv\Scripts\python.exe scripts/embed_dashboard_plan.py`
 2. Commit and push `phd_bio-nas_timeline_dashboard.html` and `phd_bio-nas_master_plan.html`
 3. Hard-refresh browser (Pages may take a minute)
 
@@ -126,8 +110,8 @@ Re-run sync + embed. If the sync-id changed, the old issue was closed and a new 
 GitHub wikis require a first push to `{repo}.wiki.git`. Run:
 
 ```powershell
-python scripts/publish_wiki.py --dry-run
-python scripts/publish_wiki.py
+..\.venv\Scripts\python.exe scripts/publish_wiki.py --dry-run
+..\.venv\Scripts\python.exe scripts/publish_wiki.py
 ```
 
 Or push to `main` with changes under `Bio-NAS/docs/wiki/` — triggers `.github/workflows/publish-wiki.yml`.
