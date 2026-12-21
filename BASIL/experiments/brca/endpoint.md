@@ -4,6 +4,10 @@
 
 [Machine-readable specification](endpoint.schema.json) · [JSON Schema](endpoint.validation.schema.json) · [Synthetic example](synthetic.json) · [Precision worksheet](precision_worksheet.json)
 
+[Verified inventory](../../docs/data/brca_inventory.md) · [Endpoint comparison](feasibility.md) · [Handoff and authorization](handoff.md) · [Mandatory source and fixture provenance](provenance.json)
+
+**SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE** applies to the example and all its derivatives.
+
 ## Question and population
 
 At availability of archived primary tumor expression, how well can each model distinguish recorded pN0 from pN1–3 at the index invasive breast cancer diagnosis? This retrospective classification has no future horizon. It supports no claims about screening, prognosis, preoperative prediction, clinical utility or replacement of nodal examination.
@@ -16,7 +20,7 @@ Require an open released RNA-Seq STAR - Counts TSV, aliquot linked by UUID withi
 
 Use diagnoses.ajcc_pathologic_n in the [specified mapping](endpoint.schema.json). The ordered probability columns are **pN0, pN1-3**. pN0 includes N0 (i-), N0 (i+) and N0 (mol+). pN1-3 includes N1mi and listed N1–3 subcategories. Isolated tumor cells and micrometastases have distinct classifications in the [AJCC 7th edition](https://d2p5mjfnmszg5h.cloudfront.net/pamphlet/breast-cancer-staging_AJCC_7th.pdf) and [NCI staging tables](https://www.cancer.gov/types/breast/hp/breast-treatment-pdq). NX is unknown. Never infer N from overall stage, T, M or therapy. The endpoint is any recorded pN1–3 involvement, including micrometastatic disease. Confirm conventions with a pathology reviewer.
 
-The live metadata screen yields 401 provisional matches at 31 sites, 192 pN0 and 209 pN1-3. These are eligibility counts before full file validation. Overall pathologic stage I–IV lacks stage IV support even before assay filtering. Pooling staging editions needs separate harmonization. Future survival needs censoring-aware design and new scope.
+The complete source audit verified 401 matches at 31 sites, 192 pN0 and 209 pN1-3. Every selected assay passed file and gene checks. Eligibility remains provisional pending scientific review. Overall pathologic stage I–IV lacks stage IV support even before assay filtering. Pooling staging editions needs separate harmonization. Future survival needs censoring-aware design and new scope.
 
 ## Proposed analysis lock
 
@@ -26,4 +30,4 @@ Maximize pooled out-of-fold AUROC per model and seed. Call pN1-3 at probability 
 
 ## Decisions still required
 
-Confirm full file validation and site, workflow and preservation sensitivity. Obtain pathology review of N categories, primary timing and treatment ascertainment, confirm institutional use and disclosure requirements, then freeze the endpoint and split with B and C before any research training. Changes require a versioned amendment and a fresh run. Use synthetic fixtures only while blocked.
+Review site, workflow and preservation sensitivity. Obtain pathology review of N categories, primary timing and treatment ascertainment, confirm institutional use and disclosure requirements, then freeze the endpoint and split with B and C. Require independent P0 isolation, trusted provenance and authorization for the exact run. Changes require a versioned amendment and a fresh run. Use synthetic fixtures only for engineering while blocked.
