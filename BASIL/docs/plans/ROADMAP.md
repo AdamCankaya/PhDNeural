@@ -19,6 +19,8 @@ Dates are planning targets. Track submission, peer review, acceptance and public
 
 ## From the preview to Paper 1
 
+[Research Preview work plan and acceptance checks](RESEARCH_PREVIEW_2027-04-30.md) · [Paper 1 manuscript](../../papers/PAPER_1_BRCA.md)
+
 Start writing in December 2026 with the motivation and literature review. Define the hypotheses in February 2027 and document the cohort, preprocessing and methods in March–May.
 
 **30 April · Supervisor demo.** Run the BRCA pipeline on eligible data and compare elastic net with a fixed neural network. Use a research dashboard to show aggregate development results, including ROC curves and confusion matrices when appropriate. Export the figures and tables and provide instructions to repeat the demo.
