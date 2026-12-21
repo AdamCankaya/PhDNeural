@@ -3,7 +3,7 @@
 ## Identity
 
 Agent: 03
-Updated: 2026-12-21T22:33:03Z
+Updated: 2026-12-21T22:43:24Z
 Role: Machine Learning, Model Training and Evaluation
 Status: ACTIVE · Agent C. No workspace transfer.
 
@@ -16,7 +16,7 @@ Logical workspaces: models and Agent 03 continuity. See [role](ROLE.md) and [dec
 
 Branch: feat/brca-c-models-evaluation
 - VERIFIED [#521](https://github.com/AdamCankaya/PhDNeural/pull/521) observed and published `83e1271b6612c42460089a7cac431f11b32e23b5`. Clean. Agent 04 retested this exact implementation. Preserve the pin.
-- [#528](https://github.com/AdamCankaya/PhDNeural/pull/528) on `docs/continuity-agent-03` was clean at `080fbdb` before this handoff-only update. Reconciled `14f2207` with main `fb43ec0` including adopted #524 (`c29347e`) and #527. Check the live PR before relying on its current head.
+- [#528](https://github.com/AdamCankaya/PhDNeural/pull/528) on `docs/continuity-agent-03` was clean at `44b7c57` before this handoff-only update. Reconciled `14f2207` with main `fb43ec0` including adopted #524 (`c29347e`) and #527. Check the live PR before relying on its current head.
 - [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) remain open. Agent 04 owns the shared registry and coordination changes.
 
 ## Progress
@@ -24,15 +24,15 @@ Branch: feat/brca-c-models-evaluation
 - Baselines `310d16e`, paired evaluation `cff302e`, checkpoint `1de6ab0`, P0 controls `e7ab1a0`, mandatory replay `403f4ae`, historical handoff `83e1271`.
 - No uncommitted model changes or known local drafts. Only the three role files change relative to adopted main. See [owner mapping](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928560333) and [pin confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928561612).
 - [Agent 05 assessment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928563341) and [C check](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928617938) document a proposed within-fold AUROC sensitivity analysis. C 1.0.0 is unchanged.
-- [A recorded the proposal](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928756724) at `c64326d`. [C confirmed review](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928777114). This newer A revision requires a fresh independent retest. Prior results apply only to their original pins.
+- [A recorded the proposal](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928756724) at `c64326d`. [C confirmed review](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928777114). Agent 04 retested this revision. Prior results apply only to their original pins.
 
 ## Verification
 
 - VERIFIED 2026-12-21. C `83e1271` passed 66 tests and 32 subtests, compilation and both hosted checks. Ruff unavailable. Two C code audits cleared the serialization and cross-fold origin fixes.
 - Former B `cb33b9a` replay (83 tests and 52 subtests) is historical. A `e1a445f`, B `95a9271`, C `83e1271` passed 91 tests and 62 subtests without skips. JUnit confirmed positive replay and dependency denial. All 15 hostile cases failed safely.
-- Earlier [independent replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923857714) used B `2473e05`. REPORTED [Agent 04](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928682269) in the [#523 register at 4f45419](https://github.com/AdamCankaya/PhDNeural/blob/4f454191a263b717797964543dfc2b4d10432e6a/BASIL/verification/READINESS.md) recorded 116 tests and 407 subtests without skips on the tested integration commit `eca7a36` using A `e1a445f`, B `4472be7`, C `83e1271`. VERIFIED [both hosted jobs](https://github.com/AdamCankaya/PhDNeural/actions/runs/50911499721) passed. H4 and M2 verification is synthetic only.
+- REPORTED [Agent 04 register at 539773b](https://github.com/AdamCankaya/PhDNeural/blob/539773b681fcfe9439c101adc00f4665fa33af0a/BASIL/verification/READINESS.md) records 116 tests and 407 subtests without skips on `18e43ae` with A `c64326d`, B `4472be7`, C `83e1271`. VERIFIED [hosted run](https://github.com/AdamCankaya/PhDNeural/actions/runs/50915011611) passed. H4/M2 cover synthetic replay only. Earlier [A e1a445f replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928682269) and [B 2473e05 replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923857714) remain historical.
 - VERIFIED synthetic ranking check. Fold-specific shifts preserved within-fold rankings but reversed pooled ordering. Direct pair counts agreed with C. No participant inputs or research estimates.
-- Continuity history at `14f2207` includes pinned validation, 9 validator tests and 4 subtests, 42 main-based tests, compilation, hosted CI and two cleared reviews. The first decision survives unchanged.
+- Continuity history at `14f2207` includes pinned validation, 9 validator tests and 4 subtests, 42 main-based tests, compilation, hosted CI and two cleared reviews. The first decision survives unchanged. [Adoption report](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7929093489) and [C confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7929116200) cover `44b7c57` and its two passing checks.
 - This #528 reconciliation passed the offline validator, 9 targeted tests, 51 full-suite tests (4 subtests each) and compilation. Two read-only audits prompted clarification of the exploratory within-fold estimand and the tested CI revision. Follow-up cleared both findings. [Push](https://github.com/AdamCankaya/PhDNeural/actions/runs/50915046461) and [PR](https://github.com/AdamCankaya/PhDNeural/actions/runs/50915056542) checks passed at `080fbdb`.
 
 ## Dependencies
