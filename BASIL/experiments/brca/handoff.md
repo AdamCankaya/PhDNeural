@@ -6,6 +6,10 @@
 
 ## Change record
 
+**Review package, 21 December 2026.** Read the [A1 acceptance report](../../docs/data/brca_A1_acceptance.md), [clinical decision table](A2_SCIENTIFIC_REVIEW.md), [analysis plan](STATISTICAL_ANALYSIS_PLAN.md) and [institutional checklist](../../docs/data/brca_institutional_review.md) together. All formal approvals remain pending.
+
+At 496d097, the [source and fixture checks and M1 proposal](SOURCE_BINDING.md) add independently verifiable parent interfaces without changing the original endpoint or provenance pins. [Agent C](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7922748859) and [Integration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7922804311) acknowledged this revision. The historical findings below describe the specified earlier revisions. Check [the coordination thread](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7922725582) for current consumer verification before any reliance.
+
 The provisional v0.1 ordered stage assumption is superseded by v1.0.0 at 2ba8906. The new P0 source contract is a separate required companion. No endpoint JSON fields, class semantics or B-to-C payload keys changed after that revision. Legacy snapshots and demonstrations without the new evidence cannot be promoted. The [A2 schema](endpoint.validation.schema.json) is a closed Draft 2020-12 policy lock. Validate every property and exact value with validate_contract. Changing the policy requires a reviewed amendment, new version and acceptance tests.
 
 ## Trusted origin and scope

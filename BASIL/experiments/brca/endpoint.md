@@ -30,4 +30,6 @@ Maximize pooled out-of-fold AUROC per model and seed. Call pN1-3 at probability 
 
 ## Decisions still required
 
+Use the [scientific review and decision table](A2_SCIENTIFIC_REVIEW.md), [statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md) and [institutional review checklist](../../docs/data/brca_institutional_review.md). The [A1 report](../../docs/data/brca_A1_acceptance.md) distinguishes local evidence from independent acceptance.
+
 Review site, workflow and preservation sensitivity. Obtain pathology review of N categories, primary timing and treatment ascertainment, confirm institutional use and disclosure requirements, then freeze the endpoint and split with B and C. Require independent P0 isolation, trusted provenance and authorization for the exact run. Changes require a versioned amendment and a fresh run. Use synthetic fixtures only for engineering while blocked.
