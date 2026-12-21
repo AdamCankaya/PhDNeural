@@ -116,3 +116,25 @@ All four logs preserve the entire original decision text. Git reported no pendin
 2. Prepare a reviewed governance candidate incorporating the approved role revisions with histories intact and the agreed checkpoint. Rehearse conflicts again, validate, compare the evidence to Git and run recovery drills. Land #524 only after that review. Account for #527, #526, #528 and #525 through the incorporated commits or reconcile any remaining changes with their owners. Never reapply stale seed versions.
 3. Owners reconcile #519, #522, #521 and #523 against the adopted baseline as each becomes ready, preserving progress and current role records. Review in A, B, C, Integration dependency order. Repeat pinned verification after material changes. Keep the historical overlay out of all PRs.
 4. Register 05 and 06 separately through reviewed assignments when authorized. Governance adoption and engineering merges cannot open the research gate.
+
+### A04-DEC-0008
+Date: 2026-12-21
+Context: GitHub records #524 and #527 merged. The investigator activated 05 and 06 and requested direct adoption reports.
+Decision: Record the six-role routing and accepted assignments via #532. Treat 01 as adopted and 02 as ready for review. Keep 03 PENDING AGENT CONFIRMATION on #524.
+Alternatives: A role branch or engineering handoff alone cannot confirm adoption or preservation of unpublished work.
+Evidence: [Reconciliation and rehearsal](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7928660923), [scope and independence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928839834), #529 and #530.
+Consequences: Preserve both Integration workspaces and earlier decisions. Reconcile overlapping role records with main. No transfers or research permissions follow.
+Authority: Investigator assigned both roles. Agent 04 coordinates verification and shared governance.
+Approval: NOT REQUIRED for recording evidence. Merge decisions stay with authorized maintainers.
+Supersedes: A04-DEC-0007
+
+### A04-DEC-0009
+Date: 2026-12-21
+Context: A released its checkpoint scope at c64326d after the previous combined replay. B 4472be7 and C 83e1271 retain 1.0.0 interfaces.
+Decision: Record synthetic and denial results only. Keep P0 items 5 and 10 verified within their engineering scope. All five end-to-end conditions remain open.
+Alternatives: Green synthetic CI cannot verify protected sources, operational isolation, clinical validity or mandatory branch enforcement.
+Evidence: [Replay 18e43ae](https://github.com/AdamCankaya/PhDNeural/actions/runs/50915011611) and [closure 539773b](https://github.com/AdamCankaya/PhDNeural/blob/539773b681fcfe9439c101adc00f4665fa33af0a/BASIL/verification/CLOSURE.md).
+Consequences: Keep A2 provisional. No freeze, patient access, partition, research training or release. M3 enforcement and protected independent verification remain open.
+Authority: Agent 04 classifies engineering evidence. Investigator, clinical reviewer and institution retain their decisions.
+Approval: NOT REQUIRED to record verification. Research authorization remains blocked.
+Supersedes: NONE

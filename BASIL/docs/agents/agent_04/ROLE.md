@@ -43,7 +43,7 @@ Run the project interpreter, concise pytest, compile checks, pinned combined rep
 
 ## Dependencies
 
-A owns acquisition, eligibility, clinical labels and provenance. B owns loaders, partitions, preprocessing and caches. C owns models, predictions and evaluation. Inspect new SHAs and require explicit numeric ACKs for breaking interfaces. Use BRCA-COORDINATION on #520, reference the actionable comment ID and never ACK an ACK. Poll only during active sessions. Keep both issues open. Coordinate future review and scholarship roles only after investigator registration.
+A owns acquisition, eligibility, clinical labels and provenance. B owns loaders, partitions, preprocessing and caches. C owns models, predictions and evaluation. Inspect new SHAs and require explicit numeric ACKs for breaking interfaces. Use BRCA-COORDINATION on #520, reference the actionable comment ID and never ACK an ACK. Poll only during active sessions. Keep both issues open. Check on resume and every five minutes while active. Process INTEGRATION or ALL. Coordinate BRCA evidence and claims with 05 SCIENTIFIC_REVIEW and 06 SCHOLARSHIP. Use separate governance channels for broader scholarship.
 
 ## Investigator approval
 
