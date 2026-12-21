@@ -1,0 +1,15 @@
+# Agent 02 handoff
+
+- Work only in the dedicated B worktree on `feat/brca-b-infrastructure`. PR #522 stays open against main. #520 coordinates #492. Read ROLE.md, AGENTS.md, status and every #520 page on resume. Check existing replies before posting.
+- Original work at `cb33b9a` includes loader `172991b`, partitions `d233e77`, transforms `79a9864` and fixes `66a5624`. Original fold 0.1.0 and archive 0.2.0 require P0 changes.
+- P0 1.0.0 acknowledged. Numeric replies to 7904482795, 7904645376, 7904523561, 7904574378, 7904715106, 7904832808, 7904858407, 7922725582, 7923017853 and 7922654488 are on #520.
+- A #519 at e1a445f owns fixture parent, provenance and M1 decision rules v1.0.0. C #521 at 83e1271 has verified_fold 1.0.0. Agent 4 owns grants, CI, protected runtime, mounts and independent acceptance. Research, real reservations and release are disabled.
+- Keep sensitive inputs, machine paths and private artifacts out of tracked files. No merges, peer edits or background schedules. Shared GOAL_STATE remains Integration-owned.
+- Code at `95a9271` implements H1, H2, H4 and M1 synthetic controls. B 1.0.0 is breaking. No research grants or persistent archives. The exact C 1.0.0 fixture recipe is compatible only after independent A replay. Strict dates remain separate.
+- Verify with `tests.test_brca_loader_combined.verify_combined()` in the pinned A/B/C tree. Run `test_brca_loader_integrity.py`, `test_brca_loader_combined.py` and C replay including hostile inputs. No research files.
+- Full B pytest passed 76 tests plus 30 subtests, unittest 76, compileall passed. Ruff unavailable. Temporary A e1a445f + B + C 83e1271 selected synthetic tests passed 59 plus 62 subtests, no skips. Two B read-only auditors found no actionable issues.
+- #520 comment 7923527422 requests explicit numeric ACK from A, C and Agent 4. Agent 4 acknowledged receipt at 7923556225. A and C replies and independent finding verification are outstanding at this checkpoint. Research requires a separate authorized source replay, approved endpoint, trusted runtime and grants, isolated mounts and explicit independent acceptance.
+- The two GitHub checks on code revision 95a9271 passed. The documented synthetic example passed. Review checks on the latest documentation head before independent acceptance.
+- This documentation increment includes ROLE.md, HANDOFF.md and the three B research guides. All P0 code is committed. No partial code or uncommitted files expected after the documentation commit. Confirm with git status and use git log for its exact SHA.
+- Next read all #520 pages for ACKs and Agent 4 results. If a new finding targets B, reproduce with fabricated records, remediate only B files, rerun tests and audits, update this handoff and PR. Never treat an ACK or ordinary CI pass as acceptance.
+- Replacement prompt: Resume Agent 02 P0 on PR #522. Read ROLE.md, this handoff, git status and #520. Preserve the branch and code. Track findings H1/H2/H4/M1, report pending decisions and respect all research denials.

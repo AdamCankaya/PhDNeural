@@ -1,10 +1,12 @@
-# BRCA development data contract 0.1.0
+# BRCA development data contract 1.0.0
 
-This provisional B-to-C interface supports synthetic integration for #492. It carries one development fold and contains no independent test records. Research use requires the reviewed A2 contract and split policy. All class names and ordering come from that contract.
+**SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE**
+
+This P0 amendment supersedes B fold 0.1.0 and archive 0.2.0. B accepts two independently reproducible synthetic sources. Research ingestion, real reservations, fitted research objects, filesystem archives and release are disabled. A valid-looking checksum, authorization string, file, origin flag or manifest cannot enable them. No research permission can be inferred from CI or from this engineering contract.
 
 ## Fold payload
 
-The `src.data.preprocessing.brca.DevelopmentFold.as_kwargs()` returns the following fields. Agent C can consume the dictionary without importing B. Each row represents one participant. Let n and m be training and validation sizes and p the number of transformed features. All three dimensions must be positive.
+The verified `DevelopmentFold` carries a `lineage` field. Its `as_kwargs()` method returns a read-only argument view with the same lineage and the following named fields. A bare dictionary cannot establish provenance. Use C's typed bridge below. Each row represents one participant. Let n and m be the training and validation sizes and p the number of transformed features. All must be positive.
 
 | Key | Python type and shape | Invariant |
 | --- | --- | --- |
@@ -23,12 +25,12 @@ Fail closed on inconsistent dimensions, membership, labels, versions, feature ax
 
 ## B1 normalized input schema
 
-Import `Policy`, `read_snapshot` and `load_cohort` from `src.data.adapters.brca.research_loader`. The source adapter must normalize a reviewed snapshot first. The loader accepts a Python dictionary or the output of `read_snapshot(path)`. JSON objects with duplicate keys fail. A missing path raises `FileNotFoundError`. There is no default data source.
+Use `development_fixtures.synthetic(counts, ...)` and `research_loader.load_cohort(data, policy, synthetic=True)` under `src.data.adapters.brca`. B replays the artificial recipe, verifies the exact tables modulo row order and checks the class mapping, units and ordered features before use. Unknown recipes, modified measurements or labels, stale origin records and contradictory modes fail. `read_snapshot` refuses every filesystem path. The schema below describes only this synthetic dated source.
 
 | Object | Exact keys and meaning |
 | --- | --- |
-| Root | `schema_version="brca-input/1"`, nonempty `snapshot_id`, boolean `is_synthetic`, `time_unit`, nonempty arrays `clinical` and `assays` |
-| Every row | Nonblank canonical strings `case_id` and `participant_id` in one-to-one correspondence. Literal `is_synthetic` must match the root and the explicit execution mode. |
+| Root | `schema_version="brca-input/1"`, nonempty `snapshot_id`, boolean `is_synthetic`, `time_unit`, `recipe`, permanent `warning`, nonempty arrays `clinical` and `assays` |
+| Every row | Nonblank canonical strings `case_id` and `participant_id` in one-to-one correspondence. Literal `is_synthetic` must match the root and the explicit execution mode. Each `origin` binds data, measurement and label origins, source, snapshot and record checksum. |
 | Clinical | Common keys plus `index_time` and `labels`. Exactly one record per case. The endpoint field is a literal dictionary key, including any dots. Only its value is read. Other outcome metadata cannot enter X. |
 | Assay | Common keys plus globally unique `specimen_id` and `aliquot_id`, `collected`, `available`, `descriptors`, `features`. Multiple distinct specimens may share a participant. Resolve duplicate files and aliquots upstream before this projection. |
 | Time | All three instants share one reference and unit. Use integer offsets with `days` or strict YYYY-MM-DD strings with `iso_date`. Require collection at or before availability and availability at or before the prediction instant. Do not substitute receipt or procurement for expression availability. |
@@ -45,8 +47,25 @@ Unmatched records and unmapped or missing labels raise `ValueError` by default. 
 
 `Cohort.schema` binds the source snapshot, input schema version, endpoint version, flag, ordered classes and column types. `Cohort.rows` is sorted by case key and contains one `Observation(case_id, participant_id, specimen_id, aliquot_id, label, values)` per included person. `Flow` counts clinical cases and molecular records separately. For each input table, the sum of its disjoint exclusions plus `included` equals its row count. A person can contribute multiple excluded assays. Invalid labels take precedence over descriptor and availability exclusions on linked assays. Only observed reasons appear. `missing_per_feature` describes included rows before imputation. Do not use cohort-wide missingness to choose features.
 
-### Provisional A2 bridge
+## A2 source and retrospective interfaces
+
+[Agent A source binding 1.0.0](https://github.com/AdamCankaya/PhDNeural/blob/e1a445f42ed0246ea965e7bee926694a20c88b25/BASIL/experiments/brca/SOURCE_BINDING.md) defines the fixture, its companion, the shared endpoint digest and retrospective timing. The pinned specification uses SHA-256 over sorted ASCII-escaped UTF-8 JSON with Python default separators, finite numbers and one terminal LF. Never use the compact local partition hash in its place.
+
+`synthetic_projection(spec, example, *, companion=..., parent=...)` requires A's installed validator, the pinned endpoint, complete policy and `verify_fixture_parent`, which rebuilds the measurement and label lineage using `verify_fixture`. Omit both optional arguments to reproduce the parent from A's pinned policy, or supply both for exact verification. Explicit nulls fail. The verified schema retains the original snapshot, warning, source and ordered record checksums. The two example vectors alone cannot establish clinical eligibility.
 
 `src.data.adapters.brca.provisional` accepts the reviewed v1.0.0 **synthetic** example and supplied schema. `synthetic_projection` checks the edition, explicit mapping, ordered classes, unique participant keys, versioned ENSG names and nonnegative finite `tpm_unstranded` values. It returns a schema and tuples of (key, label, values). The example lacks verified dates and clinical joins, so this function cannot produce an eligible cohort. `select_uuid` takes preverified eligible (sample, aliquot, file) UUID triples from one case and returns the ascending minimum before outcomes are read. An unresolved link or failed selected assay must stop integration. `propose_split` takes explicit synthetic counts and seed, calculates the largest permitted feasible count under the supplied rule and returns a proposal only. Reservation always takes an explicit fold count.
+
+### M1 archived characterization
+
+Use `retrospective.synthetic_decision(scenario)` for the four artificial scenarios `missing`, `same_day`, `unknown` and `observed`. They exercise A's selection and eligibility flow against one of the verified example vectors. `project_retrospective(candidate, assessment="archived_expression_readout", synthetic=True)` reconstructs and compares the complete selection, eligibility decision, source, timing and assay. Its result preserves the verified label and ordered numeric expression vector separately from the timing metadata.
+
+Retain nullable procedure and receipt offsets independently. Preserve the ordered treatment offsets including nulls. Compute flags for missing procurement, missing receipt, and absence of any dated treatment. Exclude invalid, negative, reversed and earlier-than-procedure treatment offsets. Equal days carry no intraday ordering. Missing treatment dates cannot establish absence of treatment. The assessment is a logical event. No retrospective input provides an assay timestamp, prospective prediction or permission to use an actual audit parent. An extra follow-up, date, identifier or target component in the projection fails exact comparison.
+
+## Verification at each boundary
+
+- `b_provenance.Origin` binds the verified source identity, origin, snapshot, endpoint, ordered parent and source checksums, synthetic count, fallback status, purpose and permanent denials. `Lineage` binds origin to each split version, operation, row count and ordered parent fingerprints. The external A fixture digest and local B fingerprints have separate roles.
+- `evidence_for(value)` checks a live issued object and its exact content. Independent array copies, replaced dataclasses, serialized dictionaries and missing or changed evidence have no standing. The interpreter must run only reviewed code. In-process identity checks do not protect against an operator with arbitrary interpreter access.
+- `preprocessing.brca.verify_payload(development, receipt, fitted, payload)` checks live membership and typed evidence, refits on the exact training roster, regenerates arrays and compares the complete state and payload. The arrays have immutable backing and individually bound evidence. Copies must never serve as trusted inputs.
+- C 1.0.0 consumes `src.models.brca_bridge.verified_fold(spec=..., companion=..., example=..., parent=..., development=..., receipt=..., fitted=..., payload=...)`. Preserve all eight arguments. C independently replays the pinned policy, fixture, typed assignment and fresh training-only fit. Only the reviewed 20-row artificial C recipe is supported by that bridge. The separate generic B generator does not qualify.
 
 See [the pipeline guide](BRCA_DATA_PIPELINE.md) for a runnable example, private replay, limitations and the acceptance boundary.
