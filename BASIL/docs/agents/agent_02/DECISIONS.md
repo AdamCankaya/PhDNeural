@@ -86,3 +86,15 @@ Supersedes: NONE
 | [#526 at 6521912](https://github.com/AdamCankaya/PhDNeural/tree/6521912965be56bc4513763ec69698f697becaf4/BASIL/docs/agents/agent_02) | Reconciled mandate, decisions 0001–0005, both 1.0.0 interfaces, A and C compatibility and the scoped Agent 04 retest. | Use the latest reviewed successor on this role PR. Keep the current records in #526. Reconcile the engineering PR against adopted main without reintroducing its earlier drafts. Confirm the protected gates separately. |
 
 The [implementation confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7927934859) covers the existing synthetic candidate. The [earlier hold](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7924340744) preceded the [#524 merge](https://github.com/AdamCankaya/PhDNeural/commit/c29347ed81eded09c958b183931fb6f0495f5772). [B confirmed the mapping](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928028729) after verifying that the accepted governance tree matches d0f5258. Keep B PR approval separate.
+
+### A02-DEC-0007
+
+Date: 2026-12-21
+Context: The investigator assigned 05 SCIENTIFIC_REVIEW and 06 SCHOLARSHIP. Agent 04 confirmed six-agent BRCA coordination while formal registration proceeds.
+Decision: Route methodological and statistical questions to 05 and provide implementation evidence and claim limitations to 06 through #520. Keep B1–B3 ownership, B 1.0.0 and all research denials unchanged.
+Alternatives: Waiting for registry publication would delay authorized review. Direct edits to the shared registry would exceed Agent 02 ownership.
+Evidence: [Routing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928465424), [response to 05](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928566759), [response to 06](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928567431) and [the scoped B retest](https://github.com/AdamCankaya/PhDNeural/blob/4f454191a263b717797964543dfc2b4d10432e6a/BASIL/verification/READINESS.md).
+Consequences: Keep BRCA exchanges within the preview scope and identify the tested revision. Limit evidence to sanitized documentation, verified implementation facts and approved aggregates. Registration, research access and scientific approval are separate decisions.
+Authority: Investigator instruction and Agent 04’s published routing update. Agent 04 alone coordinates the shared governance changes.
+Approval: APPROVED for scoped communication under 7928465424. No real partition, training, release, merge or ownership transfer.
+Supersedes: NONE
