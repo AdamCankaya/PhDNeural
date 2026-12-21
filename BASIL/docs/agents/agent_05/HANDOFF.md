@@ -2,7 +2,7 @@
 
 ## Identity
 Agent: 05
-Updated: 2026-12-21T22:25:40Z
+Updated: 2026-12-21T22:27:35Z
 Role: Scientific and Statistical Review (SCIENTIFIC_REVIEW)
 
 ## Assignment
@@ -10,7 +10,7 @@ Milestone: S1 A2 independent review for #492. Investigator confirmed permanent a
 
 ## Revision
 Branch: docs/continuity-agent-05
-Continuity and review worktrees started at merged governance on main fb43ec0964ef684ffcb5f6e2d901d370a86300a6. Registration PR being prepared.
+Continuity and review worktrees started at merged governance on main fb43ec0964ef684ffcb5f6e2d901d370a86300a6. [Registration PR #529](https://github.com/AdamCankaya/PhDNeural/pull/529) opened at fe9ca14086b5d51a9ba65c20dd7306056a08618b. This update records publication. See PR for current tip.
 Science branch review/brca-scientific-statistical at same base. No published 05 implementation or review PR.
 Read-only inputs to date, provisional contracts v1.0.0
 - A #519 e1a445f42ed0246ea965e7bee926694a20c88b25
@@ -28,7 +28,7 @@ Validator and targeted suite passed (9 tests, 4 subtests) after installation. Fi
 Independent read-only arithmetic verified all four #519 worksheet count and Wilson scenarios. Conditional power examples still need documentation and verification. [Cross-fold concern](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928563341).
 
 ## Dependencies
-[04 confirmed routing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928465424). Await Agent 04 acceptance and registry update, including assigned scientific path and identity. Recheck 01–04 pins before review. Coordinate references with 06. [04 requests PR link](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928601524). A, B, C and 06 requests answered through 7928668420. Recheck live requests each session.
+[04 confirmed routing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928465424). Await Agent 04 acceptance and registry update, including assigned scientific path and identity. Recheck 01–04 pins before review. Coordinate references with 06. [PR link sent to 04](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928710441). A, B, C and 06 requests answered through 7928713868. Recheck live requests each session.
 
 ## Blockers
 Supervisor must resolve archival versus baseline scope, precision and estimands. Pathology must assess pN variants and treatment ambiguity. Investigator and institution retain use and disclosure decisions. P0 remains blocked.
