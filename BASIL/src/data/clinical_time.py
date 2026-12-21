@@ -19,7 +19,6 @@ CLINICAL_TIME_FEATURES: tuple[str, ...] = (
     "age_at_sample",
     "years_since_diagnosis",
     "days_since_sample_collection",
-    "survival_days",
     "time_since_last_visit",
 )
 
@@ -28,23 +27,24 @@ CLINICAL_STATIC_FEATURES: tuple[str, ...] = (
     "sex",
     "ethnicity",
     "race",
-    "event_observed",  # censoring indicator when survival_days is present
 )
 
-# TCGA-BRCA source column → canonical time feature mapping.
-TCGA_BRCA_TIME_COLUMN_MAP: dict[str, str] = {
-    "age_at_index": "age_at_sample",
-    "days_to_diagnosis": "years_since_diagnosis",  # converted to years in extractor
-    "days_to_collection": "days_since_sample_collection",
-    "days_to_death": "survival_days",
-    "days_to_last_follow_up": "survival_days",
-    "days_since_last_visit": "time_since_last_visit",
-}
+# Only explicitly normalized offsets are accepted. GDC days_to_* are relative
+# to an index and cannot be interpreted as elapsed baseline intervals here.
+TCGA_BRCA_TIME_COLUMN_MAP: dict[str, str] = {name: name for name in CLINICAL_TIME_FEATURES}
 
 # Columns that must never appear in clinical inputs (labels only).
 LABEL_SOURCE_COLUMNS: frozenset[str] = frozenset(
     {
         "ajcc_pathologic_tumor_stage",
+        "ajcc_pathologic_stage",
+        "days_to_death",
+        "days_to_last_follow_up",
+        "survival_days",
+        "event_observed",
+        "vital_status",
+        "phenotype",
+        "severity",
         "sample_type",
         "diagnosis",
         "cdr_score",
@@ -63,23 +63,20 @@ def extract_clinical_time_features(
 
     Missing or non-numeric values return None so callers can impute or mask.
     """
-    column_map = column_map or TCGA_BRCA_TIME_COLUMN_MAP
+    column_map = TCGA_BRCA_TIME_COLUMN_MAP if column_map is None else column_map
     out: dict[str, float | None] = {name: None for name in CLINICAL_TIME_FEATURES}
 
     for source_col, canonical in column_map.items():
+        if canonical not in out or source_col.casefold() in LABEL_SOURCE_COLUMNS:
+            raise ValueError("unsafe clinical time mapping")
         if source_col not in raw_clinical:
             continue
         value = _to_float(raw_clinical[source_col])
         if value is None:
             continue
 
-        if canonical == "years_since_diagnosis" and source_col == "days_to_diagnosis":
-            value = value / 365.25
-        elif canonical == "survival_days" and source_col == "days_to_last_follow_up":
-            # Prefer explicit death time when both are present.
-            if out["survival_days"] is not None:
-                continue
-
+        if not np.isfinite(value):
+            raise ValueError("non-finite time")
         out[canonical] = value
 
     return out
@@ -102,6 +99,10 @@ def fit_zscore_stats(
     feature_matrix: np.ndarray,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Compute per-feature mean and std on the training partition only."""
+    feature_matrix = np.asarray(feature_matrix, dtype=np.float64)
+    if (feature_matrix.ndim != 2 or not feature_matrix.size
+            or np.isinf(feature_matrix).any() or np.isnan(feature_matrix).all(axis=0).any()):
+        raise ValueError("expected training matrix with observations in every column")
     mean = np.nanmean(feature_matrix, axis=0)
     std = np.nanstd(feature_matrix, axis=0)
     std = np.where(std < 1e-8, 1.0, std)
@@ -116,7 +117,13 @@ def apply_zscore(
     """Apply train-fitted Z-score normalization."""
     mean_arr = np.asarray(mean, dtype=np.float64)
     std_arr = np.asarray(std, dtype=np.float64)
-    return (feature_matrix - mean_arr) / std_arr
+    matrix = np.asarray(feature_matrix, dtype=np.float64)
+    if (matrix.ndim not in (1, 2) or mean_arr.shape != (matrix.shape[-1],)
+            or std_arr.shape != mean_arr.shape or (std_arr <= 0).any()
+            or not np.isfinite(mean_arr).all() or not np.isfinite(std_arr).all()
+            or np.isinf(matrix).any()):
+        raise ValueError("invalid clinical matrix or training statistics")
+    return (matrix - mean_arr) / std_arr
 
 
 # Aliases used by package exports.
@@ -128,7 +135,7 @@ class ClinicalTimeFeatureExtractor:
     """Thin wrapper around canonical time feature extraction and Z-scoring."""
 
     def __init__(self, column_map: Mapping[str, str] | None = None) -> None:
-        self.column_map = column_map or TCGA_BRCA_TIME_COLUMN_MAP
+        self.column_map = TCGA_BRCA_TIME_COLUMN_MAP if column_map is None else column_map
         self._mean: np.ndarray | None = None
         self._std: np.ndarray | None = None
 
