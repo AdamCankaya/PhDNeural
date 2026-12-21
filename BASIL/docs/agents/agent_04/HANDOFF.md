@@ -3,13 +3,13 @@
 ## Identity
 
 Agent: 04
-Updated: 2026-12-21T19:32:19Z
+Updated: 2026-12-21T19:41:31Z
 Role: Integration and Research Integrity
 - Status: ACTIVE. Continuing incumbent Agent 04 under investigator instruction. No writer transfer or merge.
 
 ## Assignment
 
-Milestone: S1 independent BRCA replay for [#492](https://github.com/AdamCankaya/PhDNeural/issues/492), P0 acceptance on [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) and readiness for D1–D2 and E1–E5 on 30 April 2027.
+Milestone: Controlled adoption of #524 while maintaining S1 BRCA integration for [#492](https://github.com/AdamCankaya/PhDNeural/issues/492), [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) P0 and D1–D2 and E1–E5 readiness for 30 April 2027.
 - Verify A/B/C independently, implement shared controls, maintain the 18 decisions and report blockers.
 
 ## Revision
@@ -23,8 +23,8 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 
 - P0 1.0.0 issued in 7904482795. Initial gate, legacy quarantine, Docker and runner b6ce073 and f132c8f. C migration 2518582. Prior f32c9bf correctly failed on B cb33b9a. B 1.0.0 supersedes those archive/fold assumptions.
 - VERIFIED synthetic engineering H1–H4 and M1–M2 for the pinned paths. M3 ran successfully. BLOCKED for enforcement. GitHub reported main required status checks disabled and no applicable branch rules. Settings unchanged. Only mixed-origin cohort refusal and C synthetic output identification are checked in the 18-item register.
-- Controls status has only local docs/GOAL_STATE.md modified. Historical overlay has 28 short-status entries and no staged files. Preserve modified dataset and clinical time source files, local checkpoint, untracked peer overlay, agent4_qa and docs/RESEARCH_READINESS.md. Never stage the overlay.
-- The role worktree was created on fresh origin/main with no predecessor branch. Published only ROLE.md, HANDOFF.md and DECISIONS.md at 7ab863b with follow-ups through 020d373. No other pending role edits. Shared governance files remain outside it.
+- Two distinct workspaces, neither staged. Controls has one local change to docs/GOAL_STATE.md. Historical verification has 28 short-status entries. Both checkpoints and the baseline replay are local-only. Escalate missing work. Preserve modified dataset and clinical time source files, local checkpoint, untracked peer overlay, agent4_qa and docs/RESEARCH_READINESS.md. Never stage the overlay.
+- #525 at c144662 passed both hosted jobs before this checkpoint. Only HANDOFF.md and DECISIONS.md change for this assessment. Shared files and peer drafts stay with their owners.
 
 ## Verification
 
@@ -34,12 +34,12 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 
 - [Current 066ea8b PR checks](https://github.com/AdamCankaya/PhDNeural/actions/runs/50881021310) passed. Offline continuity validation against the reviewed #524 revision passed, including 9 tests and 4 subtests.
 
-- VERIFIED in a disposable documentation tree at #524 with #527 4a72d3b, #526 6521912, #528 d6c812f and #525 020d373. The structural checks passed together and all original decision entries survived. No PR merged.
+- VERIFIED in a disposable tree with #524, #527 4a72d3b, #526 6521912, #528 14f2207, #525 c144662 and both checkpoint sections. All seed decisions survived. Six recovery scenarios reviewed. Verify Git independently because stale revisions can pass schema validation.
 ## Dependencies
 
 - P0 ACKs A 7904504476, B 7923180352, C 7922573556. Integration ACKs A 7922804311, C 7923149180, B 7923556225. A and B acknowledged C. A acknowledged B at 7923758744. C ACK to B 7923527422 is 7923819095. No known 1.0.0 ACK remains outstanding. [Retest and blockers](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923857714).
 
-- Retest responses A 7923887812, B 7923872272 and C 7923889969 confirm the restricted scope. Reconcile #524 bootstrap records with each role owner before merge. #522, #521 and #523 each add historical ROLE and HANDOFF files. #519 has no overlapping continuity paths.
+- Retest replies A 7923887812, B 7923872272 and C 7923889969 cover restricted scope. Eleven PR pairs conflict on 13 paths including #519 and #524 on docs/GOAL_STATE.md. [Adoption assessment](DECISIONS.md#a04-dec-0007). No governance approval or merge.
 
 ## Blockers
 
@@ -51,7 +51,7 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 
 ## Next action
 
-Action: Agent 04 must refresh #520, #492 and PR heads, review replies to 7923857714 and compare the current pins with the verified candidate. Re-run the [verification guide](https://github.com/AdamCankaya/PhDNeural/blob/066ea8b5bb7f7d7ce320cab2ee7b778ff3c57313/BASIL/verification/README.md) on material changes. Investigator must designate a protected source reviewer. The repository owner must require both P0 jobs on main. Verify enforcement and obtain infrastructure evidence before reevaluating release.
+Action: Agent 04 must check [owner replies](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7924193417) from A, B and C (pending), #492 and current tips. Agree on one checkpoint writer with A, governance owner and investigator. Repeat conflict and recovery checks on approved records. Re-run [pinned verification](https://github.com/AdamCankaya/PhDNeural/blob/066ea8b5bb7f7d7ce320cab2ee7b778ff3c57313/BASIL/verification/README.md) on material changes. Await designated protected reviewer and mandatory CI enforcement.
 
 ## Recovery
 

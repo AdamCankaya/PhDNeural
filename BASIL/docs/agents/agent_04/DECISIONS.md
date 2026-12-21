@@ -78,3 +78,41 @@ Consequences: Require Mandatory combined BASIL P0 and Synthetic container isolat
 Authority: Agent 04 for evidence classification. Repository protection changes require explicit authorization.
 Approval: NOT REQUIRED for read-only inspection. No settings changed.
 Supersedes: NONE
+
+### A04-DEC-0007
+
+Date: 2026-12-21
+Context: The investigator assigned Agent 04 to coordinate controlled adoption of [governance #524](https://github.com/AdamCankaya/PhDNeural/pull/524) at d0f52584b3395cc33e2b9f1431b716f516095c9a. Main was 04c5675. Each PR could merge individually against that base.
+Decision: Hold adoption for owner reconciliation. Treat the four role PRs as provisional recovery sources and the governance records as historical seeds. Preserve both Integration workspaces independently.
+Alternatives: Taking either side wholesale loses current handoffs or earlier evidence. Passing the validator alone cannot establish freshness or writer authority.
+Evidence: [Coordination and owner requests](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7924193417), [implementation pins](https://github.com/AdamCankaya/PhDNeural/blob/5d364d6db79afdc9f19970c3810f1330db146847/BASIL/verification/candidate.json) and the adoption assessment below.
+Consequences: Continue authorized work in place. Before any shared edit agree on one writer, paths, base, duration and release evidence. Preserve local drafts and reviewed history. Recheck any changed tip.
+Authority: Agent 04 coordinates review. Each role owns its records. The investigator resolves disputed ownership and registration.
+Approval: PENDING for the adoption sequence. No transfer, registration, merge, research authorization or release.
+Supersedes: NONE
+
+#### Adoption assessment at the reviewed revisions
+
+| Role | Implementation and recovery evidence | Owner reconciliation |
+| --- | --- | --- |
+| 01 A | [#519 e1a445f](https://github.com/AdamCankaya/PhDNeural/blob/e1a445f42ed0246ea965e7bee926694a20c88b25/docs/GOAL_STATE.md) and [#527 4a72d3b](https://github.com/AdamCankaya/PhDNeural/pull/527) | Keep A's checkpoint including 33a0fdf and 21e79d2 alongside the governance progress section. Preserve A1 evidence and provisional A2. A and the designated checkpoint writer must review both sections. |
+| 02 B | [#522 2473e05](https://github.com/AdamCankaya/PhDNeural/tree/2473e054fe5067b3bccec4c575180265d25e476d/BASIL/docs/agents/agent_02) and [#526 6521912](https://github.com/AdamCankaya/PhDNeural/pull/526) | Keep the early role and handoff drafts linked to the current decision log. Archive 0.2 and fold 0.1 are historical. Both current interfaces are 1.0.0. |
+| 03 C | [#521 83e1271](https://github.com/AdamCankaya/PhDNeural/tree/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/agents/agent_03) and [#528 14f2207](https://github.com/AdamCankaya/PhDNeural/pull/528) | Retain previous CI, ACKs and dependencies as history. C's earlier test against B cb33b9a cannot replace the retest on 2473e05. |
+| 04 Integration | [#523 066ea8b](https://github.com/AdamCankaya/PhDNeural/tree/066ea8b5bb7f7d7ce320cab2ee7b778ff3c57313/BASIL/docs/agents/agent_04) and [#525 c144662](https://github.com/AdamCankaya/PhDNeural/tree/c1446624dcf384150688a0dc582877ed4121b11a/BASIL/docs/agents/agent_04) | Retain original failed checks, 718d883 and earlier B retest evidence. Verified code 5d364d6, followed only by three verification documents. The current synthetic replay passed 112 tests, 150 subtests and five probes. No protected-source verification. |
+
+All four logs preserve the entire original decision text. Git reported no pending tracked, untracked or ignored changes in the inspected peer continuity directories or checkpoints. This cannot detect unsaved editor drafts or other machines. Confirmation requested from A, B and C. Neither Integration workspace has staged changes. The controls workspace has a local checkpoint. The separate verification workspace at 04c5675 has 28 short-status entries including the local overlay, replay and register. Preserve these in place. A remote checkout cannot restore them.
+
+#### Conflict and recovery checks
+
+- Simulated all 36 unordered pairs of the nine PR tips with Git merge-tree in an isolated object store. Eleven pairs conflicted on 13 distinct paths. Eight pairs involve #524, one with #519 on docs/GOAL_STATE.md, four with #527/#526/#528/#525 on the three records per role and three with #522/#521/#523 on ROLE.md and HANDOFF.md. Three more pairs conflict on ROLE.md and HANDOFF.md independently of governance (#522 with #526, #521 with #528, #523 with #525). No other conflicts appeared in this snapshot.
+- In a disposable documentation tree, overlaid the four role tips on #524 and retained both A and governance progress sections in a 20-line checkpoint. Offline validation passed, with 9 tests and 4 subtests passing. Removing recovery instructions or exceeding the handoff limit failed. Substituting a fabricated stale revision passed structural validation but failed comparison with Git. Verify tips, claims, outstanding reviews and owner releases independently.
+- A read-only reviewer recovered the role, tips, blockers and next step from repository evidence and walked through all six runbook scenarios. Confirm both releases before transfer, rerun interrupted checks, preserve divergent edits, escalate lost local work, stop disputed writes and keep unregistered reviewers inactive. This was a tabletop review. No actual writer transfer or machine restoration was tested.
+- [P0 v1.0.0](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) remains binding. Preserve lifecycle isolation, verified provenance with fail-closed validation, zero synthetic contamination, mandatory automated rejection tests and the research authorization and release gate. Only items 5 and 10 of 18 have engineering acceptance. No clinical, institutional or scientific approval follows. No research partitions, training or release.
+- Agents 05 and 06 have complete reserved templates and remain PENDING_REGISTRATION. Require investigator assignment, scope, coordination channel, exclusive writer and reviewed registration for each. Obtain 05's methods scope and conflicts declaration and 06's search scope and source inventory plan. Neither role joins BRCA coordination automatically.
+
+#### Recommended sequence for authorized maintainers
+
+1. Confirm current tips, unpublished drafts, decision histories and checkpoint ownership. Have each owner review their three records and preserve earlier evidence by immutable reference. Hold disputed paths only.
+2. Prepare a reviewed governance candidate incorporating the approved role revisions with histories intact and the agreed checkpoint. Rehearse conflicts again, validate, compare the evidence to Git and run recovery drills. Land #524 only after that review. Account for #527, #526, #528 and #525 through the incorporated commits or reconcile any remaining changes with their owners. Never reapply stale seed versions.
+3. Owners reconcile #519, #522, #521 and #523 against the adopted baseline as each becomes ready, preserving progress and current role records. Review in A, B, C, Integration dependency order. Repeat pinned verification after material changes. Keep the historical overlay out of all PRs.
+4. Register 05 and 06 separately through reviewed assignments when authorized. Governance adoption and engineering merges cannot open the research gate.
