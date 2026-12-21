@@ -1,6 +1,6 @@
 """Hand checked endpoint-label contract cases for the BRCA preview."""
 
-import pytest
+import unittest
 
 
 _CANONICAL = {
@@ -39,29 +39,20 @@ def normalize_stage_label(value, *, edition=None):
     return _CANONICAL["Stage " + normalized]
 
 
-@pytest.mark.parametrize(
-    ("raw", "expected"),
-    [
-        ("Stage IA", "I"),
-        (" stage iib ", "II"),
-        ("STAGE IIIA", "III"),
-        ("Stage IV", "IV"),
-    ],
-)
-def test_hand_checked_stage_labels_are_normalized(raw, expected):
-    assert normalize_stage_label(raw, edition="7th") == expected
+class EndpointLabelTests(unittest.TestCase):
+    def test_hand_checked_stage_labels_are_normalized(self):
+        for raw, expected in [("Stage IA", "I"), (" stage iib ", "II"),
+                              ("STAGE IIIA", "III"), ("Stage IV", "IV")]:
+            self.assertEqual(normalize_stage_label(raw, edition="7th"), expected)
 
+    def test_missing_non_overall_or_ambiguous_labels_are_rejected(self):
+        for raw in [None, "", "Unknown", "Stage X", "Stage 0", "Stage IIIC1", "T2", "Stage I/II"]:
+            with self.subTest(raw=raw):
+                with self.assertRaises(ValueError):
+                    normalize_stage_label(raw, edition="7th")
 
-@pytest.mark.parametrize(
-    "raw",
-    [None, "", "Unknown", "Stage X", "Stage 0", "Stage IIIC1", "T2", "Stage I/II"],
-)
-def test_missing_non_overall_or_ambiguous_labels_are_rejected(raw):
-    with pytest.raises(ValueError):
-        normalize_stage_label(raw, edition="7th")
-
-
-@pytest.mark.parametrize("edition", [None, "", "6th", "unknown"])
-def test_missing_or_unsupported_staging_edition_is_rejected(edition):
-    with pytest.raises(ValueError):
-        normalize_stage_label("Stage I", edition=edition)
+    def test_missing_or_unsupported_staging_edition_is_rejected(self):
+        for edition in [None, "", "6th", "unknown"]:
+            with self.subTest(edition=edition):
+                with self.assertRaises(ValueError):
+                    normalize_stage_label("Stage I", edition=edition)

@@ -8,5 +8,5 @@
 - A1/A2 (21 Dec 2026) are implemented on `feat/brca-a1-a2-endpoint-audit`: open-only paginated GDC inventory client, access register, endpoint card/schema/precision worksheet, and regression tests.
 - Current endpoint decision: blocked pending an authorized case-level audit. The only defensible candidate is contemporaneous ordinal overall pathologic stage (`diagnoses.ajcc_pathologic_stage`), not T category or a prospective clinical claim.
 - Modified paths: `BASIL/src/data/adapters/brca/`, `BASIL/docs/data/brca_access_register.md`, `BASIL/experiments/brca/`, `BASIL/tests/test_brca_inventory.py`, `BASIL/tests/test_brca_endpoint.py`.
-- Verification: `.venv\\Scripts\\python.exe -m pytest -q --tb=short --maxfail=3` passed (62 tests; pre-existing cache-path warning); compileall passed. Two post-change audits found and the parent fixed restart integrity, participant validation, safe checksum reporting, and staging-edition checks.
+- Verification: pytest passed (49 tests plus 12 subtests; pre-existing cache-path warning), CI-native `unittest discover` passed (49 tests), and compileall passed. Two post-change audits found and the parent fixed restart integrity, participant validation, safe checksum reporting, and staging-edition checks.
 - Next: address code audits, commit/push A1/A2, open PR; run the authorized inventory before unblocking A2 or beginning B1.
