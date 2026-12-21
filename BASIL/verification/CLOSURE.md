@@ -2,6 +2,14 @@
 
 The [January milestones](../docs/plans/RESEARCH_PREVIEW_2027-04-30.md) are assessed against [A's published acceptance report](https://github.com/AdamCankaya/PhDNeural/blob/e1a445f42ed0246ea965e7bee926694a20c88b25/BASIL/docs/data/brca_A1_acceptance.md) and [Agent 4's independent synthetic checks](READINESS.md). Private acquisition results below are A-reported. Independent protected replay and permitted-use decisions are outstanding.
 
+## Final combined review · 21 December 2026
+
+**A1 engineering package ready for independent protected review. A2 remains provisional.** The [exact candidate and 18 decisions](READINESS.md) use A e1a445f, B 4472be7, C 83e1271 and Integration eca7a36. The [hosted run](https://github.com/AdamCankaya/PhDNeural/actions/runs/50911499721) and local replay passed 116 tests and 407 subtests with no skips. These are synthetic software checks. No protected acquisition, real partition, research training or scientific release was performed.
+
+H1–H4 and M1–M2 passed the specific synthetic or denial checks. M3 remains open. The two jobs passed on the integration branch, but main has no required checks or applicable branch rules at inspection. After reconciling continuity and checkpoint conflicts, retest the actual merge candidate and verify repository enforcement. The gate must stay closed until independent source review, host isolation, trusted evidence, retained audits and research-only reporting controls are established.
+
+Only mixed-origin cohort rejection and permanent identification of synthetic outputs have engineering acceptance. All five P0 conditions remain open as end-to-end requirements. The 252 additional denial subtests cover fabricated authorization and derivative evidence only. They cannot qualify a real source, endpoint, model or report.
+
 ## A1 · Acquisition and source
 
 | Original requirement | Assessment |
@@ -29,6 +37,8 @@ The [January milestones](../docs/plans/RESEARCH_PREVIEW_2027-04-30.md) are asses
 **22 January A2 disposition** — The [scientific review](https://github.com/AdamCankaya/PhDNeural/blob/e1a445f42ed0246ea965e7bee926694a20c88b25/BASIL/experiments/brca/A2_SCIENTIFIC_REVIEW.md), endpoint card and schema, reported exclusion flow, expression feature allowlist, precision worksheet, label examples and [analysis proposal](https://github.com/AdamCankaya/PhDNeural/blob/e1a445f42ed0246ea965e7bee926694a20c88b25/BASIL/experiments/brca/STATISTICAL_ANALYSIS_PLAN.md) support a conditional feasibility review only. Independent tests cover fabricated label mapping and outcome refusal. Neither endpoint nor partition policy is ready for formal freeze. Endpoint validity, treatment timing, unknown handling, cohort feasibility and statistical design require named human decisions and evidence. The synthetic timing checks confer no clinical approval.
 
 ## Research and institutional decisions
+
+[Agent 05 registered for independent scientific and statistical review](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928374049). This is a review assignment. Its results, clinical adjudication and formal approval remain separate.
 
 - The **investigator and supervisor** must approve research question, endpoint scope, comparator, cohort, holdout and precision/uncertainty targets.
 - A **qualified clinical or pathology reviewer** must adjudicate N0 variants, N1mi, treatment interpretation and missing/ambiguous timing and document endpoint inclusion rules.

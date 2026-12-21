@@ -4,6 +4,8 @@
 
 This workflow assembles reviewed Git objects from explicit A, B and C commit IDs into a fresh temporary directory. It does not check out or modify peer branches. Review `candidate.json` and each referenced contract before treating a result as relevant. Update hashes only after review and coordination on issue #520. The candidate still requires compatible A/B/C APIs. A green unit-test job alone does not establish P0 acceptance.
 
+For the reviewed B update, the runner compares each track to the pinned common base or the exact inherited governance revision c29347ed81eded09c958b183931fb6f0495f5772. That revision added continuity documentation, rules and their validator and tests. It introduced no research implementation. Only descendants use this baseline. Review ancestry and changed files before any baseline update. Competing track edits still stop assembly. A passing branch run does not test a conflicted PR merge.
+
 ## Environment and commands
 
 Use the repository instructions in `AGENTS.md`. The CI environment is Ubuntu 24.04 with Python 3.14.8 and exact dependencies from this directory's `requirements.txt`. Install with pip using the Linux CPU wheel index for PyTorch, then run `python -m pip check`. Do not use unpinned upgrades in acceptance runs.
