@@ -1,7 +1,6 @@
 """One-time reservation and development-only participant folds."""
 from __future__ import annotations
 
-import json
 import math
 from collections import Counter
 from dataclasses import asdict, dataclass
@@ -9,8 +8,11 @@ from decimal import Decimal
 from pathlib import Path
 
 from ..adapters.brca.research_loader import Cohort, Observation, Schema
-from ..adapters.brca.validation import identifier, names, unique_object
-from .private_archive import PRIVATE, digest, location, publish, verify
+from ..adapters.brca.validation import identifier, names
+from ..adapters.brca.b_provenance import (
+    Ephemeral, FIXTURE_PARENT, Lineage, _issue, evidence_for, fingerprint,
+)
+from .private_archive import SyntheticArchive, check_c_sandbox, digest, require_memory
 
 VERSION = "brca-split/1"
 
@@ -123,13 +125,14 @@ def _identity(schema, policy, rows, assignment):
 
 
 @dataclass(frozen=True)
-class Development:
+class Development(Ephemeral):
     """A development-only projection. No independent IDs, outcomes or test accessor."""
     schema: Schema
     policy: SplitPolicy
     rows: tuple[Observation, ...]
     validation_folds: tuple[int, ...]
     membership: str
+    lineage: Lineage
 
     def _manifest(self) -> dict:
         return {
@@ -142,9 +145,11 @@ class Development:
     @property
     def receipt(self) -> str:
         """Custodian-provided fingerprint for replay with restricted development inputs."""
-        return digest(self._manifest())
+        evidence_for(self)
+        return _receipt(self)
 
     def partition(self, fold_id: int) -> tuple[tuple[Observation, ...], tuple[Observation, ...]]:
+        evidence_for(self)
         if type(fold_id) is not int or not 0 <= fold_id < self.policy.folds:
             raise ValueError("invalid development fold")
         if self.membership != _identity(self.schema, self.policy, self.rows, self.validation_folds):
@@ -163,48 +168,92 @@ class Development:
         return train, valid
 
 
-def open_development(directory: Path, schema: Schema, policy: SplitPolicy,
+def _is_a(schema):
+    return (type(schema) is Schema and schema.origin is not None
+            and FIXTURE_PARENT in schema.origin.parent_artifact_ids)
+
+
+def _receipt(dev):
+    manifest = dev._manifest()
+    if not _is_a(dev.schema):
+        return digest([manifest, asdict(dev.lineage)])
+    # C 1.0 pins this fingerprint for exactly one independently reconstructed A recipe.
+    # It is never accepted as authentication. The full B lineage is checked separately.
+    legacy = manifest["schema"]
+    del legacy["origin"]
+    manifest["membership"] = digest([
+        VERSION, legacy, asdict(dev.policy), dev.validation_folds,
+        [(r.case_id, r.participant_id, r.specimen_id, r.aliquot_id, r.label) for r in dev.rows],
+    ])
+    result = digest(manifest)
+    if result != "03964c1526abf7e26a6390b2ad133c865832b8b1ec6ca505b029246f1f1f1ff6":
+        raise ValueError("unsupported C fixture recipe or split")
+    return result
+
+
+def _replay_a():
+    try:
+        from ..adapters.brca.provisional import replay_a_cohort
+        return replay_a_cohort()
+    except (ImportError, OSError) as error:
+        raise ValueError("trusted A replay unavailable") from error
+
+
+def open_development(directory: SyntheticArchive | Path, schema: Schema, policy: SplitPolicy,
                      rows: tuple[Observation, ...], *, receipt: str) -> Development:
-    """Reopen the development projection using only its file and approved row subset."""
-    source = location(directory, schema.is_synthetic, "development.json")
-    manifest = json.loads(source.read_bytes(), object_pairs_hook=unique_object)
-    if not isinstance(manifest, dict) or digest(manifest) != receipt:
-        raise ValueError("wrong development receipt")
-    assignment = manifest["validation_folds"]
-    ordered = tuple(sorted(rows, key=lambda r: r.case_id))
-    if {r.case_id for r in ordered} != set(assignment):
-        raise ValueError("rows outside or missing from development membership")
-    indices = tuple(assignment[r.case_id] for r in ordered)
-    dev = Development(schema, policy, ordered, indices, manifest["membership"])
+    """Verify the live reservation and all rows. Never import a caller manifest."""
+    if type(schema) is not Schema or schema.is_synthetic is not True or not schema.origin:
+        raise ValueError("research or unverified replay disabled")
+    if _is_a(schema) and type(directory) is not SyntheticArchive:
+        check_c_sandbox(directory)
+        dev = reserve_once(_replay_a(), policy, directory)
+    else:
+        dev = require_memory(directory)._development
+    if type(dev) is not Development or dev.receipt != receipt:
+        raise ValueError("missing or stale development receipt")
+    if (type(rows) is not tuple or any(type(row) is not Observation for row in rows)
+            or fingerprint((schema, policy, sorted(rows, key=lambda r: r.case_id))) !=
+            fingerprint((dev.schema, dev.policy, dev.rows))):
+        raise ValueError("incompatible development projection")
     dev.partition(0)
-    verify(source, dev._manifest())
     return dev
 
 
-def reserve_once(cohort: Cohort, policy: SplitPolicy, directory: Path, *,
+def reserve_once(cohort: Cohort, policy: SplitPolicy, directory: SyntheticArchive | Path, *,
                  approval_id: str | None = None) -> Development:
-    """Run only in the cohort preparation process, before model code receives data."""
+    """Synthetic only. No approval string, manifest, path or research service grants access."""
+    if type(cohort) is not Cohort or type(policy) is not SplitPolicy or approval_id is not None:
+        raise ValueError("untrusted reservation or approval")
     schema = cohort.schema
-    if schema.is_synthetic is not True:
-        if schema.is_synthetic is not False or not approval_id:
-            raise ValueError("explicit endpoint, cohort and split approval required")
-        identifier(approval_id)
-        if Path(directory).resolve() != PRIVATE / digest(schema.snapshot_id):
-            raise ValueError("use the unique private archive directory for this snapshot")
+    if type(schema) is not Schema or schema.is_synthetic is not True or schema.origin is None:
+        raise ValueError("research reservation disabled pending independent approval")
+    if _is_a(schema):
+        if type(directory) is not SyntheticArchive:
+            check_c_sandbox(directory)
+        trusted = _replay_a()
+        if fingerprint(cohort) != fingerprint(trusted):
+            raise ValueError("unverified A membership or measurements")
+        cohort = trusted
+        schema = cohort.schema
+    else:
+        require_memory(directory)
+    if evidence_for(cohort) != schema.origin:
+        raise ValueError("invalid source lineage")
     groups = _groups(cohort.rows, schema)
     assignment = _assign(groups, schema.class_labels, policy)
     if len(groups) != len(cohort.rows):
         raise ValueError("apply approved specimen selection before reservation")
     ordered = sorted(cohort.rows, key=lambda row: row.case_id)
-    # Bind to exact source values as well as the snapshot and axis. Stream one row at a time.
-    manifest = dict(version=VERSION, schema=asdict(schema), policy=asdict(policy),
-                    approval_id=approval_id, assignments=assignment,
-                    source_hash=digest([digest(asdict(row)) for row in ordered]))
     rows = tuple(row for row in ordered if assignment[row.case_id] != -1)
     indices = tuple(assignment[row.case_id] for row in rows)
     membership = _identity(schema, policy, rows, indices)
-    dev = Development(schema, policy, rows, indices, membership)
+    lineage = Lineage(schema.origin, policy.split_version, len(rows),
+                      (fingerprint(cohort), fingerprint(policy), digest(assignment), membership),
+                      "synthetic-development/1")
+    dev = Development(schema, policy, rows, indices, membership, lineage)
+    _receipt(dev)
+    _issue(dev, lineage)
     dev.partition(0)
-    publish(location(directory, schema.is_synthetic, "reservation.json"), manifest)
-    publish(location(directory, schema.is_synthetic, "development.json"), dev._manifest())
+    if type(directory) is SyntheticArchive:
+        directory._bind(dev)
     return dev

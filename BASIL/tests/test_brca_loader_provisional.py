@@ -32,9 +32,9 @@ class ProvisionalTests(unittest.TestCase):
             ])
 
     def test_provisional_synthetic_only(self):
-        schema, rows = synthetic_projection(self.spec, self.example)
-        self.assertTrue(schema.is_synthetic)
-        self.assertEqual(rows[1][1:], ("pN1-3", (1.5,)))
+        # Locally asserted labels and example metadata no longer establish eligibility.
+        with self.assertRaises(ValueError):
+            synthetic_projection(self.spec, self.example)
         with self.assertRaises(ValueError):
             synthetic_projection(self.spec, dict(self.example, is_synthetic=False))
         for change in (dict(edition="6th"), dict(ajcc_pathologic_n="NX"), dict(label="pN1-3"),

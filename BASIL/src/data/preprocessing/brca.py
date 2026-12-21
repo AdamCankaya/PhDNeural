@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import asdict, dataclass, fields
-from pathlib import Path
+from collections.abc import Mapping
+from dataclasses import dataclass, fields
 from typing import Literal
 
 import numpy as np
@@ -11,7 +11,10 @@ import numpy as np
 from ..adapters.brca.research_loader import Observation, Schema
 from ..adapters.brca.validation import identifier, names, value_for
 from ..splitting.brca import Development
-from ..splitting.private_archive import digest, location, publish, verify
+from ..adapters.brca.b_provenance import (
+    Ephemeral, Lineage, _issue, evidence_for, fingerprint,
+)
+from ..splitting.private_archive import SyntheticArchive, digest, require_memory
 
 
 @dataclass(frozen=True)
@@ -54,7 +57,7 @@ class Column:
 
 
 @dataclass(frozen=True)
-class DevelopmentFold:
+class DevelopmentFold(Ephemeral):
     X_train: np.ndarray
     y_train: np.ndarray
     X_valid: np.ndarray
@@ -70,8 +73,38 @@ class DevelopmentFold:
     snapshot_id: str
     is_synthetic: bool
 
-    def as_kwargs(self) -> dict:
-        return {f.name: getattr(self, f.name) for f in fields(self)}
+    lineage: Lineage
+
+    def as_kwargs(self) -> Mapping:
+        """Read-only C argument view. Only the verified bridge can establish parentage."""
+        evidence_for(self)
+        return FoldInputs(self)
+
+
+class FoldInputs(Ephemeral, Mapping):
+    """Keep lineage on the view while preserving C's named model arguments."""
+
+    def __init__(self, payload: DevelopmentFold):
+        self._payload = payload
+
+    @property
+    def lineage(self):
+        return evidence_for(self._payload)
+
+    def __getitem__(self, key):
+        evidence_for(self._payload)
+        if key not in tuple(iter(self)):
+            raise KeyError(key)
+        return getattr(self._payload, key)
+
+    def __iter__(self):
+        return (f.name for f in fields(self._payload) if f.name != "lineage")
+
+    def __len__(self):
+        return len(fields(self._payload)) - 1
+
+    def __repr__(self):
+        return f"<B fold inputs · {self.lineage.warning}>"
 
 
 def _check_rows(rows, schema):
@@ -165,7 +198,7 @@ def _training_hash(rows: tuple[Observation, ...]):
 
 
 @dataclass(frozen=True)
-class Fitted:
+class Fitted(Ephemeral):
     schema: Schema
     membership: str
     split_version: str
@@ -179,8 +212,13 @@ class Fitted:
     feature_names: tuple[str, ...]
     means: tuple[float, ...]
     scales: tuple[float, ...]
+    development_lineage: Lineage
+    lineage: Lineage
 
     def transform(self, development: Development, part: Literal["train", "valid"]) -> np.ndarray:
+        if (type(development) is not Development or evidence_for(self) != self.lineage
+                or evidence_for(development) != self.development_lineage):
+            raise ValueError("unverified training or transformation parent")
         if part not in ("train", "valid"):
             raise ValueError("only training and validation transformations are permitted")
         if self.membership != development.membership or self.schema != development.schema:
@@ -199,30 +237,44 @@ class Fitted:
                 result /= np.where(norms == 0, 1., norms)
         if result.shape != (len(rows), len(self.feature_names)) or not np.isfinite(result).all():
             raise ValueError("invalid transformed matrix")
-        return result
+        return _array(result, self, rows, part)
 
     def payload(self, development: Development) -> DevelopmentFold:
         train, valid = development.partition(self.fold_id)
-        return DevelopmentFold(
-            self.transform(development, "train"), np.asarray([r.label for r in train], dtype=str),
-            self.transform(development, "valid"), np.asarray([r.label for r in valid], dtype=str),
+        arrays = (self.transform(development, "train"),
+                  _array(np.asarray([r.label for r in train], dtype=str), self, train, "train-label"),
+                  self.transform(development, "valid"),
+                  _array(np.asarray([r.label for r in valid], dtype=str), self, valid, "valid-label"))
+        parents = tuple(fingerprint(evidence_for(array)) for array in arrays)
+        lineage = Lineage(self.schema.origin, self.split_version, len(train) + len(valid),
+                          (development.receipt, fingerprint(self), *parents), "B-to-C/1.0.0")
+        payload = DevelopmentFold(
+            *arrays,
             self.train_participant_ids, tuple(r.case_id for r in valid), self.feature_names,
             self.schema.class_labels, self.fold_id, self.seed, self.schema.endpoint_version,
-            self.split_version, self.schema.snapshot_id, self.schema.is_synthetic,
+            self.split_version, self.schema.snapshot_id, self.schema.is_synthetic, lineage,
         )
+        return _issue(payload, lineage)
 
-    def _artifact(self):
-        state = asdict(self)
-        return {"version": "brca-fitted/1", "state": state, "sha256": digest(state)}
+    def save(self, directory: SyntheticArchive):
+        """Record a verified state fingerprint for same-session deterministic replay."""
+        require_memory(directory)._state(self, save=True)
 
-    def save(self, directory: Path):
-        path = location(directory, self.schema.is_synthetic, f"fit-{self.fold_id}.json")
-        publish(path, self._artifact())
+
+def _array(values, fitted, rows, role):
+    # Immutable backing storage prevents re-enabling NumPy writes on the array.
+    result = np.frombuffer(values.tobytes(), dtype=values.dtype).reshape(values.shape)
+    lineage = Lineage(fitted.schema.origin, fitted.split_version, len(rows),
+                      (fingerprint(fitted), fingerprint(rows), fingerprint(result)), role)
+    return _issue(result, lineage)
 
 
 def fit(development: Development, fold_id: int, options: Options, *,
         train_participant_ids: tuple[str, ...]) -> Fitted:
     """Fit only the manifest-selected training rows. Require independent membership assertion."""
+    if type(development) is not Development or type(options) is not Options:
+        raise ValueError("trusted development projection and explicit options required")
+    evidence_for(development)
     train, _ = development.partition(fold_id)
     expected = tuple(r.case_id for r in train)
     if names(train_participant_ids) != expected:
@@ -246,16 +298,39 @@ def fit(development: Development, fold_id: int, options: Options, *,
             means = selected.mean(axis=0)
             scales = selected.std(axis=0)
             scales[scales == 0] = 1.
-    return Fitted(schema, development.membership, development.policy.split_version,
+    lineage = Lineage(schema.origin, development.policy.split_version, len(train),
+                      (development.receipt, fingerprint(development.lineage), fingerprint(train),
+                       fingerprint(options), fingerprint(fold_id)), "training-only-fit/1")
+    state = Fitted(schema, development.membership, development.policy.split_version,
                   fold_id, development.policy.seed, options, expected, _training_hash(train),
                   columns, tuple(keep), tuple(axis[j] for j in keep),
-                  tuple(means.tolist()), tuple(scales.tolist()))
+                  tuple(means.tolist()), tuple(scales.tolist()), development.lineage, lineage)
+    return _issue(state, lineage)
 
 
-def restore(directory: Path, development: Development, fold_id: int, options: Options) -> Fitted:
-    """Rebuild from training data and require byte-identical state before reuse."""
-    path = location(directory, development.schema.is_synthetic, f"fit-{fold_id}.json")
+def restore(directory: SyntheticArchive, development: Development, fold_id: int, options: Options) -> Fitted:
+    """Rebuild only from authenticated training rows and compare the original cache."""
+    store = require_memory(directory)
+    if type(development) is not Development or store._development is not development:
+        raise ValueError("unverified development cache")
     train, _ = development.partition(fold_id)
     state = fit(development, fold_id, options, train_participant_ids=tuple(r.case_id for r in train))
-    verify(path, state._artifact())
+    store._state(state, save=False)
     return state
+
+
+def verify_payload(development: Development, receipt: str, fitted: Fitted,
+                   payload: DevelopmentFold) -> Lineage:
+    """Independent B replay entry point before handing verified inputs to C."""
+    if (type(development) is not Development or type(fitted) is not Fitted
+            or type(payload) is not DevelopmentFold or receipt != development.receipt):
+        raise ValueError("unverified fold receipt or legacy inputs")
+    evidence_for(payload)
+    evidence_for(fitted)
+    train, _ = development.partition(payload.fold_id)
+    fresh = fit(development, payload.fold_id, fitted.options,
+                train_participant_ids=tuple(row.case_id for row in train))
+    if (fingerprint(fresh) != fingerprint(fitted)
+            or fingerprint(fresh.payload(development)) != fingerprint(payload)):
+        raise ValueError("incompatible payload or transformation")
+    return payload.lineage

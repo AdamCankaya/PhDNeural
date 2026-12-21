@@ -63,7 +63,7 @@ class LoaderTests(unittest.TestCase):
             load_cohort(data, policy, synthetic=True)
         with TemporaryDirectory() as directory:
             path = Path(directory) / "synthetic.json"
-            with self.assertRaises(FileNotFoundError):
+            with self.assertRaises(ValueError):
                 read_snapshot(path)
             path.write_text('{"a": 1, "a": 2}', encoding="utf-8")
             with self.assertRaises(ValueError):
@@ -89,14 +89,11 @@ class LoaderTests(unittest.TestCase):
         assays.append(repeat)
         with self.assertRaises(ValueError):
             load_cohort(data, policy, synthetic=True)
-        repeat["collected"] = -4
+        data, policy = synthetic(scenario="repeat")
         with self.assertRaises(ValueError):
             load_cohort(data, replace(policy, selection="unique"), synthetic=True)
         self.assertEqual(load_cohort(data, policy, synthetic=True).rows[-1].specimen_id, "art-extra")
-        repeat["available"] = 1
-        assays[1]["descriptors"]["kind"] = "other"
-        del data["clinical"][0]
-        del assays[3]
+        data, policy = synthetic(scenario="flow")
         result = load_cohort(data, replace(policy, allow_unmatched=True), synthetic=True)
         self.assertNotIn("art-extra", [row.specimen_id for row in result.rows])
         flow = result.flow
@@ -109,8 +106,10 @@ class LoaderTests(unittest.TestCase):
         data, policy = synthetic()
         before = load_cohort(data, policy, synthetic=True)
         data["clinical"][0]["labels"].update(follow_up=99, fixture_class="1")
+        with self.assertRaises(ValueError):
+            load_cohort(data, policy, synthetic=True)
+        data, policy = synthetic(scenario="future")
         after = load_cohort(data, policy, synthetic=True)
-        self.assertNotEqual(before.rows[0].label, after.rows[0].label)
         self.assertEqual(before.rows[0].values, after.rows[0].values)
         for key in ("fixture_class", "fixture_proxy", "diagnoses.ajcc_pathologic_stage",
                     "days_to_death", "Follow-Up", "sample_type", "treatment", "vital_status",
@@ -134,6 +133,7 @@ class LoaderTests(unittest.TestCase):
             data["clinical"][i]["labels"]["fixture_class"] = label
             with self.assertRaises(ValueError):
                 load_cohort(data, policy, synthetic=True)
+        data, policy = synthetic(scenario="labels")
         result = load_cohort(data, replace(policy, exclude_invalid_labels=True), synthetic=True)
         self.assertEqual(result.flow.excluded_cases, {"missing_label": 1, "unsupported_label": 1})
 

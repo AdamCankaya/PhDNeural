@@ -1,13 +1,15 @@
 """Endpoint-independent BRCA adapter for already normalized, reviewed source tables."""
 from __future__ import annotations
 
-import json
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
+from .b_provenance import (
+    Ephemeral, Origin, _issue, fingerprint, shared_digest, verify_normalized,
+)
 from .validation import (
-    feature_schema, fields, identifier, instant, names, unique_object, value_for,
+    feature_schema, fields, identifier, instant, names, value_for,
 )
 
 SCHEMA = "brca-input/1"
@@ -46,6 +48,7 @@ class Schema:
     class_labels: tuple[str, ...]
     columns: tuple[tuple[str, str], ...]
     version: str = SCHEMA
+    origin: Origin | None = None
 
 
 @dataclass(frozen=True)
@@ -59,20 +62,21 @@ class Flow:
 
 
 @dataclass(frozen=True)
-class Cohort:
+class Cohort(Ephemeral):
     schema: Schema
     rows: tuple[Observation, ...]
     flow: Flow
 
 
 def read_snapshot(path: Path) -> dict:
-    """Read only an explicitly supplied normalized document. Never substitute fixtures."""
-    with Path(path).open(encoding="utf-8") as stream:
-        return json.load(stream, object_pairs_hook=unique_object)
+    """No path is an acquisition credential. Only verified in-memory inputs are enabled."""
+    raise ValueError("untrusted snapshot I/O disabled")
 
 
 def _schema(data: dict, policy: Policy, synthetic: bool) -> Schema:
-    fields(data, {"schema_version", "snapshot_id", "is_synthetic", "time_unit", "clinical", "assays"})
+    if synthetic is not True:
+        raise ValueError("research loader disabled pending trusted acquisition and authorization")
+    fields(data, {"recipe", "warning", "schema_version", "snapshot_id", "is_synthetic", "time_unit", "clinical", "assays"})
     if type(synthetic) is not bool or data["is_synthetic"] is not synthetic:
         raise ValueError("wrong execution mode")
     if data["schema_version"] != SCHEMA or data["time_unit"] != policy.time_unit:
@@ -94,8 +98,16 @@ def _schema(data: dict, policy: Policy, synthetic: bool) -> Schema:
         identifier(key)
         identifier(val)
     columns = feature_schema(policy.features, policy.endpoint_field, policy.forbidden_features)
-    return Schema(identifier(data["snapshot_id"]), identifier(policy.endpoint_version),
-                  synthetic, labels, columns)
+    reference = verify_normalized(data, policy)
+    checks = tuple(
+        (row["origin"]["sha256"], shared_digest(row.get("features")),
+         shared_digest(row.get("labels")))
+        for table in ("clinical", "assays") for row in reference[table]
+    )
+    origin = Origin("B independent artificial generator/1", reference["snapshot_id"], "fabricated",
+                    "fabricated", policy.endpoint_version, fingerprint(policy), len(data["clinical"]),
+                    (shared_digest(reference), shared_digest(reference["recipe"])), checks)
+    return Schema(origin.snapshot_id, policy.endpoint_version, True, labels, columns, origin=origin)
 
 
 def load_cohort(data: dict, policy: Policy, *, synthetic: bool) -> Cohort:
@@ -117,7 +129,7 @@ def load_cohort(data: dict, policy: Policy, *, synthetic: bool) -> Cohort:
             raise ValueError("ambiguous participant/case join")
         return case
 
-    keys = {"case_id", "participant_id", "is_synthetic"}
+    keys = {"origin", "case_id", "participant_id", "is_synthetic"}
     for row in data["clinical"]:
         fields(row, keys | {"index_time", "labels"})
         case = identity(row)
@@ -200,4 +212,4 @@ def load_cohort(data: dict, policy: Policy, *, synthetic: bool) -> Cohort:
     }
     flow = Flow(len(clinical), len(data["assays"]), len(selected),
                 dict(case_counts), dict(assay_counts), missing_counts)
-    return Cohort(schema, tuple(selected), flow)
+    return _issue(Cohort(schema, tuple(selected), flow), schema.origin)

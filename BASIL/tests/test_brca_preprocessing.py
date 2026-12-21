@@ -5,7 +5,6 @@ import sys
 import unittest
 from dataclasses import replace
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import numpy as np
 
@@ -15,15 +14,14 @@ from src.data.adapters.brca.research_loader import load_cohort
 from tests.fixtures.brca_data.synthetic import synthetic
 
 from src.data.preprocessing.brca import Options, fit, restore
+from src.data.splitting.private_archive import SyntheticArchive
 from src.data.splitting.brca import reserve_once
 from tests.test_brca_splitting import example_policy
 
 
 class PreprocessingTests(unittest.TestCase):
     def setUp(self):
-        temp = TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        self.path = Path(temp.name)
+        self.path = SyntheticArchive()
         data, policy = synthetic((10, 10, 10))
         self.dev = reserve_once(load_cohort(data, policy, synthetic=True),
                                 example_policy(), self.path)
@@ -39,6 +37,12 @@ class PreprocessingTests(unittest.TestCase):
         rows = tuple(replace(r, values=change(r.values)) if (r.case_id in self.ids) == train else r
                      for r in self.dev.rows)
         return replace(self.dev, rows=rows)
+
+    def replay_variant(self, scenario, rows):
+        indices = [int(row.case_id.rsplit("-", 1)[1]) for row in rows]
+        data, definition = synthetic((10, 10, 10), scenario=scenario, stress=indices)
+        return reserve_once(load_cohort(data, definition, synthetic=True), example_policy(),
+                            SyntheticArchive())
 
     def test_development_contract(self):
         for i in range(self.dev.policy.folds):
@@ -70,19 +74,22 @@ class PreprocessingTests(unittest.TestCase):
             np.testing.assert_allclose(result.X_train.mean(axis=0), 0, atol=1e-12)
 
     def test_perturbation_cannot_influence_training(self):
-        dev = self.perturbed(lambda v: (-v[0], v[0] * 1e8, "new", 1e10))
+        dev = self.replay_variant("stress", self.valid)
         for method in ("mean", "median"):
             args = dict(top_k=1, impute=method, unknown="ignore")
             state = self.learn(**args)
-            self.assertEqual(state, self.learn(dev, **args))
+            other = self.learn(dev, **args)
+            for key in ("means", "scales", "selected", "feature_names", "columns", "training_hash"):
+                self.assertEqual(getattr(state, key), getattr(other, key))
+            self.assertNotEqual(state.lineage, other.lineage)
             self.assertEqual(state.feature_names, ("signal",))
             self.assertEqual(state.means[0], np.mean([r.values[0] for r in self.train]))
-            a, b = state.payload(self.dev), state.payload(dev)
+            a, b = state.payload(self.dev), other.payload(dev)
             np.testing.assert_array_equal(a.X_train, b.X_train)
             self.assertFalse(np.array_equal(a.X_valid, b.X_valid))
         with self.assertRaisesRegex(ValueError, "unseen category"):
-            self.learn().transform(dev, "valid")
-        encoded = self.learn(unknown="ignore", standardize=False).transform(dev, "valid")
+            self.learn(dev).transform(dev, "valid")
+        encoded = self.learn(dev, unknown="ignore", standardize=False).transform(dev, "valid")
         np.testing.assert_array_equal(encoded[:, 2:], 0)
 
     def test_invalid_shape_state_membership_and_test_access(self):
@@ -119,7 +126,7 @@ class PreprocessingTests(unittest.TestCase):
         missing = [i for i, r in enumerate(self.train) if r.values[1] is None]
         self.assertTrue(missing)
         np.testing.assert_allclose(filled.X_train[missing, 1], expected)
-        dev = self.perturbed(lambda v: (v[0], v[0], *v[2:]), train=True)
+        dev = self.replay_variant("tie", self.train)
         self.assertEqual(self.learn(dev, top_k=1).feature_names, ("signal",))
 
     def test_batch_and_normalization(self):
@@ -129,14 +136,15 @@ class PreprocessingTests(unittest.TestCase):
         for level in ("art-a", "art-b"):
             mask = [r.values[2] == level for r in self.train]
             np.testing.assert_allclose(x[mask].mean(axis=0), x.mean(axis=0))
-        altered = self.perturbed(lambda v: (v[0], 1e8, v[2], None))
-        self.assertEqual(self.learn(altered, batch_column="channel", standardize=False), state)
+        altered = self.replay_variant("stress", self.valid)
+        refitted = self.learn(altered, batch_column="channel", standardize=False)
+        self.assertEqual(refitted.columns, state.columns)
         with self.assertRaisesRegex(ValueError, "unseen batch"):
-            state.transform(self.perturbed(lambda v: (1, 2, "unseen", None)), "valid")
+            refitted.transform(altered, "valid")
         x = self.learn(normalize_l2=True).transform(self.dev, "valid")
         np.testing.assert_allclose(np.linalg.norm(x, axis=1), 1)
 
-    def test_json_replay_and_corruption(self):
+    def test_memory_replay_and_corruption(self):
         state = self.learn()
         state.save(self.path)
         state.save(self.path)
@@ -145,8 +153,7 @@ class PreprocessingTests(unittest.TestCase):
             restore(self.path, self.dev, 0, replace(self.options, top_k=1))
         with self.assertRaises(ValueError):
             self.learn(top_k=1).save(self.path)
-        path = self.path / "fit-0.json"
-        path.write_bytes(b"corrupt synthetic state")
+        self.path._fits[0] = "damaged"
         with self.assertRaises(ValueError):
             restore(self.path, self.dev, 0, self.options)
-        self.assertEqual(path.read_bytes(), b"corrupt synthetic state")
+        self.assertEqual(self.path._fits[0], "damaged")

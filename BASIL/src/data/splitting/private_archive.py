@@ -1,56 +1,70 @@
-"""Create-once JSON artifacts. No object deserialization or replacement of existing files."""
+"""P0 development-only, process-local storage. No filesystem artifact I/O."""
 from __future__ import annotations
 
 import hashlib
 import json
-import os
 import tempfile
 from pathlib import Path
+
+from ..adapters.brca.b_provenance import Ephemeral, evidence_for, fingerprint
 
 PRIVATE = Path(__file__).resolve().parents[3] / "data" / "private" / "brca" / "v1"
 
 
-def encode(value) -> bytes:
-    return json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
-
-
 def digest(value) -> str:
-    return hashlib.sha256(encode(value)).hexdigest()
+    data = json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":"))
+    return hashlib.sha256(data.encode()).hexdigest()
 
 
-def location(directory: Path, synthetic: bool, name: str) -> Path:
-    root = Path(directory).resolve()
-    if synthetic is not True and not root.is_relative_to(PRIVATE):
-        raise ValueError("research artifacts require the private archive")
-    target = root / name
-    if target.is_symlink():
-        raise ValueError("artifact cannot be a symbolic link")
-    return target
+class SyntheticArchive(Ephemeral):
+    """Hold only authenticated development objects. No load-from-file constructor."""
+    def __init__(self):
+        self._development = None
+        self._fits = {}
+
+    def _bind(self, dev):
+        evidence_for(dev)
+        if self._development is not None:
+            evidence_for(self._development)
+            if fingerprint(self._development) != fingerprint(dev):
+                raise ValueError("conflicting reservation")
+        self._development = dev
+
+    def _state(self, fitted, *, save):
+        evidence_for(fitted)
+        dev = self._development
+        if dev is None or evidence_for(dev) != fitted.development_lineage:
+            raise ValueError("cache has no matching development parent")
+        content = fingerprint(fitted)
+        prior = self._fits.get(fitted.fold_id)
+        if prior != content and (not save or prior is not None):
+            raise ValueError("missing or conflicting fitted state")
+        if save:
+            self._fits[fitted.fold_id] = content
 
 
-def publish(path: Path, payload: dict) -> None:
-    """Publish a complete file atomically, or check exact equality on retry."""
-    content = encode(payload) + b"\n"
-    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
-        temporary = Path(stream.name)
-        try:
-            stream.write(content)
-            stream.flush()
-            os.fsync(stream.fileno())
-        except BaseException:
-            stream.close()
-            temporary.unlink(missing_ok=True)
-            raise
-    try:
-        try:
-            os.link(temporary, path)
-        except FileExistsError:
-            verify(path, payload)
-    finally:
-        temporary.unlink(missing_ok=True)
+def require_memory(store):
+    if type(store) is not SyntheticArchive:
+        raise ValueError("filesystem storage disabled")
+    return store
 
 
-def verify(path: Path, payload: dict) -> None:
-    if path.is_symlink() or path.read_bytes() != encode(payload) + b"\n":
-        raise ValueError("incompatible or damaged private artifact")
+def check_c_sandbox(directory):
+    """C 1.0 passes an empty TemporaryDirectory. Never open an artifact there."""
+    if type(directory) is not type(Path()) or not directory.is_absolute():
+        raise ValueError("temporary synthetic context required")
+    root = Path(tempfile.gettempdir())
+    if (directory.parent != root or not directory.name.startswith("tmp")
+            or directory.resolve() != directory or not directory.is_dir()
+            or directory.is_relative_to(PRIVATE) or PRIVATE.is_relative_to(directory)
+            or any(p.is_symlink() or getattr(p, "is_junction", lambda: False)()
+                   for p in (directory, *directory.parents))):
+        raise ValueError("invalid synthetic sandbox")
+
+
+# Legacy paths can never authorize either origin.
+def location(*args, **kwargs):
+    raise ValueError("filesystem storage disabled")
+
+
+publish = verify = location

@@ -8,6 +8,7 @@ from types import MappingProxyType
 from uuid import UUID
 
 from ...splitting.brca import SplitPolicy
+from .b_provenance import REBUILD, _issue, verified_a
 from .research_loader import Schema
 from .validation import fields, identifier, names, value_for
 
@@ -30,8 +31,10 @@ def _check(spec):
         raise ValueError("unsupported provisional A2 contract")
 
 
-def synthetic_projection(spec: dict, example: dict) -> tuple[Schema, tuple]:
+def synthetic_projection(spec: dict, example: dict, *, companion=REBUILD,
+                         parent=REBUILD) -> tuple[Schema, tuple]:
     """Check the published synthetic example without fabricating clinical dates or joins."""
+    origin = verified_a(spec, example, companion=companion, parent=parent)
     _check(spec)
     fields(example, {"is_synthetic", "endpoint_version", "class_labels", "feature_names", "examples"})
     if (example["is_synthetic"] is not True or example["endpoint_version"] != spec["version"]
@@ -41,8 +44,8 @@ def synthetic_projection(spec: dict, example: dict) -> tuple[Schema, tuple]:
     if any(not re.fullmatch(r"ENSG[0-9]{11}\.[0-9]+(?:_PAR_Y)?", gene) for gene in axis):
         raise ValueError("invalid versioned gene axis")
     labels = names(spec["class_labels"], 2)
-    schema = Schema("synthetic-a2-example", spec["version"], True, labels,
-                    tuple((gene, "numeric") for gene in axis))
+    schema = Schema(origin.snapshot_id, spec["version"], True, labels,
+                    tuple((gene, "numeric") for gene in axis), origin=origin)
     rows = {}
     for record in example["examples"]:
         fields(record, {"participant", "edition", "ajcc_pathologic_n", "label", "tpm_unstranded"})
@@ -61,7 +64,7 @@ def synthetic_projection(spec: dict, example: dict) -> tuple[Schema, tuple]:
         rows[key] = (key, label, vector)
     if {row[1] for row in rows.values()} != set(labels):
         raise ValueError("incomplete synthetic example")
-    return schema, tuple(rows[key] for key in sorted(rows))
+    return _issue(schema, origin), tuple(rows[key] for key in sorted(rows))
 
 
 def select_uuid(eligible: list[tuple[str, str, str]]) -> tuple[str, str, str]:
@@ -101,3 +104,16 @@ def propose_split(spec: dict, counts: dict[str, int], *, seed: int) -> SplitPoli
             return SplitPolicy(split["version"], seed, k, fraction, True, 1, 1, valid,
                                pooled, "ceil_per_class")
     raise ValueError("no feasible approved candidate")
+
+
+def replay_a_cohort():
+    """Rebuild the exact 20-row artificial C integration recipe from A's pinned source."""
+    import json
+    from .endpoint import EXPERIMENT, SPEC
+    from .research_loader import Cohort, Flow, Observation
+
+    example = json.loads((EXPERIMENT / "synthetic.json").read_bytes())
+    schema, examples = synthetic_projection(SPEC, example)
+    rows = tuple(Observation(f"fake-case-{i}", f"fake-person-{i}", f"fake-specimen-{i}",
+                             f"fake-aliquot-{i}", *examples[i % 2][1:]) for i in range(20))
+    return _issue(Cohort(schema, rows, Flow(20, 20, 20, {}, {}, {})), schema.origin)
