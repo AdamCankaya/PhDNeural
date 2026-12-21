@@ -18,7 +18,7 @@ EXPECTED = {
     "brca_loader_combined", "brca_loader_integrity",
     "brca_loader_provisional", "brca_splitting", "brca_preprocessing", "brca_baselines",
     "brca_evaluation", "brca_model_integration", "brca_model_provenance", "p0_gate", "p0_storage", "p0_legacy",
-    "p0_interop", "entrypoint_contract", "build_dashboard",
+    "p0_interop", "p0_final_gate", "entrypoint_contract", "build_dashboard",
 }
 
 
@@ -41,6 +41,21 @@ def check_environment():
     print("PASS pinned interpreter and distribution versions", flush=True)
 
 
+# The reviewed #524 tree only adds governance docs, rules and their validator/tests.
+# It is a shared baseline only on branches which actually contain this exact commit.
+GOVERNANCE = "c29347ed81eded09c958b183931fb6f0495f5772"
+
+
+def ownership_base(base, revision):
+    if git("merge-base", base, revision).decode().strip() != base:
+        raise ValueError("candidate base mismatch")
+    if git("merge-base", base, GOVERNANCE).decode().strip() != base:
+        raise ValueError("unreviewed governance baseline")
+    if git("merge-base", GOVERNANCE, revision).decode().strip() == GOVERNANCE:
+        return GOVERNANCE
+    return base
+
+
 def assemble(directory):
     spec = json.loads(git("show", "HEAD:" + QA + "/candidate.json"))
     if spec != json.loads((ROOT / QA / "candidate.json").read_text(encoding="utf8")):
@@ -52,15 +67,14 @@ def assemble(directory):
     for sha in [base, *refs.values()]:
         if not re.fullmatch("[a-f0-9]{40}", sha) or git("rev-parse", "--verify", sha+"^{commit}").decode().strip() != sha:
             raise ValueError("unavailable or invalid revision")
-    if git("merge-base", base, "HEAD").decode().strip() != base:
-        raise ValueError("integration base mismatch")
     print("Integration", git("rev-parse", "HEAD").decode().strip(), "tracks", refs, flush=True)
-    owners = set(git("diff", "--name-only", base, "HEAD", "--", "BASIL").decode().splitlines())
+    owners = set(git("diff", "--name-only", ownership_base(base, "HEAD"), "HEAD", "--", "BASIL")
+                 .decode().splitlines())
     assigned = {}
     for track, sha in refs.items():
-        if git("merge-base", base, sha).decode().strip() != base:
-            raise ValueError("candidate base mismatch")
-        changed = git("diff", "--no-renames", "--name-status", base, sha, "--", "BASIL").decode()
+        baseline = ownership_base(base, sha)
+        print(f"{track} ownership baseline {baseline}", flush=True)
+        changed = git("diff", "--no-renames", "--name-status", baseline, sha, "--", "BASIL").decode()
         for line in changed.splitlines():
             status, path = line.split("\t")
             if status not in ("A", "M") or path in owners or path in assigned:

@@ -11,11 +11,25 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from src.integrity.gate import audit_research, require_publication, require_research
 from src.integrity.demo import smoke_report
-from verify_candidate import check_results
+from verify_candidate import GOVERNANCE, check_results, ownership_base
 from verification import required_suite
 
 
 class IntegrityChecks(unittest.TestCase):
+    def test_only_inherited_reviewed_governance_is_a_shared_baseline(self):
+        from unittest.mock import patch
+        base = "1" * 40
+        for ancestor, expected in ((base, base), ("2" * 40, base), (GOVERNANCE, GOVERNANCE)):
+            with self.subTest(ancestor=ancestor), patch("verify_candidate.git") as git:
+                git.side_effect = [base.encode(), base.encode(), ancestor.encode()]
+                self.assertEqual(ownership_base(base, "tip"), expected)
+                git.assert_called_with("merge-base", GOVERNANCE, "tip")
+        for answers in ([b"unrelated"], [base.encode(), b"unrelated"]):
+            with self.subTest(answers=answers), patch("verify_candidate.git", side_effect=answers):
+                with self.assertRaisesRegex(ValueError, "base"):
+                    ownership_base(base, "tip")
+
+
     def test_mandatory_suite_refuses_omissions_and_expected_failures(self):
         from unittest.mock import patch
         for skipped, xfail, deselected, expected in (
