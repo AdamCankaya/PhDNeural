@@ -59,6 +59,10 @@ The analysis cannot establish future risk, treatment response, preoperative pred
 
 ## Review decisions
 
+**Scope requiring explicit agreement.** [Issue #492](https://github.com/AdamCankaya/PhDNeural/issues/492) asks for baseline availability. The supervisor must decide whether availability when reading the archived assay satisfies the dissertation question. If availability before staging is required, this audit cannot establish eligibility for that question. Do not substitute receipt dates. Ask pathology whether unmarked post-treatment categories could remain despite the prior-treatment screen. The exact whitelist rejects explicit `ypN` codes. An accepted string alone does not establish treatment chronology. See [Agent 05’s review](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928588962).
+
+**Literature applicability.** [Dalton and Rakha](https://pubmed.ncbi.nlm.nih.gov/40769086/) studied expression across three cohorts using boosting. [The axillary nomogram study](https://pubmed.ncbi.nlm.nih.gov/37137800/) incorporated clinical factors. At abstract level neither establishes equivalent staging, treatment chronology, specimen selection or independence from the proposed TCGA subset. As [flagged by Agent 06](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928581703), do not import an expected effect, power assumption or performance target. A null or inconclusive comparison remains reportable subject to disclosure review.
+
 | Reviewer and decision | Recommendation and evidence | Alternative and consequence | Formal approval |
 |---|---|---|---|
 | Supervisor · dissertation scope | Use this retrospective baseline to establish shared procedures for Paper 1. Both classes meet the proposed minimum. | Require overall stage or prospective prediction. Current data fail those criteria. | Pending |

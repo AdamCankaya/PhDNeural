@@ -48,6 +48,18 @@ A missing, failed, duplicated, mismatched or nonfinite fold invalidates the plan
 
 ## Sensitivity and change control
 
+### Fold comparability · proposal awaiting statistical review
+
+The primary proposal remains pooled out-of-fold AUROC per seed. Pooled ranks compare some participants scored by different fits. A shift common to every score within one fold can alter those comparisons while preserving every ranking within that fold. See [Parker et al. on pooling bias](https://pubmed.ncbi.nlm.nih.gov/17764577/) and [C’s synthetic illustration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928617938). Neither establishes the magnitude or direction of any bias here.
+
+For fold k let Pₖ and Nₖ be its positive and negative counts. The proposed balanced allocation gives 3 × 31 × 33 + 2 × 30 × 34 = 5,109 same-fold pairs among 153 × 167 = 25,551 pairs. About 80% of pooled pairs would span fits. These are dependent comparisons from planned counts, not independent observations or actual assignments. Recalculate from the approved fold counts if allocation changes.
+
+Before fitting, decide whether to add a descriptive sensitivity analysis. For each model and seed, divide the sum of Pₖ × Nₖ × AUROCₖ by the sum of Pₖ × Nₖ across all planned folds. This weights each within-fold positive–negative pair equally. Use identical folds and half credit for ties. Report the paired MLP minus elastic net contrast alongside the pooled contrast and flag any change of sign or tie. Never select an estimand by its result. Retain all support and failure rules. No sealed test data, superiority inference or interval for this diagnostic is proposed. Fixed-score intervals cannot measure refitting or split uncertainty.
+
+Each fold still uses its own fitted model. The diagnostic summarizes rankings within those fits. It cannot establish unbiased performance for one model fitted on all development data or resolve variation from refitting or repartitioning.
+
+### Other planned checks
+
 - **Attrition.** Floor each retained class size before reservation. At 90%, 75% and 60% retention, development counts are 137/150, 115/124 and 92/100. The last scenario fails precision. Differential exclusions require actual class-specific recalculation.
 - **Preservation and timing.** OCT alone gives 89/117 before reservation and fails. Recorded procurement alone is also insufficient. Do not fit these as comparable primary studies. Describe missingness and review uncertainty. An amended eligibility criterion requires a new protocol version and a fresh audit.
 - **Sites and workflow.** Inspect development distributions by submitting site, preservation and STAR revision. Review aggregate errors by supported strata under the disclosure policy. A leave-large-site-out comparison needs prior approval, adequate support, separate training within each resample and the same untouched test. Withhold unsupported subgroup metrics. Avoid selecting an analysis by its outcome.
