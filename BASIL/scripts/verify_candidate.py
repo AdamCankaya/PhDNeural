@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 QA = "BASIL/verification"
 EXPECTED = {
     "brca_endpoint", "brca_inventory", "brca_research_audit", "brca_loader",
+    "brca_loader_combined", "brca_loader_integrity",
     "brca_loader_provisional", "brca_splitting", "brca_preprocessing", "brca_baselines",
     "brca_evaluation", "brca_model_integration", "brca_model_provenance", "p0_gate", "p0_storage", "p0_legacy",
     "p0_interop", "entrypoint_contract", "build_dashboard",

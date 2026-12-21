@@ -2,14 +2,14 @@
   "base": "04c56753d59aca772ce1c71de789efb01d35f948",
   "tracks": {
     "A": "e1a445f42ed0246ea965e7bee926694a20c88b25",
-    "B": "cb33b9a18adb7dee4039af357696b08ea745814f",
-    "C": "403f4ae9ae18256bba9144faa117d9fb6df71aef"
+    "B": "95a92710c086b958a6dd00f29be15fc6e1049c4e",
+    "C": "83e1271b6612c42460089a7cac431f11b32e23b5"
   },
   "contracts": {
     "endpoint": "1.0.0",
     "provenance": "1.0.0",
-    "archive": "0.2.0",
-    "fold": "0.1.0",
+    "archive": "1.0.0",
+    "fold": "1.0.0",
     "evaluation": "1.0.0"
   }
 }
