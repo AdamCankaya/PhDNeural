@@ -18,7 +18,12 @@ from src.models.brca_baselines import synthetic_controls
 
 
 def endpoint():
-    path = Path(__file__).parent / "fixtures/brca_c/a2_v1_policy.json"
+    root = Path(__file__).resolve().parents[1]
+    if (root / "src/data/adapters/brca/fixture_parent.py").is_file():
+        # Integrated candidates must contain A's published specification.
+        path = root / "experiments/brca/endpoint.schema.json"
+    else:
+        path = root / "tests/fixtures/brca_c/a2_v1_policy.json"
     return json.loads(path.read_bytes())
 
 

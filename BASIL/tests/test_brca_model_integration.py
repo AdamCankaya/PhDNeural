@@ -113,14 +113,15 @@ def hostile_replay(endpoint_dir: Path):
 
 class IntegrationTests(unittest.TestCase):
     def test_dependency_boundary(self):
-        # Standalone C tests prove fail-closed behavior. The integrated candidate
-        # must execute replay and hostile_replay explicitly, including in Actions.
-        if (ROOT / "src/data/preprocessing/brca.py").is_file() and (
-            ROOT / "src/data/adapters/brca/fixture_parent.py"
-        ).is_file():
+        with patch.dict(sys.modules, {"src.data.adapters.brca.fixture_parent": None}):
+            with self.assertRaises(ImportError):
+                fixture_inputs(ROOT / "experiments/brca")
+
+    # Integration requires this exact positive test in the candidate JUnit file.
+    # Standalone C has neither peer. A partially assembled candidate must fail.
+    if (ROOT / "src/data/preprocessing/brca.py").is_file() or (
+        ROOT / "src/data/adapters/brca/fixture_parent.py"
+    ).is_file():
+        def test_synthetic_replay(self):
             replay(ROOT / "experiments/brca")
             self.assertGreaterEqual(hostile_replay(ROOT / "experiments/brca"), 15)
-        else:
-            with patch.dict(sys.modules, {"src.data.adapters.brca.fixture_parent": None}):
-                with self.assertRaises(ImportError):
-                    fixture_inputs(ROOT / "experiments/brca")

@@ -1,6 +1,5 @@
 """Synthetic tests for the B-to-C fold and fixed baseline interfaces."""
 
-import json
 import sys
 import unittest
 import warnings
@@ -17,10 +16,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.models.brca_baselines import Fold, fit_pair, probabilities, synthetic_controls, validate_fold
 
 
+from tests.test_brca_evaluation import endpoint
+
+
 def synthetic_fold(k=3, perturb=False):
-    path = Path(__file__).parent / "fixtures/brca_c/a2_v1_policy.json"
-    return synthetic_controls(json.loads(path.read_bytes()), baseline_classes=k,
-                              perturb_validation=perturb)[0]
+    return synthetic_controls(endpoint(), baseline_classes=k, perturb_validation=perturb)[0]
 
 
 class BaselineTests(unittest.TestCase):
