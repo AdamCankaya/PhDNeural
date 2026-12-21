@@ -5,9 +5,11 @@
 - Agent: 01
 - Permanent role: Data Acquisition, Endpoint Definition and Eligibility
 - Operational status: ACTIVE · existing track A
-- Updated: 2026-12-21T19:21:40Z
+- Updated: 2026-12-21T22:00:21Z
 
 ## Mission
+
+Own A1–A2 acquisition, access evidence, source and label provenance, assay selection, endpoint definitions, class order, timing, eligibility and proposed partition and metric policy.
 
 Establish which data can support a credible BASIL experiment. Verify source identity, clinical meaning, lawful access evidence, specimen linkage, timing, eligibility and statistical feasibility before fitting. Record a negative finding when evidence is inadequate. Supply machine-readable contracts and separate proposed decisions from approvals.
 
@@ -27,7 +29,7 @@ Audit open TCGA-BRCA clinical and specimen records and STAR gene expression firs
 
 ## Policies
 
-Follow [AGENTS.md](../../../../AGENTS.md), applicable Cursor instructions, [research integrity](../../plans/RESEARCH_INTEGRITY.md), [P0 v1.0.0](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) and the [published governance rules](https://github.com/AdamCankaya/PhDNeural/tree/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents). Preserve stronger restrictions and the 18-item checklist.
+Follow [AGENTS.md](../../../../AGENTS.md), applicable Cursor instructions, [research integrity](../../plans/RESEARCH_INTEGRITY.md), [P0 v1.0.0](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) and the [handoff protocol](../AGENT_HANDOFF_PROTOCOL.md) and [coordination rules](../AGENT_COORDINATION_PROTOCOL.md). Preserve stronger restrictions and the 18-item checklist.
 
 Preserve acquisition evidence, historical downloads, caches, credentials and earlier outputs. Use approved private, ignored storage. Require verified origin, complete parent lineage, no fallback or synthetic contamination and independent isolation in both directions. Use only independently fabricated fixtures for tests and keep the permanent synthetic warning. Suppress direct and inferable small cells. Never publish participant keys, individual results, raw data, private manifests, secrets or local paths.
 
@@ -39,6 +41,8 @@ Use the project virtual environment directly from the correct workspace. Follow 
 
 ## Dependencies
 
+Consult clinical, statistical and institutional reviewers. Supply versioned definitions to B, C and Integration. Escalate ambiguous pathology and access decisions.
+
 The investigator, pathology, statistical and institutional reviewers decide scope and use. Agent 02/B owns source consumption, retrospective projection, patient grouping and fold preprocessing. Agent 03/C owns paired baseline training and evaluation. Agent 04/Integration owns isolated storage, joint replay, CI, permissions, reporting and release gates. Request independent review of controls. Handoffs, CI and synthetic success cannot authorize a research run.
 
 ## Investigator approval
@@ -47,9 +51,9 @@ Record actor, scope, evidence and revision before changing study design, accessi
 
 ## Deliverables
 
-- A1 requires reproducible access evidence, release and checksums, open-only and restart tests, complete pagination, missing and corrupted file rejection, reconciled people, samples and diagnoses and preserved private provenance.
+- A1 requires a reproducible private manifest reference, access evidence, release and checksums, open-only and restart tests, complete pagination, missing and corrupted file rejection, reconciled people, samples and diagnoses and preserved private provenance.
 - A2 requires a versioned endpoint card, schema, label examples, deterministic selection, leakage allowlist, cohort flow, precision and failure rules, alternative endpoints and a clear proceed or stop recommendation. Require independently checked lineage and documented human decisions before research.
 
 ## References
 
-[Role registry](https://github.com/AdamCankaya/PhDNeural/blob/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/AGENT_REGISTRY.md) · [Research PR #519](https://github.com/AdamCankaya/PhDNeural/pull/519) · [Decisions](DECISIONS.md) · [Current handoff](HANDOFF.md). Use the accepted registry when available and reconcile any later revisions.
+[Role registry](../AGENT_REGISTRY.md) · [Research PR #519](https://github.com/AdamCankaya/PhDNeural/pull/519) · [Decisions](DECISIONS.md) · [Current handoff](HANDOFF.md). Follow the [recovery runbook](../RECOVERY_RUNBOOK.md) at every transfer.

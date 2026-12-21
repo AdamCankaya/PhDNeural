@@ -66,3 +66,15 @@ Consequences: Targeted fabricated checks cannot establish end-to-end P0 acceptan
 Authority: Agent 01 technical compatibility check only.
 Approval: NOT REQUIRED for this offline check. All research permissions remain blocked.
 Supersedes: NONE
+
+### A01-DEC-0006
+
+Date: 2026-12-21
+Context: Governance #524 and role PR #527 introduced the same three Agent 01 paths. The separate acquisition PR #519 has a project checkpoint that will need its own reconciliation.
+Decision: Adopt the merged governance charter and retain the role-specific responsibilities, review history and recovery evidence from #527. Preserve all original decision entries. Use the shared registry and protocols on main.
+Alternatives: Retaining only the bootstrap loses current verification and retaining only the role draft leaves governance adoption pending.
+Evidence: [Governance merge](https://github.com/AdamCankaya/PhDNeural/commit/c29347ed81eded09c958b183931fb6f0495f5772), [prior role record](https://github.com/AdamCankaya/PhDNeural/tree/4a72d3be9ca6d115e7e8bf8777297eae8bd46a12/BASIL/docs/agents/agent_01) and [owner confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7927969003).
+Consequences: Agent 04 coordinates any later shared checkpoint resolution before #519. Preserve the research and governance sections and the other owners' separate histories. No scientific decision changed.
+Authority: Investigator instructed Agent 01 to carry out the #524 then #527 merge sequence.
+Approval: APPROVED for those two documentation PRs in the investigator session, recorded in the linked owner confirmation. No further merge, transfer or research permission follows.
+Supersedes: A01-DEC-0004
