@@ -1,0 +1,15 @@
+{
+  "base": "04c56753d59aca772ce1c71de789efb01d35f948",
+  "tracks": {
+    "A": "496d0977d9a613bc5fee814301ecb5d38af1b911",
+    "B": "cb33b9a18adb7dee4039af357696b08ea745814f",
+    "C": "1de6ab071e827e7d9c5a07be1e124ba590af8cfe"
+  },
+  "contracts": {
+    "endpoint": "1.0.0",
+    "provenance": "1.0.0",
+    "archive": "0.2.0",
+    "fold": "0.1.0",
+    "evaluation": "0.2.0"
+  }
+}

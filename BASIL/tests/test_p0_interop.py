@@ -1,0 +1,43 @@
+"""Independent negative cases for shared gate and mandatory test collection."""
+import copy
+import sys
+import tempfile
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+from src.integrity.gate import audit_research, require_publication, require_research
+from src.integrity.demo import smoke_report
+from verify_candidate import check_results
+
+
+class IntegrityChecks(unittest.TestCase):
+    def test_missing_or_skipped_replay_is_a_failure(self):
+        with tempfile.TemporaryDirectory() as temp:
+            document = Path(temp) / "suite.xml"
+            for tag in ("<skipped/>", ""):
+                document.write_text('<testsuite><testcase classname="test_model.C" '
+                                    'name="test_synthetic_replay">' + tag + '</testcase></testsuite>')
+                if tag:
+                    with self.assertRaises(ValueError):
+                        check_results(document, {"test_model"})
+                else:
+                    check_results(document, {"test_model"})
+                    with self.assertRaises(ValueError):
+                        check_results(document, {"test_model", "test_missing"})
+
+    def test_falsified_report_must_not_release(self):
+        original = smoke_report()
+        for stage in ("preprocessing", "checkpoint", "prediction", "metric", "cache", "export"):
+            report = copy.deepcopy(original)
+            report.update(is_synthetic=False, data_origin="real_patient", run_purpose="research",
+                          warning="", artifact=stage, scientific_evidence=True,
+                          sha256="0" * 64, synthetic_record_count=0, research_eligible=True)
+            with self.subTest(stage=stage):
+                with self.assertRaises(PermissionError):
+                    require_publication(report)
+                with self.assertRaises(PermissionError):
+                    require_research(report)
+                self.assertFalse(audit_research(report)["authorized"])

@@ -1,3 +1,4 @@
 *.pdf binary
 *.docx binary
 *.pptx binary
+BASIL/docker/*.sh text eol=lf

@@ -1,0 +1,61 @@
+name: BASIL P0 integrity
+
+on:
+  pull_request:
+  push:
+    branches: [main, integration/brca-p0-controls]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolation:
+    name: Synthetic container isolation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build only the allowlisted smoke service
+        run: docker compose -f BASIL/docker-compose.yml build synthetic
+      - name: Check normal startup and denied inputs and mounts
+        shell: bash
+        run: |
+          set -euo pipefail
+          smoke=(docker compose -f BASIL/docker-compose.yml run --rm -T)
+          "${smoke[@]}" synthetic > "$RUNNER_TEMP/smoke.json"
+          jq -e '.is_synthetic == true and .scientific_evidence == false and (.warning | contains("INELIGIBLE"))' "$RUNNER_TEMP/smoke.json"
+          deny() {
+            local status=0
+            "${smoke[@]}" "$@" >"$RUNNER_TEMP/negative.log" 2>&1 || status=$?
+            test "$status" -ne 0
+            grep -q 'P0: .*refused' "$RUNNER_TEMP/negative.log"
+          }
+          mkdir "$RUNNER_TEMP/fabricated"
+          deny synthetic --data-dir /fabricated
+          deny -e TCGA_SAMPLE_OUT=/fabricated synthetic
+          deny -v "$RUNNER_TEMP/fabricated:/research:ro" synthetic
+          deny -v "$RUNNER_TEMP/fabricated:/basil/synthetic" synthetic
+          deny --user 0:0 synthetic
+          test -z "$(ls -A "$RUNNER_TEMP/fabricated")"
+
+  integrity:
+    name: Mandatory combined BASIL P0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.8"
+      - name: Install locked CPU environment
+        run: |
+          python -m pip install --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu -r BASIL/verification/requirements.txt
+          python -m pip check
+      - name: Verify pinned A B C revisions and run all required synthetic checks
+        run: python -I BASIL/scripts/verify_candidate.py

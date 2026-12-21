@@ -1,0 +1,118 @@
+"""Assemble only reviewed Git objects in a new isolated directory. Never merge branches."""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[2]
+QA = "BASIL/verification"
+EXPECTED = {
+    "brca_endpoint", "brca_inventory", "brca_research_audit", "brca_loader",
+    "brca_loader_provisional", "brca_splitting", "brca_preprocessing", "brca_baselines",
+    "brca_evaluation", "brca_model_integration", "p0_gate", "p0_storage", "p0_legacy",
+    "p0_interop", "entrypoint_contract", "build_dashboard",
+}
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def assemble(directory):
+    spec = json.loads((ROOT / QA / "candidate.json").read_text(encoding="utf8"))
+    if list(spec["tracks"]) != ["A", "B", "C"]:
+        raise ValueError("missing or out-of-order candidate")
+    base = spec["base"]
+    refs = spec["tracks"]
+    for sha in [base, *refs.values()]:
+        if not re.fullmatch("[a-f0-9]{40}", sha) or git("rev-parse", "--verify", sha+"^{commit}").decode().strip() != sha:
+            raise ValueError("unavailable or invalid revision")
+    if git("merge-base", base, "HEAD").decode().strip() != base:
+        raise ValueError("integration base mismatch")
+    print("Integration", git("rev-parse", "HEAD").decode().strip(), "tracks", refs, flush=True)
+    owners = set(git("diff", "--name-only", base, "HEAD", "--", "BASIL").decode().splitlines())
+    assigned = {}
+    for track, sha in refs.items():
+        if git("merge-base", base, sha).decode().strip() != base:
+            raise ValueError("candidate base mismatch")
+        changed = git("diff", "--no-renames", "--name-status", base, sha, "--", "BASIL").decode()
+        for line in changed.splitlines():
+            status, path = line.split("\t")
+            if status not in ("A", "M") or path in owners or path in assigned:
+                raise ValueError("review deleted, overlapping or conflicting candidate files")
+            assigned[path] = sha
+    # No checkout of other agents' worktrees. Omit data, secrets and unrelated fixtures.
+    count = 0
+    for ref in ["HEAD", *refs.values()]:
+        for row in git("ls-tree", "-r", ref, "--", "BASIL").decode().splitlines():
+            meta, path = row.split("\t")
+            mode, kind, blob = meta.split()
+            if assigned.get(path, "HEAD") != ref:
+                continue
+            if not (path.startswith(("BASIL/src/", "BASIL/scripts/", "BASIL/tests/", QA + "/"))
+                    and path.endswith((".py", ".yaml"))
+                    or path.startswith("BASIL/experiments/brca/") and path.endswith(".json")
+                    or path in {"BASIL/docker/entrypoint.sh", "BASIL/docker/Dockerfile",
+                                "BASIL/.dockerignore", "BASIL/docker-compose.yml"}):
+                continue
+            if (kind != "blob" or mode not in ("100644", "100755") or ".." in Path(path).parts
+                    or not re.fullmatch(r"BASIL/[a-zA-Z0-9_.\-/]+", path)):
+                raise ValueError("invalid candidate path or mode")
+            target = directory / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open("xb") as output:
+                output.write(git("cat-file", "blob", blob))
+            count += 1
+    print("Assembled", count, "source and contract files", flush=True)
+
+
+def check_results(xml, modules):
+    cases = ET.parse(xml).findall(".//testcase")
+    actual = {part for case in cases for part in case.get("classname", "").split(".")}
+    if not cases or any(c.find("skipped") is not None for c in cases) or not modules <= actual:
+        raise ValueError("skipped or absent mandatory tests")
+    if not any(c.get("name") == "test_synthetic_replay" for c in cases):
+        raise ValueError("cross-track replay missing")
+
+
+def main():
+    if not __debug__ or sys.argv[1:]:
+        raise SystemExit("run without optimization or arguments")
+    subprocess.run([sys.executable, "-m", "pip", "check"], check=True)
+    with TemporaryDirectory(prefix="basil-p0-") as tmp:
+        work = Path(tmp)
+        assemble(work)
+        env = {k: os.environ[k] for k in ("SYSTEMROOT", "WINDIR", "PATH", "LANG", "LC_ALL")
+               if k in os.environ}
+        env.update(HOME=tmp, USERPROFILE=tmp, TMPDIR=tmp, TEMP=tmp, TMP=tmp,
+                   PYTHONIOENCODING="utf-8", PYTHONNOUSERSITE="1", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
+                   OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
+        def run(*args):
+            return subprocess.run([sys.executable, "-B", *args], env=env, cwd=work).returncode
+
+        modules = {"test_" + name for name in EXPECTED}
+        modules.update(p.stem for pat in ("test_p0_*.py", "test_brca_*.py")
+                       for p in (work / "BASIL/tests").glob(pat)
+                       if p.stem != "test_brca_longitudinal_matching")
+        tests = [f"BASIL/tests/{name}.py" for name in sorted(modules)]
+        if run("-m", "compileall", "-q", "BASIL/src", "BASIL/scripts", "BASIL/tests", QA):
+            raise SystemExit("compilation failed")
+        failed = run("-m", "pytest", "-q", "--tb=short", "--maxfail=3", "--junitxml=checks.xml", *tests)
+        if not failed:
+            check_results(work / "checks.xml", modules)
+        results = {}
+        for probe in ("boundaries", "companion", "interop", "replay"):
+            results[probe] = run(f"{QA}/{probe}.py")
+        print("P0 synthetic QA exit codes", results, flush=True)
+        if failed or any(results.values()):
+            raise SystemExit("P0 acceptance blocked. Inspect the failed modules and independent checks.")
+
+
+if __name__ == "__main__":
+    main()
