@@ -1,12 +1,147 @@
 {
-  "version": "0.1",
+  "version": "1.0.0",
   "date": "2026-12-21",
-  "target_metric": "per-class recall",
-  "interval": "95% Wilson for descriptive recall; participant-level paired bootstrap for paired model differences",
-  "target_half_width": 0.10,
-  "minimum_pooled_oof_count_per_class": 20,
-  "minimum_eligible_count_per_class_for_5_fold_development": 25,
-  "reason": "At n=20, worst-case normal approximation half-width is about 0.219, so 20 is only a support floor; the 0.10 precision target is not guaranteed.",
-  "fold_rule": "Reduce fold count before fitting if stratified grouped folds are infeasible; never merge classes based on model results.",
-  "current_status": "cannot_evaluate_until_case_level_audit"
+  "population": "provisional metadata matches",
+  "class_order": [
+    "pN0",
+    "pN1-3"
+  ],
+  "method": "Wilson 95% maximum half-width = 1.96 / (2 sqrt(n + 1.96^2)), for class-specific recall. No assumed performance or power claim.",
+  "target_half_width": 0.1,
+  "minimum_development_count": 93,
+  "minimum_per_validation_fold": 20,
+  "holdout": "ceil(n/5) by class",
+  "baseline": {
+    "eligible": [
+      192,
+      209
+    ],
+    "test": [
+      39,
+      42
+    ],
+    "development": [
+      153,
+      167
+    ],
+    "validation": [
+      [
+        30,
+        31
+      ],
+      [
+        33,
+        34
+      ]
+    ],
+    "pooled_half_width": [
+      0.0783,
+      0.075
+    ],
+    "test_half_width": [
+      0.1497,
+      0.1447
+    ],
+    "largest_k": 5
+  },
+  "sensitivity": "Floor retained count independently in each class, before reservation",
+  "retain_90_percent": {
+    "eligible": [
+      172,
+      188
+    ],
+    "test": [
+      35,
+      38
+    ],
+    "development": [
+      137,
+      150
+    ],
+    "validation": [
+      [
+        27,
+        28
+      ],
+      [
+        30,
+        30
+      ]
+    ],
+    "pooled_half_width": [
+      0.0826,
+      0.079
+    ],
+    "test_half_width": [
+      0.1572,
+      0.1515
+    ],
+    "largest_k": 5
+  },
+  "retain_75_percent": {
+    "eligible": [
+      144,
+      156
+    ],
+    "test": [
+      29,
+      32
+    ],
+    "development": [
+      115,
+      124
+    ],
+    "validation": [
+      [
+        23,
+        23
+      ],
+      [
+        24,
+        25
+      ]
+    ],
+    "pooled_half_width": [
+      0.0899,
+      0.0867
+    ],
+    "test_half_width": [
+      0.171,
+      0.1637
+    ],
+    "largest_k": 5
+  },
+  "retain_60_percent": {
+    "eligible": [
+      115,
+      125
+    ],
+    "test": [
+      23,
+      25
+    ],
+    "development": [
+      92,
+      100
+    ],
+    "validation": [
+      [
+        18,
+        19
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "pooled_half_width": [
+      0.1001,
+      0.0962
+    ],
+    "test_half_width": [
+      0.1892,
+      0.1825
+    ],
+    "largest_k": null
+  }
 }
