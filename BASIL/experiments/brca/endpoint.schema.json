@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "endpoint_card_version": "0.1",
+  "date": "2026-12-21",
+  "status": "blocked_pending_audit",
+  "project_id": "TCGA-BRCA",
+  "candidate_label_field": "diagnoses.ajcc_pathologic_stage",
+  "candidate_kind": "ordinal_multiclass",
+  "candidate_assay": "STAR gene-expression quantification, open files, primary tumor sample type 01",
+  "label_order": null,
+  "stage_mapping": null,
+  "primary_metric": "ordinal_absolute_stage_distance_pending_mapping",
+  "secondary_metrics": ["macro_ovr_auroc", "per_class_recall"],
+  "decision_rule": "argmax_probability",
+  "minimum_pooled_oof_support_per_class": 20,
+  "recall_interval_target_half_width": 0.10,
+  "clinical_threshold": null,
+  "feature_allowlist": ["selected_primary_tumor_STAR_gene_expression_values"],
+  "forbidden_target_related_fields": ["ajcc_pathologic_stage", "ajcc_pathologic_tumor_stage", "ajcc_pathologic_n", "ajcc_pathologic_m", "treatment", "vital_status", "days_to_last_follow_up", "days_to_death"],
+  "exclusion_counts": {"project_cases": 1098, "eligible_assay_label_intersection": null, "final_unique_people": null},
+  "independent_test_policy": "reserve once by patient after endpoint and feasibility freeze"
+}

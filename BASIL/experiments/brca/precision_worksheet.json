@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "date": "2026-12-21",
+  "target_metric": "per-class recall",
+  "interval": "95% Wilson for descriptive recall; participant-level paired bootstrap for paired model differences",
+  "target_half_width": 0.10,
+  "minimum_pooled_oof_count_per_class": 20,
+  "minimum_eligible_count_per_class_for_5_fold_development": 25,
+  "reason": "At n=20, worst-case normal approximation half-width is about 0.219, so 20 is only a support floor; the 0.10 precision target is not guaranteed.",
+  "fold_rule": "Reduce fold count before fitting if stratified grouped folds are infeasible; never merge classes based on model results.",
+  "current_status": "cannot_evaluate_until_case_level_audit"
+}
