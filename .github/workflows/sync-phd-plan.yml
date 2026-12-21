@@ -34,7 +34,7 @@ jobs:
           GITHUB_REPO: ${{ vars.GITHUB_REPO }}
           GITHUB_PROJECT_NUMBER: ${{ vars.GITHUB_PROJECT_NUMBER }}
         run: |
-          cd Bio-NAS
+          cd BASIL
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
@@ -50,7 +50,7 @@ jobs:
       - name: Export public task IDs and issue numbers
         if: inputs.dry_run == false
         run: |
-          jq '.tasks | map_values(.issue_number)' Bio-NAS/.bio-nas_phd-github-sync.json > issue-map.json
+          jq '.tasks | map_values(.issue_number)' BASIL/.basil_phd-github-sync.json > issue-map.json
 
       - name: Upload public issue map
         if: inputs.dry_run == false

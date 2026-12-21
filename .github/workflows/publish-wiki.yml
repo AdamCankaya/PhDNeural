@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "Bio-NAS/docs/wiki/**"
+      - "BASIL/docs/wiki/**"
   workflow_dispatch:
 
 permissions:
@@ -22,11 +22,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Publish wiki from Bio-NAS/docs/wiki
+      - name: Publish wiki from BASIL/docs/wiki
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_OWNER: ${{ vars.GITHUB_OWNER }}
           GITHUB_REPO: ${{ vars.GITHUB_REPO }}
         run: |
-          cd Bio-NAS
+          cd BASIL
           python scripts/publish_wiki.py

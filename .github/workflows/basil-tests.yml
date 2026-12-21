@@ -1,0 +1,43 @@
+name: BASIL tests
+
+on:
+  push:
+    paths:
+      - "BASIL/scripts/**"
+      - "BASIL/tests/**"
+      - "BASIL/src/**"
+      - "BASIL/.basil_open_issues.json"
+      - "BASIL/phd_basil_*.html"
+      - "BASIL/docs/**"
+      - "BASIL/docker/**"
+      - "BASIL/phd_basil_master_plan.md"
+      - ".github/workflows/basil-tests.yml"
+      - ".github/workflows/sync-phd-plan.yml"
+  pull_request:
+    paths:
+      - "BASIL/scripts/**"
+      - "BASIL/tests/**"
+      - "BASIL/src/**"
+      - "BASIL/.basil_open_issues.json"
+      - "BASIL/phd_basil_*.html"
+      - "BASIL/docs/**"
+      - "BASIL/docker/**"
+      - "BASIL/phd_basil_master_plan.md"
+      - ".github/workflows/basil-tests.yml"
+      - ".github/workflows/sync-phd-plan.yml"
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: BASIL
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: pip install --no-cache-dir -r docker/requirements.txt
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v

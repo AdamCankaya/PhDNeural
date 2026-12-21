@@ -11,7 +11,7 @@ The goal of this task is to prepare the project's documentation, roadmaps, and i
 **In Scope**:
 - Creating a new detailed plan issue for TensorBoard integration.
 - Updating the `ROADMAP.md` to track this new issue.
-- Updating the `phd_bio-nas_master_plan.md` and `Static-MTL-Baseline.md` wiki pages with the metric logging behavior and requirements.
+- Updating the `phd_basil_master_plan.md` and `Static-MTL-Baseline.md` wiki pages with the metric logging behavior and requirements.
 
 **Out of Scope**:
 - Writing or modifying any actual PyTorch `.py` code. The user has explicitly stated to only update the documentation for now.
@@ -26,16 +26,16 @@ The goal of this task is to prepare the project's documentation, roadmaps, and i
 # Technical Design
 
 ### Current Implementation Context
-The project currently manages its implementation roadmap across a series of Markdown documents inside `Bio-NAS/docs/plans/`, coordinated by `ROADMAP.md` and `phd_bio-nas_master_plan.md`. There are currently 24 sequenced issues.
+The project currently manages its implementation roadmap across a series of Markdown documents inside `BASIL/docs/plans/`, coordinated by `ROADMAP.md` and `phd_basil_master_plan.md`. There are currently 24 sequenced issues.
 
 ### Proposed Changes
 We will create a 25th planning document specifically for the TensorBoard integration and link it across the tracker.
 
 #### File Structure
-- **Add**: `Bio-NAS/docs/plans/25-issue-378-tensorboard-integration.md`
-- **Modify**: `Bio-NAS/docs/plans/ROADMAP.md`
-- **Modify**: `Bio-NAS/phd_bio-nas_master_plan.md`
-- **Modify**: `Bio-NAS/docs/wiki/Static-MTL-Baseline.md`
+- **Add**: `BASIL/docs/plans/25-issue-378-tensorboard-integration.md`
+- **Modify**: `BASIL/docs/plans/ROADMAP.md`
+- **Modify**: `BASIL/phd_basil_master_plan.md`
+- **Modify**: `BASIL/docs/wiki/Static-MTL-Baseline.md`
 
 ### Components
 1. **Plan 25 Issue**: Will serve as the authoritative spec for the developer writing the TensorBoard integration, including the `np.nan` checking logic.
@@ -47,7 +47,7 @@ We will create a 25th planning document specifically for the TensorBoard integra
 ### ✓ Step 1: create-tensorboard-plan-issue
 The project's documentation will contain a new tracking issue detailing the TensorBoard setup.
 
-- Create `Bio-NAS/docs/plans/25-issue-378-tensorboard-integration.md`.
+- Create `BASIL/docs/plans/25-issue-378-tensorboard-integration.md`.
 - Detail the requirement for `torch.utils.tensorboard.SummaryWriter` and the dynamic path `runs/mtl_experiment_{disease_name}`.
 - Detail the scalar tracking for training (`Loss/Train_Phenotype`, `Loss/Train_Severity`) and validation (`Eval/Pheno_AUROC`, `Eval/Severity_QWK`).
 - Detail the requirement to conditionally skip logging `sev_qwk` when it evaluates to `np.nan` (due to missing healthy patient stages).
@@ -56,7 +56,7 @@ The project's documentation will contain a new tracking issue detailing the Tens
 ### ✓ Step 2: update-roadmap-tracker
 The project roadmaps will properly reference and sequence the new TensorBoard integration plan.
 
-- Update `Bio-NAS/docs/plans/ROADMAP.md` to increment the issue count to 25.
+- Update `BASIL/docs/plans/ROADMAP.md` to increment the issue count to 25.
 - Add `25-issue-378-tensorboard-integration.md` to the Implementation Order table.
 - Add the new issue to the Phase/Year grouping table under "Year 2 Fall–Spring" (training loop execution).
 - Update the Mermaid flowchart in `ROADMAP.md` to visually include the new plan issue as a dependency of the execution phases.
@@ -64,5 +64,5 @@ The project roadmaps will properly reference and sequence the new TensorBoard in
 ### ✓ Step 3: update-master-plan-and-wiki
 The master plan and baseline wiki will include the TensorBoard logging specifications.
 
-- Update `Bio-NAS/phd_bio-nas_master_plan.md` to include a checklist item for setting up TensorBoard tracking inside the Year 2 Q1 (or Q2) execution steps.
-- Update `Bio-NAS/docs/wiki/Static-MTL-Baseline.md` to explicitly note that `sev_qwk` metrics will return `np.nan` on healthy batches and must be conditionally skipped by logging consumers.
+- Update `BASIL/phd_basil_master_plan.md` to include a checklist item for setting up TensorBoard tracking inside the Year 2 Q1 (or Q2) execution steps.
+- Update `BASIL/docs/wiki/Static-MTL-Baseline.md` to explicitly note that `sev_qwk` metrics will return `np.nan` on healthy batches and must be conditionally skipped by logging consumers.
