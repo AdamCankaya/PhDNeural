@@ -14,10 +14,10 @@ from uuid import UUID
 BASIL = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASIL / "src"), str(BASIL / "scripts")]
 import audit_brca_preview as cli  # noqa: E402
-from data.adapters.brca import assay, snapshot  # noqa: E402
+from data.adapters.brca import assay, provenance, snapshot  # noqa: E402
 from data.adapters.brca.endpoint import EXPERIMENT  # noqa: E402
 from data.adapters.brca.feasibility import (  # noqa: E402
-    candidates, flow, precision, select, valid_time,
+    candidates, flow, follow_up_screen, precision, select, valid_time,
 )
 
 
@@ -64,7 +64,8 @@ class ResearchTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
+        self.root = Path(tmp.name).resolve() / "research" / "fixture"
+        self.root.mkdir(parents=True)
         self.case, self.row = pair(1)
         self.sample = self.case["samples"][0]
         self.dx = self.case["diagnoses"][0]
@@ -248,27 +249,105 @@ class ResearchTests(unittest.TestCase):
         data = synthetic_tsv()
         axis_digest = snapshot.sha(b"\n".join(assay.gene_axis(data)))
         assay.acquire(self.root, self.row, get=lambda *_: data)
-        (self.root / "metadata.json").write_bytes(b"{}")
+        (self.root / "metadata.json").write_bytes(b'{"release":"fixture"}')
         project = {"pagination": {"total": 1}, "aggregations": {"data_category": {"buckets": []}}}
         with (patch.object(cli, "metadata", return_value=([self.case], [self.row])),
               patch.object(cli, "dictionaries", return_value={}),
               patch.object(cli, "project_totals", return_value=(project, {})),
-              patch.object(cli, "PRIVATE", self.root), patch.object(cli, "AXIS", axis_digest),
+              patch.object(cli, "PRIVATE", self.root.parent.parent),
+              patch.object(cli, "AXIS", axis_digest), self.simulated_source(axis_digest),
               patch.object(snapshot, "retrieve", side_effect=AssertionError("network"))):
             self.assertEqual(cli.audit(self.root, "acquire"), {})
             self.assertEqual(cli.audit(self.root, "replay"), {})
+            original = json.loads((self.root / "audit.json").read_bytes())
+            evidence = original["evidence"]
+            record = evidence["lineage"]["records"][0]
+            self.assertEqual(set(record), set(provenance.POLICY["source_record_fields"]))
+            for field, fake in [
+                ("is_synthetic", True), ("data_origin", "synthetic"), ("synthetic_record_count", 1),
+                ("measurement_origin", "synthetic"), ("label_origin", "median_split"),
+                ("label", "pN1-3"), ("fallback_used", True), ("split_version", "other"),
+                ("endpoint_version", "stale"), ("snapshot_id", "unknown"),
+                ("source_checksums", {}), ("parent_artifact_ids", []),
+            ]:
+                altered = copy.deepcopy(evidence)
+                altered["lineage"]["records"][0][field] = fake
+                with self.assertRaises(ValueError):
+                    provenance._compare_replay(altered, evidence)
+            mixed = copy.deepcopy(evidence)
+            mixed["lineage"]["records"].append(dict(record, is_synthetic=True))
+            with self.assertRaises(ValueError):
+                provenance._compare_replay(mixed, evidence)
             self.dx["ajcc_pathologic_n"] = "N1mi"
             with self.assertRaises(ValueError):
                 cli.audit(self.root, "replay")
+
+    def simulated_source(self, axis_digest):
+        # Test-only trust root for independently fabricated records, never a CLI option.
+        policy = copy.deepcopy(provenance.POLICY)
+        policy["source_policy"].update(release="fixture", snapshot_id=snapshot.sha(
+            snapshot.encode([self.case, self.row])))
+        policy["source_checksums"].update(
+            dictionary_set=snapshot.sha(snapshot.encode({})), gene_axis=axis_digest,
+            project_facets=snapshot.sha(snapshot.encode({"data_category": {"buckets": []}})))
+        digest = snapshot.sha(snapshot.encode(policy))
+        anchor = patch.object(provenance, "POLICY_SHA", digest)
+        anchor.start()
+        self.addCleanup(anchor.stop)
+        return patch.dict(provenance.POLICY, policy)
+
+    def test_forged_origin_and_label(self):
+        project = {"aggregations": {"data_category": {"buckets": []}}}
+        with self.simulated_source("independent"):
+            provenance.verify_source([self.case], [self.row], "fixture", {}, project)
+            for fake in [dict(self.row, md5sum="0"*32), dict(self.row, is_synthetic=True)]:
+                with self.assertRaises(ValueError):
+                    provenance.verify_source([self.case], [fake], "fixture", {}, project)
+            joined = flow([self.case], assay.link([self.case], [self.row]))
+            joined["decisions"][0]["labels"]["nodal7"] = "pN1-3"
+            with self.assertRaises(ValueError):
+                provenance.lineage([self.case], [self.row], joined)
+            self.dx["ajcc_pathologic_n"] = "N2"
+            with self.assertRaises(ValueError):
+                provenance.verify_source([self.case], [self.row], "fixture", {}, project)
+
+    def test_fixture_identity_and_contamination(self):
+        example = json.loads((EXPERIMENT / "synthetic.json").read_bytes())
+        fixture = provenance.POLICY["fixture_policy"]
+        self.assertIn("INELIGIBLE", provenance.verify_fixture(example, fixture))
+        for change in [dict(data_origin="real_patient"), dict(label_origin="GDC"),
+                       dict(snapshot_id="forged"), dict(is_synthetic=False)]:
+            with self.assertRaises(ValueError):
+                provenance.verify_fixture(example, dict(fixture, **change))
+        for change in [dict(is_synthetic=False), dict(label_origin="real_patient"),
+                       dict(tpm_unstranded=[1.0, 2.0])]:
+            altered = copy.deepcopy(example)
+            altered["examples"][0].update(change)
+            with self.assertRaises(ValueError):
+                provenance.verify_fixture(altered, fixture)
+        with self.assertRaises(ValueError):
+            cli.audit(self.root, "replay")
 
     def test_diagnosis_conflicts_and_steering_fields(self):
         linked = assay.link([self.case], [self.row])
         before = flow([self.case], linked)
         self.case["demographic"] = {"vital_status": "Dead", "days_to_death": 5}
         self.dx["days_to_last_follow_up"] = 700
-        self.assertEqual(flow([self.case], linked), before)
+        after = flow([self.case], linked)
+        self.assertNotEqual(before.pop("ascertainment"), after.pop("ascertainment"))
+        self.assertEqual(after, before)
         self.dx["days_to_diagnosis"] = False
         self.assertEqual(flow([self.case], linked)["counts"]["eligible"], 0)
+
+    def test_censoring_is_never_negative(self):
+        self.assertEqual(follow_up_screen({"days_to_last_follow_up": 1824},
+                                         {"vital_status": "Alive"}), "unresolved")
+        self.assertEqual(follow_up_screen({}, {"vital_status": "Dead", "days_to_death": -1}),
+                         "unresolved")
+        self.assertEqual(follow_up_screen({}, {"vital_status": "Dead", "days_to_death": 1825}),
+                         "death_by_horizon")
+        self.assertEqual(follow_up_screen({"days_to_last_follow_up": 1825},
+                                         {"vital_status": "Alive"}), "observed_beyond")
 
     def test_changed_dictionary_rejected(self):
         with patch.object(snapshot, "page", return_value=({"properties": {}}, {})):

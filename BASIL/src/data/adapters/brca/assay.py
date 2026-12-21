@@ -121,7 +121,7 @@ def read_file(path, row):
     return raw
 
 
-def acquire(root: Path, row, offline=False, get=retrieve, cache=None):
+def acquire(root: Path, row, offline=False, get=retrieve):
     check_file(row)
     key = uuid(row["file_id"])
     url = API + "data/" + key
@@ -130,7 +130,7 @@ def acquire(root: Path, row, offline=False, get=retrieve, cache=None):
     if not path.exists():
         if offline or stamp.exists():
             raise ValueError("Missing archived TSV")
-        data = read_file(cache, row) if cache else get(url, row["file_size"])
+        data = get(url, row["file_size"])
         verify(row, data)
         archive(path, data)
     else:
@@ -141,20 +141,17 @@ def acquire(root: Path, row, offline=False, get=retrieve, cache=None):
     if not stamp.exists():
         if offline:
             raise ValueError("Missing file receipt")
-        archive(stamp, encode(dict(evidence, retrieved_utc=now(),
-                                   origin="verified prior copy" if cache else "GDC")))
+        archive(stamp, encode(dict(evidence, retrieved_utc=now(), origin="GDC")))
     receipt = json.loads(stamp.read_bytes())
     if not receipt.get("retrieved_utc") or any(receipt[k] != v for k, v in evidence.items()):
         raise ValueError("File receipt mismatch")
     return receipt
 
 
-def download(root, rows, offline=False, cache_dir=None):
-    cache = {p.name: p for p in cache_dir.rglob("*.tsv")} if cache_dir and not offline else {}
-
+def download(root, rows, offline=False):
     def one(row):
         try:
-            return acquire(root, row, offline, cache=cache.get(row["file_name"]))
+            return acquire(root, row, offline)
         except (RuntimeError, OSError, ValueError) as error:
             return {"status": type(error).__name__, "file_id": row["file_id"]}
 

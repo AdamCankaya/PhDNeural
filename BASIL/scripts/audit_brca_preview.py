@@ -14,6 +14,7 @@ sys.path.insert(0, str(BASIL / "src"))
 from data.adapters.brca.assay import download, gene_axis, link, primary, read_file  # noqa: E402
 from data.adapters.brca.endpoint import SPEC  # noqa: E402
 from data.adapters.brca.feasibility import candidates, flow, index_diagnosis, precision  # noqa: E402
+from data.adapters.brca.provenance import POLICY, _compare_replay, lineage, verify_source  # noqa: E402
 from data.adapters.brca.snapshot import (  # noqa: E402
     archive, dictionaries, encode, metadata, now, project_totals, sha,
 )
@@ -85,10 +86,17 @@ def bind_receipts(cohort, receipts, rows):
 
 
 def audit(root, mode):
+    if (root.parent != PRIVATE / "research" or snapshot_dir(root.name) != root
+            or mode not in {"inventory", "acquire", "replay"}):
+        raise ValueError("Invalid private audit boundary")
+    if root.exists() and any(p.resolve() != p for p in root.rglob("*")):
+        raise ValueError("Linked paths in source archive")
     offline = mode == "replay"
     cases, files = metadata(root, offline)
     dictionary_receipts = dictionaries(root, offline)
     project, receipt = project_totals(root, offline)
+    release = json.loads((root / "metadata.json").read_bytes())["release"]
+    verify_source(cases, files, release, dictionary_receipts, project)
     linked = link(cases, files)
     totals = inventory(cases, files, linked, project)
     rows = [f for _, sample, _, f in linked if primary(sample)]
@@ -96,12 +104,12 @@ def audit(root, mode):
     if mode == "inventory":
         return summary(display)
 
-    receipts = download(root, rows, offline, PRIVATE / "files")
+    receipts = download(root, rows, offline)
     axis = None
     for row in rows:
         raw = read_file(root / "star" / (row["file_id"] + ".tsv"), row)
         axis = gene_axis(raw, axis)
-    if not axis or sha(b"\n".join(axis)) != AXIS:
+    if not axis or sha(b"\n".join(axis)) != AXIS or POLICY["source_checksums"]["gene_axis"] != AXIS:
         raise ValueError("Unreviewed gene axis")
     cohort = flow(cases, linked)
     bind_receipts(cohort, receipts, rows)
@@ -110,18 +118,17 @@ def audit(root, mode):
     report = dict(
         schema="brca-a1-a2/1", metadata_sha256=sha((root / "metadata.json").read_bytes()),
         project_receipt=receipt, dictionaries=dictionary_receipts, inventory=totals,
-        endpoint=SPEC, downloads=receipts,
+        endpoint=SPEC, downloads=receipts, lineage=lineage(cases, files, cohort),
         gene_count=len(axis), gene_axis_sha256=AXIS, cohort=cohort, precision=precision(support),
         software={p.name: sha(p.read_bytes().replace(b"\r\n", b"\n")) for p in [
             Path(__file__), *(BASIL / "src/data/adapters/brca" / name for name in
-                              ("snapshot.py", "assay.py", "endpoint.py", "feasibility.py"))
+                              ("snapshot.py", "assay.py", "endpoint.py", "feasibility.py", "provenance.py"))
         ]},
     )
     path = root / "audit.json"
     if offline or path.exists():
         recorded = json.loads(path.read_bytes())
-        if encode(recorded["evidence"]) != encode(report):
-            raise ValueError("Replay differs from archived evidence")
+        _compare_replay(recorded["evidence"], report)
     else:
         archive(path, encode({"validated_utc": now(), "evidence": report}))
     display.update(gene_count=len(axis), eligible=sum(support), **dict(zip(labels, support)))

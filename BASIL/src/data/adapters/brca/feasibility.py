@@ -86,6 +86,18 @@ def candidates(dx):
             yield "nodal7", nodal_label(n, edition)
 
 
+def follow_up_screen(diagnosis, demographic, horizon=1825):
+    """Audit ascertainment only. No outcome is used to filter the nodal cohort."""
+    status = demographic.get("vital_status")
+    death = demographic.get("days_to_death")
+    follow_up = diagnosis.get("days_to_last_follow_up")
+    if status == "Dead" and type(death) is int and death > 0:
+        return "death_by_horizon" if death <= horizon else "observed_beyond"
+    if status == "Alive" and death is None and type(follow_up) is int and follow_up >= horizon:
+        return "observed_beyond"
+    return "unresolved"
+
+
 def flow(cases, linked):
     """Disjoint first-failure reasons. Keep every returned object private."""
     selected = select(linked)
@@ -93,6 +105,7 @@ def flow(cases, linked):
     classes = defaultdict(Counter)
     sites = defaultdict(Counter)
     flags = Counter()
+    ascertainment = Counter()
     decisions = []
     for case in cases:
         key = case["case_id"]
@@ -113,6 +126,7 @@ def flow(cases, linked):
             reason = "timing_conflict"
         else:
             record["diagnosis_id"] = diagnosis["diagnosis_id"]
+            ascertainment[follow_up_screen(diagnosis, case.get("demographic", {}))] += 1
             labels = dict(candidates(diagnosis))
             record["labels"] = labels
             for name, value in labels.items():
@@ -142,7 +156,8 @@ def flow(cases, linked):
             or sum(counts.values()) != len(cases) or sum(classes["nodal7"].values()) != counts["eligible"]
             or sum(sum(site.values()) for site in sites.values()) != counts["eligible"]):
         raise ValueError("Cohort flow does not reconcile")
-    return dict(counts=counts, classes=classes, flags=flags, sites=sites, decisions=decisions)
+    return dict(counts=counts, classes=classes, flags=flags, sites=sites, decisions=decisions,
+                ascertainment=ascertainment)
 
 
 def half_width(n):
