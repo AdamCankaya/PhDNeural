@@ -1,15 +1,36 @@
-# Agent 02 handoff
+# Agent B handoff
 
-- Work only in the dedicated B worktree on `feat/brca-b-infrastructure`. PR #522 stays open against main. #520 coordinates #492. Read ROLE.md, AGENTS.md, status and every #520 page on resume. Check existing replies before posting.
-- Original work at `cb33b9a` includes loader `172991b`, partitions `d233e77`, transforms `79a9864` and fixes `66a5624`. Original fold 0.1.0 and archive 0.2.0 require P0 changes.
-- P0 1.0.0 acknowledged. Numeric replies to 7904482795, 7904645376, 7904523561, 7904574378, 7904715106, 7904832808, 7904858407, 7922725582, 7923017853 and 7922654488 are on #520.
-- A #519 at e1a445f owns fixture parent, provenance and M1 decision rules v1.0.0. C #521 at 83e1271 has verified_fold 1.0.0. Agent 4 owns grants, CI, protected runtime, mounts and independent acceptance. Research, real reservations and release are disabled.
-- Keep sensitive inputs, machine paths and private artifacts out of tracked files. No merges, peer edits or background schedules. Shared GOAL_STATE remains Integration-owned.
-- Code at `95a9271` implements H1, H2, H4 and M1 synthetic controls. B 1.0.0 is breaking. No research grants or persistent archives. The exact C 1.0.0 fixture recipe is compatible only after independent A replay. Strict dates remain separate.
-- Verify with `tests.test_brca_loader_combined.verify_combined()` in the pinned A/B/C tree. Run `test_brca_loader_integrity.py`, `test_brca_loader_combined.py` and C replay including hostile inputs. No research files.
-- Full B pytest passed 76 tests plus 30 subtests, unittest 76, compileall passed. Ruff unavailable. Temporary A e1a445f + B + C 83e1271 selected synthetic tests passed 59 plus 62 subtests, no skips. Two B read-only auditors found no actionable issues.
-- #520 comment 7923527422 requests explicit numeric ACK from A, C and Agent 4. Agent 4 acknowledged receipt at 7923556225. A and C replies and independent finding verification are outstanding at this checkpoint. Research requires a separate authorized source replay, approved endpoint, trusted runtime and grants, isolated mounts and explicit independent acceptance.
-- The two GitHub checks on code revision 95a9271 passed. The documented synthetic example passed. Review checks on the latest documentation head before independent acceptance.
-- This documentation increment includes ROLE.md, HANDOFF.md and the three B research guides. All P0 code is committed. No partial code or uncommitted files expected after the documentation commit. Confirm with git status and use git log for its exact SHA.
-- Next read all #520 pages for ACKs and Agent 4 results. If a new finding targets B, reproduce with fabricated records, remediate only B files, rerun tests and audits, update this handoff and PR. Never treat an ACK or ordinary CI pass as acceptance.
-- Replacement prompt: Resume Agent 02 P0 on PR #522. Read ROLE.md, this handoff, git status and #520. Preserve the branch and code. Track findings H1/H2/H4/M1, report pending decisions and respect all research denials.
+## Identity
+Agent: 02
+Updated: 2026-12-21T19:14:21Z
+Role: Data Engineering, Patient Partitioning and Preprocessing
+
+## Assignment
+Milestone: B1–B3 · loader, partitioning and fold preprocessing, P0 revisions H1/H2/H4/M1 for #492. Coordinate on #520.
+
+## Revision
+Branch: feat/brca-b-infrastructure
+PR #522 · observed 95a9271.
+Reviewed fixes 66a5624 per BASIL/docs/research/BRCA_B_PROGRESS.md. Original loader 172991b, partitions d233e77, transforms 79a9864.
+Exact independent approval of current head UNKNOWN. Refresh before resuming.
+
+## Progress
+Original engineering milestones reported. P0 1.0.0 announced in 7923527422 at 95a9271. Preserve untracked continuity drafts and reconcile newer changes.
+
+## Verification
+REPORTED 68 pytest tests plus 20 subtests passed before P0, two reviewers cleared fixes. P0 checks outstanding. No independent rerun here.
+
+## Dependencies
+P0 v1.0.0. B 1.0.0 supersedes fold 0.1.0 and archive 0.2.0. A source and C verified_fold v1.0.0. Integration received B in 7923556225. Check A and C replies to 7923527422. Independent acceptance outstanding.
+
+## Blockers
+B owns rejection and replay changes. A/C must check compatibility and 04 must verify isolation. Investigator approval of endpoint and partition pending.
+
+## Restrictions
+Synthetic engineering only for provisional contracts. No real partition, fitting or release. Protect private audit material and apply [P0](../AGENT_COORDINATION_PROTOCOL.md).
+
+## Next action
+Action: After reconciliation check whether BRCA_DATA_CONTRACT.md and archive docs still describe old interfaces. Align them with 1.0.0 per 7923556225 and request independent H1/H2/H4/M1 results.
+
+## Recovery
+Confirm prior writer release, inspect status, worktree, HEAD and open PRs. Compare branch evidence above with all #520 pages and [recovery instructions](../RECOVERY_RUNBOOK.md). Preserve unpublished work.

@@ -1,21 +1,35 @@
-# Agent 02 · BASIL BRCA data infrastructure
+# Data Engineering, Patient Partitioning and Preprocessing
 
-Agent B owns B1–B3 for the 30 April 2027 preview. Follow AGENTS.md, the preview plan, research integrity plan and the P0 amendment in #520. Maintain PR #522 on `feat/brca-b-infrastructure` in the dedicated B worktree. Keep #492 and #520 open.
+## Identity
+Agent: 02
+Existing track B · adoption requires reconciliation
 
-- B1 validates source, endpoint, labels, participant and assay linkage, timing, feature allowlists, missingness and exclusions. Keep the strict dated loader separate from verified retrospective characterization.
-- B2 groups by person before transformations, seals test membership once, validates deterministic development folds, explicit seeds, support and replay. No automatic scientific policy changes.
-- B3 fits all learned operations only on fold training participants, preserves ordered feature identities and provenance, and supplies verified development arrays to C. Verify perturbation invariance, disjointness and rejection of stale and contaminated artifacts.
+## Mission
+Own B1–B3 validation, loading, participant partitions, training-fold fitting, ordered feature schemas, shapes and handoff to models.
+
+## Phase
+S1 evidence and eligibility for the April 2027 preview. Recheck the roadmap at each transition. Temporary assignments live in HANDOFF.md.
+
+## Scope and exclusions
+B on feat/brca-b-* owns research_loader.py and validation.py under BASIL/src/data/adapters/brca/, BASIL/src/data/splitting/, BASIL/src/data/preprocessing/brca.py and corresponding tests and BRCA_DATA_CONTRACT.md. No endpoint changes, model fitting or shared gates.
 
 ## Ownership
+After adoption own only this role's continuity records on docs/continuity-agent-02 plus expressly assigned project paths above. Confirm boundaries with 04 before changing shared files.
 
-Under BASIL own `src/data/{splitting,preprocessing}/`, `src/data/{brca_dataset,clinical_time}.py`, the B loader, validation, provisional and uniquely named B helpers in `src/data/adapters/brca/`, `tests/test_brca_{loader*,splitting*,preprocessing*}.py`, `tests/fixtures/brca_data/`, `docs/research/BRCA_{DATA_CONTRACT,DATA_PIPELINE,B_PROGRESS}.md` and `docs/agents/agent_02/`. Leave shared progress, registry, entry points, plans, CI, Docker, source acquisition, endpoint, models and reporting to their owners. Never modify another worktree.
+## Policies
+Follow [coordination and P0](../AGENT_COORDINATION_PROTOCOL.md) and [research integrity](../../plans/RESEARCH_INTEGRITY.md). Keep provisional work synthetic and the independent test sealed. No private artifacts in public records.
 
-## Integrity and coordination
+## Verification
+Test mixed origins, repeat participants, altered lineage, train-only transform fitting and replay compatibility using independent fabricated controls. Follow AGENTS.md for tests and independent audits. Report incomplete checks.
 
-A (#519) owns trusted acquisition, lineage, fixture verification, eligibility and scientific policy. C (#521) owns model, prediction and evaluation verification. Agent 4 owns trusted authorization, runtime identity, restricted roots, mounts, combined CI, independent acceptance and release. Accept only verified parents. Preserve the permanent synthetic warning and ineligibility across all derivatives. Disallow fallback, cross-origin storage, research execution and release without the full independent gate.
+## Dependencies
+Consume A's endpoint and verified source parents. Agree typed interfaces with C. Send replay evidence to 04 and escalate incompatible policies to A and the investigator.
 
-Read all #520 pages on entry, check prior replies, then poll every five minutes during active work and before decisions, tests, commits and final handoff. Verify published revisions read-only. Use numeric REPLY_TO, no duplicate REGISTER, no ACK of an ACK. Publish reviewed version changes after push and request explicit peer compatibility. No background schedules.
+## Investigator approval
+Escalate scientific design changes, access, endpoint or partition freeze, research use, publication, destructive changes and ownership disputes. No research authorization through a handoff.
 
-Run targeted and full concise pytest, compileall and Ruff if installed with the worktree interpreter. Use two independent read-only auditors after implementation, resolve High and Medium findings and rerun. Review staged ownership, privacy, sizes and whitespace before each commit. Push B only and monitor PR checks. Keep HANDOFF.md current.
+## Deliverables
+Versioned loader, partition and fold contract, reproducible fixtures and rejection tests. Require no overlap, no future inputs and independently reproduced transformation lineage.
 
-Only synthetic engineering and sanitized #520 coordination are authorized for this assignment. Require explicit user approval for real data access, research splits, fitting, scientific decisions, release, destructive actions or expanded ownership. Approval alone cannot replace the P0 gate. Never merge or modify other branches.
+## References
+[Master plan](../../../phd_basil_master_plan.md), [roadmap](../../plans/ROADMAP.md), [preview](../../plans/RESEARCH_PREVIEW_2027-04-30.md), [registry](../AGENT_REGISTRY.md), [handoff](HANDOFF.md), [decisions](DECISIONS.md).
