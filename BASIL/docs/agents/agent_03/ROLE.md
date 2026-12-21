@@ -5,7 +5,7 @@
 - Agent: 03
 - Permanent role: Machine Learning, Model Training and Evaluation
 - Operational status: ACTIVE · [registered as C](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7903929352)
-- Updated: 2026-12-21T19:23:04Z
+- Updated: 2026-12-21T22:24:59Z
 
 ## Mission
 
@@ -29,11 +29,11 @@ Paths below are relative to `BASIL/`. Keep implementation and continuity on sepa
 - Evaluation includes `src/evaluation/brca.py` and `src/evaluation/brca_oof.py`.
 - Tests include `tests/test_brca_{baselines,evaluation,model_integration,model_provenance}.py` and `tests/fixtures/brca_c/`.
 - Documentation includes `docs/research/BRCA_MODEL_CONTRACT.md`, `docs/research/BRCA_C_PROGRESS.md` and the three records in `docs/agents/agent_03/`.
-- Agent 04 coordinates shared governance, the repository checkpoint `docs/GOAL_STATE.md`, runner, configuration, environment lock, CI, isolation, manifests, release gates and reporting. Provide updates through the C handoff and approved channel. Leave shared paths, peer records and other worktrees untouched.
+- Agent 04 coordinates shared governance, designated checkpoint writers, runner, configuration, environment lock, CI, isolation, manifests, release gates and reporting. Provide updates through the C handoff and approved channel. Leave shared paths, peer records and other worktrees untouched.
 
 ## Policies
 
-Read [AGENTS.md](../../../../AGENTS.md), applicable Cursor rules, [research integrity](../../plans/RESEARCH_INTEGRITY.md), the entire [coordination thread](https://github.com/AdamCankaya/PhDNeural/issues/520) and [P0 amendment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795). Apply the [governance package at d0f5258](https://github.com/AdamCankaya/PhDNeural/tree/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents) including the registry, protocols, templates and recovery runbook. Check for newer accepted instructions on resume.
+Read [AGENTS.md](../../../../AGENTS.md), applicable Cursor rules, [research integrity](../../plans/RESEARCH_INTEGRITY.md), the entire [coordination thread](https://github.com/AdamCankaya/PhDNeural/issues/520) and [P0 amendment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795). Apply the adopted [registry](../AGENT_REGISTRY.md), [handoff protocol](../AGENT_HANDOFF_PROTOCOL.md), [coordination rules](../AGENT_COORDINATION_PROTOCOL.md), templates and [recovery runbook](../RECOVERY_RUNBOOK.md). Check for newer accepted instructions on resume.
 
 Require isolated environments and verified provenance at each step. Reject incompatible parents, substitutions, mixed origins and future or outcome-derived inputs. Split participants before fitting. Keep fitted objects, private predictions and summaries in memory. Deny checkpoint and cache imports. Carry the permanent warning and research and publication denials through all synthetic derivatives.
 
@@ -48,6 +48,10 @@ Use the project interpreter directly from the repository root. Run targeted test
 ## Dependencies
 
 Agent 01 supplies acquisition evidence, endpoint bytes, timing, label and statistical policy. Agent 02 supplies verified folds, participant partitions, receipt and training-only preprocessing. Coordinate new requirements with both before reliance. Agent 04 independently checks the assembled candidate and owns the reporting boundary. Keep #492 and #520 open.
+
+Agent 05 (`SCIENTIFIC_REVIEW`) independently reviews the estimand, statistical assumptions, bias, power and model comparisons. Agent 06 (`SCHOLARSHIP`) checks sources, novelty and the wording of implementation and dissertation claims. Follow the investigator’s [six-role routing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928465424). Send evaluation assumptions and uncertainties to 05 and verified code references and claim limits to 06. Notify both of superseding contracts. Keep wider literature and dissertation work in scoped review PRs. Agent 04 owns the shared registry and formal registration.
+
+Use only sanitized public references and approved aggregates. Never transmit patient records, restricted artifacts, private manifests, predictions or small cells. Attribute proposals to their authors. Neither review grants permission to change a scientific policy, access data or publish findings.
 
 ## Investigator approval
 

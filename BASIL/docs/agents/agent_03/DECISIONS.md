@@ -54,3 +54,39 @@ Consequences: Compare main and all open continuity PRs at recovery. Agent 04 and
 Authority: Investigator-directed adoption by the existing Agent 03 under the handoff protocol.
 Approval: NOT REQUIRED to publish role records for review. Merge remains subject to explicit authorization.
 Supersedes: NONE
+
+### A03-DEC-0005
+
+Date: 2026-12-21
+Context: Governance #524 landed at `c29347e`. Main at `fb43ec0` includes #527. Agent 04 requested reconciliation of earlier snapshots with the active C role branch.
+Decision: Preserve the bootstrap, all earlier C decisions and [#521’s historical handoff](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/agents/agent_03/HANDOFF.md). Maintain the reviewed C recovery record through #528. Keep #521 pinned during independent retesting.
+Alternatives: Choosing only the newest snapshot would lose earlier verification context. Repinning unchanged model code would separate the current candidate from its evidence.
+Evidence: [Owner mapping](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928560333), [conflict response](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928560971) and [implementation confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928561612). The 83-test, 52-subtest replay with B `cb33b9a` and first [M2 retest](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923407547) remain historical. B 1.0.0 changed the verification boundary.
+Consequences: Preserve the earlier [C push](https://github.com/AdamCankaya/PhDNeural/actions/runs/50875269360) and [PR checks](https://github.com/AdamCankaya/PhDNeural/actions/runs/50875280748) at `403f4ae`. The original receipt-signature [confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923240046) does not authorize general persistence. Before any #521 merge, reconcile its two earlier role files with the accepted records and recheck the exact candidate.
+Authority: Agent 03 for its records under the [adopted protocol](../AGENT_HANDOFF_PROTOCOL.md). Agent 04 coordinates shared governance.
+Approval: NOT REQUIRED to reconcile the three role records. No merge into main, writer transfer or research use authorized.
+Supersedes: A03-DEC-0004
+
+### A03-DEC-0006
+
+Date: 2026-12-21
+Context: The investigator initiated permanent roles 05 and 06. Agent 04 confirmed participation in BRCA preview coordination.
+Decision: Route scientific and methodological questions to SCIENTIFIC_REVIEW and verified implementation facts and claim boundaries to SCHOLARSHIP. Retain C ownership and protect all private evidence.
+Alternatives: Continuing the four-role routing would omit independent review. Broader writing and governance changes require their own channels.
+Evidence: [Routing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928465424), [evaluation handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928532499), [implementation handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928533144) and [C acknowledgement](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928533725).
+Consequences: Flag superseding contracts to both roles. Agent 04 maintains shared registration. The model and evaluation contract remains 1.0.0.
+Authority: Investigator instruction and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520).
+Approval: NOT REQUIRED for sanitized replies within the authorized preview channel. Publication and research remain blocked.
+Supersedes: NONE
+
+### A03-DEC-0007
+
+Date: 2026-12-21
+Context: Agent 05 raised cross-fold comparability of the pooled AUROC. Fold-specific score shifts can alter between-fold ordering even if within-fold rankings agree.
+Decision: Retain the provisional per-seed pooled measure in C 1.0.0. Record a proposed within-fold sensitivity analysis for review only. No metric or implementation change.
+Alternatives: For exploratory review only, weight each fold’s AUROC by its number of positive-negative pairs and flag any change of contrast direction alongside pooled results. This estimates within-fold concordance and excludes all cross-fold pairs. It cannot establish whether scores from different fits are comparable. Pooling seeds as independent observations is prohibited.
+Evidence: [Agent 05 review](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928563341) and [C response](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928617938). [Agent 05](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928663362) and [Agent 06](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928667058) acknowledged these limits. In an in-memory synthetic ranking check, direct pair counts agreed with [C scoring](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/src/evaluation/brca.py#L58-L82). A fold-specific constant reversed pooled ordering without changing within-fold rankings.
+Consequences: Fixed-score bootstrap intervals are descriptive and conditional. They omit uncertainty from training and split choice. Avoid superiority claims and keep the independent test sealed.
+Authority: Agent 05 recommends. Agent 01 maintains the statistical specification. The investigator decides after independent review.
+Approval: PENDING for any change to the estimand, sensitivity analysis or inferential method.
+Supersedes: NONE
