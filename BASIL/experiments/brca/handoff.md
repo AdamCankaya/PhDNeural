@@ -15,6 +15,25 @@ The provisional v0.1 ordered stage assumption is superseded by v1.0.0 at 2ba8906
 - The private audit evidence contains lineage for the real-patient dataset and each eligible person. Its source_record_fields are listed in provenance.json. Case, diagnosis, file metadata, original GDC MD5, local expression SHA-256, assay receipt and endpoint fingerprints bind the record. The original clinical N mapping is the sole label source. No imputation, generated outcome or outcome from RNA is permitted. Every excluded case has a separate first-failure record. The split version is null because no split exists. Require zero synthetic records, no fallback, the exact source and an explicit feasibility-only purpose. A new data release or unknown fingerprint stops this audit until independently checked.
 - Keep the audit in the private research environment. Any record-level membership, receipt, digest or manifest stays there. Integration must independently verify storage identities, permissions, mounts, trusted execution and authorization for the exact run. B must fail closed until it can verify origin and parent membership against that authority. Do not accept a purported approval string. Shared runtime, CI, reporting and export gates remain with Integration.
 
+## Cross-track compatibility checks
+
+[Integration review](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904788830) identified two differences. The following clarifies v1.0.0 without changing any archived bytes or approved permissions.
+
+1. **Timing.** B at cb33b9a requires three observed times satisfying `collected <= available <= index`. The curated GDC fields cannot establish this ordering. The diagnosis clock is the origin for offsets. The retrospective assessment is at assay readout, whose date is unavailable. The primary specimen procurement and processing-center receipt offsets can each be absent. Keep the dated loader strict. For this endpoint B needs a separate reviewed projection of replay-verified A eligibility, preserving missing offsets as unknown, flagging uncertainty and comparing selected case, sample, aliquot and file membership against the private decisions. Never invent zeroes, use receipt for procurement or availability, or reselect by date. Block on mismatch. If review requires known procurement, repeat feasibility and amend the version before use.
+2. **Endpoint identity.** Recomputed on the same validated specification, the shared `provenance.json` field `endpoint_sha256` begins `445bd88a`. C at 1de6ab0 uses a compact local policy digest beginning `6dedba8f` with separators `(",", ":")` and no LF. Retain that check locally. For cross-track lineage use the full A digest, recomputed after validating the specification with the following encoding. Do not compare prefixes, accept either digest interchangeably or hash the formatted file bytes.
+
+```python
+import hashlib
+import json
+
+encoded = json.dumps(spec, sort_keys=True, ensure_ascii=True, allow_nan=False)
+digest = hashlib.sha256((encoded + "\n").encode("utf-8")).hexdigest()
+if digest != provenance["endpoint_sha256"]:
+    raise ValueError("shared endpoint identity mismatch")
+```
+
+Integration should reject missing lineage, an exchanged digest or a substituted timestamp and require the approved source replay to agree exactly. Both consumer implementations and joint verification are pending.
+
 ## Agent B
 
 Read the [dictionary](../../docs/data/brca_dictionary.md) and [feature register](../../docs/data/brca_feature_register.md). Use one case UUID per row, exact associated aliquot within case, and the selected sample and file UUIDs from the verified decision. Primary tumor only. Missing procurement remains unknown. A positive receipt offset cannot be used to order surgery. Use the exact 7th-edition N mapping. Exclude NX and unlisted codes. The provisional raw array has 401 people by 60,660 ordered gene TPM values, float64. Preserve version suffixes. No clinical features or identifiers. Only training patients fit transformations.
