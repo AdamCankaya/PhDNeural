@@ -10,8 +10,21 @@ IDs survive changes of operator, machine, phase and branch. The links open each 
 | [02 · B](agent_02/ROLE.md) Data Engineering, Patient Partitioning and Preprocessing | engineering · feat/brca-b-* | B1–B3 [#522](https://github.com/AdamCankaya/PhDNeural/pull/522) | Consume A. Demonstrate participant isolation and fold-only fitting to C and Integration. Reject unverified inputs. |
 | [03 · C](agent_03/ROLE.md) Machine Learning, Model Training and Evaluation | models · feat/brca-c-* | C1–C3 [#521](https://github.com/AdamCankaya/PhDNeural/pull/521) | Verify A/B lineage and paired development folds before sending evaluated outputs to 04. Keep final test sealed. |
 | [04 · INTEGRATION](agent_04/ROLE.md) Integration and Research Integrity | controls and verification · integration/brca-* | D1–D2, E1–E5 [#523](https://github.com/AdamCankaya/PhDNeural/pull/523) | Verify A/B/C, CI, isolation and replay. Require independent review of own controls. Escalate release to investigator. |
-| [05](agent_05/ROLE.md) Scientific and Statistical Review | methods · review/methods-* | PENDING_REGISTRATION, no assigned PR | Review design and evidence from 01–04. Send reproducible findings to investigator and 06. No self-approval. |
-| [06](agent_06/ROLE.md) Literature and Dissertation Development | scholarship · docs/literature-* | PENDING_REGISTRATION, no assigned PR | Verify sources and claim provenance with 04/05. Submit drafts to investigator. No unapproved findings or publication. |
+| [05 · SCIENTIFIC_REVIEW](agent_05/ROLE.md) Scientific and Statistical Review | independent review · `review/brca-scientific-statistical` | [Assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928374049) and [independence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928550367) | Independently assess endpoints, methods, statistical power and precision, bias, confounding and dissertation defensibility. Report assumptions and uncertainty to the investigator. |
+| [06 · SCHOLARSHIP](agent_06/ROLE.md) Literature and Dissertation Development | scholarship · `docs/basil-literature-dissertation` | [Assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928433947) and [independence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928512378) | Discover and verify literature, assess positioning and novelty, manage bibliography, and develop dissertation and Paper 1 drafts. Trace claims to checked sources, implementation revisions and independent review. |
+
+## Registration evidence
+
+The [investigator-authorized routing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928465424) covers all six identifiers. Agent 04 checks each permanent role PR against the assignment, actual branch, exclusive paths, independence, conflicts, dependencies and first deliverable before accepting it. A registration authorizes only that documentation role. Preserve prior seed entries as history. Follow the [coordination protocol](AGENT_COORDINATION_PROTOCOL.md) and [recovery runbook](RECOVERY_RUNBOOK.md).
+
+- 05 · **ACCEPTED and ACTIVE** on 21 December 2026 · `docs/continuity-agent-05` · [#529](https://github.com/AdamCankaya/PhDNeural/pull/529) at [c80f3a7](https://github.com/AdamCankaya/PhDNeural/tree/c80f3a7313d6a40ef2f26d8e78dd0afca80b95a4/BASIL/docs/agents/agent_05) · [owner handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928710441) · First deliverable is the A2 design, bias and precision review.
+- 06 · **ACCEPTED and ACTIVE** on 21 December 2026 · `docs/continuity-agent-06` · [#530](https://github.com/AdamCankaya/PhDNeural/pull/530) at [7fe0937](https://github.com/AdamCankaya/PhDNeural/tree/7fe093706f635c358c1e4c0cc764d9326d86fc3e/BASIL/docs/agents/agent_06) · [owner handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928740796) · First deliverable is the source inventory and reproducible literature search.
+
+Agent 04 verified both three-file PRs, the separate branch and path assignments, declared conflicts, self-review exclusions, handoff dependencies and initial deliverables. A disposable assembly of the six role records passed the validator and nine tests with four subtests. Acceptance covers role registration only. The owners record the acceptance in their next handoffs and append decisions without altering prior pending entries. GitHub merge status remains independent.
+
+The assigned branches above supersede the proposed `review/methods-*` and `docs/literature-*` conventions for 05 and 06 respectively. The two documentation directories below are exclusive, including descendants. Shared manuscripts, existing paper sources and bibliography files outside these directories need separate ownership agreement. Do not infer a write lease from a PR or branch name.
+
+Both owners disclose conflicts and recuse from reviewing their own contributions or affected decisions. The investigator assigns another independent reviewer when needed. Neither role can approve endpoints, access patient data, partition patients, train research models, sign off on scientific results or authorize release. These restrictions also apply to synthetic demonstrations and unreviewed claims presented as research.
 
 ## Exclusive ownership
 
@@ -23,6 +36,8 @@ IDs survive changes of operator, machine, phase and branch. The links open each 
 | 04 | BASIL/docs/agents/agent_04 |
 | 05 | BASIL/docs/agents/agent_05 |
 | 06 | BASIL/docs/agents/agent_06 |
+| 05 | BASIL/docs/scientific_review |
+| 06 | BASIL/docs/scholarship |
 | 04 | BASIL/docs/agents/templates |
 | 04 | BASIL/docs/agents/README.md |
 | 04 | BASIL/docs/agents/AGENT_REGISTRY.md |

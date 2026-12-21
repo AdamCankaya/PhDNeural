@@ -8,11 +8,22 @@ Use the investigator and scoped PRs for role registration, dissertation work, di
 
 ## Coordination
 
-Keep [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) open during implementation. Use #520 only for its BRCA preview scope. Preserve A, B, C and INTEGRATION. A sends endpoint and policy changes to B/C, B sends fold contracts to C/A, C sends evaluation interfaces to B/A. Include Integration for cross-track controls. Do not silently enroll 05 or 06.
+Keep [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) open during implementation. Use #520 only for its BRCA preview scope. The [registry](AGENT_REGISTRY.md) defines six permanent identifiers. Use one as FROM. Use one or ALL as TO. ALL includes A, B, C, INTEGRATION, SCIENTIFIC_REVIEW and SCHOLARSHIP. Read messages to your exact identifier or ALL. Preserve the existing A→B/C endpoint and policy, B→C/A fold and C→B/A evaluation handoffs. Include INTEGRATION for all cross-track controls.
+
+| Participants in both directions | When to coordinate |
+| --- | --- |
+| A ↔ SCIENTIFIC_REVIEW | Endpoint, eligibility and scientific assumptions |
+| B ↔ SCIENTIFIC_REVIEW | Sampling, preprocessing, selection and bias |
+| C ↔ SCIENTIFIC_REVIEW | Statistical evaluation, uncertainty and model comparison |
+| INTEGRATION ↔ SCIENTIFIC_REVIEW and SCHOLARSHIP | Readiness, verified revisions, evidence boundaries and claim verification |
+| SCIENTIFIC_REVIEW ↔ SCHOLARSHIP | Scientific evidence, methods, novelty and references |
+| A, B and C ↔ SCHOLARSHIP | Actual implementation status, limits and accurate academic descriptions |
+
+For literature or dissertation work beyond BRCA preview scope use the relevant scientific review or scholarship PR with the investigator. Use a dedicated governance PR for cross-role assignments and ownership changes. Bring only preview dependencies and safe evidence references back to #520. Keep review advice, demonstrated software behavior, clinical conclusions and authorization decisions distinct. No self-approval. Refer conflicted review to the investigator.
 
 1. Read the full issue body and all comment pages in order on joining or losing state. Check immediately on resume. REGISTER once per participating role per established protocol, checking prior replies first.
 2. During active work poll every five minutes in-session and before interface decisions, integration tests, commits, PRs and final handoff. Keep the last successfully processed numeric ID per role privately in session or worktree-specific Git state. On failure retain the cursor and retry. No scheduled polling, empty heartbeats or polling after session end.
-3. Process messages to the role or ALL. Ignore self and duplicates. Inspect referenced revisions read-only. Reply once per actionable comment with ACK, RESPONSE or BLOCKER and its numeric ID. Distinguish received, tested and incompatible. Never ACK an ACK.
+3. Process messages addressed to your role or ALL. Ignore self and duplicates. Inspect referenced revisions read-only. Reply once per actionable comment with ACK, RESPONSE or BLOCKER and its numeric ID. Distinguish received, tested and incompatible. Never ACK an ACK.
 4. Push reviewed safe changes before HANDOFF. Send interim updates immediately and CONTRACT_CHANGE with old/new version, changed fields, impact and superseded assumptions. Use major for breaking, minor for additive and patch for compatible corrections. Escalate disputed scientific, access, privacy and destructive choices to the investigator.
 5. Finish with COMPLETE or BLOCKER including PR, revision, tests, audit evidence, remaining dependencies and next action. Use authorized channels only. Omit inapplicable fields.
 
