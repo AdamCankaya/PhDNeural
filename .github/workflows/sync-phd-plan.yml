@@ -47,11 +47,15 @@ jobs:
           fi
           python scripts/sync_phd_to_github.py $ARGS
 
-      - name: Upload sync state artifact
+      - name: Export public task IDs and issue numbers
+        if: inputs.dry_run == false
+        run: |
+          jq '.tasks | map_values(.issue_number)' Bio-NAS/.bio-nas_phd-github-sync.json > issue-map.json
+
+      - name: Upload public issue map
         if: inputs.dry_run == false
         uses: actions/upload-artifact@v4
         with:
-          name: phd-github-sync-state
-          path: Bio-NAS/.bio-nas_phd-github-sync.json
-          include-hidden-files: true
-          if-no-files-found: ignore
+          name: semester-issue-map
+          path: issue-map.json
+          if-no-files-found: error

@@ -29,6 +29,8 @@ The 2027-28 plan maps #491-514 to task IDs in the tracked file `.bio-nas_open_is
 
 The default dry run parses the plan offline. For a live dispatch, configure the repository variables GITHUB_OWNER, GITHUB_REPO and GITHUB_PROJECT_NUMBER as described in the wiki and use a dedicated `PHD_PROJECT_TOKEN` Actions secret with access to the target project and repository issues. The workflow uses this credential only for a live run. Never commit it. See [GitHub's guidance for automating Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/automating-projects-using-actions).
 
+The live workflow exports only task IDs and public issue numbers in the `semester-issue-map` artifact. Review that mapping before refreshing the tracked file. Private project metadata stays on the runner.
+
 Live surfaces:
 
 - [Timeline dashboard](https://adamcankaya.github.io/PhDNeural/Bio-NAS/phd_bio-nas_timeline_dashboard.html)

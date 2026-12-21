@@ -12,6 +12,7 @@ on:
       - "Bio-NAS/docker/**"
       - "Bio-NAS/phd_bio-nas_master_plan.md"
       - ".github/workflows/bio-nas-tests.yml"
+      - ".github/workflows/sync-phd-plan.yml"
   pull_request:
     paths:
       - "Bio-NAS/scripts/**"
@@ -23,6 +24,7 @@ on:
       - "Bio-NAS/docker/**"
       - "Bio-NAS/phd_bio-nas_master_plan.md"
       - ".github/workflows/bio-nas-tests.yml"
+      - ".github/workflows/sync-phd-plan.yml"
 
 jobs:
   unit:
