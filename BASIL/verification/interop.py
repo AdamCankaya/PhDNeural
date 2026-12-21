@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path("BASIL").resolve()))
 from src.data.adapters.brca import provenance as a
 from src.data.adapters.brca.research_loader import load_cohort
 from src.evaluation.brca import BinaryPolicy
+from src.models.brca_provenance import verify_endpoint
 from tests.fixtures.brca_data.synthetic import synthetic
 
 a.policy_check()
@@ -16,6 +17,15 @@ assert policy.positive_column == 1 and policy.threshold == .5
 shared = json.dumps(a.SPEC, sort_keys=True, allow_nan=False, ensure_ascii=True) + "\n"
 digest = hashlib.sha256(shared.encode("utf-8")).hexdigest()
 assert digest == a.POLICY["endpoint_sha256"]
+assert verify_endpoint(a.SPEC, digest) == digest
+for encoding in (shared.rstrip("\n"), shared + "\n",
+                 json.dumps(a.SPEC, sort_keys=True, separators=(",", ":"))):
+    try:
+        verify_endpoint(a.SPEC, hashlib.sha256(encoding.encode("utf-8")).hexdigest())
+    except ValueError:
+        continue
+    raise AssertionError("accepted noncanonical endpoint digest")
+print("PASS shared A/C digest and rejection of compact, missing-LF and extra-LF hashes")
 for key in ("research_split", "research_training", "scientific_release"):
     assert a.POLICY["authorization"][key] is False
 for key in ("available", "collected"):

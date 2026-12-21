@@ -3,13 +3,13 @@
   "tracks": {
     "A": "e1a445f42ed0246ea965e7bee926694a20c88b25",
     "B": "cb33b9a18adb7dee4039af357696b08ea745814f",
-    "C": "1de6ab071e827e7d9c5a07be1e124ba590af8cfe"
+    "C": "403f4ae9ae18256bba9144faa117d9fb6df71aef"
   },
   "contracts": {
     "endpoint": "1.0.0",
     "provenance": "1.0.0",
     "archive": "0.2.0",
     "fold": "0.1.0",
-    "evaluation": "0.2.0"
+    "evaluation": "1.0.0"
   }
 }

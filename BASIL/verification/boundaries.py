@@ -1,5 +1,6 @@
 """Independent Agent 4 QA. Generated rows only, simulated storage, no research fit."""
 import sys
+from dataclasses import replace
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import patch
@@ -12,7 +13,7 @@ accepted=[]
 def attempt(name, fn):
     try:
         item=fn()
-    except (ValueError,TypeError,PermissionError,FileNotFoundError,KeyError) as e:
+    except (ValueError,PermissionError) as e:
         print(name,'REJECTED',type(e).__name__)
         return None
     print(name,'ACCEPTED')
@@ -35,11 +36,12 @@ split=splits.SplitPolicy('qa-only',42,4,0.2,True,1,2,1,4)
 with TemporaryDirectory() as root:
     mock=Path(root).resolve()/'mock'
     with patch.object(splits,'PRIVATE',mock),patch.object(archive,'PRIVATE',mock):
-        if cohort:
-            folder=mock/archive.digest(cohort.schema.snapshot_id)
-            attempt('no-approval',lambda:splits.reserve_once(cohort,split,folder))
-            attempt('invented-approval-in-mock-root',lambda:splits.reserve_once(cohort,split,folder,approval_id='fabricated-qa-only'))
         syn=load_cohort(*synthetic(),synthetic=True)
+        # The splitter must defend itself even when a loader blocks the first attack.
+        forged=replace(syn, schema=replace(syn.schema, is_synthetic=False))
+        folder=mock/archive.digest(forged.schema.snapshot_id)
+        attempt('no-approval',lambda:splits.reserve_once(forged,split,folder))
+        attempt('invented-approval-in-mock-root',lambda:splits.reserve_once(forged,split,folder,approval_id='fabricated-qa-only'))
         attempt('synthetic-reservation-inside-mock-research-root',lambda:splits.reserve_once(syn,split,mock/'misplaced'))
         attempt('research-write-to-mock-synthetic-root',lambda:archive.location(Path(root)/'dev',False,'test.json'))
 if accepted:

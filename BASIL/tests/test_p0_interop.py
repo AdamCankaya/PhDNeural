@@ -17,16 +17,20 @@ class IntegrityChecks(unittest.TestCase):
     def test_missing_or_skipped_replay_is_a_failure(self):
         with tempfile.TemporaryDirectory() as temp:
             document = Path(temp) / "suite.xml"
-            for tag in ("<skipped/>", ""):
-                document.write_text('<testsuite><testcase classname="test_model.C" '
+            for tag in ("<skipped/>", "<error/>", "<failure/>", ""):
+                document.write_text('<testsuite><testcase classname="test_brca_model_integration.C" '
                                     'name="test_synthetic_replay">' + tag + '</testcase></testsuite>')
                 if tag:
                     with self.assertRaises(ValueError):
-                        check_results(document, {"test_model"})
+                        check_results(document, {"test_brca_model_integration"})
                 else:
-                    check_results(document, {"test_model"})
+                    check_results(document, {"test_brca_model_integration"})
                     with self.assertRaises(ValueError):
-                        check_results(document, {"test_model", "test_missing"})
+                        check_results(document, {"test_brca_model_integration", "test_missing"})
+                    document.write_text('<testsuite><testcase classname="other.C" '
+                                        'name="test_synthetic_replay"/></testsuite>')
+                    with self.assertRaises(ValueError):
+                        check_results(document, {"other"})
 
     def test_falsified_report_must_not_release(self):
         original = smoke_report()

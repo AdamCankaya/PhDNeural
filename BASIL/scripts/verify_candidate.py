@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from importlib.metadata import version
 import os
 from pathlib import Path
 import re
@@ -15,7 +16,7 @@ QA = "BASIL/verification"
 EXPECTED = {
     "brca_endpoint", "brca_inventory", "brca_research_audit", "brca_loader",
     "brca_loader_provisional", "brca_splitting", "brca_preprocessing", "brca_baselines",
-    "brca_evaluation", "brca_model_integration", "p0_gate", "p0_storage", "p0_legacy",
+    "brca_evaluation", "brca_model_integration", "brca_model_provenance", "p0_gate", "p0_storage", "p0_legacy",
     "p0_interop", "entrypoint_contract", "build_dashboard",
 }
 
@@ -24,8 +25,25 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
+def check_environment():
+    if sys.version_info[:3] != (3, 14, 8) or sys.platform not in {"linux", "win32"}:
+        raise ValueError("require the reviewed Python 3.14.8 Linux or Windows environment")
+    lock = git("show", "HEAD:" + QA + "/requirements.txt").decode()
+    for line in lock.splitlines():
+        pin, _, marker = line.partition(" ; ")
+        if marker and marker != ('platform_system == "Linux"' if sys.platform == "linux"
+                                 else 'platform_system == "Windows"'):
+            continue
+        name, expected = pin.split("==")
+        if version(name) != expected:
+            raise ValueError(f"dependency drift for {name}, expected {expected}")
+    print("PASS pinned interpreter and distribution versions", flush=True)
+
+
 def assemble(directory):
-    spec = json.loads((ROOT / QA / "candidate.json").read_text(encoding="utf8"))
+    spec = json.loads(git("show", "HEAD:" + QA + "/candidate.json"))
+    if spec != json.loads((ROOT / QA / "candidate.json").read_text(encoding="utf8")):
+        raise ValueError("commit reviewed candidate pins before verifying HEAD")
     if list(spec["tracks"]) != ["A", "B", "C"]:
         raise ValueError("missing or out-of-order candidate")
     base = spec["base"]
@@ -57,7 +75,9 @@ def assemble(directory):
                 continue
             if not (path.startswith(("BASIL/src/", "BASIL/scripts/", "BASIL/tests/", QA + "/"))
                     and path.endswith((".py", ".yaml"))
-                    or path.startswith("BASIL/experiments/brca/") and path.endswith(".json")
+                    or path in {"BASIL/experiments/brca/" + name for name in (
+                        "endpoint.schema.json", "endpoint.validation.schema.json", "precision_worksheet.json",
+                        "provenance.json", "synthetic.json")}
                     or path in {"BASIL/docker/entrypoint.sh", "BASIL/docker/Dockerfile",
                                 "BASIL/.dockerignore", "BASIL/docker-compose.yml"}):
                 continue
@@ -75,15 +95,18 @@ def assemble(directory):
 def check_results(xml, modules):
     cases = ET.parse(xml).findall(".//testcase")
     actual = {part for case in cases for part in case.get("classname", "").split(".")}
-    if not cases or any(c.find("skipped") is not None for c in cases) or not modules <= actual:
-        raise ValueError("skipped or absent mandatory tests")
-    if not any(c.get("name") == "test_synthetic_replay" for c in cases):
+    if not cases or any(c.find(tag) is not None for c in cases
+                        for tag in ("skipped", "failure", "error")) or not modules <= actual:
+        raise ValueError("skipped, failed or absent mandatory tests")
+    if not any(c.get("name") == "test_synthetic_replay" and
+               "test_brca_model_integration" in c.get("classname", "").split(".") for c in cases):
         raise ValueError("cross-track replay missing")
 
 
 def main():
     if not __debug__ or sys.argv[1:]:
         raise SystemExit("run without optimization or arguments")
+    check_environment()
     subprocess.run([sys.executable, "-m", "pip", "check"], check=True)
     with TemporaryDirectory(prefix="basil-p0-") as tmp:
         work = Path(tmp)
@@ -103,11 +126,12 @@ def main():
         tests = [f"BASIL/tests/{name}.py" for name in sorted(modules)]
         if run("-m", "compileall", "-q", "BASIL/src", "BASIL/scripts", "BASIL/tests", QA):
             raise SystemExit("compilation failed")
-        failed = run("-m", "pytest", "-q", "--tb=short", "--maxfail=3", "--junitxml=checks.xml", *tests)
+        failed = run("-m", "pytest", "-q", "--tb=short", "--maxfail=3",
+                     "-p", "BASIL.verification.required_suite", "--junitxml=checks.xml", *tests)
         if not failed:
             check_results(work / "checks.xml", modules)
         results = {}
-        for probe in ("boundaries", "companion", "interop", "replay"):
+        for probe in ("boundaries", "companion", "interop", "alignment", "replay"):
             results[probe] = run(f"{QA}/{probe}.py")
         print("P0 synthetic QA exit codes", results, flush=True)
         if failed or any(results.values()):
