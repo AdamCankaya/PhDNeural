@@ -1,0 +1,14 @@
+# Agent 04 · 2026-12-21 · P0 verification in progress
+
+Read ROLE.md first. Research training and release are **BLOCKED**. No endpoint or partition freeze. Target 30 April 2027.
+- Use isolated branch `integration/brca-p0-controls` at [draft PR #523](https://github.com/AdamCankaya/PhDNeural/pull/523), base 04c56753d59aca772ce1c71de789efb01d35f948. Preserve the separate baseline verification copy and never stage its A/B/C overlay.
+- [#520 coordination](https://github.com/AdamCankaya/PhDNeural/issues/520) and [#492 preview](https://github.com/AdamCankaya/PhDNeural/issues/492) remain open. P0 v1.0.0 comment 7904482795. Original register 7904788830. Integration ownership 7922527277.
+- b6ce073c755ddbf285208ba99e59c437c334cac5 added fail-closed gate, isolated synthetic storage, legacy quarantine, Docker, candidate assembly and combined CI. f132c8f33bec316f1b9b0cb7c1bb120387dce3d6 hardened mount checks and Docker refusals. Two reviewers examined initial implementation.
+- Git status before continuity work showed only local docs/GOAL_STATE.md modified. Exclude it from commits. Track continuity files here only.
+- Candidate pins in BASIL/verification/candidate.json. A #519 e1a445f endpoint and provenance 1.0.0 provisional. B cb33b9a archive 0.2.0 and fold 0.1.0. C #521 1de6ab0 evaluation 0.2.0 superseded by e7ab1a0 v1.0.0 pending integration.
+- f132c8f local Python 3.14.8 pytest 48 passed, 82 subtests. [Actions](https://github.com/AdamCankaya/PhDNeural/actions/runs/50873336254) container isolation passed, combined job failed. Initial replay 94 tests and 133 subtests passed before explicit P0 refusal.
+- H1 invented authorization/relabel, H2 foreign root write and H4 missing lineage require B retest. H3 Docker negatives passed. M1 retrospective projection missing. M2 digest mismatch needs C v1 retest. M3 CI acceptance red.
+- A and C P0 ACK observed. B ACK unconfirmed. A parent ACK 7922804311. Integration ACK 7923149180 received C change 7923017853. Independent responses to 7923018405 and 7923081325 remain due.
+- Human dependencies include pathology review, investigator/supervisor design, institutional use and storage determinations, infrastructure verification and independent acceptance. No exceptions from a passing demo.
+- Next session read status, root AGENTS.md, local checkpoint if present, #520 and #492 updates and PR heads. Fetch compatible commits and finish migrating synthetic replay to verified_fold. Replay and verification docs are in progress. Run the repository pytest and compile checks and `.venv\Scripts\python.exe -I BASIL/scripts/verify_candidate.py` on committed objects. Record failures honestly.
+- Finish the verification guide, 18-row readiness register and A1/A2 closure assessment, then re-read and update #520 with evidence. Refresh this handoff before stopping.
