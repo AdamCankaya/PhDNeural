@@ -30,7 +30,7 @@ Learn how much pathway structure to retain under a fixed search budget. Test whe
 
 ### Q1 Spring 2027: S1 · Evidence and eligibility
 
-**Phase:** 1 | **Goal:** Show that a baseline model can answer a valid pathology question without future information.
+**Phase:** 1 | **Goal:** Demonstrate BASIL v0.1 on 30 April 2027. Show how two models predict a breast cancer (BRCA) endpoint using only information available at baseline.
 
 #### Step 1: Research
 
@@ -42,7 +42,9 @@ Learn how much pathway structure to retain under a fixed search budget. Test whe
 
 * Build a leakage-safe BRCA baseline
   * Separate smoke from research, validate stage fields, group by patient before fitting transformations and exclude future outcomes. Train elastic net and a fixed MLP on development folds.
-  * Deliverable — Executable BRCA baseline, split manifest, feature allowlist and passing leakage and label tests.
+  * Use eligible BRCA data for a repeatable supervisor demo. Run preprocessing and feature selection inside each training fold, then compare both models on the same validation patients. Keep the independent test set sealed.
+  * Show aggregate development metrics on a research dashboard. Include ROC curves and confusion matrices where appropriate for the endpoint. Export figures and tables for Paper 1.
+  * Deliverable — 30 April 2027 · BASIL v0.1 research preview with an executable BRCA pipeline, dashboard, demo instructions, split manifest, feature allowlist and passing leakage and label tests.
 
 #### Step 3: Decision
 
@@ -53,12 +55,14 @@ Learn how much pathway structure to retain under a fixed search budget. Test whe
 #### Step 4: Publication and writing
 
 * Draft the proposal and preregister the comparisons
+  * Start Paper 1 in December 2026. Draft the introduction and motivation through January 2027, review the literature in January–February and state the questions and hypotheses in February.
+  * In March–April describe the cohort, exclusions and preprocessing. In April–May draft the methods and check the split and feature rules against the preview. Label initial baseline results as exploratory.
   * By 15 May 2027 circulate the proposal, Chapters 1–2 and an analysis protocol. Define the primary E versus D contrast and D versus C control before tuning.
-  * Deliverable — Dated protocol with effect margins, power or precision rationale, seeds, budget and stopping rules.
+  * Deliverable — 15 May 2027 · Feasibility review with initial BRCA results, draft Paper 1 methods and a dated protocol covering effect margins, power or precision rationale, seeds, budget and stopping rules.
 
 ### Q2 Summer 2027: S2 · The BRCA benchmark
 
-**Phase:** 1 | **Goal:** Measure whether pathway membership adds predictive information beyond sparse connectivity on BRCA.
+**Phase:** 1 | **Goal:** Demonstrate the BRCA benchmark by 31 July 2027. Does biological pathway membership improve prediction beyond matched sparsity?
 
 #### Step 1: Research
 
@@ -75,14 +79,17 @@ Learn how much pathway structure to retain under a fixed search budget. Test whe
 #### Step 3: Decision
 
 * Freeze the search budget and judge readiness
-  * By 31 July 2027 review D versus C across seeds. Advance when splits, graph controls and budgets are reproducible even if the estimated benefit is zero. Fix invalid comparisons before scaling.
-  * Deliverable — Budget decision, uncertainty estimates and a replication checklist for the second disease.
+  * By 31 July 2027 demonstrate Tracks A–D. Show the paired difference and uncertainty across seeds for genuine pathways (D) versus degree-matched rewired networks (C) under equal search budgets.
+  * Advance when splits, graph controls and budgets are reproducible even if the estimated benefit is zero. Fix invalid comparisons before scaling.
+  * Deliverable — 31 July 2027 · Reproducible benchmark demo, D versus C estimates with uncertainty, budget decision and replication checklist for the second disease.
 
 #### Step 4: Publication and writing
 
 * Prepare Paper 1 on biological knowledge and sparsity
+  * Working title — Does Biological Knowledge Improve Neural Architecture Search? A Controlled Benchmark of Pathway-Constrained and Sparse Neural Networks in Breast Cancer.
+  * In June–July write the results and prepare figures from the paired comparisons. In July–August discuss what the controls establish, limitations and conclusions, including a possible null result.
   * By 15 August 2027 circulate a manuscript on the BRCA benchmark, distinguishing exploratory estimates from the planned independent evaluation. Draft Chapters 3–4.
-  * Deliverable — Internal Paper 1 draft with baseline tables, ablations and threats to validity.
+  * Deliverable — 15 August 2027 · Internal Paper 1 draft with baseline tables, figures, statistical analysis, ablations and threats to validity.
 
 ### Q3 Fall 2027: S3 · Adaptive constraints
 
@@ -109,8 +116,9 @@ Learn how much pathway structure to retain under a fixed search budget. Test whe
 #### Step 4: Publication and writing
 
 * Submit Paper 1 and draft the methods paper
+  * From August through October 2027 collect internal feedback, reproduce the tables and figures from the benchmark and revise the manuscript and supplement.
   * Target 15 November 2027 for submission of the BRCA benchmark using nested development estimates. Document remaining limitations. Draft Chapter 5 and Paper 2 on adaptive constraints.
-  * Deliverable — Submission record or documented delay, reproducible benchmark supplement and methods draft.
+  * Deliverable — 15 November 2027 · Paper 1 submission record or documented delay, reproducible benchmark supplement and methods draft.
 
 ## Year 2: Replication, evaluation and defense
 

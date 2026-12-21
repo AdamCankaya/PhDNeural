@@ -8,14 +8,22 @@ The dissertation develops an algorithm that learns how much biological connectiv
 
 | Term | Research and code | Decision and evidence required | Written work | Issues |
 |---|---|---|---|---|
-| S1 · Spring 2027 | Audit endpoints, secure access, implement patient splits and a static BRCA baseline | 30 Apr · choose eligible cohorts and approve the shared framework | 15 May · protocol, proposal and Chapters 1–2 | #491–494 |
-| S2 · Summer 2027 | Compare classical, dense, rewired and biological models on BRCA | 31 Jul · verify graph controls and freeze compute budgets | 15 Aug · Paper 1 draft and Chapters 3–4 | #495–498 |
-| S3 · Fall 2027 | Implement adaptive retention and test on a second disease | 31 Oct · audit the algorithm, costs and remaining access | 15 Nov · submit Paper 1, draft Chapter 5 | #499–502 |
+| S1 · Spring 2027 | Audit endpoints and access. Demonstrate the BASIL v0.1 research preview on 30 Apr using patient-level BRCA splits. | 30 Apr · choose eligible cohorts and approve the shared framework | 15 May · initial baseline results, Paper 1 methods, protocol, proposal and Chapters 1–2 | #491–494 |
+| S2 · Summer 2027 | Compare classical, dense, rewired and biological models on the same BRCA folds. | 31 Jul · demonstrate D versus C across seeds, verify graph controls and freeze compute budgets | 15 Aug · Paper 1 draft with results, figures, ablations and limitations, plus Chapters 3–4 | #495–498 |
+| S3 · Fall 2027 | Implement adaptive retention and test on a second disease | 31 Oct · audit the algorithm, costs and remaining access | Aug–Oct · internal review and revisions. 15 Nov · submit Paper 1, draft Chapter 5 | #499–502 |
 | S4 · Spring 2028 | Complete separate training runs across five eligible diseases | 31 Mar · lock scope and configurations, obtain any written exception | 15 Apr · submit Paper 2, draft Chapter 6 | #503–506 |
 | S5 · Summer 2028 | Evaluate frozen models and assess uncertainty and interpretation | 31 Jul · approve claims, limitations and deviations | 15 Aug · submit Paper 3, assemble Chapters 6–8 | #507–510 |
 | S6 · Fall 2028 | Reproduce the package and complete defense preparation | 15 Sep · committee draft, October rehearsal, 15 Nov defense target | 10 Dec · target deposit, revisions and release | #511–514 |
 
 Dates are planning targets. Track submission, peer review, acceptance and publication as separate events. Confirm official defense and deposit deadlines with the graduate school in S1 and again before S6.
+
+## From the preview to Paper 1
+
+Start writing in December 2026 with the motivation and literature review. Define the hypotheses in February 2027 and document the cohort, preprocessing and methods in March–May.
+
+**30 April · Supervisor demo.** Run the BRCA pipeline on eligible data and compare elastic net with a fixed neural network. Use a research dashboard to show aggregate development results, including ROC curves and confusion matrices when appropriate. Export the figures and tables and provide instructions to repeat the demo.
+
+**31 July · Benchmark demo.** Compare genuine pathways (D) with rewired networks (C) under matched sparsity and search budgets. Report the paired difference and uncertainty even if the benefit is zero. Use the June–July results and July–August discussion for the 15 August draft. Reserve the independent test set for the planned evaluation.
 
 ## Implementation sequence
 
