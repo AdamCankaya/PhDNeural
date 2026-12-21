@@ -14,7 +14,9 @@ from uuid import UUID
 BASIL = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASIL / "src"), str(BASIL / "scripts")]
 import audit_brca_preview as cli  # noqa: E402
+import verify_brca_source as boundary  # noqa: E402
 from data.adapters.brca import assay, provenance, snapshot  # noqa: E402
+from data.adapters.brca.fixture_parent import fixture_parent, verify_fixture_parent  # noqa: E402
 from data.adapters.brca.endpoint import EXPERIMENT  # noqa: E402
 from data.adapters.brca.feasibility import (  # noqa: E402
     candidates, flow, follow_up_screen, precision, select, valid_time,
@@ -261,6 +263,26 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(cli.audit(self.root, "replay"), {})
             original = json.loads((self.root / "audit.json").read_bytes())
             evidence = original["evidence"]
+            lineage = evidence["lineage"]
+            self.assertIsNone(boundary.verify_audit_parent(self.root.name, lineage))
+            for change in ({"authorization": "approved"}, {"authorization": None},
+                           {"authorization": dict(lineage["authorization"], research_split=True)},
+                           {"approved": True}, {"records": []}, {"parent_artifact_ids": []}):
+                with self.assertRaises(ValueError):
+                    boundary.verify_audit_parent(self.root.name, dict(lineage, **change))
+            # Even a matching forged manifest and caller must fail independent replay.
+            forged = copy.deepcopy(original)
+            fake = forged["evidence"]["lineage"]
+            fake["records"][0]["source_checksums"]["expression"] = "0" * 64
+            path = self.root / "audit.json"
+            path.write_bytes(snapshot.encode(forged))
+            with self.assertRaises(ValueError):
+                boundary.verify_audit_parent(self.root.name, fake)
+            path.write_bytes(snapshot.encode(original))
+            with patch.object(boundary, "audit", side_effect=lambda *_: path.write_bytes(b"{}")):
+                with self.assertRaises(ValueError):
+                    boundary.verify_audit_parent(self.root.name, lineage)
+            path.write_bytes(snapshot.encode(original))
             record = evidence["lineage"]["records"][0]
             self.assertEqual(set(record), set(provenance.POLICY["source_record_fields"]))
             for field, fake in [
@@ -327,6 +349,37 @@ class ResearchTests(unittest.TestCase):
                 provenance.verify_fixture(altered, fixture)
         with self.assertRaises(ValueError):
             cli.audit(self.root, "replay")
+
+    def test_exact_development_parent(self):
+        example = json.loads((EXPERIMENT / "synthetic.json").read_bytes())
+        fixture = provenance.POLICY["fixture_policy"]
+        parent = fixture_parent(example, fixture)
+        verified = verify_fixture_parent(example, fixture, parent)
+        self.assertEqual(verified["warning"], fixture["warning"])
+        self.assertEqual(verified["parent_artifact_ids"], [
+            fixture["snapshot_id"], provenance.POLICY["endpoint_sha256"], provenance.POLICY_SHA])
+        self.assertIsNot(verified, parent)
+        for key in parent:
+            altered = parent.copy()
+            del altered[key]
+            with self.assertRaises(ValueError):
+                verify_fixture_parent(example, fixture, altered)
+        for key, value in (("scientific_evidence", True), ("research_training", True),
+                           ("research_split", 0), ("scientific_release", True), ("warning", ""),
+                           ("snapshot_id", "fake"), ("fallback_used", True), ("approved", True),
+                           ("parent_artifact_ids", parent["parent_artifact_ids"][::-1])):
+            with self.assertRaises(ValueError):
+                verify_fixture_parent(example, fixture, dict(parent, **{key: value}))
+        for field in parent["records"][0]:
+            altered = copy.deepcopy(parent)
+            altered["records"][0][field] = "0" * 64
+            with self.assertRaises(ValueError):
+                verify_fixture_parent(example, fixture, altered)
+        for key, value in (("label", "pN1-3"), ("tpm_unstranded", [2.26, 0])):
+            changed = copy.deepcopy(example)
+            changed["examples"][0][key] = value
+            with self.assertRaises(ValueError):
+                verify_fixture_parent(changed, fixture, parent)
 
     def test_diagnosis_conflicts_and_steering_fields(self):
         linked = assay.link([self.case], [self.row])
