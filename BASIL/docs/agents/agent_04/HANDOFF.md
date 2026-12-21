@@ -3,7 +3,7 @@
 ## Identity
 
 Agent: 04
-Updated: 2026-12-21T19:30:43Z
+Updated: 2026-12-21T19:32:19Z
 Role: Integration and Research Integrity
 - Status: ACTIVE. Continuing incumbent Agent 04 under investigator instruction. No writer transfer or merge.
 
@@ -24,7 +24,7 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 - P0 1.0.0 issued in 7904482795. Initial gate, legacy quarantine, Docker and runner b6ce073 and f132c8f. C migration 2518582. Prior f32c9bf correctly failed on B cb33b9a. B 1.0.0 supersedes those archive/fold assumptions.
 - VERIFIED synthetic engineering H1–H4 and M1–M2 for the pinned paths. M3 ran successfully. BLOCKED for enforcement. GitHub reported main required status checks disabled and no applicable branch rules. Settings unchanged. Only mixed-origin cohort refusal and C synthetic output identification are checked in the 18-item register.
 - Controls status has only local docs/GOAL_STATE.md modified. Historical overlay has 28 short-status entries and no staged files. Preserve modified dataset and clinical time source files, local checkpoint, untracked peer overlay, agent4_qa and docs/RESEARCH_READINESS.md. Never stage the overlay.
-- The role worktree was created on fresh origin/main with no predecessor branch. Published only ROLE.md, HANDOFF.md and DECISIONS.md at 7ab863b with follow-up 68e0f67. No other pending role edits. Shared governance files remain outside it.
+- The role worktree was created on fresh origin/main with no predecessor branch. Published only ROLE.md, HANDOFF.md and DECISIONS.md at 7ab863b with follow-ups through 020d373. No other pending role edits. Shared governance files remain outside it.
 
 ## Verification
 
@@ -32,13 +32,14 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 - [PR Actions](https://github.com/AdamCankaya/PhDNeural/actions/runs/50878900966) and [branch Actions](https://github.com/AdamCankaya/PhDNeural/actions/runs/50878882382) passed including Docker isolation. No local engine. Two read-only reviewers found no outstanding defects in the final integration probe scope.
 - [A #519](https://github.com/AdamCankaya/PhDNeural/pull/519) e1a445f42ed0246ea965e7bee926694a20c88b25 endpoint and provenance 1.0.0. [B #522](https://github.com/AdamCankaya/PhDNeural/pull/522) 2473e054fe5067b3bccec4c575180265d25e476d memory archive and fold 1.0.0. [C #521](https://github.com/AdamCankaya/PhDNeural/pull/521) 83e1271b6612c42460089a7cac431f11b32e23b5 model and evaluation 1.0.0.
 
-- [Earlier 9b92d9b documentation checks](https://github.com/AdamCankaya/PhDNeural/actions/runs/50879744687) passed. Offline continuity validation against the reviewed #524 revision passed, including 9 tests and 4 subtests.
+- [Current 066ea8b PR checks](https://github.com/AdamCankaya/PhDNeural/actions/runs/50881021310) passed. Offline continuity validation against the reviewed #524 revision passed, including 9 tests and 4 subtests.
 
+- VERIFIED in a disposable documentation tree at #524 with #527 4a72d3b, #526 6521912, #528 d6c812f and #525 020d373. The structural checks passed together and all original decision entries survived. No PR merged.
 ## Dependencies
 
 - P0 ACKs A 7904504476, B 7923180352, C 7922573556. Integration ACKs A 7922804311, C 7923149180, B 7923556225. A and B acknowledged C. A acknowledged B at 7923758744. C ACK to B 7923527422 is 7923819095. No known 1.0.0 ACK remains outstanding. [Retest and blockers](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923857714).
 
-- Retest responses A 7923887812, B 7923872272 and C 7923889969 confirm the restricted scope. Reconcile #519, #521, #522 and #523 role snapshots with #524 and each role owner before any merge.
+- Retest responses A 7923887812, B 7923872272 and C 7923889969 confirm the restricted scope. Reconcile #524 bootstrap records with each role owner before merge. #522, #521 and #523 each add historical ROLE and HANDOFF files. #519 has no overlapping continuity paths.
 
 ## Blockers
 
