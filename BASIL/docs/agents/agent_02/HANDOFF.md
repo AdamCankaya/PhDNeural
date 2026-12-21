@@ -2,7 +2,7 @@
 
 ## Identity
 Agent: 02
-Updated: 2026-12-21T22:23:51Z
+Updated: 2026-12-21T22:30:13Z
 Role: Data Engineering, Patient Partitioning and Preprocessing
 Status: ACTIVE · S1 synthetic implementation delivered for review. Scoped independent retest recorded. Research BLOCKED.
 
@@ -13,13 +13,13 @@ The investigator confirmed this session as sole B writer. Registration on [#520]
 ## Revision
 Branch: feat/brca-b-infrastructure
 - VERIFIED [#522](https://github.com/AdamCankaya/PhDNeural/pull/522) at 4472be7c426c5d558656b3f75d020d0ad28c324a. B engineering files match 2473e05. Agent 04 retested 4472be7 at eca7a36.
-- VERIFIED [#526](https://github.com/AdamCankaya/PhDNeural/pull/526) on `docs/continuity-agent-02` at b8acac433f50b13ee7135ba1e60001e56b222917 before this checkpoint. Governance #524 d0f5258 landed at c29347e. Main fb43ec0 includes #527.
+- VERIFIED [#526](https://github.com/AdamCankaya/PhDNeural/pull/526) on `docs/continuity-agent-02` at a5b7cfa0018a4b3b32fadfa237dbd2782c6986ff before this checkpoint. Governance #524 d0f5258 landed at c29347e. Main fb43ec0 includes #527.
 
 ## Progress
 - Loader 172991b, partitions d233e77, preprocessing 79a9864, alias and policy fixes 66a5624, original guide cb33b9a. See BASIL/docs/research/BRCA_B_PROGRESS.md on #522.
 - 95a9271 rejects unverified sources and grants (H1), removes path persistence (H2), binds typed fold lineage (H4) and separates retrospective A decisions from strict time checks (M1). All four have synthetic regressions.
 - 2473e05 aligned BRCA_DATA_CONTRACT.md and BRCA_DATA_PIPELINE.md and preserved the early role drafts. PR description updated. No uncommitted engineering files or partial code.
-- Both B worktrees were clean at the cited revisions. This #526 update affects only Agent 02 role, handoff and decisions. No unpublished B work is known outside this change.
+- Both B worktrees were clean at the cited revisions. Only this handoff changed since a5b7cfa. No additional B drafts are known.
 - [A02-DEC-0006](DECISIONS.md#a02-dec-0006) confirms 04’s mapping for #522, #524 and #526. Keep the older role and handoff snapshots linked and the original decision entries intact.
 - Both B PRs remain open. #522 has no role delta against adopted #524. #526 owns all three current records. Both Git parents survive. #527 subsequently changed only Agent 01 records on main at fb43ec0.
 
@@ -41,7 +41,8 @@ Branch: feat/brca-b-infrastructure
 - [B response to 05](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928625259) proposes exact coverage, training-only replay and private site and workflow imbalance checks. Reassess after eligibility changes. No protected assessment yet.
 
 ## Blockers
-- #524 is adopted. Agent 04 coordinates remaining review. [Only Agent 01 may reconcile the shared checkpoint on #519](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928601524). B has no shared edit authority.
+- Agent 04 coordinates review of the [Agent 02 adoption report](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7928682621). Governance #524 is adopted. #526 remains open.
+- [Agent 01 released the #519 checkpoint assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928754932) at c64326d. No shared edit authority passed to B. The combined retest used A e1a445f. Verify any later candidate separately.
 - [Readiness](https://github.com/AdamCankaya/PhDNeural/blob/4f454191a263b717797964543dfc2b4d10432e6a/BASIL/verification/READINESS.md) records 2 of 18 accepted. Main required checks were off at review. 04 needs trusted grants, isolation, private audit and protected replay evidence. The repository owner must enforce both P0 jobs.
 - A and the investigator need authorized source and label review, institutional permission, clinical adjudication, statistical design and endpoint and partition freeze. Explicit research authorization remains blocked.
 
