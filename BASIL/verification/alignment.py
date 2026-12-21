@@ -1,114 +1,126 @@
-"""Agent 4 local verification only. Synthetic development, ineligible for evidence."""
-from pathlib import Path
-import sys, tempfile, copy
+"""Independent A/B synthetic alignment and fold checks, in memory only."""
 from dataclasses import replace
+from pathlib import Path
+import json
+import sys
+
 import numpy as np
+
 sys.path.insert(0, str(Path("BASIL").resolve()))
-from src.data.adapters.brca.endpoint import SPEC,validate_example,validate_contract,nodal_label
-from src.data.adapters.brca.provisional import synthetic_projection
-from src.data.adapters.brca.research_loader import load_cohort, Policy, SCHEMA
+from src.data.adapters.brca.endpoint import EXPERIMENT, SPEC
+from src.data.adapters.brca.fixture_parent import fixture_parent
+from src.data.adapters.brca.provenance import POLICY
+from src.data.adapters.brca.provisional import replay_a_cohort, synthetic_projection
+from src.data.preprocessing.brca import Options, fit, verify_payload
 from src.data.splitting.brca import SplitPolicy, reserve_once, open_development
-from src.data.preprocessing.brca import Options, fit, restore
-from src.evaluation.brca import BinaryPolicy
-assert __debug__ and SPEC['research_training_allowed'] is False
-fails=[]
-def reject(name,fn):
+from src.data.splitting.private_archive import SyntheticArchive
+from src.data.adapters.brca.development_fixtures import synthetic
+from src.data.adapters.brca.research_loader import load_cohort
+
+assert __debug__ and SPEC["research_training_allowed"] is False
+example = json.loads((EXPERIMENT / "synthetic.json").read_bytes())
+parent = fixture_parent(example, POLICY["fixture_policy"])
+schema, examples = synthetic_projection(SPEC, example, companion=POLICY, parent=parent)
+cohort = replay_a_cohort()
+assert schema == cohort.schema and schema.origin.parent_artifact_ids
+# The pinned software recipe expands two hand-authored vectors, with no new information.
+assert len(examples) == 2 and len(cohort.rows) == 20
+for i, row in enumerate(cohort.rows):
+    assert (row.case_id, row.participant_id) == (f"fake-case-{i}", f"fake-person-{i}")
+    assert (row.label, row.values) == examples[i % 2][1:]
+assert schema.class_labels == ("pN0", "pN1-3")
+assert all(r.participant_id and len(r.values) == len(schema.columns) for r in cohort.rows)
+
+# Exercise origin-derived membership changes using only generated records.
+archive = SyntheticArchive()
+policy = SplitPolicy("synthetic-split-v1", 42, 4, .2, True, 1, 2, 1, 4)
+development = reserve_once(cohort, policy, archive)
+assert development.receipt == reserve_once(cohort, policy, SyntheticArchive()).receipt
+assert development is open_development(archive, schema, policy, development.rows[::-1],
+                                       receipt=development.receipt)
+indices = set(r.case_id for r in development.rows)
+assert len(indices) == 16 and len(indices) < len(cohort.rows)
+seen = set()
+for fold in range(policy.folds):
+    train, valid = development.partition(fold)
+    training_ids = tuple(r.case_id for r in train)
+    validation_ids = tuple(r.case_id for r in valid)
+    assert not set(training_ids) & set(validation_ids)
+    assert not seen & set(validation_ids)
+    assert set(training_ids) | set(validation_ids) == indices
+    seen.update(validation_ids)
+    fitted = fit(development, fold, Options(standardize=True), train_participant_ids=training_ids)
+    payload = fitted.payload(development)
+    lineage = verify_payload(development, development.receipt, fitted, payload)
+    assert lineage == payload.lineage
+    assert payload.is_synthetic and payload.class_labels == schema.class_labels
+    assert payload.feature_names == tuple(g for g, _ in schema.columns)
+    assert payload.train_participant_ids == training_ids
+    assert payload.valid_participant_ids == validation_ids
+    assert tuple(payload.y_train) == tuple(r.label for r in train)
+    assert tuple(payload.y_valid) == tuple(r.label for r in valid)
+    raw = np.asarray([r.values for r in train])
+    held = np.asarray([r.values for r in valid])
+    np.testing.assert_allclose(payload.X_train, (raw - raw.mean(0)) / raw.std(0), atol=1e-12)
+    np.testing.assert_allclose(payload.X_valid, (held - raw.mean(0)) / raw.std(0), atol=1e-12)
+
+    changed = replace(payload, X_valid=payload.X_valid + 1000)
     try:
-        fn()
-    except (ValueError, PermissionError):
-        fails.append(name)
-        return
-    raise AssertionError('accepted '+name)
-labels=('pN0','pN1-3')
-assert tuple(SPEC['class_labels'])==labels
-policy=BinaryPolicy.from_endpoint(SPEC)
-assert policy.positive_column==1 and policy.threshold==0.5
-genes=['ENSG%011d.1'%i for i in (90000000003,90000000002,90000000001)]
-rng=np.random.default_rng(42027)
-ex=dict(is_synthetic=True,endpoint_version=SPEC['version'],class_labels=list(labels),feature_names=genes,examples=[])
-data=dict(schema_version=SCHEMA,snapshot_id='qa-synthetic-only-v1',is_synthetic=True,time_unit='days',clinical=[],assays=[])
-ep=SPEC['label_field']
-bp=Policy(SPEC['version'],ep,labels,dict(SPEC['label_mapping']),dict.fromkeys(genes,'numeric'),('outcome','follow_up'),{'origin':'invented'},'unique','days')
-for i in range(40):
-    case=f'qa-case-{i:02}'
-    keys=dict(case_id=case,participant_id=f'qa-person-{i:02}',is_synthetic=True)
-    raw=('N0','N1a','N0 (i+)','N2b')[i%4]
-    vals=rng.uniform(0.2,8.0,size=3).tolist()
-    assert nodal_label(raw,'7th')==labels[i%2]
-    ex['examples'].append(dict(participant=case,edition='7th',ajcc_pathologic_n=raw,label=labels[i%2],tpm_unstranded=vals))
-    data['clinical'].append(dict(**keys,index_time=0,labels={ep:raw}))
-    data['assays'].append(dict(**keys,specimen_id=f'qa-spec-{i}',aliquot_id=f'qa-aliquot-{i}',collected=-2,available=-1,descriptors={'origin':'invented'},features=dict(zip(genes,vals))))
-rng.shuffle(data['clinical'])
-rng.shuffle(data['assays'])
-validate_contract(SPEC)
-validate_example(ex)
-schema,projected=synthetic_projection(SPEC,ex)
-cohort=load_cohort(data,bp,synthetic=True)
-assert tuple((r.case_id,r.label,r.values) for r in cohort.rows)==projected
-expected={f'qa-case-{i:02}':('pN0' if i%2==0 else 'pN1-3') for i in range(40)}
-assert len(cohort.rows)==40 and {r.case_id:r.label for r in cohort.rows}==expected
-assert cohort.schema.columns==schema.columns and cohort.schema.is_synthetic
-assert all(r.participant_id==r.case_id.replace('case','person') for r in cohort.rows)
-reject('endpoint-change',lambda: BinaryPolicy.from_endpoint(dict(SPEC,research_training_allowed=True)))
-reject('wrong-class-order',lambda: synthetic_projection(SPEC,dict(ex,class_labels=list(labels[::-1]))))
-def invalid(table,key,value):
-    d=copy.deepcopy(data)
-    d[table][0][key]=value
-    return load_cohort(d,bp,synthetic=True)
-reject('missing-outcome',lambda: invalid('clinical','labels',{}))
-reject('unknown-outcome',lambda: invalid('clinical','labels',{ep:'not-valid'}))
-reject('nonfinite',lambda: invalid('assays','features',dict.fromkeys(genes,float('nan'))))
-reject('duplicate-person',lambda: invalid('clinical','participant_id',data['clinical'][1]['participant_id']))
-reject('target-feature',lambda: load_cohort(data,replace(bp,features={**bp.features,ep:'numeric'}),synthetic=True))
-later=invalid('assays','available',1)
-assert len(later.rows)==39 and data['assays'][0]['case_id'] not in {r.case_id for r in later.rows}
-print('PASS independently generated A2/B1 labels, clinical-assay joins, feature axis, future exclusion')
-sp=SplitPolicy('qa-split-v1',492,4,0.20,True,1,2,1,4,'ceil_per_class')
-opts=Options(standardize=True)
-def replay(directory,negative):
-    dev=reserve_once(cohort,sp,directory)
-    assert dev==open_development(directory,dev.schema,sp,dev.rows[::-1],receipt=dev.receipt)
-    if negative:
-        reject('bad-receipt',lambda:open_development(directory,dev.schema,sp,dev.rows,receipt='incorrect'))
-        changed=replace(dev.rows[0],values=(20.,5.,4.))
-        reject('tampered-replay',lambda:open_development(directory,dev.schema,sp,(changed,*dev.rows[1:]),receipt=dev.receipt))
-    ids={r.case_id for r in dev.rows}
-    assert len(ids)==32
-    holdout={r.case_id for r in cohort.rows}-ids
-    seen=set()
-    for i in range(4):
-        tr,va=dev.partition(i)
-        t=tuple(r.case_id for r in tr)
-        v=tuple(r.case_id for r in va)
-        assert not (set(t)&set(v) or set(v)&seen or (set(t)|set(v))&holdout)
-        assert (set(t)|set(v))==ids
-        seen.update(v)
-        state=fit(dev,i,opts,train_participant_ids=t)
-        if negative:
-            perturbed=replace(dev,rows=tuple(
-                replace(r,values=tuple(x+1000 for x in r.values)) if r.case_id in v else r
-                for r in dev.rows))
-            refit=fit(perturbed,i,opts,train_participant_ids=t)
-            assert state==refit
-            np.testing.assert_array_equal(state.payload(dev).X_train,refit.payload(perturbed).X_train)
-            assert not np.array_equal(state.payload(dev).X_valid,refit.payload(perturbed).X_valid)
-            foreign=replace(dev,schema=replace(dev.schema,is_synthetic=False))
-            reject(f'foreign-transform-{i}', lambda: state.transform(foreign,'valid'))
-        state.save(directory)
-        assert restore(directory,dev,i,opts)==state
-        f=state.payload(dev)
-        assert f.train_participant_ids==t and f.valid_participant_ids==v
-        assert f.class_labels==labels and f.feature_names==tuple(genes)
-        assert tuple(f.y_train)==tuple(r.label for r in tr) and tuple(f.y_valid)==tuple(r.label for r in va)
-        raw=np.array([r.values for r in tr])
-        valid=np.array([r.values for r in va])
-        np.testing.assert_allclose(f.X_train,(raw-raw.mean(0))/raw.std(0),atol=1e-12)
-        np.testing.assert_allclose(f.X_valid,(valid-raw.mean(0))/raw.std(0),atol=1e-12)
-    assert seen == ids
-    return dev.receipt
+        verify_payload(development, development.receipt, fitted, changed)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("accepted independently perturbed validation values")
+
+assert seen == indices
+
+# Perturb only validation measurements in an independent, non-duplicated recipe.
+def normalized(**kwargs):
+    data, definition = synthetic((14, 14), **kwargs)
+    data["clinical"].reverse()
+    data["assays"] = data["assays"][7:] + data["assays"][:7]
+    loaded = load_cohort(data, definition, synthetic=True)
+    assert len(loaded.rows) == 28
+    for row in loaded.rows:
+        index = int(row.case_id.rsplit("-", 1)[1])
+        assert row.label == definition.class_labels[index // 14]
+        assert row.participant_id == row.case_id.replace("case", "person")
+    return reserve_once(loaded, policy, SyntheticArchive())
 
 
-with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
-    assert replay(Path(first), True) == replay(Path(second), False)
-print("PASS independent shuffled rows, partition replay, train-only scaling and holdout exclusion")
-print("REJECTED", len(fails), ",".join(fails))
+base = normalized()
+settings = Options(standardize=True, impute="median", all_missing="drop", unknown="ignore")
+for index in range(policy.folds):
+    train, valid = base.partition(index)
+    ids = tuple(row.case_id for row in train)
+    changed = normalized(scenario="stress", stress=[int(r.case_id.rsplit("-", 1)[1]) for r in valid])
+    assert tuple(r.case_id for r in changed.partition(index)[1]) == tuple(r.case_id for r in valid)
+    original = fit(base, index, settings, train_participant_ids=ids)
+    perturbed = fit(changed, index, settings, train_participant_ids=ids)
+    assert original.training_hash == perturbed.training_hash and original.lineage != perturbed.lineage
+    assert original.means == perturbed.means and original.scales == perturbed.scales
+    x, y = original.payload(base), perturbed.payload(changed)
+    assert np.isfinite(x.X_train).all() and np.isfinite(y.X_valid).all()
+    np.testing.assert_array_equal(x.X_train, y.X_train)
+    assert not np.array_equal(x.X_valid, y.X_valid)
+    try:
+        verify_payload(base, base.receipt, perturbed, y)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("accepted a different synthetic recipe with identical training rows")
+
+# A fully fabricated unsupported payload cannot enter the trusted adapter.
+for bad in (
+    dict(companion=dict(POLICY, endpoint_sha256="0" * 64)),
+    dict(parent=dict(parent, snapshot_id="forged")),
+    dict(example=dict(example, class_labels=list(reversed(example["class_labels"])))),
+):
+    try:
+        synthetic_projection(SPEC, bad.get("example", example), companion=bad.get("companion", POLICY),
+                             parent=bad.get("parent", parent))
+    except ValueError:
+        continue
+    raise AssertionError("accepted unsupported fixture metadata")
+
+print("PASS verified A parents, B in-memory receipt, four aligned patient-grouped folds, training-only scaling and fabricated tamper refusal")

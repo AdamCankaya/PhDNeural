@@ -1,16 +1,19 @@
 """Independent P0 probes. Inputs are public schemas and fabricated rows only."""
 import hashlib
 import json
+from copy import deepcopy
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path("BASIL").resolve()))
 from src.data.adapters.brca import provenance as a
 from src.data.adapters.brca.feasibility import valid_time
+from src.data.adapters.brca.retrospective import project_retrospective, synthetic_decision, timing
 from src.data.adapters.brca.research_loader import load_cohort
 from src.evaluation.brca import BinaryPolicy
 from src.models.brca_provenance import verify_endpoint
 from tests.fixtures.brca_data.synthetic import synthetic
+from src.data.adapters.brca.provisional import synthetic_projection
 
 a.policy_check()
 policy = BinaryPolicy.from_endpoint(a.SPEC)
@@ -53,6 +56,16 @@ for procurement, receipt, treatment, allowed in (
     sample = {"days_to_sample_procurement": procurement, "days_to_collection": receipt}
     diagnosis = {"treatments": [{"days_to_treatment_start": day} for day in treatment]}
     assert valid_time(sample, diagnosis) is allowed
+    try:
+        observed = timing(procurement, receipt, treatment)
+    except ValueError:
+        assert not allowed
+    else:
+        assert allowed
+        assert (observed.procurement_days, observed.receipt_days, observed.treatment_start_days) == (
+            procurement, receipt, tuple(treatment))
+        assert observed.timing_flags == (procurement is None, receipt is None,
+                                         all(day is None for day in treatment))
 data, contract = synthetic()
 data["assays"][0].update(collected=-1, available=-2)
 try:
@@ -61,5 +74,47 @@ except ValueError:
     pass
 else:
     raise AssertionError("accepted reversed acquisition and availability")
-print("PASS A retrospective timing screen (12 cases) and B reversed-date rejection")
-print("M1 pending separate review of B retrospective projection and verified timing parents")
+print("PASS A/B retrospective timing (12 cases) and B reversed-date rejection")
+
+example = json.loads((a.EXPERIMENT / "synthetic.json").read_bytes())
+schema, rows = synthetic_projection(a.SPEC, example)
+assert schema.origin.endpoint_sha256 == digest and len(rows) == a.POLICY["fixture_policy"]["synthetic_record_count"]
+archive = "archived_expression_readout"
+
+
+def deny(candidate, mode=archive, synthetic_only=True):
+    try:
+        project_retrospective(candidate, assessment=mode, synthetic=synthetic_only)
+    except ValueError:
+        return
+    raise AssertionError("accepted altered timing, source, endpoint or assessment")
+
+
+for name, offsets in (
+    ("missing", (None, 90, ())), ("same_day", (5, None, (5, None))),
+    ("unknown", (None, None, (None,))), ("observed", (4, 7, (9, None))),
+):
+    decision = synthetic_decision(name)
+    result = project_retrospective(decision, assessment=archive, synthetic=True)
+    assert result.assessment == archive and result.timing == timing(*offsets)
+    assert result.label == rows[0][1] and result.values == rows[0][2]
+    assert result.feature_names == tuple(gene for gene, _ in schema.columns)
+    assert result.lineage.origin == schema.origin and result.lineage.split_version == "unassigned"
+    assert decision["selection_parent"] in result.lineage.parent_artifact_ids
+    deny(decision, mode="prospective")
+    deny(decision, synthetic_only=False)
+    for key in ("source", "selection_parent", "decision"):
+        deny({k: v for k, v in decision.items() if k != key})
+    for field, key, value in (
+        ("timing", "timing_flags", tuple(not flag for flag in result.timing.timing_flags)),
+        ("timing", "treatment_start_days", (*offsets[2], None)),
+        ("timing", "procurement_days", offsets[1] if offsets[1] is not None else 91),
+        ("source", "snapshot_id", "stale"),
+        ("decision", "diagnosis_id", "wrong-parent"),
+    ):
+        altered = deepcopy(decision)
+        altered[field][key] = value
+        deny(altered)
+    deny(dict(decision, features=(*result.feature_names, "timing_flags")))
+    deny(dict(decision, selection_parent="f" * 64))
+print("PASS A flow to B retrospective projection, ordered offsets, parents, feature exclusion and 48 refusals")
