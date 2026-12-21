@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
-import hashlib
-import json
 from dataclasses import dataclass
+from types import MappingProxyType
 
 import numpy as np
 from sklearn.metrics import precision_recall_curve, roc_curve
 
-from src.evaluation.brca_oof import A2_LABELS, A2_SPEC_SHA256, A2_VERSION, Run, validate_run
+from src.evaluation.brca_oof import Run, validate_run
+from src.models.brca_provenance import (
+    A2_LABELS, A2_SPEC_SHA256, A2_VERSION, Private, digest, reject_release, restrictions, verify_endpoint,
+)
 
 
 @dataclass(frozen=True)
@@ -25,9 +27,7 @@ class BinaryPolicy:
     @classmethod
     def from_endpoint(cls, spec: dict) -> BinaryPolicy:
         """Read only supported A2 rules. Refuse silent changes to methods."""
-        canonical = json.dumps(spec, sort_keys=True, separators=(",", ":"), allow_nan=False)
-        if hashlib.sha256(canonical.encode()).hexdigest() != A2_SPEC_SHA256:
-            raise ValueError("incomplete, changed or unsupported A2 specification")
+        verify_endpoint(spec, A2_SPEC_SHA256)
         decision = spec["decision_rule"]
         ci = spec["confidence_interval"]
         policy = cls(spec["version"], tuple(spec["class_labels"]), decision["probability_column"],
@@ -98,6 +98,10 @@ def _point(y, p, threshold):
         raise ValueError("unreconciled matrix or missing class")
     return {
         "metrics": {key: _number(v[0]) for key, v in scores.items()},
+        # Full support is mandatory for observed folds. Only PPV can lack a denominator.
+        "undefined_reasons": ({} if predicted.any() else {
+            "positive_predictive_value": "no positive calls",
+        }),
         "confusion_counts": counts.tolist(),
         "confusion_row_fractions": (counts / counts.sum(axis=1, keepdims=True)).tolist(),
     }
@@ -163,15 +167,55 @@ def _summary(y, probabilities, policy, pooled):
         a = result["elastic_net"]["metrics"][key]
         b = result["mlp"]["metrics"][key]
         delta[key] = None if a is None or b is None else b - a
-    result["mlp_minus_elastic_net"] = {"metrics": delta}
+    result["mlp_minus_elastic_net"] = {
+        "metrics": delta,
+        "undefined_reasons": {
+            key: "undefined paired model estimate" for key, value in delta.items() if value is None
+        },
+    }
     if pooled:
         for name, intervals in _bootstrap(y, probabilities, policy).items():
             result[name]["intervals"] = intervals
     return result
 
 
-def evaluate(run: Run, policy: BinaryPolicy) -> dict:
-    """Return private, JSON-safe summaries without pooling model seeds."""
+def _freeze(value):
+    if type(value) is dict:
+        return MappingProxyType({key: _freeze(v) for key, v in value.items()})
+    if type(value) in (list, tuple):
+        return tuple(_freeze(v) for v in value)
+    return value
+
+
+class PrivateSummary(Private):
+    """Read-only development view. No bulk export, serialization or cache import."""
+
+    def __init__(self, run, values):
+        self.__run = run
+        self.__values = _freeze(values)
+        self.__digest = digest(values)
+
+    def __getitem__(self, key):
+        validate_run(self.__run)
+        return self.__values[key]
+
+    def __eq__(self, other):
+        if type(other) is not PrivateSummary:
+            return False
+        validate_run(self.__run)
+        validate_run(other.__run)
+        return self.__values == other.__values and self.__digest == other.__digest
+
+    def _verified_id(self, run, policy):
+        if self.__run is not run or self != evaluate(run, policy):
+            raise ValueError("altered summary or incompatible live run")
+        return self.__digest
+
+
+def evaluate(run: Run, policy: BinaryPolicy, *, purpose="development_only") -> PrivateSummary:
+    """Score development only. All release and research paths fail closed."""
+    if purpose != "development_only":
+        reject_release()
     validate_run(run)
     policy.check()
     design = run.design
@@ -180,7 +224,7 @@ def evaluate(run: Run, policy: BinaryPolicy) -> dict:
     ):
         raise ValueError("incompatible evaluation endpoint or class order")
     result = {
-        "schema": "brca-c/0.2.0", "endpoint_sha256": A2_SPEC_SHA256, "run_id": run.run_id, "is_synthetic": True,
+        **run.lineage, "schema": "brca-c/1.0.0", "endpoint_sha256": A2_SPEC_SHA256, "run_id": run.run_id, "is_synthetic": True,
         "endpoint_version": design.endpoint_version, "split_version": design.split_version,
         "snapshot_id": design.snapshot_id, "revision": design.revision,
         "class_labels": list(policy.class_labels), "positive_column": policy.positive_column,
@@ -205,9 +249,51 @@ def evaluate(run: Run, policy: BinaryPolicy) -> dict:
                 p = getattr(block.pair, name).probabilities[:, policy.positive_column]
                 pooled[name].append(p)
                 predictions[name] = p
-            entry["folds"].append({"fold_id": block.fold_id, **_summary(y, predictions, policy, False)})
+            summary = _summary(y, predictions, policy, False)
+            _mark(summary, run, seed, [digest(block)])
+            entry["folds"].append({"fold_id": block.fold_id, **summary})
         entry["pooled"] = _summary(
             np.concatenate(targets), {k: np.concatenate(v) for k, v in pooled.items()}, policy, True
         )
+        _mark(entry["pooled"], run, seed, [digest(b) for b in blocks])
         result["by_seed"].append(entry)
-    return result
+    return PrivateSummary(run, result)
+
+
+def _mark(summary, run, seed, parents):
+    tag = {**restrictions(), "run_id": run.run_id, "model_seed": seed,
+           "parent_artifact_ids": parents, "endpoint_sha256": A2_SPEC_SHA256}
+    summary["provenance"] = tag
+    for name in ("elastic_net", "mlp", "mlp_minus_elastic_net"):
+        item = summary[name]
+        item["provenance"] = tag
+        if "plots" in item:
+            item["plots"]["provenance"] = tag
+        for interval in item.get("intervals", {}).values():
+            interval["provenance"] = tag
+            if interval["bounds"] is None:
+                interval["withheld_reason"] = "fewer than 1900 valid paired participant draws"
+
+
+def verify_summary(run: Run, policy: BinaryPolicy, summary: PrivateSummary) -> None:
+    """Recompute against the live private run. No dictionary or cache import."""
+    if type(summary) is not PrivateSummary:
+        raise ValueError("unverified development summary")
+    summary._verified_id(run, policy)
+
+
+def report_metadata(run: Run, policy: BinaryPolicy, summary: PrivateSummary, *,
+                    purpose="development_only") -> dict:
+    """The only exportable projection. No scores, plots or participant identifiers."""
+    if purpose != "development_only":
+        reject_release()
+    if type(summary) is not PrivateSummary:
+        raise ValueError("unverified development summary")
+    identity = summary._verified_id(run, policy)
+    return {**restrictions(), "run_id": run.run_id, "endpoint_sha256": A2_SPEC_SHA256,
+            "parent_artifact_ids": [identity], "schema": "c-development-metadata/1"}
+
+
+def verify_metadata(run, policy, summary, candidate):
+    if type(candidate) is not dict or digest(candidate) != digest(report_metadata(run, policy, summary)):
+        raise ValueError("incompatible or promoted metadata")

@@ -5,7 +5,6 @@ import sys
 import unittest
 from dataclasses import replace
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import numpy as np
@@ -13,41 +12,30 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.evaluation.brca import BinaryPolicy, _interval, _scores, evaluate
-from src.evaluation.brca_oof import Design, _write_new, record_run, run_oof, validate_run
-from src.models.brca_baselines import Fit, Fold, Pair
+from src.evaluation.brca import BinaryPolicy, _interval, _scores, _summary, evaluate
+from src.evaluation.brca_oof import Design, record_run, run_oof, validate_run
+from src.models.brca_baselines import synthetic_controls
+
+
+def endpoint():
+    path = Path(__file__).parent / "fixtures/brca_c/a2_v1_policy.json"
+    return json.loads(path.read_bytes())
 
 
 def synthetic_inputs():
-    """Artificial paired development folds. No source data or real partition."""
-    classes = ("pN0", "pN1-3")
-    y = np.array(classes * 2)
-    x = np.tile([[2.25, 0.0], [0.5, 1.5]], (2, 1))
-    groups = [tuple(f"synthetic-{i}-{j}" for j in range(4)) for i in range(2)]
-    axes = (("ENSG00000000001.1", "ENSG00000000002.1"), ("ENSG00000000001.1",))
+    folds = synthetic_controls(endpoint())
     design = Design(
-        validation=tuple(tuple(zip(ids, y.tolist())) for ids in groups),
-        feature_axes=axes, class_labels=classes, model_seeds=(13, 29), split_seed=42,
-        endpoint_version="1.0.0", split_version="synthetic-split",
-        snapshot_id="fixture", revision="fixture-revision", is_synthetic=True,
-    )
-    folds = tuple(
-        Fold(
-            x[:, :2-i], x[:, :2-i], y.copy(), y.copy(), groups[1-i], groups[i],
-            axes[i], classes, i, 42, "1.0.0", "synthetic-split", "fixture", True,
-        )
-        for i in range(2)
+        validation=tuple(tuple(zip(f.valid_participant_ids, f.y_valid.tolist())) for f in folds),
+        feature_axes=tuple(f.feature_names for f in folds), class_labels=folds[0].class_labels,
+        model_seeds=(13, 29), split_seed=42, endpoint_version="1.0.0",
+        split_version="synthetic-split", snapshot_id=folds[0].snapshot_id,
+        revision="fixture-revision", is_synthetic=True,
     )
     return design, folds
 
 
 def synthetic_policy():
-    return BinaryPolicy("1.0.0", ("pN0", "pN1-3"), 1, 0.5, 2000, 492, 1900)
-
-
-def synthetic_fit(values):
-    p = np.array(values)
-    return Fit(np.column_stack([1 - p, p]), 0.3, 1)
+    return BinaryPolicy.from_endpoint(endpoint())
 
 
 class RunTests(unittest.TestCase):
@@ -59,9 +47,8 @@ class RunTests(unittest.TestCase):
         policy = synthetic_policy()
         result = evaluate(run, policy)
         self.assertEqual([s["model_seed"] for s in result["by_seed"]], [13, 29])
-        text = json.dumps(result, allow_nan=False)
-        self.assertNotIn("synthetic-0-", text)
-        self.assertNotIn("ENSG", text)
+        with self.assertRaises(TypeError):
+            json.dumps(result, allow_nan=False)
         for seed in result["by_seed"]:
             self.assertEqual(seed["pooled"]["n"], 8)
             self.assertEqual([f["n"] for f in seed["folds"]], [4, 4])
@@ -107,12 +94,12 @@ class RunTests(unittest.TestCase):
             design.validation[0],
             tuple(zip(folds[1].valid_participant_ids, folds[1].y_valid[::-1].tolist())),
         ))
-        replay = run_oof(altered, (
-            replace(folds[0], y_train=folds[0].y_train[::-1]),
-            replace(folds[1], y_valid=folds[1].y_valid[::-1]),
-        ))
-        self.assertNotEqual(first.inputs[0], replay.inputs[0])
-        self.assertNotEqual(first.inputs[1], replay.inputs[1])
+        with self.assertRaises(ValueError):
+            run_oof(altered, (
+                replace(folds[0], y_train=folds[0].y_train[::-1]),
+                replace(folds[1], y_valid=folds[1].y_valid[::-1]),
+            ))
+        self.assertEqual(first.inputs, run_oof(design, folds).inputs)
 
     def test_incomplete_duplicate_mixed_or_tampered_predictions(self):
         design, folds = synthetic_inputs()
@@ -126,56 +113,35 @@ class RunTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_run(replace(run, **change))
         a.pair.mlp.probabilities[0] = [0.7, 0.3]
-        with self.assertRaisesRegex(ValueError, "integrity"):
+        with self.assertRaisesRegex(ValueError, "evidence"):
             validate_run(run)
 
-    def test_private_receipt_success_failure_and_atomic_no_replace(self):
+    def test_private_receipt_in_memory_and_failed_fold(self):
         design, folds = synthetic_inputs()
-        with TemporaryDirectory() as tmp:
-            path = Path(tmp) / "receipt.json"
-            _write_new(path, {"attempt": 1})
-            with self.assertRaises(FileExistsError):
-                _write_new(path, {"attempt": 2})
-            self.assertEqual(json.loads(path.read_text()), {"attempt": 1})
-            self.assertEqual(list(Path(tmp).iterdir()), [path])
-        with patch("src.evaluation.brca_oof._write_new") as save:
+        with patch("pathlib.Path.write_text", side_effect=AssertionError):
             run = record_run(design, folds, attempt=42)
-            receipt = save.call_args.args[1]
-            self.assertEqual(receipt["run_id"], run.run_id)
-            self.assertEqual(len(receipt["fits"]), 8)
-            self.assertGreater(receipt["peak_python_bytes"], 0)
-            self.assertGreater(receipt["elapsed_seconds"], 0)
-            json.dumps(receipt, allow_nan=False)
-            with self.assertRaises(ValueError):
-                record_run(design, folds[:1], attempt=43)
-            failure = save.call_args.args[1]
+        receipt = run.receipt
+        self.assertEqual(receipt["run_id"], run.run_id)
+        self.assertEqual(len(receipt["fits"]), 8)
+        self.assertGreater(receipt["peak_python_bytes"], 0)
+        self.assertGreater(receipt["elapsed_seconds"], 0)
+        json.dumps(receipt, allow_nan=False)
+        with patch("src.evaluation.brca_oof.fit_pair", side_effect=ValueError("fit failed")):
+            with self.assertRaisesRegex(ValueError, "fit failed") as failed:
+                record_run(design, folds, attempt=43)
+            failure = failed.exception.development_failure
             self.assertEqual(failure["failure"], "ValueError")
-            self.assertNotIn("fits", failure)
-
-
-    def test_receipt_failure_preserves_original_error(self):
-        design, folds = synthetic_inputs()
-        with patch("src.evaluation.brca_oof._write_new", side_effect=OSError("write failed")):
-            with self.assertRaisesRegex(ValueError, "incomplete") as failure:
-                record_run(design, folds[:1], attempt=100)
-            self.assertIsInstance(failure.exception.__cause__, OSError)
-        with TemporaryDirectory() as tmp:
-            path = Path(tmp) / "receipt.json"
-            with self.assertRaises(ValueError):
-                _write_new(path, {"bad": float("nan")})
-            self.assertEqual(list(Path(tmp).iterdir()), [])
+            self.assertFalse(failure["publication_eligible"])
+            self.assertEqual(failure["parent_artifact_ids"], run.inputs)
 
 
 class EvaluationTests(unittest.TestCase):
     def test_hand_calculation_inclusive_ties_and_paired_bootstrap(self):
         # Actual 0,1,0,1. Elastic ranks positives first and third. MLP is perfect.
-        pair = Pair(synthetic_fit([0.1, 0.5, 0.6, 0.8]), synthetic_fit([0., 0.5, 0.4, 1.]))
-        with patch("src.evaluation.brca_oof.fit_pair", return_value=pair):
-            run = run_oof(*synthetic_inputs())
-        policy = synthetic_policy()
-        report = evaluate(run, policy)
-        self.assertEqual(report, evaluate(run, policy))
-        result = report["by_seed"][0]["pooled"]
+        y = np.tile([False, True, False, True], 2)
+        a = np.tile([0.1, 0.5, 0.6, 0.8], 2)
+        b = np.tile([0., 0.5, 0.4, 1.], 2)
+        result = _summary(y, {"elastic_net": a, "mlp": b}, synthetic_policy(), True)
         elastic = result["elastic_net"]
         self.assertEqual(elastic["confusion_counts"], [[2, 2], [0, 4]])
         self.assertEqual(elastic["confusion_row_fractions"], [[0.5, 0.5], [0., 1.]])
@@ -192,8 +158,6 @@ class EvaluationTests(unittest.TestCase):
         # Independent scalar replay, with seed draws paired by participant.
         indices = np.random.default_rng(492).integers(8, size=(2000, 8))
         y = np.tile([0, 1, 0, 1], 2)
-        a = np.tile(pair.elastic_net.probabilities[:, 1], 2)
-        b = np.tile(pair.mlp.probabilities[:, 1], 2)
         diff = np.mean(((b - y)**2 - (a - y)**2)[indices], axis=1)
         np.testing.assert_allclose(delta["intervals"]["brier_score"]["bounds"],
                                    np.quantile(diff, [0.025, 0.975]))
@@ -211,13 +175,12 @@ class EvaluationTests(unittest.TestCase):
                                    average_precision_score(y, p, sample_weight=w))
 
     def test_no_positive_predictions_and_interval_cutoff(self):
-        low = synthetic_fit([0.2] * 4)
-        with patch("src.evaluation.brca_oof.fit_pair", return_value=Pair(low, low)):
-            run = run_oof(*synthetic_inputs())
-        report = evaluate(run, synthetic_policy())
-        pooled = report["by_seed"][0]["pooled"]
+        low = np.full(8, 0.2)
+        pooled = _summary(np.tile([False, True], 4), {"elastic_net": low, "mlp": low},
+                          synthetic_policy(), True)
         key = "positive_predictive_value"
         self.assertIsNone(pooled["elastic_net"]["metrics"][key])
+        self.assertEqual(pooled["elastic_net"]["undefined_reasons"][key], "no positive calls")
         self.assertEqual(pooled["mlp_minus_elastic_net"]["intervals"][key],
                          {"bounds": None, "undefined": 2000, "valid": 0})
         self.assertEqual(pooled["mlp_minus_elastic_net"]["intervals"]["auroc"]["bounds"],

@@ -2,28 +2,23 @@
 
 from __future__ import annotations
 
-import hashlib
-import json
 import platform
 import time
 import tracemalloc
-from dataclasses import asdict, dataclass
-from pathlib import Path
-from tempfile import NamedTemporaryFile
+from dataclasses import asdict, dataclass, replace
 
 import numpy as np
 import sklearn
 import torch
 
 from src.models.brca_baselines import (
-    Fold, Pair, check_seed, fit_pair, names, probabilities, validate_fold,
+    Fold, Pair, check_seed, fit_pair, names, probabilities, validate_fold, validate_pair,
 )
 
 
-# Canonical JSON of A's complete 2ba8906 endpoint.schema.json (sorted, compact).
-A2_SPEC_SHA256 = "6dedba8fb17d604eb29285f6cd007cce52a47fb81f61dc47ba4cb88a27a1f0e9"
-A2_LABELS = ("pN0", "pN1-3")
-A2_VERSION = "1.0.0"
+from src.models.brca_provenance import (
+    A2_LABELS, A2_SPEC_SHA256, A2_VERSION, Private, _issue, digest, require_live, restrictions,
+)
 
 
 @dataclass(frozen=True)
@@ -75,27 +70,24 @@ class Design:
         return people
 
 
-@dataclass(frozen=True)
-class Block:
+@dataclass(frozen=True, eq=False, repr=False)
+class Block(Private):
     fold_id: int
     model_seed: int
     participant_ids: tuple[str, ...]
     pair: Pair
+    lineage: dict
 
 
-@dataclass(frozen=True)
-class Run:
+@dataclass(frozen=True, eq=False, repr=False)
+class Run(Private):
     design: Design
     inputs: tuple[str, ...]
     blocks: tuple[Block, ...]
     run_id: str
-
-
-def _digest(value) -> str:
-    return hashlib.sha256(json.dumps(
-        value, sort_keys=True, allow_nan=False, separators=(",", ":"),
-        default=lambda a: a.tolist(),
-    ).encode()).hexdigest()
+    folds: tuple[Fold, ...]
+    lineage: dict
+    receipt: dict | None = None
 
 
 def _check_folds(design: Design, folds: tuple[Fold, ...]) -> tuple[str, ...]:
@@ -122,24 +114,35 @@ def _check_folds(design: Design, folds: tuple[Fold, ...]) -> tuple[str, ...]:
             people[key] != label for key, label in train.items()
         ):
             raise ValueError("misaligned training roster")
-        h = hashlib.sha256(_digest((
-            fold.train_participant_ids, fold.y_train.tolist(),
-            fold.valid_participant_ids, fold.y_valid.tolist(),
-            fold.feature_names, fold.class_labels,
-        )).encode())
-        for x in (fold.X_train, fold.X_valid):
-            h.update(np.ascontiguousarray(x).data)
-        hashes.append(h.hexdigest())
+        hashes.append(digest(fold))
+    _check_origins(tuple(f.evidence for f in folds))
     return tuple(hashes)
 
 
+def _check_origins(evidence):
+    identities = {
+        digest((p.source, p.label_origin, p.snapshot_id, p.source_checksums, p.controls,
+                p.endpoint_version, p.endpoint_sha256, p.split_version, p.partition_receipt,
+                p.synthetic_record_count))
+        for p in evidence
+    }
+    if len(identities) != 1 or any(
+        p.endpoint_sha256 != A2_SPEC_SHA256 or p.endpoint_version != A2_VERSION
+        or digest(p.controls) != digest(restrictions()) for p in evidence
+    ):
+        raise ValueError("mixed or incompatible development parents")
+
+
 def _run_id(design, inputs, blocks):
-    return _digest((A2_SPEC_SHA256, asdict(design), inputs, [asdict(b) for b in blocks]))
+    return digest((A2_SPEC_SHA256, design, inputs, blocks))
 
 
 def validate_run(run: Run) -> None:
     """Verify every fold by seed against the private design before aggregation."""
+    require_live(run, Run)
     design = run.design
+    if _check_folds(design, run.folds) != run.inputs:
+        raise ValueError("stale run inputs")
     design.roster()
     expected = {
         (i, seed) for i in range(len(design.validation)) for seed in design.model_seeds
@@ -151,6 +154,8 @@ def validate_run(run: Run) -> None:
         if key not in expected:
             raise ValueError("duplicate or unexpected fold and seed")
         expected.remove(key)
+        require_live(b, Block)
+        validate_pair(b.pair, run.folds[b.fold_id], b.model_seed)
         if b.participant_ids != tuple(p for p, _ in design.validation[b.fold_id]):
             raise ValueError("predictions out of order")
         for fit in (b.pair.elastic_net, b.pair.mlp):
@@ -164,71 +169,62 @@ def validate_run(run: Run) -> None:
 def run_oof(design: Design, folds: tuple[Fold, ...]) -> Run:
     """Fit both baselines on all folds or raise. No partial results or caching."""
     inputs = _check_folds(design, folds)
-    blocks = tuple(
-        Block(f.fold_id, seed, f.valid_participant_ids, fit_pair(f, model_seed=seed))
-        for f in folds for seed in design.model_seeds
-    )
-    run = Run(design, inputs, blocks, _run_id(design, inputs, blocks))
+    context = digest((design, inputs, A2_SPEC_SHA256))
+    lineage = {
+        **restrictions(), "endpoint_sha256": A2_SPEC_SHA256, "context_id": context,
+        "parent_artifact_ids": inputs, "partition_receipt": folds[0].evidence.partition_receipt,
+        "source": folds[0].evidence.source, "source_checksums": folds[0].evidence.source_checksums,
+        "snapshot_id": design.snapshot_id, "endpoint_version": design.endpoint_version,
+        "split_version": design.split_version, "label_origin": folds[0].evidence.label_origin,
+        "synthetic_record_count": sum(len(r) for r in design.validation),
+    }
+    blocks = []
+    for f in folds:
+        for seed in design.model_seeds:
+            pair = fit_pair(f, model_seed=seed)
+            validate_pair(pair, f, seed)
+            blocks.append(_issue(Block(
+                f.fold_id, seed, f.valid_participant_ids, pair,
+                {**lineage, "input_id": inputs[f.fold_id], "pair_id": digest(pair)},
+            )))
+    ordered = tuple(blocks)
+    run = _issue(Run(design, inputs, ordered, _run_id(design, inputs, ordered), folds, lineage))
     validate_run(run)
     return run
 
 
-def _write_new(path: Path, record: dict) -> None:
-    """Publish a complete JSON file without replacing an existing artifact."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
-        pending = Path(tmp.name)
-    try:
-        pending.write_text(json.dumps(record, allow_nan=False, sort_keys=True), encoding="utf8")
-        path.hardlink_to(pending)
-    finally:
-        pending.unlink(missing_ok=True)
-
-
 def record_run(design: Design, folds: tuple[Fold, ...], *, attempt: int) -> Run:
-    """Write a private resource and diagnostics receipt. Run in a dedicated process."""
+    """Private in-memory diagnostics only. Never read or write a cache or checkpoint."""
     check_seed(attempt)
-    design.roster()
+    verified_inputs = _check_folds(design, folds)
     if tracemalloc.is_tracing():
         raise RuntimeError("memory tracing already active")
-    key = _digest(asdict(design))
-    path = (Path(__file__).resolve().parents[2] / "data/tcga/brca-c/synthetic-v1"
-            / key / f"{attempt}.json")
-    if path.exists():
-        raise FileExistsError("attempt already recorded")
-    receipt = {
-        "schema": 1, "endpoint_sha256": A2_SPEC_SHA256, "attempt": attempt, "design": asdict(design), "threads": 1,
-        "python": platform.python_version(), "os": platform.platform(),
-        "machine": platform.machine(), "processor": platform.processor(),
-        "numpy": np.__version__, "sklearn": sklearn.__version__, "torch": torch.__version__,
-    }
     start = time.perf_counter()
-    failure = None
     tracemalloc.start()
     try:
         run = run_oof(design, folds)
-        receipt.update(
-            status="complete", run_id=run.run_id, inputs=run.inputs,
-            fits=[
-                dict(fold=b.fold_id, seed=b.model_seed, model=model,
-                     loss=fit.train_loss, iterations=fit.iterations,
-                     prediction_hash=_digest(fit.probabilities))
-                for b in run.blocks
-                for model, fit in (("elastic_net", b.pair.elastic_net), ("mlp", b.pair.mlp))
+        receipt = {
+            **run.lineage, "schema": "c-training/1", "attempt": attempt, "threads": 1,
+            "run_id": run.run_id, "revision": design.revision,
+            "python": platform.python_version(), "os": platform.platform(),
+            "machine": platform.machine(), "processor": platform.processor(),
+            "numpy": np.__version__, "sklearn": sklearn.__version__, "torch": torch.__version__,
+            "fits": [
+                {**fit.receipt, "loss": fit.train_loss, "iterations": fit.iterations}
+                for block in run.blocks for fit in (block.pair.elastic_net, block.pair.mlp)
             ],
-        )
-        return run
-    except Exception as exc:
-        failure = exc
-        receipt.update(status="failed", failure=type(exc).__name__)
+            "peak_python_bytes": tracemalloc.get_traced_memory()[1],
+            "elapsed_seconds": time.perf_counter() - start,
+        }
+        return _issue(replace(run, receipt=receipt))
+    except Exception as failure:
+        # Only verified inputs reach this point. Preserve the original exception
+        # and attach a private attempt record without exception text or predictions.
+        failure.development_failure = {
+            **restrictions(), "attempt": attempt, "failure": type(failure).__name__,
+            "endpoint_sha256": A2_SPEC_SHA256, "design_sha256": digest(design),
+            "parent_artifact_ids": verified_inputs, "elapsed_seconds": time.perf_counter() - start,
+        }
         raise
     finally:
-        receipt["peak_python_bytes"] = tracemalloc.get_traced_memory()[1]
         tracemalloc.stop()
-        receipt["elapsed_seconds"] = time.perf_counter() - start
-        try:
-            _write_new(path, receipt)
-        except Exception as write_error:
-            if failure is not None:
-                raise failure from write_error
-            raise

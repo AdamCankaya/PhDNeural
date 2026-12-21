@@ -1,10 +1,11 @@
 # Agent C progress
 
-- [PR #521](https://github.com/AdamCankaya/PhDNeural/pull/521) on `feat/brca-c-models-evaluation` from `04c5675`. [Coordination and handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904307112). References #492.
-- C1 `310d16e` implements fixed CPU baselines and the B fold adapter in `src/models/brca_baselines.py`. Synthetic tests in `tests/test_brca_baselines.py`.
-- C2 and C3 `cff302e` implement paired development inference in `src/evaluation/brca_oof.py` and binary evaluation in `src/evaluation/brca.py`. See `tests/test_brca_evaluation.py`, `tests/test_brca_model_integration.py` and [model contract 0.2.0](BRCA_MODEL_CONTRACT.md).
-- A2 `2ba8906` supersedes ordered stage with provisional binary nodal status. A confirmed the schema unchanged at `8ddfa14`. B confirmed fold contract 0.1.0 compatibility. Both acknowledged C 0.2.0 on #520.
-- Two independent audits completed. The parser checks the complete specification digest. Fold hashes cover aligned labels, IDs, ordered features and matrices. Regression tests also cover malformed rosters and receipt errors.
-- Post-audit pytest passed 57 tests and 32 subtests. One integration test skipped in the C-only tree. Ran it separately with published A `2ba8906` and B `79a9864`. The synthetic reports matched exactly across repeated execution. Compilation passed. Ruff unavailable.
-- [Push](https://github.com/AdamCankaya/PhDNeural/actions/runs/50747054267) and [PR](https://github.com/AdamCankaya/PhDNeural/actions/runs/50747197001) unit checks passed for `cff302e`.
-- **Next milestone for integration** is to combine A, B and C in a review tree, run the cross-track test and supply the shared runner, configuration, lock and process-level resource checks. Obtain reviewed endpoint, split and preprocessing approval before any research use. Keep the synthetic guard in place.
+**SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE**
+
+- [PR #521](https://github.com/AdamCankaya/PhDNeural/pull/521) on `feat/brca-c-models-evaluation`. Initial baselines at `310d16e` and evaluation at `cff302e` extended for P0. [Coordination](https://github.com/AdamCankaya/PhDNeural/issues/520). No changes to shared controls or peer branches.
+- H4 candidate in `src/models/brca_{provenance,bridge,baselines}.py` and `src/evaluation/brca{,_oof}.py`. Closed control generator, verified A parent, pinned B development replay, exact preprocessing refit, live lineage and private summaries. [C 1.0.0 contract](BRCA_MODEL_CONTRACT.md).
+- M2 candidate recomputes A's shared endpoint encoding. Static public policy vector in `tests/fixtures/brca_c/a2_v1_policy.json`. Compact checksum remains local.
+- Two independent audits completed. Fixed incomplete cross-fold origin checks and unrestricted summary serialization. Results remain in memory. Only ineligible metadata may leave the API.
+- Post-audit pytest passed 66 tests plus 32 subtests on C. Compilation passed. Ruff unavailable. The four C test modules cover baselines, evaluation, model provenance and model integration.
+- Combined isolated synthetic replay at A `e1a445f` and B `cb33b9a` passed 82 tests plus 52 subtests across eleven modules with no skips. The explicit bridge rejected 15 hostile inputs. No research records, research splits or persistent training artifacts.
+- Next milestone is Agent 4's independent H4/M2 replay, B's migration acknowledgement and A's shared-digest verification. P0 and research R1/R2/R4 stay blocked pending review and authorized integration.

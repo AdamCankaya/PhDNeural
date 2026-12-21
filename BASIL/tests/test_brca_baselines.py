@@ -1,5 +1,6 @@
 """Synthetic tests for the B-to-C fold and fixed baseline interfaces."""
 
+import json
 import sys
 import unittest
 import warnings
@@ -13,28 +14,21 @@ from sklearn.exceptions import ConvergenceWarning
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.models.brca_baselines import Fold, fit_pair, probabilities, validate_fold
+from src.models.brca_baselines import Fold, fit_pair, probabilities, synthetic_controls, validate_fold
 
 
-def synthetic_fold(k=3):
-    labels = ("zeta", "alpha", "delta", "beta")[:k]
-    x = np.tile(np.eye(k), (4, 1))
-    y = np.tile(labels, 4)
-    return Fold(
-        X_train=x, y_train=y, X_valid=np.eye(k), y_valid=np.array(labels),
-        train_participant_ids=tuple(f"fake-train-{i}" for i in range(len(x))),
-        valid_participant_ids=tuple(f"fake-valid-{i}" for i in range(k)),
-        feature_names=tuple(f"gene-{i}" for i in range(k)),
-        class_labels=labels, fold_id=0, seed=11,
-        endpoint_version="fake-endpoint", split_version="fake-split",
-        snapshot_id="fake-snapshot", is_synthetic=True,
-    )
+def synthetic_fold(k=3, perturb=False):
+    path = Path(__file__).parent / "fixtures/brca_c/a2_v1_policy.json"
+    return synthetic_controls(json.loads(path.read_bytes()), baseline_classes=k,
+                              perturb_validation=perturb)[0]
 
 
 class BaselineTests(unittest.TestCase):
     def test_as_kwargs_non_alphabetic_binary_and_ordered(self):
         for k in (2, 3, 4):
-            fold = Fold(**asdict(synthetic_fold(k)))
+            fold = synthetic_fold(k)
+            with self.assertRaises(ValueError):
+                validate_fold(Fold(**asdict(fold)))
             with self.subTest(k=k):
                 pair = fit_pair(fold, model_seed=31)
                 for fit in (pair.elastic_net, pair.mlp):
@@ -48,7 +42,7 @@ class BaselineTests(unittest.TestCase):
         fold = synthetic_fold()
         state = torch.get_rng_state()
         first = fit_pair(fold, model_seed=22)
-        changed = replace(fold, X_valid=fold.X_valid * 17, y_valid=fold.y_valid[::-1])
+        changed = synthetic_fold(perturb=True)
         second = fit_pair(changed, model_seed=22)
         self.assertEqual(first.mlp.train_loss, second.mlp.train_loss)
         self.assertEqual(first.elastic_net.train_loss, second.elastic_net.train_loss)

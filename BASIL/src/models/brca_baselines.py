@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import warnings
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, replace
 from typing import Sequence
 
 import numpy as np
@@ -17,9 +17,15 @@ from threadpoolctl import threadpool_limits
 from torch import nn
 
 
-@dataclass(frozen=True)
-class Fold:
-    """Structural input from B. Use Fold(**development_fold.as_kwargs())."""
+from src.models.brca_provenance import (
+    A2_LABELS, A2_SPEC_SHA256, A2_VERSION, Parents, Private, _issue,
+    digest, parents, require_live, restrictions, verify_endpoint,
+)
+
+
+@dataclass(frozen=True, eq=False, repr=False)
+class Fold(Private):
+    """Only verified adapters or closed unit controls may issue a usable fold."""
 
     X_train: np.ndarray
     X_valid: np.ndarray
@@ -35,21 +41,93 @@ class Fold:
     split_version: str
     snapshot_id: str
     is_synthetic: bool
+    evidence: Parents | None = None
 
 
-@dataclass(frozen=True)
-class Fit:
+@dataclass(frozen=True, eq=False, repr=False)
+class Fit(Private):
     """Private validation probabilities in the supplied row and class order."""
 
     probabilities: np.ndarray
     train_loss: float
     iterations: int
+    receipt: dict
 
 
-@dataclass(frozen=True)
-class Pair:
+@dataclass(frozen=True, eq=False, repr=False)
+class Pair(Private):
     elastic_net: Fit
     mlp: Fit
+
+
+def synthetic_controls(spec: dict, *, baseline_classes: int | None = None,
+                       perturb_validation: bool = False) -> tuple[Fold, ...]:
+    """Generate closed, independent unit controls. There is no data argument or fallback."""
+    verify_endpoint(spec, A2_SPEC_SHA256)
+    if type(perturb_validation) is not bool:
+        raise ValueError("invalid control")
+    if baseline_classes is not None:
+        if type(baseline_classes) is not int or baseline_classes not in (2, 3, 4):
+            raise ValueError("invalid control classes")
+        k = baseline_classes
+        labels = ("zeta", "alpha", "delta", "beta")[:k]
+        groups = (tuple(f"fake-valid-{i}" for i in range(k)),
+                  tuple(f"fake-train-{i}" for i in range(4 * k)))
+        values = (np.eye(k) * (17 if perturb_validation else 1), np.tile(np.eye(k), (4, 1)))
+        targets = (np.array(labels[::-1] if perturb_validation else labels), np.tile(labels, 4))
+        axes = (tuple(f"gene-{i}" for i in range(k)),)
+    else:
+        if perturb_validation:
+            raise ValueError("validation perturbation is a C1-only control")
+        labels = A2_LABELS
+        groups = tuple(tuple(f"synthetic-{i}-{j}" for j in range(4)) for i in range(2))
+        values = tuple(np.tile([[3., 0.], [0., 2.]], (2, 1)) for _ in groups)
+        targets = tuple(np.array([labels[0], labels[1], labels[0], labels[1]]) for _ in groups)
+        axes = (("toy-a", "toy-b"), ("toy-a",))
+    mapping = tuple((key, f"fixture-person-{key}") for group in groups for key in group)
+    snapshot = digest(("c-controls/1", mapping, targets, values))
+    receipt = digest(("synthetic-split", 42, snapshot, groups))
+    result = []
+    for i, features in enumerate(axes):
+        fold = Fold(
+            values[1-i][:, :len(features)].copy(), values[i][:, :len(features)].copy(),
+            targets[1-i], targets[i], groups[1-i], groups[i], features, labels,
+            i, 42, A2_VERSION, "synthetic-split", snapshot, True,
+        )
+        evidence = parents(
+            fold, source="independent C unit controls/1", label_origin="hand-authored fixture",
+            checksums=(snapshot,), receipt=receipt, mapping=mapping,
+            transform=digest(("fixed column projection/1", features, groups[1-i])),
+        )
+        result.append(_issue(replace(fold, evidence=evidence)))
+    return tuple(result)
+
+
+def _training(fold, model_seed, name, configuration):
+    return {
+        **restrictions(), "model": name, "configuration": configuration,
+        "model_seed": model_seed, "parents": asdict(fold.evidence),
+        "input_id": digest(fold), "participant_order": digest(fold.valid_participant_ids),
+        "class_labels": fold.class_labels,
+    }
+
+
+def _prediction(model, parameters, p, loss, iterations):
+    receipt = model.brca_training
+    receipt["model_sha256"] = digest((receipt, parameters))
+    receipt["predictions_sha256"] = digest((receipt["model_sha256"], p))
+    return _issue(Fit(p, float(loss), int(iterations), receipt))
+
+
+def validate_pair(pair: Pair, fold: Fold, model_seed: int) -> None:
+    validate_fold(fold)
+    require_live(pair, Pair)
+    for name in ("elastic_net", "mlp"):
+        fit = getattr(pair, name)
+        require_live(fit, Fit)
+        if (fit.receipt["input_id"] != digest(fold) or fit.receipt["model"] != name
+                or fit.receipt["model_seed"] != model_seed):
+            raise ValueError("prediction from another fold, model or seed")
 
 
 def names(values: Sequence[str], field: str) -> tuple[str, ...]:
@@ -70,7 +148,7 @@ def check_seed(seed: int) -> None:
 
 def validate_fold(fold: Fold) -> None:
     """Reject unsupported contracts before either model sees data."""
-    if fold.is_synthetic is not True:
+    if type(fold) is not Fold or fold.is_synthetic is not True:
         raise ValueError("research execution disabled pending A2 and B acceptance")
     check_seed(fold.seed)
     if type(fold.fold_id) is not int or fold.fold_id < 0:
@@ -105,6 +183,7 @@ def validate_fold(fold: Fold) -> None:
             len(participants),
         ) or set(y.tolist()) != set(labels):
             raise ValueError("expected aligned Unicode labels with full class support")
+    require_live(fold, Fold)
 
 
 def probabilities(values: np.ndarray, n: int, k: int) -> np.ndarray:
@@ -118,7 +197,7 @@ def probabilities(values: np.ndarray, n: int, k: int) -> np.ndarray:
     return p
 
 
-def _elastic_net(x: np.ndarray, y: np.ndarray, valid: np.ndarray, seed: int, k: int) -> Fit:
+def _elastic_net(x: np.ndarray, y: np.ndarray, valid: np.ndarray, seed: int, k: int, fold: Fold) -> Fit:
     # From sklearn 1.8 l1_ratio selects the penalty and penalty is deprecated.
     version = tuple(int(v) for v in sklearn.__version__.split(".")[:2])
     kwargs = {"penalty": "elasticnet"} if version < (1, 8) else {}
@@ -127,6 +206,9 @@ def _elastic_net(x: np.ndarray, y: np.ndarray, valid: np.ndarray, seed: int, k: 
         solver="saga", l1_ratio=0.5, tol=1e-4, max_iter=2000, random_state=seed,
         **kwargs,
     )
+    model.brca_training = _training(fold, seed, "elastic_net", {
+        "solver": "saga", "l1_ratio": 0.5, "C": 1.0, "tol": 1e-4, "max_iter": 2000,
+    })
     with warnings.catch_warnings():
         warnings.simplefilter("error", ConvergenceWarning)
         model.fit(x, y)
@@ -134,10 +216,10 @@ def _elastic_net(x: np.ndarray, y: np.ndarray, valid: np.ndarray, seed: int, k: 
         raise ValueError("unexpected probability column order")
     loss = log_loss(y, probabilities(model.predict_proba(x), len(x), k))
     p = probabilities(model.predict_proba(valid), len(valid), k)
-    return Fit(p, float(loss), int(model.n_iter_.max()))
+    return _prediction(model, (model.coef_, model.intercept_), p, loss, model.n_iter_.max())
 
 
-def _mlp(x: np.ndarray, y: np.ndarray, valid: np.ndarray, seed: int, k: int) -> Fit:
+def _mlp(x: np.ndarray, y: np.ndarray, valid: np.ndarray, seed: int, k: int, fold: Fold) -> Fit:
     with torch.random.fork_rng(devices=[]):
         torch.random.default_generator.manual_seed(seed)
         model = nn.Sequential(
@@ -145,6 +227,9 @@ def _mlp(x: np.ndarray, y: np.ndarray, valid: np.ndarray, seed: int, k: int) -> 
             nn.ReLU(),
             nn.Linear(32, k, dtype=torch.float64, device="cpu"),
         )
+    model.brca_training = _training(fold, seed, "mlp", {
+        "hidden": 32, "activation": "relu", "epochs": 40, "optimizer": "Adam", "lr": 0.01,
+    })
     optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
     inputs, target = torch.from_numpy(x), torch.from_numpy(y)
     epochs = 40
@@ -159,7 +244,8 @@ def _mlp(x: np.ndarray, y: np.ndarray, valid: np.ndarray, seed: int, k: int) -> 
     with torch.no_grad():
         loss = nn.functional.cross_entropy(model(inputs), target).item()
         p = torch.softmax(model(torch.from_numpy(valid)), dim=1).numpy()
-    return Fit(probabilities(p, len(valid), k), loss, epochs)
+    state = {key: v.numpy() for key, v in model.state_dict().items()}
+    return _prediction(model, state, probabilities(p, len(valid), k), loss, epochs)
 
 
 def fit_pair(fold: Fold, *, model_seed: int) -> Pair:
@@ -175,9 +261,9 @@ def fit_pair(fold: Fold, *, model_seed: int) -> Pair:
         raise ValueError("float64 conversion overflow")
     with threadpool_limits(limits=1):
         pair = Pair(
-            _elastic_net(x, y, valid, model_seed, k),
-            _mlp(x, y, valid, model_seed, k),
+            _elastic_net(x, y, valid, model_seed, k, fold),
+            _mlp(x, y, valid, model_seed, k, fold),
         )
     if not np.isfinite([pair.elastic_net.train_loss, pair.mlp.train_loss]).all():
         raise ValueError("non-finite training loss")
-    return pair
+    return _issue(pair)
