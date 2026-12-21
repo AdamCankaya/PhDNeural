@@ -1,6 +1,6 @@
 # BASIL candidate verification
 
-[Current readiness](READINESS.md) ? [A1/A2 decisions](CLOSURE.md) ? [Agent 4 handoff](../docs/agents/agent_04/HANDOFF.md)
+[Current readiness](READINESS.md) · [A1/A2 decisions](CLOSURE.md) · [Agent 4 continuity branch](https://github.com/AdamCankaya/PhDNeural/tree/docs/continuity-agent-04/BASIL/docs/agents/agent_04)
 
 This workflow assembles reviewed Git objects from explicit A, B and C commit IDs into a fresh temporary directory. It does not check out or modify peer branches. Review `candidate.json` and each referenced contract before treating a result as relevant. Update hashes only after review and coordination on issue #520. The candidate still requires compatible A/B/C APIs. A green unit-test job alone does not establish P0 acceptance.
 
