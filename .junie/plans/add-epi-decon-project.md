@@ -22,12 +22,12 @@ Out of Scope:
 # Technical Design
 
 ### Current Implementation
-The repository uses a multi-project structure with projects in dedicated subfolders (e.g., `Bio-NAS/`). The root `index.html` and `README.md` manage the portfolio. Existing GitHub workflows synchronize projects with issues and pages.
+The repository uses a multi-project structure with projects in dedicated subfolders (e.g., `BASIL/`). The root `index.html` and `README.md` manage the portfolio. Existing GitHub workflows synchronize projects with issues and pages.
 
 ### Proposed Changes
-- Create `epi-decon/` folder structure mimicking `Bio-NAS/`.
+- Create `epi-decon/` folder structure mimicking `BASIL/`.
 - Populate `epi-decon/` with `phd_epi-decon_master_plan.md` (roadmap), `README.md`, and `epi-decon_github_sync.config.json.example`.
-- Modify root `index.html` to add `epi-decon` with a summary, objectives, and planned outputs, matching the `Bio-NAS` card style.
+- Modify root `index.html` to add `epi-decon` with a summary, objectives, and planned outputs, matching the `BASIL` card style.
 - Modify root `README.md` to list `epi-decon`.
 - Execute `sync_phd_to_github.py` to create issues from the new master plan.
 

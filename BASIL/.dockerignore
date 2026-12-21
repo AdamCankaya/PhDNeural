@@ -1,0 +1,16 @@
+.git
+.gitignore
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+data/
+# Exclude docs from context, but keep smoke pins needed by Dockerfile COPY.
+docs/
+!docs/data/
+!docs/data/smoke_expected.json
+*.html
+.env
+bio-nas_github_sync.config.json
+basil_github_sync.config.json
+.bio-nas_*.json
+.basil_*.json

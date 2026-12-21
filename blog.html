@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bio-NAS Research Blog</title>
+    <title>BASIL Research Blog</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -70,7 +70,7 @@
     <a href="index.html" class="back-link">← Back to Portfolio</a>
     
     <header>
-        <h1>🧬 Bio-NAS Research Blog</h1>
+        <h1>🧬 BASIL Research Blog</h1>
         <p class="subtitle">Updates on Biologically-Informed Neural Architecture Search</p>
     </header>
 
@@ -78,7 +78,7 @@
         <article class="post">
           <h2>Six semesters to test adaptive biological constraints</h2>
           <div class="post-meta">December 20, 2026</div>
-          <p>The <a href="Bio-NAS/phd_bio-nas_timeline_dashboard.html">Spring 2027 to Fall 2028 timeline</a> begins with endpoint checks and a BRCA baseline. Five tracks separate biological knowledge from sparsity and search effort. The contribution is an adaptive constraint algorithm.</p>
+          <p>The <a href="BASIL/phd_basil_timeline_dashboard.html">Spring 2027 to Fall 2028 timeline</a> begins with endpoint checks and a BRCA baseline. Five tracks separate biological knowledge from sparsity and search effort. The contribution is an adaptive constraint algorithm.</p>
           <p>We aim to train five independent disease models. Parkinson's disease is the provisional fifth study. Epigenetic aging remains auxiliary and longitudinal models are optional. Manuscript submissions are targeted for November 2027, April 2028 and August 2028.</p>
         </article>
         <h2>Archive of earlier plans and engineering updates</h2>
@@ -116,7 +116,7 @@
             <div class="post-content">
                 <p>Plan 1’s Docker pipeline now runs a real open-access <strong>Rheumatoid Arthritis</strong> slice end to end, not a mock cohort. We pull a tiny sample from GEO <strong>GSE71841</strong>, verify it against pinned smoke expectations, and run the same CPU-only PyTorch toy NAS we use for BRCA—searching a few MLP widths with leave-one-out-style holdout on methylation betas and binary Healthy vs RA labels. Results land on the host as <code>data/ra/nas_demo_results.json</code> and show up on the static dashboard beside BRCA.</p>
                 <p>The purpose is orchestration smoke: prove we can download, normalize on-disk artifacts to a BRCA-shaped layout (<code>manifest.json</code>, per-GSM methylation TSVs, <code>.ready</code>), and feed a disease-specific loader into <code>train_toy_nas_cpu.py</code> without claiming clinical accuracy. DAS28 severity and multi-study fusion stay on the thesis roadmap; this step only validates the public-data path for the Other-4.</p>
-                <p>For <strong>Epigenetic Aging (EA)</strong>, we locked the same pattern on <strong>GSE87571</strong>: stratified age-bin labels for a two-class smoke target, reuse of <code>verify_geo_smoke.py</code>, and a planned <code>--ea</code> loader mirroring RA. The detailed implementation checklist lives in the repo under Bio-NAS Plan 01; once wired into <code>docker/entrypoint.sh</code>, EA will join BRCA and RA as a third public toy NAS row before we tackle controlled ADNI/KORA access.</p>
+                <p>For <strong>Epigenetic Aging (EA)</strong>, we locked the same pattern on <strong>GSE87571</strong>: stratified age-bin labels for a two-class smoke target, reuse of <code>verify_geo_smoke.py</code>, and a planned <code>--ea</code> loader mirroring RA. The detailed implementation checklist lives in the repo under BASIL Plan 01; once wired into <code>docker/entrypoint.sh</code>, EA will join BRCA and RA as a third public toy NAS row before we tackle controlled ADNI/KORA access.</p>
             </div>
         </article>
 
@@ -161,7 +161,7 @@
                 <span>👤 Adam Cankaya</span>
             </div>
             <div class="post-content">
-                <p>Welcome to the Bio-NAS research blog, where I will be documenting my progress on the project. My research investigates whether Biologically-Informed Neural Architecture Search can outperform standard mathematical optimization in multi-omic disease prediction.</p>
+                <p>Welcome to the BASIL research blog, where I will be documenting my progress on the project. My research investigates whether Biologically-Informed Neural Architecture Search can outperform standard mathematical optimization in multi-omic disease prediction.</p>
             </div>
         </article>
     </main>

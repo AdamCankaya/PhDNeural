@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semester timeline · Adaptive biological NAS · 2027–28</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5f2;color:#172e39;font:16px/1.5 system-ui,sans-serif}main{max-width:1400px;padding:0 4vw 60px;margin:auto}a{color:#096759;text-underline-offset:3px}button,input,summary{cursor:pointer}button,a,input,summary{outline-offset:5px}button{background:white;border:1px solid #bacbc7;border-radius:6px;font:inherit;padding:.4rem .8rem;color:inherit}button:hover{background:#ddeeea}
+.top,header,.tools,.links{display:flex;gap:1em;align-items:center;flex-wrap:wrap}.top{justify-content:space-between;padding:1.3rem 0;font-size:.9rem}.top strong,.eyebrow,label,.num,.out b{font:700 .78rem/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em}
+.hero{background:#102e39;color:#f4fbfa;border-radius:15px;padding:clamp(22px,3vw,48px);display:grid;grid-template-columns:1.9fr 1fr;gap:3vw;align-items:center}.eyebrow{color:#9de0c7}h1{font:normal clamp(2.1rem,4vw,4.3rem)/1.03 Georgia,serif;letter-spacing:-.035em;margin:.35em 0}.hero p{color:#d5e4e5;max-width:66ch;margin-bottom:0}.pub{background:#1b4049;padding:1.25rem;border-radius:10px}.pub a{display:block;padding:.65rem 0;color:white;border-bottom:1px solid #426169;text-decoration:none}.pub a:hover{text-decoration:underline}.pub time{display:block;color:#ffcd8a;font-weight:650;font-size:.85rem}.pub small{display:block;margin-top:.65rem;color:#c9dcdd}
+nav,.cards{display:grid;gap:1rem}nav{grid-template-columns:repeat(6,1fr);margin:1.5rem 0;gap:5px}nav a{position:relative;display:grid;text-decoration:none;border-top:3px solid #248071;padding:.5rem 0;font-weight:650}nav a:nth-child(n+4){border-color:#7057a2}nav span{font-size:.78rem;color:#63717a}nav a:hover{background:#e1ebe6}.tools{font-size:.88rem;gap:.6rem}.tools output{margin-right:auto}progress{accent-color:#157966;width:120px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.full{grid-template-columns:1fr}h2{grid-column:1/-1;margin:1.2em 0 .2em;display:flex;align-items:baseline;gap:.6em;flex-wrap:wrap}h2 span{font-size:1.05rem;color:#4b646c;font-weight:450}
+article{--accent:#096759;background:#fff;border-radius:10px;border:1px solid #d1dfdb;border-top:4px solid var(--accent);padding:1.3rem;scroll-margin-top:1rem}article:target{box-shadow:0 0 0 3px var(--accent)}#s4,#s5,#s6{--accent:#604796}header{color:var(--accent);font-weight:700;gap:.6rem}header small{margin-left:auto;color:#526670}.num{background:var(--accent);color:#fff;padding:3px 8px;border-radius:5px}h3{font:normal 1.75rem/1.1 Georgia,serif;margin:.7em 0 .4em}.goal{color:#46616b;margin-top:0}.task{border-top:1px solid #dfe7e4;padding:1rem 0 .8rem}label{color:var(--accent)}input{margin:0 4px 0 0;vertical-align:middle;accent-color:var(--accent);width:17px;height:17px}.issue{float:right;font-size:.83rem}summary{font-weight:650;margin-top:.35rem}summary::marker{color:var(--accent)}details p,.out{font-size:.91rem;margin:.55em 0}.out{color:#445b62}.out b{font-size:.7rem;color:var(--accent)}.task:has(:checked) summary{color:#5b756c;text-decoration:line-through}
+aside{margin:1.25rem 0;font-size:.96rem}aside p{margin:.4rem 0}footer{margin-top:2rem;color:#50656b}
+@media(max-width:1000px){.hero,.cards{grid-template-columns:1fr}nav{grid-template-columns:repeat(3,1fr)}.hero{gap:20px}}@media(max-width:510px){nav a{font-size:.79rem}.tools output{width:100%}article{padding:1rem}.top{gap:.4rem}.links{gap:.6em}progress{width:85px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;color:black;font-size:10pt}.hero,.cards{display:block}.hero,.pub,.hero p,.pub a,.pub time,.eyebrow,.pub small{background:white;color:black;padding:0}.tools,nav,.links,input,header small{display:none}article{break-before:page;border:0;padding:0}.task,h2{break-inside:avoid}h2{break-after:avoid}.out,details p{font-size:10pt}}
+</style>
+</head>
+<body><main>
+<div class="top"><strong>Computer Science PhD &nbsp; / &nbsp; BASIL</strong><div class="links"><a href="phd_basil_master_plan.html">Master plan</a><a href="https://github.com/AdamCankaya/PhDNeural/tree/main/BASIL/docs/plans">Methods</a><a href="https://github.com/AdamCankaya/PhDNeural/issues?q=is%3Aopen+label%3Aphd-sync">Issues</a></div></div>
+<div class="hero"><div><div class="eyebrow">Semester timeline &nbsp; / &nbsp; Spring 2027 – Fall 2028</div>
+<h1>Adaptive biological constraints for neural architecture search</h1><p>Learn how much pathway structure to retain under a fixed search budget. Test whether adaptation improves prediction over a fixed biological prior, and whether genuine pathway membership contributes beyond matched sparsity. Train five independent disease models using one experimental framework.</p></div>
+<div class="pub"><div class="eyebrow">Submission targets</div>
+<a href="#s3"><time datetime="2027-11-15">15 Nov 2027 · Paper 1</time>Biology versus sparsity</a>
+<a href="#s4"><time datetime="2028-04-15">15 Apr 2028 · Paper 2</time>Adaptive biological search</a>
+<a href="#s5"><time datetime="2028-08-15">15 Aug 2028 · Paper 3</time>Cross-disease evaluation</a>
+<small>Defense target 15 Nov 2028 · Deposit 10 Dec</small></div></div>
+<nav aria-label="Jump to a semester"><a href="#s1"><span>S1</span>Spring 2027</a>
+<a href="#s2"><span>S2</span>Summer 2027</a>
+<a href="#s3"><span>S3</span>Fall 2027</a>
+<a href="#s4"><span>S4</span>Spring 2028</a>
+<a href="#s5"><span>S5</span>Summer 2028</a>
+<a href="#s6"><span>S6</span>Fall 2028</a></nav>
+<aside><p><b>Five tracks</b> &nbsp; A Classical · B Dense NAS · C Random sparse NAS · D Hard biological NAS · <b>E Adaptive biological NAS</b></p>
+<p><b>Five disease studies</b> &nbsp; Breast cancer · Rheumatoid arthritis · Alzheimer’s · Type 2 diabetes · Parkinson’s (provisional)</p>
+<p>Epigenetic aging is auxiliary. Longitudinal work is optional. A two- or three-disease minimum requires committee approval.</p></aside>
+<div class="tools"><progress value="0" max="24" aria-label="Local progress"></progress><output aria-live="polite"></output><button id="toggle">Expand all tasks</button><button id="reset">Reset checks</button><button onclick="window.print()">Print / PDF</button></div>
+<div class="cards"><h2>Year 1 <span>Feasibility, controls and algorithm design</span></h2>
+<article id="s1">
+<header><span class="num">S1</span><span>Spring 2027</span><small>0 / 4</small></header>
+<h3>Evidence and eligibility</h3><p class="goal">Demonstrate BASIL v0.1 on 30 April 2027. Show how two models predict a breast cancer (BRCA) endpoint using only information available at baseline.</p>
+<div class="task">
+<label><input type="checkbox" data-key="year-1-q1-2027-phase-1-step-1-item-1-define-the-endpoints-and-the-gap-in-prio"> Research</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/491">#491</a>
+<details><summary>Define the endpoints and the gap in prior work</summary><p>Contrast BioNAS, AMBER, P-NET and the 2026 sparsity benchmark. For each disease specify the index date, outcome, prediction window, assay, unit of analysis and data rights.</p></details>
+<p class="out"><b>Deliverable</b> Literature matrix and five endpoint cards with unique patient counts, class balance, missingness, sites and exclusions.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q1-2027-phase-1-step-2-item-1-build-a-leakage-safe-brca-baseline"> Code development</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/492">#492</a>
+<details><summary>Build a leakage-safe BRCA baseline</summary><p>Separate smoke from research, validate stage fields, group by patient before fitting transformations and exclude future outcomes. Train elastic net and a fixed MLP on development folds.</p><p>Use eligible BRCA data for a repeatable supervisor demo. Run preprocessing and feature selection inside each training fold, then compare both models on the same validation patients. Keep the independent test set sealed.</p><p>Show aggregate development metrics on a research dashboard. Include ROC curves and confusion matrices where appropriate for the endpoint. Export figures and tables for Paper 1.</p></details>
+<p class="out"><b>Deliverable</b> 30 April 2027 · BASIL v0.1 research preview with an executable BRCA pipeline, dashboard, demo instructions, split manifest, feature allowlist and passing leakage and label tests.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q1-2027-phase-1-step-3-item-1-decide-whether-the-five-cohorts-and-shar"> Decision</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/493">#493</a>
+<details><summary>Decide whether the five cohorts and shared framework are viable</summary><p>By 30 April 2027 review ADNI and KORA access, RA cohort size and Parkinson’s candidates. Approve a single-assay starting point and independent adapters. Record fallback cohorts and minimum useful precision.</p></details>
+<p class="out"><b>Deliverable</b> Signed decision record with primary endpoint, metric, cohort alternatives and independent test policy for each study.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q1-2027-phase-1-step-4-item-1-draft-the-proposal-and-preregister-the-c"> Publication and writing</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/494">#494</a>
+<details><summary>Draft the proposal and preregister the comparisons</summary><p>Start Paper 1 in December 2026. Draft the introduction and motivation through January 2027, review the literature in January–February and state the questions and hypotheses in February.</p><p>In March–April describe the cohort, exclusions and preprocessing. In April–May draft the methods and check the split and feature rules against the preview. Label initial baseline results as exploratory.</p><p>By 15 May 2027 circulate the proposal, Chapters 1–2 and an analysis protocol. Define the primary E versus D contrast and D versus C control before tuning.</p></details>
+<p class="out"><b>Deliverable</b> 15 May 2027 · Feasibility review with initial BRCA results, draft Paper 1 methods and a dated protocol covering effect margins, power or precision rationale, seeds, budget and stopping rules.</p></div></article>
+<article id="s2">
+<header><span class="num">S2</span><span>Summer 2027</span><small>0 / 4</small></header>
+<h3>The BRCA benchmark</h3><p class="goal">Demonstrate the BRCA benchmark by 31 July 2027. Does biological pathway membership improve prediction beyond matched sparsity?</p>
+<div class="task">
+<label><input type="checkbox" data-key="year-1-q2-2027-phase-1-step-1-item-1-design-structural-controls-for-the-biolo"> Research</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/495">#495</a>
+<details><summary>Design structural controls for the biological prior</summary><p>Version a gene-to-pathway mapping, resolve ambiguous identifiers, audit coverage and compare real and rewired graphs. Include fixed dense and fixed biological baselines to isolate the effect of search.</p></details>
+<p class="out"><b>Deliverable</b> Prior manifest, coverage report and checks for degree preservation, edge counts and information leakage.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q2-2027-phase-1-step-2-item-1-implement-and-benchmark-tracks-a-through"> Code development</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/496">#496</a>
+<details><summary>Implement and benchmark Tracks A through D</summary><p>Build classical models, dense NAS, rewired sparse NAS and strict biological NAS on identical folds. Profile memory, runtime, trial failures and best validation performance at fixed compute checkpoints.</p></details>
+<p class="out"><b>Deliverable</b> Reproducible BRCA comparison, paired predictions on development folds and compute ledger.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q2-2027-phase-1-step-3-item-1-freeze-the-search-budget-and-judge-readi"> Decision</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/497">#497</a>
+<details><summary>Freeze the search budget and judge readiness</summary><p>By 31 July 2027 demonstrate Tracks A–D. Show the paired difference and uncertainty across seeds for genuine pathways (D) versus degree-matched rewired networks (C) under equal search budgets.</p><p>Advance when splits, graph controls and budgets are reproducible even if the estimated benefit is zero. Fix invalid comparisons before scaling.</p></details>
+<p class="out"><b>Deliverable</b> 31 July 2027 · Reproducible benchmark demo, D versus C estimates with uncertainty, budget decision and replication checklist for the second disease.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q2-2027-phase-1-step-4-item-1-prepare-paper-1-on-biological-knowledge"> Publication and writing</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/498">#498</a>
+<details><summary>Prepare Paper 1 on biological knowledge and sparsity</summary><p>Working title — Does Biological Knowledge Improve Neural Architecture Search? A Controlled Benchmark of Pathway-Constrained and Sparse Neural Networks in Breast Cancer.</p><p>In June–July write the results and prepare figures from the paired comparisons. In July–August discuss what the controls establish, limitations and conclusions, including a possible null result.</p><p>By 15 August 2027 circulate a manuscript on the BRCA benchmark, distinguishing exploratory estimates from the planned independent evaluation. Draft Chapters 3–4.</p></details>
+<p class="out"><b>Deliverable</b> 15 August 2027 · Internal Paper 1 draft with baseline tables, figures, statistical analysis, ablations and threats to validity.</p></div></article>
+<article id="s3">
+<header><span class="num">S3</span><span>Fall 2027</span><small>0 / 4</small></header>
+<h3>Adaptive constraints</h3><p class="goal">Demonstrate a reproducible algorithm that learns how much pathway structure to retain.</p>
+<div class="task">
+<label><input type="checkbox" data-key="year-1-q3-2027-phase-2-step-1-item-1-formalize-the-adaptive-search-objective"> Research</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/499">#499</a>
+<details><summary>Formalize the adaptive search objective</summary><p>Specify feasible graphs, prior retention, complexity, constraint violations and convergence diagnostics. Distinguish learned retention from selecting a fixed mask with more tuning.</p></details>
+<p class="out"><b>Deliverable</b> Algorithm specification, complexity analysis and falsifiable predictions for low-data regimes.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q3-2027-phase-2-step-2-item-1-implement-track-e-and-replicate-on-a-sec"> Code development</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/500">#500</a>
+<details><summary>Implement Track E and replicate on a second disease</summary><p>Search the retention setting inside development folds, train each candidate independently and test boundary cases. Run A–E on BRCA and the next eligible disease with matched adaptive randomized controls.</p></details>
+<p class="out"><b>Deliverable</b> Versioned implementation, invariant tests, two independent model records and budget-matched learning curves.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q3-2027-phase-2-step-3-item-1-review-the-algorithm-and-data-access-wit"> Decision</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/501">#501</a>
+<details><summary>Review the algorithm and data access with the committee</summary><p>By 31 October 2027 inspect stability, extra tuning cost, null findings and remaining access gaps. Freeze the algorithm or document revisions before cross-disease evaluation.</p></details>
+<p class="out"><b>Deliverable</b> Protocol amendment log, decision on remaining cohorts and contingency request if needed.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q3-2027-phase-2-step-4-item-1-submit-paper-1-and-draft-the-methods-pap"> Publication and writing</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/502">#502</a>
+<details><summary>Submit Paper 1 and draft the methods paper</summary><p>From August through October 2027 collect internal feedback, reproduce the tables and figures from the benchmark and revise the manuscript and supplement.</p><p>Target 15 November 2027 for submission of the BRCA benchmark using nested development estimates. Document remaining limitations. Draft Chapter 5 and Paper 2 on adaptive constraints.</p></details>
+<p class="out"><b>Deliverable</b> 15 November 2027 · Paper 1 submission record or documented delay, reproducible benchmark supplement and methods draft.</p></div></article>
+<h2>Year 2 <span>Replication, evaluation and defense</span></h2>
+<article id="s4">
+<header><span class="num">S4</span><span>Spring 2028</span><small>0 / 4</small></header>
+<h3>Five independent models</h3><p class="goal">Apply one frozen search protocol independently across the five disease studies.</p>
+<div class="task">
+<label><input type="checkbox" data-key="year-2-q1-2028-phase-3-step-1-item-1-test-transfer-of-the-protocol-across-dis"> Research</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/503">#503</a>
+<details><summary>Test transfer of the protocol across diseases</summary><p>Compare assay coverage, pathology definitions, prevalence, sample size and site effects. Predefine within-study comparisons and sensitivity analyses for tissue and batch effects.</p></details>
+<p class="out"><b>Deliverable</b> Cross-disease comparability table and study-specific confounder checks.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q1-2028-phase-3-step-2-item-1-complete-five-isolated-ae-training-runs"> Code development</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/504">#504</a>
+<details><summary>Complete five isolated A–E training runs</summary><p>Finish adapters for breast cancer, rheumatoid arthritis, Alzheimer’s disease, type 2 diabetes and provisional Parkinson’s disease. Keep weights, transformations, search histories and outputs independent.</p></details>
+<p class="out"><b>Deliverable</b> Five target training reports, fitted configurations and separate manifests for every approved study.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q1-2028-phase-3-step-3-item-1-approve-scope-and-lock-model-selection"> Decision</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/505">#505</a>
+<details><summary>Approve scope and lock model selection</summary><p>By 31 March 2028 verify cohort eligibility and independent evaluation readiness. If fewer than five are feasible, document alternatives and obtain written committee approval for any reduction before proceeding.</p></details>
+<p class="out"><b>Deliverable</b> Scope decision, signed cohort list, frozen configurations and a test-access log with no premature evaluations.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q1-2028-phase-3-step-4-item-1-submit-paper-2-on-adaptive-biological-co"> Publication and writing</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/506">#506</a>
+<details><summary>Submit Paper 2 on adaptive biological constraints</summary><p>Target 15 April 2028 for the algorithm paper using development experiments and sensitivity analyses. Document adaptive versus fixed and randomized comparisons. Draft Chapter 6.</p></details>
+<p class="out"><b>Deliverable</b> Paper 2 submission record or revised date, methods supplement and cross-disease chapter draft.</p></div></article>
+<article id="s5">
+<header><span class="num">S5</span><span>Summer 2028</span><small>0 / 4</small></header>
+<h3>Frozen evaluation</h3><p class="goal">Quantify predictive benefit, search cost and uncertainty on unseen participants.</p>
+<div class="task">
+<label><input type="checkbox" data-key="year-2-q2-2028-phase-3-step-1-item-1-evaluate-robustness-and-interpretation"> Research</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/507">#507</a>
+<details><summary>Evaluate robustness and interpretation</summary><p>Prespecify learning-curve fractions, attribution stability and clinically relevant subgroup checks where precision permits. Use independent evidence for biological interpretation and avoid causal claims.</p></details>
+<p class="out"><b>Deliverable</b> Analysis scripts, subgroup eligibility rules and negative-control checklist finalized before opening tests.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q2-2028-phase-3-step-2-item-1-run-the-locked-evaluation-once-per-appro"> Code development</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/508">#508</a>
+<details><summary>Run the locked evaluation once per approved study</summary><p>Evaluate frozen A–E models on held-out patients or use the prespecified nested protocol for small cohorts. Compute paired uncertainty, calibration, discrimination, runtime and memory. Archive predictions under applicable access controls.</p></details>
+<p class="out"><b>Deliverable</b> Auditable evaluation logs, confidence intervals, effect sizes and publication-ready results tables.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q2-2028-phase-3-step-3-item-1-decide-which-claims-the-evidence-support"> Decision</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/509">#509</a>
+<details><summary>Decide which claims the evidence supports</summary><p>By 31 July 2028 review missing data, multiplicity, uncertainty, disagreements across cohorts and deviations. Preserve null and adverse findings. Do not reopen model selection after test access.</p></details>
+<p class="out"><b>Deliverable</b> Signed claims matrix linking each conclusion to evidence, uncertainty and limitations.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q2-2028-phase-3-step-4-item-1-submit-paper-3-and-assemble-the-disserta"> Publication and writing</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/510">#510</a>
+<details><summary>Submit Paper 3 and assemble the dissertation</summary><p>Target 15 August 2028 for the cross-disease analysis. Report only eligible studies, document any scope reduction and complete Chapters 6–8.</p></details>
+<p class="out"><b>Deliverable</b> Submission record or dated revision plan, final figures and a full draft ready for review.</p></div></article>
+<article id="s6">
+<header><span class="num">S6</span><span>Fall 2028</span><small>0 / 4</small></header>
+<h3>Defense and release</h3><p class="goal">Defend the contribution and leave a reproducible, appropriately licensed research record.</p>
+<div class="task">
+<label><input type="checkbox" data-key="year-2-q3-2028-phase-4-step-1-item-1-synthesize-findings-and-limitations"> Research</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/511">#511</a>
+<details><summary>Synthesize findings and limitations</summary><p>Explain when adaptation helped, failed or remained uncertain. Separate architecture effects from cohort and assay differences. Reconcile all research questions with the evidence.</p></details>
+<p class="out"><b>Deliverable</b> Completed Chapters 8–9, abstract and explicit contribution and limitation statements.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q3-2028-phase-4-step-2-item-1-reproduce-the-package-from-a-clean-envir"> Code development</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/512">#512</a>
+<details><summary>Reproduce the package from a clean environment</summary><p>Verify documented commands, tests, synthetic fixtures, experiment manifests and figure generation. Check licensing and remove restricted data from distributable artifacts.</p></details>
+<p class="out"><b>Deliverable</b> Versioned software release candidate, reproducibility report and approved artifact inventory.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q3-2028-phase-4-step-3-item-1-complete-the-committee-review-and-defens"> Decision</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/513">#513</a>
+<details><summary>Complete the committee review and defense</summary><p>Circulate the full draft by 15 September 2028, hold a mock defense in October and target 15 November 2028 for defense subject to graduate school deadlines.</p></details>
+<p class="out"><b>Deliverable</b> Committee feedback log, defense slides, examination outcome and correction checklist.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q3-2028-phase-4-step-4-item-1-file-the-dissertation-and-update-the-pub"> Publication and writing</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/514">#514</a>
+<details><summary>File the dissertation and update the publication record</summary><p>Target 10 December 2028 for final corrections and deposit. Track reviewer responses, manuscript versions and permitted public artifacts. Confirm official deadlines separately.</p></details>
+<p class="out"><b>Deliverable</b> Deposit receipt when available, release tag and publication register distinguishing submitted, accepted and published work.</p></div></article></div>
+<footer>Expand a task for its work plan. Checkboxes record progress in this browser only and do not change GitHub. Submission targets are planning dates. The graduate school sets final deadlines.</footer>
+</main>
+<script>
+const boxes=[...document.querySelectorAll('input')], panels=[...document.querySelectorAll('details')];
+const toggle=document.getElementById('toggle'),key='basil.2027-28.v1';
+let saved={},persistent=true;
+try{saved=JSON.parse(localStorage.getItem(key)||localStorage.getItem('bio-nas.2027-28.v1')||'{}')||{}}catch{persistent=false}
+function update(){
+ const n=boxes.filter(b=>b.checked).length;
+ document.querySelector('progress').value=n;
+ document.querySelector('output').textContent=n+' of '+boxes.length+' completed · '+(persistent?'local progress':'session only');
+ for(const el of document.querySelectorAll('article'))el.querySelector('small').textContent=el.querySelectorAll(':checked').length+' / '+el.querySelectorAll('input').length;
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(boxes.map(b=>[b.dataset.key,b.checked]))))}catch{persistent=false}update()}
+for(const b of boxes){b.checked=saved[b.dataset.key]===true;b.onchange=save}
+function caption(){toggle.textContent=panels.every(d=>d.open)?'Collapse all tasks':'Expand all tasks'}
+panels.forEach(d=>d.ontoggle=caption);
+toggle.onclick=()=>{const open=!panels.every(d=>d.open);panels.forEach(d=>d.open=open);caption()};
+document.getElementById('reset').onclick=()=>{if(confirm('Clear your local completion checks?')){boxes.forEach(b=>b.checked=false);save()}};
+let before=[];
+window.onbeforeprint=()=>{before=panels.map(d=>d.open);panels.forEach(d=>d.open=true)};
+window.onafterprint=()=>panels.forEach((d,i)=>d.open=before[i]);
+update();caption();
+</script></body></html>

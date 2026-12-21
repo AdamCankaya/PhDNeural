@@ -1,0 +1,81 @@
+# BASIL Plan-1 CPU toy pipeline (docker/entrypoint.sh):
+#   BRCA GDC download → inventory verify → Plan 2 longitudinal matching → optional BRCA NAS
+#   → ADNI scaffold (+ optional AD NAS when .ready)
+#   → RA (GSE71841) verify/NAS → T2D honest skip → EA (GSE87571) verify/NAS
+#   → static dashboard → optional GitHub repository_dispatch
+# Usage (from BASIL/): docker compose up --build
+# TCGA data/results persist on the host via ./data/tcga → /data/tcga.
+# ADNI scaffold status / future sample: ./data/adni → /data/adni.
+# No GDC login / token required for open-access files.
+# ADNI: set ADNI_USER / ADNI_PASSWORD in host .env after DUA (never bake secrets).
+# PoC-minimum BRCA: meth betas + STAR RNA + clinical for ~5–10 joint cases;
+# toy NAS uses methylation features only. Full cohort → Plan 07.
+# Env: SKIP_NAS_DEMO=1 to skip BRCA toy NAS; SKIP_AD_NAS_DEMO=1 to skip AD NAS;
+# INVENTORY_VERIFY_DRY_RUN=1 to skip GDC net; ADNI_SKIP=1 to force ADNI skip.
+
+services:
+  basil-demo:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: basil-demo:local
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TCGA_SAMPLE_OUT: /data/tcga/BRCA
+      INVENTORY_VERIFY_OUT: /data/tcga/inventory_verification
+      SMOKE_EXPECTED_JSON: /app/docs/data/smoke_expected.json
+      ADNI_SAMPLE_OUT: /data/adni
+      RA_SAMPLE_OUT: /data/ra
+      RA_SAMPLE_N: "${RA_SAMPLE_N:-8}"
+      RA_SMOKE_EXPECTED_JSON: /app/docs/data/smoke_expected_ra.json
+      T2D_SAMPLE_OUT: /data/t2d
+      EPIGENETIC_AGING_SAMPLE_OUT: /data/epigenetic_aging
+      EA_SAMPLE_N: "${EA_SAMPLE_N:-8}"
+      EA_SMOKE_EXPECTED_JSON: /app/docs/data/smoke_expected_ea.json
+      # ~5–10 patients (clamped in download script).
+      TCGA_SAMPLE_N_CASES: "8"
+      # Sample-scale budget (~1.5 GB): N Illumina meth betas + STAR RNA + clinical.
+      TCGA_SAMPLE_MAX_BYTES: "1572864000"
+      SKIP_ALZHEIMERS: "${SKIP_ALZHEIMERS:-1}"
+      SKIP_T2D: "${SKIP_T2D:-1}"
+      INVENTORY_VERIFY_DRY_RUN: "${INVENTORY_VERIFY_DRY_RUN:-0}"
+      SKIP_BRCA_MATCHING: "${SKIP_BRCA_MATCHING:-0}"
+      BRCA_MATCHING_SCOPE: "${BRCA_MATCHING_SCOPE:-discover}"
+      BRCA_MATCHING_OUT: /data/tcga/BRCA/longitudinal_matching
+      MATCHING_KEYS_YAML: /app/src/config/longitudinal_keys.yaml
+      SKIP_BRCA_NAS: "${SKIP_BRCA_NAS:-0}"
+      SKIP_NAS_DEMO: "${SKIP_NAS_DEMO:-0}"
+      SKIP_RA_NAS: "${SKIP_RA_NAS:-0}"
+      SKIP_AD_NAS_DEMO: "${SKIP_AD_NAS_DEMO:-0}"
+      ADNI_SKIP: "${ADNI_SKIP:-0}"
+      SKIP_EPIGENETIC_AGING_NAS: "${SKIP_EPIGENETIC_AGING_NAS:-0}"
+      TORCH_NUM_THREADS: "${TORCH_NUM_THREADS:-2}"
+      TOY_NAS_NUM_WORKERS: "${TOY_NAS_NUM_WORKERS:-0}"
+      GITHUB_DISPATCH_ENABLED: "${GITHUB_DISPATCH_ENABLED:-0}"
+      GITHUB_REPOSITORY: "${GITHUB_REPOSITORY:-}"
+      GITHUB_TOKEN: "${GITHUB_TOKEN:-}"
+      GITHUB_DISPATCH_EVENT: "${GITHUB_DISPATCH_EVENT:-BASIL_toy_pipeline_complete}"
+    volumes:
+      - ./data/tcga:/data/tcga
+      - ./data/adni:/data/adni
+      - ./data/ra:/data/ra
+      - ./data/t2d:/data/t2d
+      - ./data/epigenetic_aging:/data/epigenetic_aging
+      - ./data/dashboard:/data/dashboard
+    # CPU-only smoke workload; no NVIDIA runtime or GPU reservations.
+    cpus: "2.0"
+    mem_limit: 4g
+    # One-shot: BRCA chain → ADNI scaffold → exit.
+    restart: "no"
+
+  # Live container logs UI: http://localhost:8080
+  # Reads the Docker socket (Docker Desktop on Windows); stays up after basil-demo exits.
+  dozzle:
+    image: amir20/dozzle:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped

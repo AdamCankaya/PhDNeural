@@ -1,7 +1,7 @@
 ﻿# Secrets and local config
 .env
-bio-nas_github_sync.config.json
-.bio-nas_phd-github-sync.json
+basil_github_sync.config.json
+.basil_phd-github-sync.json
 
 # Python
 __pycache__/
@@ -12,10 +12,14 @@ venv/
 
 # Wiki publish cache (local clone of .wiki.git)
 docs/wiki/.publish-cache/
-Bio-NAS/docs/wiki/.publish-cache/
+BASIL/docs/wiki/.publish-cache/
 **/.publish-cache/
 
 # OS
 .DS_Store
 Thumbs.db
 .pytest_cache/
+
+# Legacy private settings
+bio-nas_github_sync.config.json
+.bio-nas_phd-github-sync.json
