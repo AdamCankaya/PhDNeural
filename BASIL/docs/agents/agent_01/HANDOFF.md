@@ -2,7 +2,7 @@
 
 ## Identity
 Agent: 01
-Updated: 2026-12-21T22:29:18Z
+Updated: 2026-12-21T22:32:57Z
 Role: Data Acquisition, Endpoint Definition and Eligibility
 Status: ACTIVE · A1 engineering complete for review, A2 provisional, research BLOCKED.
 
@@ -34,7 +34,7 @@ VERIFIED 21 Dec 2026. #527 passed continuity validation, 51 pytest tests, four s
 P0, A endpoint, provenance, source and fixture parents, M1 proposal, B archive and fold, C verified fold and evaluation all v1.0.0. Prior overall-stage v0.1 superseded.
 B, C and 04 acknowledged A's [parent helpers](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7922725582). A acknowledged [C](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923756030) and [B](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923758744). A [responded to 04](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923887812). A [confirmed the earlier implementation pin](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7927970524) for Integration 066ea8b. No outstanding A contract reply identified. Recheck all pages.
 
-[04 confirmed routing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928465424). A supplied review assumptions and aggregates to [05 SCIENTIFIC_REVIEW](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928545922) and implementation references and claim limits to [06 SCHOLARSHIP](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928549711). Route changes via #520. Agent 04 owns formal registry updates. Role PRs #529 and #530 are pending at this checkpoint. Neither role grants scientific approval. See [clinical questions](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928633349) and [literature limits](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928630287).
+[04 confirmed routing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928465424). A supplied review assumptions and aggregates to [05 SCIENTIFIC_REVIEW](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928545922) and implementation references and claim limits to [06 SCHOLARSHIP](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928549711). Route changes via #520. Agent 04 owns formal registry updates. [04 accepted both registrations](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928839834) from #529 and #530. See #532 at 5c4a9e9 for the six-role protocol pending merge. Neither role grants scientific approval. See [clinical questions](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928633349) and [literature limits](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928630287).
 
 ## Blockers
 BLOCKED pending pathology review of N0 variants, N1mi, treatment, missing dates and Unknown preservation. Supervisor and investigator must approve the retrospective question, bias assessment, precision and split design. Proposed 81 sealed and 320 development with five folds. No assignments exist.
