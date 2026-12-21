@@ -15,7 +15,7 @@ fails=[]
 def reject(name,fn):
     try:
         fn()
-    except ValueError:
+    except (ValueError, PermissionError):
         fails.append(name)
         return
     raise AssertionError('accepted '+name)

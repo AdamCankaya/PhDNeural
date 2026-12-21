@@ -31,7 +31,7 @@ for mode in (True,False):
         d[table][0]['is_synthetic']=not mode
         attempt('single-mixed-'+table+'-mode-'+str(mode),lambda: load_cohort(d,p,synthetic=mode))
 d,p=designated(False)
-cohort=attempt('fabricated-uniformly-redesignated-no-source-or-checksums', lambda:load_cohort(d,p,synthetic=False))
+attempt('fabricated-uniformly-redesignated-no-source-or-checksums', lambda:load_cohort(d,p,synthetic=False))
 split=splits.SplitPolicy('qa-only',42,4,0.2,True,1,2,1,4)
 with TemporaryDirectory() as root:
     mock=Path(root).resolve()/'mock'

@@ -66,7 +66,7 @@ def assemble(directory):
                 raise ValueError("review deleted, overlapping or conflicting candidate files")
             assigned[path] = sha
     # No checkout of other agents' worktrees. Omit data, secrets and unrelated fixtures.
-    count = 0
+    selected = []
     for ref in ["HEAD", *refs.values()]:
         for row in git("ls-tree", "-r", ref, "--", "BASIL").decode().splitlines():
             meta, path = row.split("\t")
@@ -84,12 +84,23 @@ def assemble(directory):
             if (kind != "blob" or mode not in ("100644", "100755") or ".." in Path(path).parts
                     or not re.fullmatch(r"BASIL/[a-zA-Z0-9_.\-/]+", path)):
                 raise ValueError("invalid candidate path or mode")
-            target = directory / path
-            target.parent.mkdir(parents=True, exist_ok=True)
-            with target.open("xb") as output:
-                output.write(git("cat-file", "blob", blob))
-            count += 1
-    print("Assembled", count, "source and contract files", flush=True)
+            selected.append((blob, directory / path))
+    # Read only the reviewed object IDs. Confirm each response and its framing.
+    from io import BytesIO
+    request = "".join(blob + "\n" for blob, _ in selected).encode("ascii")
+    objects = BytesIO(subprocess.check_output(["git", "cat-file", "--batch"], cwd=ROOT, input=request))
+    for blob, target in selected:
+        oid, kind, size = objects.readline().decode("ascii").split()
+        data = objects.read(int(size))
+        if (oid != blob or kind != "blob" or len(data) != int(size)
+                or objects.read(1) != b"\n"):
+            raise ValueError("invalid Git object response")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as output:
+            output.write(data)
+    if objects.read(1):
+        raise ValueError("unexpected candidate content")
+    print("Assembled", len(selected), "source and contract files", flush=True)
 
 
 def check_results(xml, modules):

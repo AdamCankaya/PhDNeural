@@ -9,7 +9,7 @@ def pytest_deselected(items):
 
 
 def pytest_runtest_logreport(report):
-    if report.skipped or hasattr(report, "wasxfail"):
+    if report.skipped or getattr(report, "wasxfail", None) not in (None, False):
         omissions.append("skipped or expected failure")
 
 

@@ -4,6 +4,7 @@ import sys
 import tempfile
 from pathlib import Path
 import unittest
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -11,9 +12,24 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from src.integrity.gate import audit_research, require_publication, require_research
 from src.integrity.demo import smoke_report
 from verify_candidate import check_results
+from verification import required_suite
 
 
 class IntegrityChecks(unittest.TestCase):
+    def test_mandatory_suite_refuses_omissions_and_expected_failures(self):
+        from unittest.mock import patch
+        for skipped, xfail, deselected, expected in (
+            (False, False, [], 0), (False, None, [], 0), (True, None, [], 1),
+            (False, "pending", [], 1), (False, "", [], 1), (False, None, ["test"], 1),
+        ):
+            with self.subTest(skipped=skipped, xfail=xfail, deselected=deselected):
+                with patch.object(required_suite, "omissions", []):
+                    session = SimpleNamespace(exitstatus=0)
+                    required_suite.pytest_deselected(deselected)
+                    required_suite.pytest_runtest_logreport(SimpleNamespace(skipped=skipped, wasxfail=xfail))
+                    required_suite.pytest_sessionfinish(session, 0)
+                    self.assertEqual(session.exitstatus, expected)
+
     def test_missing_or_skipped_replay_is_a_failure(self):
         with tempfile.TemporaryDirectory() as temp:
             document = Path(temp) / "suite.xml"
