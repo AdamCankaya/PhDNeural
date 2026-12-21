@@ -64,3 +64,25 @@ Consequences: H1 denial, H2 memory-only storage, H4 pinned replay and M1 fabrica
 Authority: Agent 04 documented the scoped result. Agent 02 retains engineering restrictions under the investigator's P0 mandate.
 Approval: PENDING for research, training, real reservations and release.
 Supersedes: NONE
+
+### A02-DEC-0006
+
+Date: 2026-12-21
+Context: [Agent 04 requested owner confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7924193417) for three overlapping Agent 02 records during governance adoption.
+Decision: Confirm the proposed mapping. Use the reviewed #526 records and their append-only updates for current B recovery. Preserve both earlier snapshots by immutable reference. Keep #522 as the implementation pin.
+Alternatives: Selecting an entire older directory would revive superseded gates. Dropping the drafts would lose the evidence available at each review.
+Evidence: [Agent 04 adoption assessment](https://github.com/AdamCankaya/PhDNeural/blob/e572ed00fbbaa0484b570147f63c802290646d34/BASIL/docs/agents/agent_04/DECISIONS.md#a04-dec-0007) and the source map below. Both B worktrees were clean at the cited revisions with no extra ignored or untracked role files. No unpublished B draft is known to this writer. External editor state is unknown.
+Consequences: Recheck both B tips before integration. If either changes, compare the changes with its owner and rerun the combined check. A and the designated checkpoint writer must preserve both sections of the shared checkpoint separately.
+Authority: Agent 02 as assigned B owner confirms record content. Agent 04 coordinates the adoption review.
+Approval: PENDING for B PR integration. Governance #524 landed separately at c29347e. No ownership transfer or change in research permissions.
+Supersedes: NONE
+
+#### Agent 02 source map
+
+| Published evidence | History to preserve | Treatment in the candidate |
+| --- | --- | --- |
+| #522 at 2473e05 · [role](https://github.com/AdamCankaya/PhDNeural/blob/2473e054fe5067b3bccec4c575180265d25e476d/BASIL/docs/agents/agent_02/ROLE.md) and [handoff](https://github.com/AdamCankaya/PhDNeural/blob/2473e054fe5067b3bccec4c575180265d25e476d/BASIL/docs/agents/agent_02/HANDOFF.md) | Original file boundaries, B1–B3 milestones, test commands, P0 replies, training-only replay and strict timing. A and C replies were pending then. | Keep both drafts as dated evidence. The last B code change was 95a9271. The independent results cover 2473e05. Retest a changed candidate before relying on it. |
+| [#524 at d0f5258](https://github.com/AdamCankaya/PhDNeural/tree/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/agent_02) | Original charter, handoff and decisions A02-DEC-0001 and A02-DEC-0002. The 68 tests and 20 subtests predate P0. | Preserve both decision entries verbatim. Treat fold 0.1.0 and archive 0.2.0 as historical. The guide update requested in 7923556225 shipped in 2473e05. |
+| [#526 at 6521912](https://github.com/AdamCankaya/PhDNeural/tree/6521912965be56bc4513763ec69698f697becaf4/BASIL/docs/agents/agent_02) | Reconciled mandate, decisions 0001–0005, both 1.0.0 interfaces, A and C compatibility and the scoped Agent 04 retest. | Use the latest reviewed successor on this role PR. Keep the current records in #526. Reconcile the engineering PR against adopted main without reintroducing its earlier drafts. Confirm the protected gates separately. |
+
+The [implementation confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7927934859) covers the existing synthetic candidate. The [earlier hold](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7924340744) preceded the [#524 merge](https://github.com/AdamCankaya/PhDNeural/commit/c29347ed81eded09c958b183931fb6f0495f5772). [B confirmed the mapping](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928028729) after verifying that the accepted governance tree matches d0f5258. Keep B PR approval separate.
