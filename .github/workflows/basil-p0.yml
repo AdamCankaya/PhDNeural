@@ -28,17 +28,24 @@ jobs:
           "${smoke[@]}" synthetic > "$RUNNER_TEMP/smoke.json"
           jq -e '.is_synthetic == true and .scientific_evidence == false and (.warning | contains("INELIGIBLE"))' "$RUNNER_TEMP/smoke.json"
           deny() {
+            echo "Checking refusal of $1"
+            shift
             local status=0
-            "${smoke[@]}" "$@" >"$RUNNER_TEMP/negative.log" 2>&1 || status=$?
-            test "$status" -ne 0
-            grep -q 'P0: .*refused' "$RUNNER_TEMP/negative.log"
+            "$@" >"$RUNNER_TEMP/negative.log" 2>&1 || status=$?
+            if [[ $status != 2 && $status != 64 ]] || ! grep -q 'P0: .*refused' "$RUNNER_TEMP/negative.log"; then
+              echo "Missing explicit application denial (status $status)"
+              tail -10 "$RUNNER_TEMP/negative.log"
+              exit 1
+            fi
           }
           mkdir "$RUNNER_TEMP/fabricated"
-          deny synthetic --data-dir /fabricated
-          deny -e TCGA_SAMPLE_OUT=/fabricated synthetic
-          deny -v "$RUNNER_TEMP/fabricated:/research:ro" synthetic
-          deny -v "$RUNNER_TEMP/fabricated:/basil/synthetic" synthetic
-          deny --user 0:0 synthetic
+          deny arguments "${smoke[@]}" synthetic --data-dir /fabricated
+          deny environment "${smoke[@]}" -e TCGA_SAMPLE_OUT=/fabricated synthetic
+          deny foreign-mount "${smoke[@]}" -v "$RUNNER_TEMP/fabricated:/research:ro" synthetic
+          deny uid "${smoke[@]}" --user 0:0 synthetic
+          # Replace the tmpfs directly to avoid a Compose duplicate-mount conflict.
+          deny substituted-root docker run --rm --network none --read-only --cap-drop ALL \
+            -v "$RUNNER_TEMP/fabricated:/basil/synthetic" basil-isolated-smoke-synthetic
           test -z "$(ls -A "$RUNNER_TEMP/fabricated")"
 
   integrity:

@@ -40,11 +40,15 @@ def _check_mount(text: str, root: Path) -> None:
     if len(exact) != 1 or exact[0][1] != "tmpfs":
         raise PermissionError("synthetic root must be a dedicated tmpfs mount")
     # A deployment override must not add other data mounts outside the tmpfs.
-    for path, _ in points:
+    for path, kind in points:
         if path in ("/", str(root), "/etc/hosts", "/etc/hostname", "/etc/resolv.conf"):
             continue
-        if path.split("/")[1:2] not in (["proc"], ["sys"], ["dev"]):
-            raise PermissionError("unapproved data mount")
+        if path in {"/dev", "/dev/pts", "/dev/mqueue", "/dev/shm", "/dev/console"}:
+            continue
+        if path.split("/")[1:2] in (["proc"], ["sys"]) and kind in {
+                "proc", "sysfs", "tmpfs", "cgroup", "cgroup2", "devtmpfs"}:
+            continue
+        raise PermissionError("unapproved data mount")
     prefix = str(root).rstrip("/") + "/"
     if any(path.startswith(prefix) for path, _ in points):
         raise PermissionError("nested mounts are forbidden")

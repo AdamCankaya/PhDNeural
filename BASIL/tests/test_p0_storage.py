@@ -21,6 +21,7 @@ class StorageTests(unittest.TestCase):
             mount(path="/other"),
             mount() + "\n" + mount("/research"),
             mount(kind="bind"),
+            mount() + "\n" + mount("/dev/records"),
             mount() + "\n" + mount("/basil/synthetic/cache"),
             "malformed",
         )
