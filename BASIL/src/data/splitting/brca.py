@@ -1,6 +1,7 @@
 """One-time reservation and development-only participant folds."""
 from __future__ import annotations
 
+import json
 import math
 from collections import Counter
 from dataclasses import asdict, dataclass
@@ -8,8 +9,8 @@ from decimal import Decimal
 from pathlib import Path
 
 from ..adapters.brca.research_loader import Cohort, Observation, Schema
-from ..adapters.brca.validation import identifier, names
-from .private_archive import digest, location, publish
+from ..adapters.brca.validation import identifier, names, unique_object
+from .private_archive import PRIVATE, digest, location, publish, verify
 
 VERSION = "brca-split/1"
 
@@ -130,6 +131,19 @@ class Development:
     validation_folds: tuple[int, ...]
     membership: str
 
+    def _manifest(self) -> dict:
+        return {
+            "version": VERSION, "membership": self.membership,
+            "policy": asdict(self.policy), "schema": asdict(self.schema),
+            "validation_folds": {r.case_id: i for r, i in zip(self.rows, self.validation_folds, strict=True)},
+            "features_hash": digest([digest(r.values) for r in self.rows]),
+        }
+
+    @property
+    def receipt(self) -> str:
+        """Custodian-provided fingerprint for replay with restricted development inputs."""
+        return digest(self._manifest())
+
     def partition(self, fold_id: int) -> tuple[tuple[Observation, ...], tuple[Observation, ...]]:
         if type(fold_id) is not int or not 0 <= fold_id < self.policy.folds:
             raise ValueError("invalid development fold")
@@ -149,6 +163,24 @@ class Development:
         return train, valid
 
 
+def open_development(directory: Path, schema: Schema, policy: SplitPolicy,
+                     rows: tuple[Observation, ...], *, receipt: str) -> Development:
+    """Reopen the development projection using only its file and approved row subset."""
+    source = location(directory, schema.is_synthetic, "development.json")
+    manifest = json.loads(source.read_bytes(), object_pairs_hook=unique_object)
+    if not isinstance(manifest, dict) or digest(manifest) != receipt:
+        raise ValueError("wrong development receipt")
+    assignment = manifest["validation_folds"]
+    ordered = tuple(sorted(rows, key=lambda r: r.case_id))
+    if {r.case_id for r in ordered} != set(assignment):
+        raise ValueError("rows outside or missing from development membership")
+    indices = tuple(assignment[r.case_id] for r in ordered)
+    dev = Development(schema, policy, ordered, indices, manifest["membership"])
+    dev.partition(0)
+    verify(source, dev._manifest())
+    return dev
+
+
 def reserve_once(cohort: Cohort, policy: SplitPolicy, directory: Path, *,
                  approval_id: str | None = None) -> Development:
     """Run only in the cohort preparation process, before model code receives data."""
@@ -157,6 +189,8 @@ def reserve_once(cohort: Cohort, policy: SplitPolicy, directory: Path, *,
         if schema.is_synthetic is not False or not approval_id:
             raise ValueError("explicit endpoint, cohort and split approval required")
         identifier(approval_id)
+        if Path(directory).resolve() != PRIVATE / digest(schema.snapshot_id):
+            raise ValueError("use the unique private archive directory for this snapshot")
     groups = _groups(cohort.rows, schema)
     assignment = _assign(groups, schema.class_labels, policy)
     if len(groups) != len(cohort.rows):
@@ -172,8 +206,5 @@ def reserve_once(cohort: Cohort, policy: SplitPolicy, directory: Path, *,
     dev = Development(schema, policy, rows, indices, membership)
     dev.partition(0)
     publish(location(directory, schema.is_synthetic, "reservation.json"), manifest)
-    publish(location(directory, schema.is_synthetic, "development.json"), {
-        "version": VERSION, "membership": membership, "policy": asdict(policy),
-        "schema": asdict(schema), "validation_folds": dict(zip((r.case_id for r in rows), indices)),
-    })
+    publish(location(directory, schema.is_synthetic, "development.json"), dev._manifest())
     return dev

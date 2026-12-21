@@ -10,7 +10,8 @@ _FORBIDDEN = re.compile(
     r"ajcc|stage|diagnos|death|deceas|survival|followup|censor|recurr|progression|"
     r"outcome|target|phenotype|severity|treatment|therapy|vitalstatus|eventobserved|"
     r"sampletype|tumordescriptor|tissuetype|participantid|caseid|specimenid|aliquotid|"
-    r"submitterid|label|postindex|metastasis|^tnm$|^days(to|since)"
+    r"submitterid|sampleid|fileid|patientid|diagnosisid|therapy|label|postindex|metastasis|"
+    r"^tnm$|^days(to|since)|tissuesourcesite|workflowversion|^event$|^status$"
 )
 
 
@@ -44,6 +45,8 @@ def unique_object(pairs: list[tuple[str, Any]]) -> dict:
 def feature_schema(columns: dict, endpoint: str, excluded: tuple[str, ...]):
     if not isinstance(columns, dict) or not columns:
         raise ValueError("empty feature allowlist")
+    if not isinstance(excluded, (tuple, list)):
+        raise ValueError("expected a list of forbidden feature names")
     forbidden = {canonical(key) for key in (endpoint, *excluded)}
     seen = set()
     for name, kind in columns.items():

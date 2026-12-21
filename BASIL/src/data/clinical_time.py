@@ -59,7 +59,7 @@ def extract_clinical_time_features(
     raw_clinical: Mapping[str, Any],
     column_map: Mapping[str, str] | None = None,
 ) -> dict[str, float | None]:
-    """Map cohort-specific clinical columns to canonical time tabular features.
+    """Select a subset of explicitly normalized baseline time columns.
 
     Missing or non-numeric values return None so callers can impute or mask.
     """
@@ -67,7 +67,7 @@ def extract_clinical_time_features(
     out: dict[str, float | None] = {name: None for name in CLINICAL_TIME_FEATURES}
 
     for source_col, canonical in column_map.items():
-        if canonical not in out or source_col.casefold() in LABEL_SOURCE_COLUMNS:
+        if source_col not in CLINICAL_TIME_FEATURES or canonical != source_col:
             raise ValueError("unsafe clinical time mapping")
         if source_col not in raw_clinical:
             continue

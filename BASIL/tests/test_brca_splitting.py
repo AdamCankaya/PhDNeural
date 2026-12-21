@@ -9,13 +9,14 @@ from tempfile import TemporaryDirectory
 
 import json
 import random
+import shutil
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.data.adapters.brca.research_loader import load_cohort
 from tests.fixtures.brca_data.synthetic import synthetic
 
-from src.data.splitting.brca import SplitPolicy, _groups, reserve_once
+from src.data.splitting.brca import SplitPolicy, _groups, open_development, reserve_once
 
 
 def example_policy():
@@ -73,6 +74,32 @@ class SplitTests(unittest.TestCase):
             replace(dev, rows=dev.rows[::-1]).partition(0)
         with self.assertRaises(ValueError):
             replace(dev, validation_folds=(0,) * len(dev.rows)).partition(0)
+
+    def test_independent_development_replay_requires_exact_projection(self):
+        dev = reserve_once(self.cohort, self.policy, self.path)
+        restricted = self.path / "restricted"
+        restricted.mkdir()
+        shutil.copyfile(self.path / "development.json", restricted / "development.json")
+        replay = open_development(restricted, dev.schema, self.policy, dev.rows[::-1],
+                                  receipt=dev.receipt)
+        self.assertEqual(dev, replay)
+        self.assertFalse((restricted / "reservation.json").exists())
+        changed = replace(dev.rows[0], values=(100., *dev.rows[0].values[1:]))
+        for rows in (self.cohort.rows, dev.rows[1:], (changed, *dev.rows[1:])):
+            with self.assertRaises(ValueError):
+                open_development(restricted, dev.schema, self.policy, rows, receipt=dev.receipt)
+        with self.assertRaises(ValueError):
+            open_development(restricted, dev.schema, self.policy, dev.rows, receipt="obsolete")
+
+    def test_policy_is_not_adapted_for_infeasible_distribution(self):
+        cohort = example_cohort((120, 120))
+        requested = replace(self.policy, folds=5, min_valid=20, min_pooled=93,
+                            allocation="ceil_per_class")
+        with self.assertRaises(ValueError):
+            reserve_once(cohort, requested, self.path)
+        self.assertEqual(list(self.path.iterdir()), [])
+        feasible = reserve_once(cohort, replace(requested, folds=4), self.path)
+        self.assertEqual(len(feasible.rows), 192)
 
     def test_invalid_policy_and_infeasibility(self):
         for change in (dict(seed=True), dict(folds=1), dict(min_train=0), dict(min_test=-1),

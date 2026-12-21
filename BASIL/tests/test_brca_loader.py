@@ -113,7 +113,8 @@ class LoaderTests(unittest.TestCase):
         self.assertNotEqual(before.rows[0].label, after.rows[0].label)
         self.assertEqual(before.rows[0].values, after.rows[0].values)
         for key in ("fixture_class", "fixture_proxy", "diagnoses.ajcc_pathologic_stage",
-                    "days_to_death", "Follow-Up", "sample_type", "treatment", "vital_status"):
+                    "days_to_death", "Follow-Up", "sample_type", "treatment", "vital_status",
+                    "file_id", "sample_id", "patient_id", "tissue_source_site"):
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, "unsafe"):
                 load_cohort(data, replace(policy, features={key: "numeric"}), synthetic=True)
         for value in (np.inf, np.nan, True, [], "3"):
@@ -145,6 +146,12 @@ class LoaderTests(unittest.TestCase):
         np.testing.assert_array_equal(expected, dataset._build_clinical_tensor(raw))
         with self.assertRaises(ValueError):
             clinical_time_vector(raw, {"days_to_death": "age_at_sample"})
+        for key in ("days_to_treatment_start", "clinical.days_to_death", "ajcc_pathologic_n",
+                    "follow_up", "age_at_index", "years_since_diagnosis"):
+            with self.assertRaises(ValueError):
+                clinical_time_vector({key: 10}, {key: "age_at_sample"})
+        np.testing.assert_array_equal(clinical_time_vector(raw, {}), 0)
+        self.assertEqual(clinical_time_vector(raw, {"age_at_sample": "age_at_sample"})[0], 44)
         with self.assertRaises(ValueError):
             fit_zscore_stats(np.array([[1., np.nan]]))
         with self.assertRaises(ValueError):

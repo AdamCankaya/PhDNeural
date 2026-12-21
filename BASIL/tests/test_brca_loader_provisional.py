@@ -8,7 +8,7 @@ from uuid import UUID
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.data.adapters.brca.provisional import propose_split, select_uuid, synthetic_projection
+from src.data.adapters.brca.provisional import V1_MAPPING, propose_split, select_uuid, synthetic_projection
 
 
 class ProvisionalTests(unittest.TestCase):
@@ -16,8 +16,8 @@ class ProvisionalTests(unittest.TestCase):
         self.spec = dict(
             version="1.0.0", research_training_allowed=False, edition="7th",
             feature_allowlist=["tpm_unstranded"], class_labels=["pN0", "pN1-3"],
-            label_field="diagnoses.ajcc_pathologic_n", label_mapping={"N0": "pN0", "N1": "pN1-3"},
-            split=dict(version="synthetic", unit="case_id", independent_test_fraction=.2,
+            label_field="diagnoses.ajcc_pathologic_n", label_mapping=V1_MAPPING.copy(),
+            split=dict(version="a2-proposed-1", unit="case_id", independent_test_fraction=.2,
                        allocation="ceil per class to sealed test once after freeze",
                        development_folds=[5, 4, 3, 2], min_validation_per_class_per_fold=20,
                        min_development_per_class=93),
@@ -44,6 +44,16 @@ class ProvisionalTests(unittest.TestCase):
             a, b = self.example["examples"]
             with self.assertRaises(ValueError):
                 synthetic_projection(self.spec, dict(self.example, examples=[dict(a, **change), b]))
+
+    def test_unversioned_scientific_change_is_rejected(self):
+        self.spec["label_mapping"]["NX"] = "pN0"
+        self.example["examples"][0]["ajcc_pathologic_n"] = "NX"
+        with self.assertRaises(ValueError):
+            synthetic_projection(self.spec, self.example)
+        self.spec["label_mapping"] = V1_MAPPING.copy()
+        self.spec["split"]["min_development_per_class"] = 10
+        with self.assertRaises(ValueError):
+            propose_split(self.spec, {"pN0": 110, "pN1-3": 130}, seed=5)
 
     def test_eligible_order_and_ambiguous_link(self):
         a, b, c, d = (str(UUID(int=i)) for i in range(1, 5))

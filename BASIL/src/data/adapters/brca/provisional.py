@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from decimal import Decimal
 from math import ceil
+from types import MappingProxyType
 from uuid import UUID
 
 from ...splitting.brca import SplitPolicy
@@ -11,8 +12,18 @@ from .research_loader import Schema
 from .validation import fields, identifier, names, value_for
 
 
+# Pin the consumed scientific fields to A's reviewed provisional revision 2ba8906.
+# A new mapping or split rule requires a versioned handoff and review.
+V1_MAPPING = MappingProxyType({
+    **dict.fromkeys(("N0", "N0 (i-)", "N0 (i+)", "N0 (mol+)"), "pN0"),
+    **dict.fromkeys(("N1", "N1mi", "N1a", "N1b", "N1c", "N2", "N2a", "N2b",
+                     "N3", "N3a", "N3b", "N3c"), "pN1-3"),
+})
+
+
 def _check(spec):
     if (spec["version"] != "1.0.0" or spec["research_training_allowed"] is not False
+            or spec["label_mapping"] != V1_MAPPING
             or spec["feature_allowlist"] != ["tpm_unstranded"]
             or spec["label_field"] != "diagnoses.ajcc_pathologic_n"
             or spec["class_labels"] != ["pN0", "pN1-3"] or spec["edition"] != "7th"):
@@ -71,7 +82,11 @@ def propose_split(spec: dict, counts: dict[str, int], *, seed: int) -> SplitPoli
     """Return a proposal for explicit review only. Never reserves data or retries a split."""
     _check(spec)
     split = spec["split"]
-    if (split["allocation"] != "ceil per class to sealed test once after freeze"
+    if (split["version"] != "a2-proposed-1"
+            or split["independent_test_fraction"] != .20
+            or split["min_development_per_class"] != 93
+            or split["min_validation_per_class_per_fold"] != 20
+            or split["allocation"] != "ceil per class to sealed test once after freeze"
             or split["unit"] != "case_id" or split["development_folds"] != [5, 4, 3, 2]):
         raise ValueError("unrecognized split rule")
     fields(counts, set(spec["class_labels"]))
