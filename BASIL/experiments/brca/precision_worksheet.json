@@ -124,16 +124,7 @@
       92,
       100
     ],
-    "validation": [
-      [
-        18,
-        19
-      ],
-      [
-        20,
-        20
-      ]
-    ],
+    "validation": null,
     "pooled_half_width": [
       0.1001,
       0.0962
