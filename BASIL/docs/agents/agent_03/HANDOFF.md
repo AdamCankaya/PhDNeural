@@ -3,7 +3,7 @@
 ## Identity
 
 Agent: 03
-Updated: 2026-12-21T19:28:39Z
+Updated: 2026-12-21T19:32:08Z
 Role: Machine Learning, Model Training and Evaluation
 Status: ACTIVE · Agent C · no transfer of either workspace.
 
@@ -16,13 +16,13 @@ Logical workspaces: models and Agent 03 continuity. [Role](ROLE.md) and [decisio
 
 Branch: feat/brca-c-models-evaluation
 - VERIFIED observed and published [#521](https://github.com/AdamCankaya/PhDNeural/pull/521) head `83e1271b6612c42460089a7cac431f11b32e23b5`. Clean. P0 code at `e7ab1a0`, mandatory replay at `403f4ae`, then handoff only.
-- Continuity uses `docs/continuity-agent-03` from main `04c5675`. [Find the role PR](https://github.com/AdamCankaya/PhDNeural/pulls?q=is%3Apr+head%3Adocs%2Fcontinuity-agent-03). [#524](https://github.com/AdamCankaya/PhDNeural/pull/524) protocol reviewed at `d0f52584b3395cc33e2b9f1431b716f516095c9a`. Both governance and role records are provisional until merged.
+- Continuity uses `docs/continuity-agent-03` from main `04c5675`. [Role PR #528](https://github.com/AdamCankaya/PhDNeural/pull/528) is the [current C recovery record](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923986636). [#524](https://github.com/AdamCankaya/PhDNeural/pull/524) protocol reviewed at `d0f52584b3395cc33e2b9f1431b716f516095c9a`. Both governance and role records are provisional until merged.
 - [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) remain open. Related PRs are #519, #522 and #523.
 
 ## Progress
 
 - Baselines `310d16e`, paired predictions and evaluation `cff302e`, initial checkpoint `1de6ab0`. C 1.0.0 verifies lineage and digest through private results and rejects derivative promotion.
-- No uncommitted model work. Only ROLE.md, HANDOFF.md and DECISIONS.md belong to this continuity update. Reconcile the overlapping records in #521 and #524 with Agent 04 before merge.
+- No uncommitted model work. Continuity clean at `d6c812f` before this handoff-only update. Reconcile the overlapping records in #521 and #524 with Agent 04 before merge.
 
 ## Verification
 
@@ -33,6 +33,7 @@ Branch: feat/brca-c-models-evaluation
 - REPORTED [Agent 04](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923857714) ran 112 tests and 150 subtests without skips. [C acknowledged the limits](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923889969). Only checklist items 5 and 10 are checked.
 - VERIFIED continuity branch on 2026-12-21. Offline validation against #524 passed with 9 tests and 4 subtests. Main-based suite passed 42 tests and compilation. These checks cover documentation and existing main functionality only.
 - Two read-only continuity reviews checked recovery, governance, evidence and research restrictions. The stale dependency concern applied to #521’s older snapshot. Both reviews cleared the role records.
+- VERIFIED #528 at `d6c812f`. Both [push](https://github.com/AdamCankaya/PhDNeural/actions/runs/50880923807) and [PR](https://github.com/AdamCankaya/PhDNeural/actions/runs/50881024158) checks passed. Check the latest PR tip separately.
 
 ## Dependencies
 
