@@ -1,0 +1,55 @@
+# Agent 04 handoff
+
+## Identity
+
+Agent: 04
+Updated: 2026-12-21T19:25:59Z
+Role: Integration and Research Integrity
+- Status: ACTIVE. Continuing incumbent Agent 04 under investigator instruction. No writer transfer or merge.
+
+## Assignment
+
+Milestone: S1 independent BRCA replay for [#492](https://github.com/AdamCankaya/PhDNeural/issues/492), P0 acceptance on [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) and readiness for D1–D2 and E1–E5 on 30 April 2027.
+- Verify A/B/C independently, implement shared controls, maintain the 18 decisions and report blockers.
+
+## Revision
+
+Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/PhDNeural/pull/523), integration/brca-p0-verification for the original overlay, docs/continuity-agent-04 for these records.
+- Observed and published controls HEAD 9b92d9bd33ad8dd571697f7e49c1ce139ddb5717 contains the [register](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/READINESS.md) and [A1/A2 assessment](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/CLOSURE.md).
+- VERIFIED implementation 5d364d6db79afdc9f19970c3810f1330db146847 and [candidate pins](https://github.com/AdamCankaya/PhDNeural/blob/5d364d6db79afdc9f19970c3810f1330db146847/BASIL/verification/candidate.json). Historical verification and initial documentation base 04c56753d59aca772ce1c71de789efb01d35f948.
+- Reviewed open governance [#524](https://github.com/AdamCankaya/PhDNeural/pull/524) at d0f52584b3395cc33e2b9f1431b716f516095c9a without merging. Use the new role PR to reconcile the earlier #523 snapshots and #524 bootstrap before merge.
+
+## Progress
+
+- P0 1.0.0 issued in 7904482795. Initial gate, legacy quarantine, Docker and runner b6ce073 and f132c8f. C migration 2518582. Prior f32c9bf correctly failed on B cb33b9a. B 1.0.0 supersedes those archive/fold assumptions.
+- VERIFIED synthetic engineering H1–H4 and M1–M2 for the pinned paths. M3 ran successfully. UNKNOWN mandatory repository settings. Only mixed-origin cohort refusal and C synthetic output identification are checked in the 18-item register.
+- Controls status has only local docs/GOAL_STATE.md modified. Historical overlay has 28 short-status entries and no staged files. Preserve modified dataset and clinical time source files, local checkpoint, untracked peer overlay, agent4_qa and docs/RESEARCH_READINESS.md. Never stage the overlay.
+- The role worktree was created on fresh origin/main with no predecessor branch. This PR stages only ROLE.md, HANDOFF.md and DECISIONS.md. Shared governance files remain outside it.
+
+## Verification
+
+- VERIFIED 21 December 2026 with Python 3.14.8 and the pinned dependency lock. Compile, pip check and local pytest passed 49 tests and 88 subtests. Combined 112 tests and 150 subtests passed with zero skips and five successful probes.
+- [PR Actions](https://github.com/AdamCankaya/PhDNeural/actions/runs/50878900966) and [branch Actions](https://github.com/AdamCankaya/PhDNeural/actions/runs/50878882382) passed including Docker isolation. No local engine. Two read-only reviewers found no outstanding defects in the final integration probe scope.
+- [A #519](https://github.com/AdamCankaya/PhDNeural/pull/519) e1a445f42ed0246ea965e7bee926694a20c88b25 endpoint and provenance 1.0.0. [B #522](https://github.com/AdamCankaya/PhDNeural/pull/522) 2473e054fe5067b3bccec4c575180265d25e476d memory archive and fold 1.0.0. [C #521](https://github.com/AdamCankaya/PhDNeural/pull/521) 83e1271b6612c42460089a7cac431f11b32e23b5 model and evaluation 1.0.0.
+
+- [Documentation head checks](https://github.com/AdamCankaya/PhDNeural/actions/runs/50879744687) passed. Offline continuity validation against the reviewed #524 revision passed, including 9 tests and 4 subtests.
+
+## Dependencies
+
+- P0 ACKs A 7904504476, B 7923180352, C 7922573556. Integration ACKs A 7922804311, C 7923149180, B 7923556225. A and B acknowledged C. A acknowledged B at 7923758744. C ACK to B 7923527422 is 7923819095. No known 1.0.0 ACK remains outstanding. [Retest and blockers](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923857714).
+
+## Blockers
+
+- Investigator and supervisor decide scope, precision and split. Clinical reviewer adjudicates nodal variants and timing. Institution confirms permitted use, storage, ethics, retention and disclosure. Protected replay, host identities and permissions, private audit and reporting boundaries remain open. Research preview at risk, date unchanged.
+
+## Restrictions
+
+- BLOCKED for endpoint or partition freeze, patient access, real splits, training and release. Use only fabricated fixtures in testing. No merges, protection edits or private artifacts. Synthetic success cannot authorize research.
+
+## Next action
+
+Action: Agent 04 must refresh #520, #492 and PR heads, review replies to 7923857714 and compare the current pins with the verified candidate. Re-run the [verification guide](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/README.md) on material changes. Request infrastructure evidence through approved channels.
+
+## Recovery
+
+Read AGENTS.md, the [protocol](https://github.com/AdamCankaya/PhDNeural/blob/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/README.md), registry, handoff and coordination rules, recovery runbook, [ROLE.md](ROLE.md), [DECISIONS.md](DECISIONS.md) and local checkpoint. Inspect worktrees, branch, HEAD, status, staged and untracked changes, open PRs and all updates. Confirm release or investigator reassignment before taking over. Preserve all changes. Never reset, clean, discard, force-push or merge automatically.
