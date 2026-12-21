@@ -42,16 +42,12 @@ LABEL_COLORS = {
     "phase-4": "5319e7",
     "year-1": "0e8a16",
     "year-2": "1d76db",
-    "year-3": "d93f0b",
-    "summer-2026": "fbca04",
-    "fall-2026": "c2e0c6",
     "spring-2027": "fef2c0",
     "summer-2027": "bfd4f2",
     "fall-2027": "d4c5f9",
     "spring-2028": "f9d0c4",
     "summer-2028": "c5def5",
     "fall-2028": "e6ccff",
-    "spring-2029": "ffd33d",
     "stage-1": "fbca04",
     "stage-2": "c2e0c6",
     "step-1": "fbca04",
@@ -618,6 +614,9 @@ def offline_dry_run(tasks: list[PhdTask], state_path: Path) -> dict:
     """Simulate sync using parsed tasks and local state only."""
     state = load_state(state_path)
     known_ids = set(state.get("tasks", {}))
+    published = ROOT / ".bio-nas_open_issues.json"
+    if state_path.resolve() == DEFAULT_STATE_PATH.resolve() and published.exists():
+        known_ids.update(json.loads(published.read_text(encoding="utf-8")))
     created = sum(1 for t in tasks if t.task_id not in known_ids)
     skipped = len(tasks) - created
     print("OFFLINE DRY RUN — using local state only (no GitHub API calls).\n")

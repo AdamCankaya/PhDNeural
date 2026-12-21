@@ -1,30 +1,20 @@
-# PhD Projects Repository
+# PhDNeural
 
-This repository contains the PhD research project.
+[Bio-NAS](Bio-NAS/README.md) is the working name for a Computer Science dissertation on adaptive biological constraints in neural architecture search. The two-year research window runs from Spring 2027 through Fall 2028.
 
-## Projects
+[Interactive six-semester timeline](https://adamcankaya.github.io/PhDNeural/Bio-NAS/phd_bio-nas_timeline_dashboard.html) · [Master plan](Bio-NAS/phd_bio-nas_master_plan.md) · [Implementation roadmap](Bio-NAS/docs/plans/ROADMAP.md) · [Dissertation draft](Bio-NAS/docs/dissertation/DISSERTATION_DRAFT.md)
 
-### [Bio-NAS](./Bio-NAS)
-**Path:** `Bio-NAS/`
+The target is five independently trained disease models using one experimental framework. Breast cancer anchors the benchmark, followed by rheumatoid arthritis, Alzheimer’s disease, type 2 diabetes and provisional Parkinson’s disease in order of eligibility. Aging remains an auxiliary demonstration. Longitudinal modeling is optional.
 
-A Spatio-Temporal Bio-NAS framework investigating whether Biologically-Informed Neural Architecture Search (where neural pathways are constrained by known human anatomy, e.g., Gene Regulatory Networks) outperforms unconstrained, mathematical optimization in multi-omic disease prediction.
+The study compares classical machine learning, dense NAS, randomized sparse NAS, hard biological NAS and adaptive biological NAS. The main question is whether learning the degree of constraint improves on a fixed prior after accounting for sparsity and search cost.
 
-- **24 roadmap items** — each linked 1:1 to a GitHub issue (`label:phd-sync`) with implementation requirements; master-plan calendar **Summer 2026 kickoff → Spring 2029**
-- Live [timeline dashboard](https://adamcankaya.github.io/PhDNeural/Bio-NAS/phd_bio-nas_timeline_dashboard.html) and [master plan](https://adamcankaya.github.io/PhDNeural/Bio-NAS/phd_bio-nas_master_plan.html)
-- Dual-track framing (standard NAS vs biologically constrained architectures) with a BRCA-first comparative matrix
+## Run the engineering demonstration
 
-For detailed documentation, tracking, and the codebase, see the [Bio-NAS README](./Bio-NAS/README.md) or the [Pages landing](https://adamcankaya.github.io/PhDNeural/Bio-NAS/).
-
-## Running Bio-NAS (Docker)
-
-Bio-NAS is **Docker-first**. On Windows:
-
-1. Install and start [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/).
-2. `cd Bio-NAS`
-3. Build from [`Bio-NAS/docker/Dockerfile`](./Bio-NAS/docker/Dockerfile) and run:
+Start Docker Desktop, then run the following from the repository root.
 
 ```powershell
+Set-Location Bio-NAS
 docker compose up --build
 ```
 
-That loads the Dockerfile, builds `bio-nas-demo:local`, downloads a tiny open-access TCGA-BRCA sample on first run, and executes the smoke NAS demo. Full Windows steps: [Bio-NAS README § Deploy with Docker](./Bio-NAS/README.md#5-deploy-with-docker-windows) and [Bio-NAS/docker/README.md](./Bio-NAS/docker/README.md).
+The CPU demonstration uses small BRCA, rheumatoid arthritis and aging samples. It produces a separate [local smoke dashboard](Bio-NAS/docker/README.md). These checks establish data and training plumbing only. For an offline timeline open [the semester HTML file](Bio-NAS/phd_bio-nas_timeline_dashboard.html).

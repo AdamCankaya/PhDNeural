@@ -5,14 +5,26 @@ on:
     paths:
       - "Bio-NAS/scripts/**"
       - "Bio-NAS/tests/**"
+      - "Bio-NAS/src/**"
+      - "Bio-NAS/.bio-nas_open_issues.json"
+      - "Bio-NAS/phd_bio-nas_*.html"
+      - "Bio-NAS/docs/**"
+      - "Bio-NAS/docker/**"
       - "Bio-NAS/phd_bio-nas_master_plan.md"
       - ".github/workflows/bio-nas-tests.yml"
+      - ".github/workflows/sync-phd-plan.yml"
   pull_request:
     paths:
       - "Bio-NAS/scripts/**"
       - "Bio-NAS/tests/**"
+      - "Bio-NAS/src/**"
+      - "Bio-NAS/.bio-nas_open_issues.json"
+      - "Bio-NAS/phd_bio-nas_*.html"
+      - "Bio-NAS/docs/**"
+      - "Bio-NAS/docker/**"
       - "Bio-NAS/phd_bio-nas_master_plan.md"
       - ".github/workflows/bio-nas-tests.yml"
+      - ".github/workflows/sync-phd-plan.yml"
 
 jobs:
   unit:

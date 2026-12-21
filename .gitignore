@@ -18,3 +18,4 @@ Bio-NAS/docs/wiki/.publish-cache/
 # OS
 .DS_Store
 Thumbs.db
+.pytest_cache/

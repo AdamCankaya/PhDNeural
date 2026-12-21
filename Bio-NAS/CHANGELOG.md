@@ -2,6 +2,12 @@
 
 All notable changes to the Bio-NAS project documentation and roadmap tooling are recorded here.
 
+## 2026-12-20
+
+- Replaced the former calendar with six semesters from Spring 2027 through Fall 2028. The 24 tasks include three paper submission targets and defense preparation.
+- Made adaptive biological constraints central to five experimental tracks and independent disease studies. Parkinson's is provisional. Aging and longitudinal modeling are optional.
+- Archived earlier issue plans and refreshed both HTML views. Previous entries below describe historical scope only.
+
 ## 2026-11-07
 
 ### Plan 2 closeout — dashboard disclaimer and Plan 3 handoff

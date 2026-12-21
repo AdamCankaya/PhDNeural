@@ -1,5 +1,7 @@
 # Data Acquisition BRCA
 
+> **2027-2028 eligibility.** These acquisition notes describe previous engineering work. Verify all clinical endpoints against the [current study register](https://github.com/AdamCankaya/PhDNeural/blob/main/Bio-NAS/docs/data/cohort_inventory.md). Aging is auxiliary. Longitudinal work is optional.
+
 Guide for **Year 1 Summer Step 1**: TCGA BRCA multi-omic sourcing, strict train/holdout split, and HDF5 serialization.
 
 Plan reference: Year 1 **Fall 2026** cohort sourcing in [`phd_bio-nas_master_plan.md`](https://github.com/AdamCankaya/PhDNeural/blob/main/Bio-NAS/phd_bio-nas_master_plan.md) (see also [live master plan](https://adamcankaya.github.io/PhDNeural/Bio-NAS/phd_bio-nas_master_plan.html)).
@@ -16,37 +18,15 @@ Plan reference: Year 1 **Fall 2026** cohort sourcing in [`phd_bio-nas_master_pla
 | Modalities (full inventory) | Methylation (beta-values), RNA-Seq, somatic mutations, CNVs, clinical demographics (+ others on portal; not PoC-minimum) |
 | Longitudinal note | True serial molecular repeats are sparse on TCGA; inventory keeps AURORA US as alternate when Plan 02 needs primary↔metastasis pairs |
 
-## Strict 80/20 split
+## Research eligibility
 
-Split **before any preprocessing**:
+Choose one primary endpoint before tuning. Keep all samples from the same participant together. Reserve a test set if the protocol supports it or prespecify nested grouped validation. Fit every transformation inside training folds.
 
-| Partition | Share | Use |
-|-----------|-------|-----|
-| Train/validation pool | 80% | Variance masks, Z-scoring, Optuna NAS, 5-fold CV, OOF stacking |
-| Holdout test set | 20% | **Locked** — final PoC evaluation only |
-
-## Clinical time features
-
-Canonical time tabular features (train-only Z-score on **legacy Static MTL / Stage 1** paths): see [Static MTL Baseline](Static-MTL-Baseline).
-
-Implementation: [`src/data/clinical_time.py`](https://github.com/AdamCankaya/PhDNeural/blob/main/src/data/clinical_time.py)
-
-**Labels excluded from clinical branch** — severity/stage columns are targets only (`LABEL_SOURCE_COLUMNS`).
-
-### Clinical Drivers vs Results (Intermediate Fusion)
-
-PoC clinical remains methylation + RNA + clinical/labels; Intermediate Fusion **splits** clinical use (authoritative: [`ROADMAP.md`](../plans/ROADMAP.md) § Intermediate Fusion; loader contract: [plan 07](../plans/07-issue-360-four-d-tensor-hdf5.md)):
-
-| Role | Examples | Use |
-|------|----------|-----|
-| **Drivers** | Age, Sex (non-label demographics / time tabular inputs) | Inputs → `clinical_input` at fusion bottleneck |
-| **Results** | Phenotype / subtype, stage / severity (as in `disease_registry.yaml`) | Strictly loss targets — never in Driver vector |
-
-Aligns with Static MTL label exclusion; **do not invent** new severity maps.
+Exclude future survival, censoring, outcome components and visits later than prediction. Clinical labels are never baseline predictors. Confirm that the acquisition field ajcc_pathologic_stage and the legacy registry field ajcc_pathologic_tumor_stage actually describe the intended endpoint. Missing stage requires explicit handling.
 
 ## Disease registry — BRCA mappings
 
-From [`src/config/disease_registry.yaml`](https://github.com/AdamCankaya/PhDNeural/blob/main/src/config/disease_registry.yaml):
+From [`src/config/disease_registry.yaml`](https://github.com/AdamCankaya/PhDNeural/blob/main/Bio-NAS/src/config/disease_registry.yaml):
 
 | Task | Source column | Mapping |
 |------|---------------|---------|
@@ -57,19 +37,9 @@ From [`src/config/disease_registry.yaml`](https://github.com/AdamCankaya/PhDNeur
 
 Other diseases (Alzheimer's, RA, T2D, Down syndrome) have placeholder mappings — filled in Phase 3.
 
-## HDF5 layout
+## Optional storage and fusion
 
-Serialize aligned, preprocessed multi-modal tensors into partitioned HDF5 for memory-mapped PyTorch ingestion.
-
-| Requirement | Detail |
-|-------------|--------|
-| Alignment | Sample IDs consistent across modalities |
-| Partition tags | Train vs. holdout shards clearly separated |
-| Intermediate Fusion mode (NAS default) | Separate `meth_tensor` + `rna_tensor` + Driver `clinical_input` + Result `target_label`; see plan 07 |
-| Stage 1 mode (legacy) | Flat concatenated tensor per sample — **superseded for NAS** |
-| Stage 2 mode | Modality dict per sample for OOF experts (see `brca_dataset.py`) |
-
-**Status:** HDF5 loading in [`src/data/brca_dataset.py`](https://github.com/AdamCankaya/PhDNeural/blob/main/src/data/brca_dataset.py) — **TODO** (clinical time + label guardrails wired). Intermediate Fusion contract: [plan 07](../plans/07-issue-360-four-d-tensor-hdf5.md); roadmap § [Intermediate Fusion](../plans/ROADMAP.md#intermediate-fusion-nas-multi-omic-supersedes-early-raw-concat).
+The research loader remains incomplete. Begin with one assay and stable feature identifiers. Additional modalities, HDF5 storage and intermediate fusion require alignment tests and a specific experimental justification.
 
 ## Preprocessing constraints (train only)
 
@@ -95,13 +65,13 @@ Chain inside the container:
 3. **Plan 2 (#355):** `scripts/build_brca_longitudinal_matching.py` → `data/tcga/BRCA/longitudinal_matching/` (visit sequences + match pairs from GDC sample metadata; skip with `SKIP_BRCA_MATCHING=1`)
 4. Runs a toy MLP NAS on **methylation features only** (smoke only — not Intermediate Fusion NAS)
 
-**Smoke vs full ETL:** sample-scale (~5–10 patients). Full-cohort BRCA multi-omic ETL / HDF5 is **Plan 07**.
+The small smoke dataset does not establish full-cohort readiness.
 
 **Plan 1 BRCA status:** **Complete (2026-11-02)** — open Docker path + GDC inventory verify + public RA/EA toy smokes.
 
-**Plan 2 BRCA status:** **Complete (2026-11-07, PR #489)** — matching strategy ([`matching_strategy.md`](../data/matching_strategy.md)), join keys ([`longitudinal_keys.yaml`](../../src/config/longitudinal_keys.yaml)), Docker step + dashboard Plan 2 section. Zero match pairs on smoke is expected. Discover of TCGA-BRCA cases with a recurrent or metastatic sample also returned zero pairs: every case was excluded for a repeated sample type without `days_to_collection`. **Next:** Plan 3 (#356) feature map on stable visit_index / join keys. Plan 3 does not wait on a non-empty pair file.
+The next research task is the S1 baseline and eligibility audit.
 
-Windows walkthrough: [README § Deploy with Docker](../../README.md#5-deploy-with-docker-windows). Contract: [`docker/README.md`](../../docker/README.md). Plan: [plan 01](../plans/01-issue-354-multi-disease-dataset-inventory.md). Inventory: [`cohort_inventory.md`](../data/cohort_inventory.md).
+Windows walkthrough: [README § Deploy with Docker](../../README.md#5-deploy-with-docker-windows). Contract: [`docker/README.md`](../../docker/README.md). Plan: [plan 01](../plans/archive/01-issue-354-multi-disease-dataset-inventory.md). Inventory: [`cohort_inventory.md`](../data/cohort_inventory.md).
 
 ## Related pages
 

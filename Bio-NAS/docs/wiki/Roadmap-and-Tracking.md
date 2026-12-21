@@ -1,108 +1,17 @@
-# Roadmap and Tracking
+# Six-semester roadmap and tracking
 
-The PhD roadmap is organized by **year and quarter** (Summer 2026 kickoff → Spring 2029). Phase 1–4 remain as cross-reference metadata on every task.
+[Visual timeline](https://adamcankaya.github.io/PhDNeural/Bio-NAS/phd_bio-nas_timeline_dashboard.html) · [All tasks and acceptance evidence](https://github.com/AdamCankaya/PhDNeural/blob/main/Bio-NAS/phd_bio-nas_master_plan.md) · [Completion rules](https://github.com/AdamCankaya/PhDNeural/blob/main/Bio-NAS/docs/plans/COMPLETION_CRITERIA.md)
 
-**Authoritative source:** [`phd_bio-nas_master_plan.md`](https://github.com/AdamCankaya/PhDNeural/blob/main/Bio-NAS/phd_bio-nas_master_plan.md)
+| Term | Research and code | Decision and evidence required | Written work | Issues |
+|---|---|---|---|---|
+| S1 · Spring 2027 | Audit endpoints, secure access, implement patient splits and a static BRCA baseline | 30 Apr · choose eligible cohorts and approve the shared framework | 15 May · protocol, proposal and Chapters 1–2 | #491–494 |
+| S2 · Summer 2027 | Compare classical, dense, rewired and biological models on BRCA | 31 Jul · verify graph controls and freeze compute budgets | 15 Aug · Paper 1 draft and Chapters 3–4 | #495–498 |
+| S3 · Fall 2027 | Implement adaptive retention and test on a second disease | 31 Oct · audit the algorithm, costs and remaining access | 15 Nov · submit Paper 1, draft Chapter 5 | #499–502 |
+| S4 · Spring 2028 | Complete separate training runs across five eligible diseases | 31 Mar · lock scope and configurations, obtain any written exception | 15 Apr · submit Paper 2, draft Chapter 6 | #503–506 |
+| S5 · Summer 2028 | Evaluate frozen models and assess uncertainty and interpretation | 31 Jul · approve claims, limitations and deviations | 15 Aug · submit Paper 3, assemble Chapters 6–8 | #507–510 |
+| S6 · Fall 2028 | Reproduce the package and complete defense preparation | 15 Sep · committee draft, October rehearsal, 15 Nov defense target | 10 Dec · target deposit, revisions and release | #511–514 |
 
-**Live tracker:** [PhD Master Plan (Project #2)](https://github.com/users/AdamCankaya/projects/2)
+Dates are planning targets. Track submission, peer review, acceptance and publication as separate events. Confirm official defense and deposit deadlines with the graduate school in S1 and again before S6.
 
-**Issue filter:** [`label:phd-sync`](https://github.com/AdamCankaya/PhDNeural/issues?q=label%3Aphd-sync)
 
-**Pages:** [dashboard](https://adamcankaya.github.io/PhDNeural/Bio-NAS/phd_bio-nas_timeline_dashboard.html) · [master plan HTML](https://adamcankaya.github.io/PhDNeural/Bio-NAS/phd_bio-nas_master_plan.html)
-
-## Current focus (Nov 2026)
-
-| Item | Status |
-|------|--------|
-| Plan 1 — multi-disease inventory + public Docker toy pipeline (#354) | **Complete** (2026-11-02) — **Fall 2026** quarter |
-| Plan 2 — longitudinal matching / join keys (#355) | **BRCA slice complete** — Docker matching step + YAML + docs; RA/EA stubs — **Active 3** (BRCA, RA, EA) |
-| Timeline dashboard default progress | `STORAGE_KEY` **`phd_plan_progress_v10`** seeds Plan 1 item 1 complete for new visitors; clear site data if upgrading from v9 |
-
-## Planning phase status
-
-All **24** roadmap issues are tracked as **open** during the planning phase (29 master-plan checklist items; some MTL bullets share plan docs). Each issue body includes **Summary** and **Implementation requirements** synced from nested checklist bullets.
-
-## 3-year quarter calendar
-
-| Year | Quarter | Phase(s) | Focus | Track scope | Cohort | Tasks |
-|------|----------|----------|-------|-------------|--------|------:|
-| **Year 1** | Summer 2026 | 1 | Project kickoff (narrative) | Shared (A+B) | Active 3 direction; five-disease inventory vision | 0 |
-| **Year 1** | Fall 2026 | 1 | Longitudinal multi-omic cohort sourcing | Shared (A+B) | **Active 3**; AD/T2D inventory-only | 2 |
-| **Year 1** | Spring 2027 | 1 | Spatial/temporal feature mapping | Shared (A+B) | BRCA-first (Active 3 templates) | 2 |
-| **Year 1** | Summer 2027 | 2 | 4D tensors + Δt ETL + RA/EA MTL | Shared (A+B) | BRCA vertical slice + Active 3 | 7 |
-| **Year 1** | Fall 2027 | 2 | Compute stack + Dockerized Postgres | Shared (A+B) | Infra for both tracks | 2 |
-| **Year 2** | Spring 2028 | 3 | Spatial + temporal NAS modules | Track A + Track B | BRCA | 2 |
-| **Year 2** | Summer 2028 | 3 | Distributed Optuna + Slurm + TensorBoard | Track A then Track B | BRCA dual-track studies | 3 |
-| **Year 2** | Fall 2028 | 3 | Holdout eval, ablations, RF/XGBoost | Track A vs B | BRCA (**scaling gate**) | 3 |
-| **Year 3** | Spring 2029 | 4 | Attribution, Streamlit, taxonomy, thesis, OSS | Track A + Track B | BRCA; Active 3 / Other 4 when access allows | 8 |
-| | | | | | **Total** | **29** |
-
-Each checklist item also carries a nested **Track scope** line in the master plan (synced into issue Implementation requirements).
-
-## Phase cross-reference
-
-| Phase | Theme |
-|-------|-------|
-| **Phase 1** | Cohort sourcing & feature mapping |
-| **Phase 2** | ETL / infrastructure abstraction |
-| **Phase 3** | Spatio-temporal NAS search & benchmarks |
-| **Phase 4** | Interpretability, clinical UI, thesis |
-
-## Issue title format
-
-```
-[Y1 Q3 Fall 2026] <task summary>
-[Y2 Q1 Spring 2028] <task summary>
-```
-
-## Sync ID format
-
-Each issue body contains an HTML comment marker:
-
-```html
-<!-- phd-sync-id: year-1-q3-2026-phase-1-step-1-item-1-identify-and-secure-multi-disease-datase -->
-```
-
-## Project custom fields
-
-| Field | Example values |
-|-------|----------------|
-| **Year** | Year 1, Year 2, Year 3 |
-| **Quarter** | Summer 2026, Fall 2026, Spring 2027, … |
-| **Phase** | Phase 1–4 labels |
-| **Step** | Step 1, … |
-| **Status** | Todo, In Progress, Done |
-
-## Labels
-
-| Label | When applied |
-|-------|--------------|
-| `phd-sync` | All synced tasks |
-| `year-1`, `year-2`, `year-3` | Plan year |
-| `q3-2026`, `fall-2026`, … | Quarter tags from sync |
-| `phase-1`–`phase-4` | Phase metadata |
-| `step-*` | Step number |
-| `brca-anchor`, `abstraction`, `scaling`, `thesis-deliverable` | Category |
-
-## GitHub alignment check
-
-| Metric | Expected |
-|--------|----------|
-| Parsed tasks (`--parse-only`) | 29 |
-| Open `phd-sync` issues | 24 |
-| Dashboard / master-plan HTML links | 24 (when sync state present) |
-
-If counts differ:
-
-```powershell
-python scripts/sync_phd_to_github.py --update-existing --close-stale --prune-project
-python scripts/embed_dashboard_plan.py
-```
-
-## Related pages
-
-- [Workflow](Workflow) — sync loop and configuration
-- [Static MTL Baseline](Static-MTL-Baseline) — two-task contract across all quarters
-- [FAQ and Troubleshooting](FAQ-and-Troubleshooting) — why two tracks, why BRCA, scaling gate
-- [Glossary](Glossary) — Track A/B and related terms
-- [Home](Home)
+Each term has four tasks covering research, development, a decision and publication work. The timeline’s checkboxes are local. GitHub issue status is maintained separately. Q1–Q3 remain parser keys for Spring, Summer and Fall. [Workflow](Workflow) explains regeneration.

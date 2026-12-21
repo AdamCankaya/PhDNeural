@@ -1,5 +1,7 @@
 # Data Acquisition — Epigenetic Aging (EA)
 
+> **2027-2028 eligibility.** These acquisition notes describe previous engineering work. Verify all clinical endpoints against the [current study register](https://github.com/AdamCankaya/PhDNeural/blob/main/Bio-NAS/docs/data/cohort_inventory.md). Aging is auxiliary. Longitudinal work is optional.
+
 Plan-1 Docker smoke uses public **GEO GSE87571** (blood DNA methylation). Sample metadata and GSM column order come from the series-matrix file; **beta values are read from supplementary** `GSE87571_matrix1of2.txt.gz` because GEO publishes an empty probe table in the series-matrix (header row only).
 
 ## Data source

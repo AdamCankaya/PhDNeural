@@ -1,341 +1,160 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PhD Master Roadmap: Comparative Spatio-Temporal Neural Architecture Search for Multi-Omic Disease Prediction</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { font-family: Georgia, 'Times New Roman', serif; line-height: 1.55;
-           max-width: 900px; margin: 2rem auto; padding: 0 1.25rem;
-           color: #1e293b; background: #f8fafc; }
-    h1,h2,h3,h4 { font-family: system-ui, sans-serif; color: #0f172a; }
-    a { color: #4338ca; }
-    .meta { font-family: system-ui, sans-serif; font-size: 0.9rem;
-            background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 8px;
-            padding: 1rem 1.1rem; margin: 1.25rem 0 2rem; }
-    .meta ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
-    .goal { color: #475569; font-size: 0.95rem; }
-    .task { margin: 0.85rem 0; padding: 0.75rem 0.9rem; background: #fff;
-            border: 1px solid #e2e8f0; border-radius: 8px; }
-    .task h4 { margin: 0 0 0.35rem; font-size: 1rem; }
-    .reqs { margin: 0.4rem 0 0.5rem; padding-left: 1.2rem; color: #475569;
-            font-size: 0.92rem; }
-    .issue { font-family: system-ui, sans-serif; font-size: 0.85rem;
-             font-weight: 600; }
-    .missing { color: #b45309; }
-    hr { border: none; border-top: 1px solid #e2e8f0; margin: 2rem 0; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master plan · Adaptive biological NAS · 2027–28</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5f2;color:#172e39;font:16px/1.5 system-ui,sans-serif}main{max-width:1400px;padding:0 4vw 60px;margin:auto}a{color:#096759;text-underline-offset:3px}button,input,summary{cursor:pointer}button,a,input,summary{outline-offset:5px}button{background:white;border:1px solid #bacbc7;border-radius:6px;font:inherit;padding:.4rem .8rem;color:inherit}button:hover{background:#ddeeea}
+.top,header,.tools,.links{display:flex;gap:1em;align-items:center;flex-wrap:wrap}.top{justify-content:space-between;padding:1.3rem 0;font-size:.9rem}.top strong,.eyebrow,label,.num,.out b{font:700 .78rem/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em}
+.hero{background:#102e39;color:#f4fbfa;border-radius:15px;padding:clamp(22px,3vw,48px);display:grid;grid-template-columns:1.9fr 1fr;gap:3vw;align-items:center}.eyebrow{color:#9de0c7}h1{font:normal clamp(2.1rem,4vw,4.3rem)/1.03 Georgia,serif;letter-spacing:-.035em;margin:.35em 0}.hero p{color:#d5e4e5;max-width:66ch;margin-bottom:0}.pub{background:#1b4049;padding:1.25rem;border-radius:10px}.pub a{display:block;padding:.65rem 0;color:white;border-bottom:1px solid #426169;text-decoration:none}.pub a:hover{text-decoration:underline}.pub time{display:block;color:#ffcd8a;font-weight:650;font-size:.85rem}.pub small{display:block;margin-top:.65rem;color:#c9dcdd}
+nav,.cards{display:grid;gap:1rem}nav{grid-template-columns:repeat(6,1fr);margin:1.5rem 0;gap:5px}nav a{position:relative;display:grid;text-decoration:none;border-top:3px solid #248071;padding:.5rem 0;font-weight:650}nav a:nth-child(n+4){border-color:#7057a2}nav span{font-size:.78rem;color:#63717a}nav a:hover{background:#e1ebe6}.tools{font-size:.88rem;gap:.6rem}.tools output{margin-right:auto}progress{accent-color:#157966;width:120px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.full{grid-template-columns:1fr}h2{grid-column:1/-1;margin:1.2em 0 .2em;display:flex;align-items:baseline;gap:.6em;flex-wrap:wrap}h2 span{font-size:1.05rem;color:#4b646c;font-weight:450}
+article{--accent:#096759;background:#fff;border-radius:10px;border:1px solid #d1dfdb;border-top:4px solid var(--accent);padding:1.3rem;scroll-margin-top:1rem}article:target{box-shadow:0 0 0 3px var(--accent)}#s4,#s5,#s6{--accent:#604796}header{color:var(--accent);font-weight:700;gap:.6rem}header small{margin-left:auto;color:#526670}.num{background:var(--accent);color:#fff;padding:3px 8px;border-radius:5px}h3{font:normal 1.75rem/1.1 Georgia,serif;margin:.7em 0 .4em}.goal{color:#46616b;margin-top:0}.task{border-top:1px solid #dfe7e4;padding:1rem 0 .8rem}label{color:var(--accent)}input{margin:0 4px 0 0;vertical-align:middle;accent-color:var(--accent);width:17px;height:17px}.issue{float:right;font-size:.83rem}summary{font-weight:650;margin-top:.35rem}summary::marker{color:var(--accent)}details p,.out{font-size:.91rem;margin:.55em 0}.out{color:#445b62}.out b{font-size:.7rem;color:var(--accent)}.task:has(:checked) summary{color:#5b756c;text-decoration:line-through}
+aside{margin:1.25rem 0;font-size:.96rem}aside p{margin:.4rem 0}footer{margin-top:2rem;color:#50656b}
+@media(max-width:1000px){.hero,.cards{grid-template-columns:1fr}nav{grid-template-columns:repeat(3,1fr)}.hero{gap:20px}}@media(max-width:510px){nav a{font-size:.79rem}.tools output{width:100%}article{padding:1rem}.top{gap:.4rem}.links{gap:.6em}progress{width:85px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;color:black;font-size:10pt}.hero,.cards{display:block}.hero,.pub,.hero p,.pub a,.pub time,.eyebrow,.pub small{background:white;color:black;padding:0}.tools,nav,.links,input,header small{display:none}article{break-before:page;border:0;padding:0}.task,h2{break-inside:avoid}h2{break-after:avoid}.out,details p{font-size:10pt}}
+</style>
 </head>
-<body>
-  <h1>PhD Master Roadmap: Comparative Spatio-Temporal Neural Architecture Search for Multi-Omic Disease Prediction</h1>
-  <p>Develop a high-performance, distributed Neural Architecture Search (NAS) framework utilizing Optuna to discover optimal Spatio-Temporal Deep Learning networks across 5 distinct disease categories to model, predict, and forecast disease progression trajectories.</p>
-  <div class="meta">
-    <strong>29 roadmap items</strong> — each links to a GitHub issue
-    with implementation requirements.
-    <ul>
-      <li><a href="https://adamcankaya.github.io/PhDNeural/Bio-NAS/phd_bio-nas_timeline_dashboard.html">Timeline dashboard</a></li>
-      <li><a href="https://github.com/AdamCankaya/PhDNeural/issues?q=label%3Aphd-sync">GitHub issues (label:phd-sync)</a></li>
-      <li><a href="https://github.com/users/AdamCankaya/projects/2">Project board #2</a></li>
-      <li><a href="https://github.com/AdamCankaya/PhDNeural/wiki">Wiki</a></li>
-    </ul>
-  </div>
-  <h2>Year 1: Spatio-Temporal Sourcing, Irregular Time-Step ETL, and Infrastructure</h2>
-  <h3>Q3 Fall 2026: Longitudinal Multi-Omic Cohort Sourcing</h3>
-  <p class="goal"><strong>Phase 1</strong> (Phase 1: The Anchor (BRCA PoC)) · <strong>Goal:</strong> Identify and secure multi-disease datasets with repeated molecular measurements over time.</p>
-  <h4>Step 1: Data Acquisition</h4>
-  <div class="task">
-    <h4>Identify and secure multi-disease datasets containing repeated molecular measurements over time (BRCA, Alzheimer’s, Rheumatoid Arthritis, T2D, Epigenetic Aging). <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/354" target="_blank" rel="noopener noreferrer">(Issue #354)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — five-disease inventory; **Active 3** open/public paths for engineering; AD/T2D documented pending DUA/agreement.</li>
-      <li>Deliverables: dataset inventory table (source, access method, license/ethics, sample counts by timepoint) for all five disease categories.</li>
-      <li>Acceptance: every disease has at least one candidate cohort with ≥2 timepoints documented.</li>
-      <li>Dependencies: GDC/GEO/recount3 accounts; disease registry entries in `src/config/disease_registry.yaml`.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Source longitudinal tracking options focusing on primary vs. recurrent match points. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/355" target="_blank" rel="noopener noreferrer">(Issue #355)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — **Active 3** matching rules (BRCA, RA, EA); AD/T2D placeholder rules in inventory only.</li>
-      <li>Deliverables: matching strategy note (patient ID schemes, primary/recurrent or visit pairing rules) per disease.</li>
-      <li>Acceptance: documented join keys and exclusion rules that preserve temporal order.</li>
-      <li>Dependencies: cohort-specific clinical/metadata dictionaries.</li>
-    </ul>
-  </div>
-  <h3>Q1 Spring 2027: Spatio-Temporal Data Modalities</h3>
-  <p class="goal"><strong>Phase 1</strong> (Phase 1: The Anchor (BRCA PoC)) · <strong>Goal:</strong> Map spatial and temporal feature dimensions for multi-omic tensors.</p>
-  <h4>Step 1: Feature Mapping</h4>
-  <div class="task">
-    <h4>Map spatial dimension (sequence coordinates, CpG sites) and temporal dimension (longitudinal intervals). <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/460" target="_blank" rel="noopener noreferrer">(Issue #460)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — BRCA-first feature map; schema must generalize to Active 3.</li>
-      <li>Deliverables: feature map spec covering spatial axes (genomic coordinates / CpG / gene indices) and temporal axes (visit index, calendar time, Δt).</li>
-      <li>Acceptance: written mapping covering methylation, transcriptomics, and at least one additional omic modality.</li>
-      <li>Dependencies: Level-3 matrices or equivalent processed tables from Fall 2026 sourcing.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Define genomic structural spacing. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/461" target="_blank" rel="noopener noreferrer">(Issue #461)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — BRCA reference build; spacing config reusable across cohorts.</li>
-      <li>Deliverables: spacing/binning rules (bp windows, CpG neighborhood, chromosome boundaries) used by spatial modules.</li>
-      <li>Acceptance: reproducible spacing config checked into repo with unit tests for edge cases (chromosome ends, missing coords).</li>
-      <li>Dependencies: reference genome build documented (e.g., GRCh38).</li>
-    </ul>
-  </div>
-  <h3>Q2 Summer 2027: 4D Tensor Construction &amp; Irregular Time-Step Normalization</h3>
-  <p class="goal"><strong>Phase 2</strong> (Phase 2: Code Abstraction &amp; Generalization) · <strong>Goal:</strong> Construct a leakage-safe ETL pipeline producing irregular-time 4D tensors.</p>
-  <h4>Step 1: ETL Pipeline</h4>
-  <div class="task">
-    <h4>Partition data by Patient ID (80/20 train/holdout split, strict temporal isolation). <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/462" target="_blank" rel="noopener noreferrer">(Issue #462)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — BRCA patient-level holdout (same split for Track A and Track B).</li>
-      <li>Deliverables: patient-level split files + loader that never peeks at holdout during fit.</li>
-      <li>Acceptance: automated leakage tests (no patient ID overlap; no future-visit leakage into earlier steps).</li>
-      <li>Dependencies: finalized cohort tables from Fall 2026 / Spring 2027 sourcing.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Implement Time-Delta Embedding Layer ($\Delta t$) for irregular intervals. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/463" target="_blank" rel="noopener noreferrer">(Issue #463)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — BRCA Δt embedding consumed by both tracks.</li>
-      <li>Deliverables: PyTorch module embedding inter-visit Δt; documented units (days/weeks) and missing-interval policy.</li>
-      <li>Acceptance: unit tests for zero, irregular, and missing Δt; shapes match tensor contract.</li>
-      <li>Dependencies: visit timestamps aligned to patient IDs.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Construct 4D tensors: (Batch, Time_Steps, Spatial_Features, Channels). <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/464" target="_blank" rel="noopener noreferrer">(Issue #464)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — BRCA `(B, T, S, C)` tensors feed Track A and Track B search.</li>
-      <li>Deliverables: HDF5 (or equivalent) writer/reader for `(B, T, S, C)` tensors plus metadata sidecars.</li>
-      <li>Acceptance: round-trip equality tests; documented channel layout per omic.</li>
-      <li>Dependencies: feature map + Δt embedding from prior items.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Integrate Multi-Dataset Fusion for Rheumatoid Arthritis (RA). <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/465" target="_blank" rel="noopener noreferrer">(Issue #465)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — RA unpaired multi-omic architecture.</li>
-      <li>Deliverables: Combine GSE71841 (Phenotype Anchor) and DAS28 cohorts (Severity Anchor).</li>
-      <li>Acceptance: Independent PyTorch `nn.Module` encoders per modality; zero-imputation with boolean mask explicit in latent fusion layers.</li>
-      <li>Dependencies: GSE71841 and DAS28 cohorts sourced.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Integrate Dataset Harmonization and Baseline for Epigenetic Aging. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/466" target="_blank" rel="noopener noreferrer">(Issue #466)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — Epigenetic clock pipeline.</li>
-      <li>Deliverables: Harmonize GSE40279, GSE87571, and GSE280465 via CpG probe intersection.</li>
-      <li>Acceptance: Address tissue-specific and age distribution biases; train an Elastic Net regression baseline to compute Epigenetic Age Acceleration (EAA).</li>
-      <li>Dependencies: GEO datasets sourced.</li>
-    </ul>
-  </div>
-  <h4>Step 2: MTL Integration</h4>
-  <div class="task">
-    <h4>Configure MTL Loss Routing for Rheumatoid Arthritis (RA). <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/467" target="_blank" rel="noopener noreferrer">(Issue #467)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — Ensure custom training loop perfectly handles dataset-specific masking.</li>
-      <li>Deliverables: Binary Phenotype prediction and ordinal Severity prediction routing.</li>
-      <li>Acceptance: Mask Severity loss for GSE71841 (Healthy = Phenotype 0, Severity -1; RA = Phenotype 1, Severity -1). DAS28 mapped to Phenotype 1 and Severity 0-3.</li>
-      <li>Dependencies: RA tensors constructed.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Configure MTL Loss Routing for Epigenetic Aging. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/468" target="_blank" rel="noopener noreferrer">(Issue #468)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — Ordinal target discretization.</li>
-      <li>Deliverables: K=4 ordinal tiers for EAA.</li>
-      <li>Acceptance: Phenotype target is 0/1; Severity target is discretized EAA (0-3), or -1 if chronological age is missing.</li>
-      <li>Dependencies: EAA regression baseline trained.</li>
-    </ul>
-  </div>
-  <h3>Q3 Fall 2027: Spatio-Temporal Software Integration &amp; Central Hub</h3>
-  <p class="goal"><strong>Phase 2</strong> (Phase 2: Code Abstraction &amp; Generalization) · <strong>Goal:</strong> Provision reproducible compute and experiment orchestration.</p>
-  <h4>Step 1: Infrastructure</h4>
-  <div class="task">
-    <h4>Provision compute servers with `torch`, `tsai`/`sktime`, `optuna`. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/469" target="_blank" rel="noopener noreferrer">(Issue #469)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — environment supports unconstrained and pathway-masked models.</li>
-      <li>Deliverables: environment lockfile / Docker image pin list; smoke-test script importing stack packages.</li>
-      <li>Acceptance: clean install on target host(s); GPU detection logged when available.</li>
-      <li>Dependencies: cloud/HPC access; Slurm or equivalent job runner path identified.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Set up Dockerized PostgreSQL engine for orchestration. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/470" target="_blank" rel="noopener noreferrer">(Issue #470)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — separate Optuna studies for Track A and Track B (BRCA first).</li>
-      <li>Deliverables: `docker-compose` (or k8s) Postgres for Optuna/study metadata; backup/restore notes.</li>
-      <li>Acceptance: Optuna RDB storage connects; one trial write/read verified.</li>
-      <li>Dependencies: host networking/firewall rules; credentials in `.env` (not committed).</li>
-    </ul>
-  </div>
-  <hr />
-  <h2>Year 2: Spatio-Temporal NAS Execution &amp; Multi-Task Forecasting</h2>
-  <h3>Q1 Spring 2028: Engineering the Spatio-Temporal Search Space</h3>
-  <p class="goal"><strong>Phase 3</strong> (Phase 3: Scaling to the Comparative Matrix) · <strong>Goal:</strong> Code modular spatial and temporal PyTorch blocks for the NAS search space.</p>
-  <h4>Step 1: Spatial Modules</h4>
-  <div class="task">
-    <h4>Develop 1D-CNNs for local clusters of CpG sites and Spatial Transformers for long-range dependencies. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/471" target="_blank" rel="noopener noreferrer">(Issue #471)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track A + Track B — BRCA spatial blocks; Track A unconstrained; Track B adds pathway-masked / adjacency-constrained variants (`MaskedLinear`).</li>
-      <li>Deliverables: reusable `nn.Module`s with configurable depth/width; registered in Optuna search space.</li>
-      <li>Acceptance: forward-pass tests on synthetic `(B,T,S,C)` batches; parameter counts logged.</li>
-      <li>Dependencies: genomic spacing config; Year 1 tensors.</li>
-    </ul>
-  </div>
-  <h4>Step 2: Temporal Modules</h4>
-  <div class="task">
-    <h4>Implement ConvLSTM/GRU blocks and Temporal Attention layers for longitudinal progression. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/472" target="_blank" rel="noopener noreferrer">(Issue #472)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track A + Track B — BRCA temporal stack shared where possible; Track B may route pathway-selected features into the same temporal blocks.</li>
-      <li>Deliverables: temporal stack modules that consume Δt embeddings; optional attention over time.</li>
-      <li>Acceptance: causal masking verified (no future visit leakage); gradient flow smoke test.</li>
-      <li>Dependencies: spatial module outputs; Δt embedding layer.</li>
-    </ul>
-  </div>
-  <h3>Q2 Summer 2028: Parallel Search Optimization</h3>
-  <p class="goal"><strong>Phase 3</strong> (Phase 3: Scaling to the Comparative Matrix) · <strong>Goal:</strong> Execute large-scale distributed spatio-temporal architecture search.</p>
-  <h4>Step 1: Large Scale Search</h4>
-  <div class="task">
-    <h4>Execute large-scale spatio-temporal architecture search with Causal Cross-Validation. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/473" target="_blank" rel="noopener noreferrer">(Issue #473)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track A then Track B — BRCA Optuna studies run for both tracks (control then Bio-NAS, or parallel with distinct study IDs).</li>
-      <li>Deliverables: Optuna study configs, causal CV splitter, trial metrics schema (loss, AUROC/C-index as applicable).</li>
-      <li>Acceptance: ≥1 full Track A study and ≥1 full Track B study complete on BRCA with reproducible seeds and stored best trials.</li>
-      <li>Dependencies: Postgres Optuna storage; Slurm workers; train tensors.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Use Horizontally Scaled Workers via Slurm and HyperbandPruner. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/474" target="_blank" rel="noopener noreferrer">(Issue #474)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — Slurm workers serve BRCA Track A and Track B studies.</li>
-      <li>Deliverables: Slurm job templates; HyperbandPruner wired; worker scale-out runbook.</li>
-      <li>Acceptance: ≥2 concurrent workers report trials to the same study without corruption.</li>
-      <li>Dependencies: cluster account; shared storage for artifacts.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Integrate TensorBoard Logging into the training loop. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/475" target="_blank" rel="noopener noreferrer">(Issue #475)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — TensorBoard tracking required for both tracks.</li>
-      <li>Deliverables: Dynamic log paths (`runs/mtl_experiment_{disease_name}`); scalar logging for phenotype and severity metrics.</li>
-      <li>Acceptance: TensorBoard logs populate correctly; conditionally skips `np.nan` severity metrics on healthy batches.</li>
-      <li>Dependencies: Base training entrypoint and `evaluate_mtl_metrics` function.</li>
-    </ul>
-  </div>
-  <h3>Q3 Fall 2028: Structural Taxonomy &amp; Baseline Benchmarking</h3>
-  <p class="goal"><strong>Phase 3</strong> (Phase 3: Scaling to the Comparative Matrix) · <strong>Goal:</strong> Benchmark searched architectures against baselines and ablations.</p>
-  <h4>Step 1: Benchmarking</h4>
-  <div class="task">
-    <h4>Evaluate architectures on 20% holdout trajectories. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/476" target="_blank" rel="noopener noreferrer">(Issue #476)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track A vs B — BRCA holdout metrics for best Track A and Track B architectures side-by-side.</li>
-      <li>Deliverables: holdout evaluation script + metrics table for best NAS architectures.</li>
-      <li>Acceptance: metrics published for frozen holdout only; confidence intervals or bootstrap noted; Track A vs Track B delta reported.</li>
-      <li>Dependencies: completed Optuna studies; locked holdout split.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Ablation study: Spatial vs. Spatio-Temporal predictive gain. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/477" target="_blank" rel="noopener noreferrer">(Issue #477)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track A + Track B — BRCA ablations repeated per track where applicable.</li>
-      <li>Deliverables: controlled ablation comparing spatial-only vs full spatio-temporal models.</li>
-      <li>Acceptance: same data splits/seeds; delta metrics documented with interpretation.</li>
-      <li>Dependencies: spatial and temporal modules; evaluation harness.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Compare with longitudinal Random Forests/XGBoost. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/478" target="_blank" rel="noopener noreferrer">(Issue #478)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track-agnostic baseline — BRCA classical baselines (shared external control for both tracks).</li>
-      <li>Deliverables: classical baseline pipelines on comparable flattened/windowed features.</li>
-      <li>Acceptance: baseline metrics on identical holdout; fair feature budget documented.</li>
-      <li>Dependencies: tabular feature export from tensors/metadata.</li>
-    </ul>
-  </div>
-  <hr />
-  <h2>Year 3: Spatio-Temporal Interpretability and Clinical Interface</h2>
-  <h3>Q1 Spring 2029: Interpretability, Interface, and Thesis Synthesis</h3>
-  <p class="goal"><strong>Phase 4</strong> (Phase 4: Thesis Synthesis &amp; Final Deliverables) · <strong>Goal:</strong> Attribute predictions, build clinical interface, document discovery, and finalize dissertation + OSS.</p>
-  <h4>Step 1: Multi-dimensional Attribution</h4>
-  <div class="task">
-    <h4>Implement `captum` or `shap` for multi-dimensional attribution. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/479" target="_blank" rel="noopener noreferrer">(Issue #479)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track A + Track B — BRCA attribution pipelines for both best models.</li>
-      <li>Deliverables: attribution pipeline producing per-sample spatial×temporal importance tensors.</li>
-      <li>Acceptance: attributions run on holdout subset without OOM; API documented.</li>
-      <li>Dependencies: trained best models; captum/shap in environment.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Extract maps identifying CpG sites and timestamps driving disease progression predictions. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/480" target="_blank" rel="noopener noreferrer">(Issue #480)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track A + Track B — BRCA site/time maps; Track B maps checked against pathway priors.</li>
-      <li>Deliverables: ranked site/time maps + export (CSV/Parquet) and summary figures.</li>
-      <li>Acceptance: top-k drivers reviewable per disease trajectory example; Track B biological plausibility note drafted.</li>
-      <li>Dependencies: attribution pipeline; genomic annotations.</li>
-    </ul>
-  </div>
-  <h4>Step 2: Streamlit Dashboard</h4>
-  <div class="task">
-    <h4>Build interactive `streamlit` interface. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/481" target="_blank" rel="noopener noreferrer">(Issue #481)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track A + Track B — BRCA demo app toggles Track A vs Track B predictions.</li>
-      <li>Deliverables: Streamlit app loading model outputs and patient trajectories.</li>
-      <li>Acceptance: local demo runbook; auth/PII constraints documented.</li>
-      <li>Dependencies: inference artifacts; holdout demo cohort.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Render health trajectories and risk forecasting curves. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/482" target="_blank" rel="noopener noreferrer">(Issue #482)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track A + Track B — BRCA observed vs predicted curves for both tracks.</li>
-      <li>Deliverables: plots for observed vs predicted risk over time with uncertainty bands if available.</li>
-      <li>Acceptance: at least one end-to-end patient view from load → forecast → attribution snippet.</li>
-      <li>Dependencies: Streamlit shell; attribution exports.</li>
-    </ul>
-  </div>
-  <h4>Step 3: Synthesis</h4>
-  <div class="task">
-    <h4>Document structural taxonomy discovered. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/483" target="_blank" rel="noopener noreferrer">(Issue #483)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track A + Track B — taxonomy across BRCA and Other 4 after scaling gate; if gate fails, BRCA-only dual-track taxonomy.</li>
-      <li>Deliverables: taxonomy chapter/section mapping architectures to disease categories and motifs.</li>
-      <li>Acceptance: peer-readable draft checked into docs with figure list.</li>
-      <li>Dependencies: Year 2–3 experiment logs and benchmarks; documented BRCA Track A vs B outcome.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Compare slow-progressing vs. fast-acting condition architectures. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/484" target="_blank" rel="noopener noreferrer">(Issue #484)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track A + Track B — Active 3 and Other 4 dual-track comparisons when justified; else BRCA tempo analysis only.</li>
-      <li>Deliverables: comparative analysis contrasting architecture preferences across disease tempos.</li>
-      <li>Acceptance: quantitative table + qualitative discussion ready for thesis inclusion.</li>
-      <li>Dependencies: multi-disease study results (Phases 3–4) or BRCA-only fallback analysis.</li>
-    </ul>
-  </div>
-  <h4>Step 4: Defense</h4>
-  <div class="task">
-    <h4>Finalize dissertation. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/485" target="_blank" rel="noopener noreferrer">(Issue #485)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Track A + Track B — thesis reports BRCA dual-track result and any Active 3 / Other 4 extensions.</li>
-      <li>Deliverables: defense draft, slides, and response-to-committee checklist.</li>
-      <li>Acceptance: committee-ready PDF; all chapters cite frozen experiment IDs.</li>
-      <li>Dependencies: synthesis documents; completed experiments.</li>
-    </ul>
-  </div>
-  <div class="task">
-    <h4>Release the complete open-source Python framework. <a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/486" target="_blank" rel="noopener noreferrer">(Issue #486)</a></h4>
-    <ul class="reqs">
-      <li>Track scope: Shared (A+B) — OSS release includes Track A and Track B tooling for BRCA; Active 3 configs as available.</li>
-      <li>Deliverables: tagged release, install docs, example notebooks, license/citation.</li>
-      <li>Acceptance: clean clone → install → smoke demo on public sample data.</li>
-      <li>Dependencies: stable `src/` APIs; CI green on main.</li>
-    </ul>
-  </div>
-  <hr />
-  <p><em>Generated from phd_bio-nas_master_plan.md — do not edit by hand.</em></p>
-</body>
-</html>
+<body><main>
+<div class="top"><strong>Computer Science PhD &nbsp; / &nbsp; Bio-NAS</strong><div class="links"><a href="phd_bio-nas_timeline_dashboard.html">Timeline</a><a href="https://github.com/AdamCankaya/PhDNeural/tree/main/Bio-NAS/docs/plans">Methods</a><a href="https://github.com/AdamCankaya/PhDNeural/issues?q=is%3Aopen+label%3Aphd-sync">Issues</a></div></div>
+<div class="hero"><div><div class="eyebrow">Master plan &nbsp; / &nbsp; Spring 2027 – Fall 2028</div>
+<h1>Adaptive biological constraints for neural architecture search</h1><p>Learn how much pathway structure to retain under a fixed search budget. Test whether adaptation improves prediction over a fixed biological prior, and whether genuine pathway membership contributes beyond matched sparsity. Train five independent disease models using one experimental framework.</p></div>
+<div class="pub"><div class="eyebrow">Submission targets</div>
+<a href="#s3"><time datetime="2027-11-15">15 Nov 2027 · Paper 1</time>Biology versus sparsity</a>
+<a href="#s4"><time datetime="2028-04-15">15 Apr 2028 · Paper 2</time>Adaptive biological search</a>
+<a href="#s5"><time datetime="2028-08-15">15 Aug 2028 · Paper 3</time>Cross-disease evaluation</a>
+<small>Defense target 15 Nov 2028 · Deposit 10 Dec</small></div></div>
+<nav aria-label="Jump to a semester"><a href="#s1"><span>S1</span>Spring 2027</a>
+<a href="#s2"><span>S2</span>Summer 2027</a>
+<a href="#s3"><span>S3</span>Fall 2027</a>
+<a href="#s4"><span>S4</span>Spring 2028</a>
+<a href="#s5"><span>S5</span>Summer 2028</a>
+<a href="#s6"><span>S6</span>Fall 2028</a></nav>
+<aside><p><b>Five tracks</b> &nbsp; A Classical · B Dense NAS · C Random sparse NAS · D Hard biological NAS · <b>E Adaptive biological NAS</b></p>
+<p><b>Five disease studies</b> &nbsp; Breast cancer · Rheumatoid arthritis · Alzheimer’s · Type 2 diabetes · Parkinson’s (provisional)</p>
+<p>Epigenetic aging is auxiliary. Longitudinal work is optional. A two- or three-disease minimum requires committee approval.</p></aside>
+<div class="tools"><progress value="0" max="24" aria-label="Local progress"></progress><output aria-live="polite"></output><button id="toggle">Expand all tasks</button><button id="reset">Reset checks</button><button onclick="window.print()">Print / PDF</button></div>
+<div class="cards full"><h2>Year 1 <span>Feasibility, controls and algorithm design</span></h2>
+<article id="s1">
+<header><span class="num">S1</span><span>Spring 2027</span><small>0 / 4</small></header>
+<h3>Evidence and eligibility</h3><p class="goal">Show that a baseline model can answer a valid pathology question without future information.</p>
+<div class="task">
+<label><input type="checkbox" data-key="year-1-q1-2027-phase-1-step-1-item-1-define-the-endpoints-and-the-gap-in-prio"> Research</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/491">#491</a>
+<details open><summary>Define the endpoints and the gap in prior work</summary><p>Contrast BioNAS, AMBER, P-NET and the 2026 sparsity benchmark. For each disease specify the index date, outcome, prediction window, assay, unit of analysis and data rights.</p></details>
+<p class="out"><b>Deliverable</b> Literature matrix and five endpoint cards with unique patient counts, class balance, missingness, sites and exclusions.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q1-2027-phase-1-step-2-item-1-build-a-leakage-safe-brca-baseline"> Code development</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/492">#492</a>
+<details open><summary>Build a leakage-safe BRCA baseline</summary><p>Separate smoke from research, validate stage fields, group by patient before fitting transformations and exclude future outcomes. Train elastic net and a fixed MLP on development folds.</p></details>
+<p class="out"><b>Deliverable</b> Executable BRCA baseline, split manifest, feature allowlist and passing leakage and label tests.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q1-2027-phase-1-step-3-item-1-decide-whether-the-five-cohorts-and-shar"> Decision</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/493">#493</a>
+<details open><summary>Decide whether the five cohorts and shared framework are viable</summary><p>By 30 April 2027 review ADNI and KORA access, RA cohort size and Parkinson’s candidates. Approve a single-assay starting point and independent adapters. Record fallback cohorts and minimum useful precision.</p></details>
+<p class="out"><b>Deliverable</b> Signed decision record with primary endpoint, metric, cohort alternatives and independent test policy for each study.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q1-2027-phase-1-step-4-item-1-draft-the-proposal-and-preregister-the-c"> Publication and writing</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/494">#494</a>
+<details open><summary>Draft the proposal and preregister the comparisons</summary><p>By 15 May 2027 circulate the proposal, Chapters 1–2 and an analysis protocol. Define the primary E versus D contrast and D versus C control before tuning.</p></details>
+<p class="out"><b>Deliverable</b> Dated protocol with effect margins, power or precision rationale, seeds, budget and stopping rules.</p></div></article>
+<article id="s2">
+<header><span class="num">S2</span><span>Summer 2027</span><small>0 / 4</small></header>
+<h3>The BRCA benchmark</h3><p class="goal">Measure whether pathway membership adds predictive information beyond sparse connectivity on BRCA.</p>
+<div class="task">
+<label><input type="checkbox" data-key="year-1-q2-2027-phase-1-step-1-item-1-design-structural-controls-for-the-biolo"> Research</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/495">#495</a>
+<details open><summary>Design structural controls for the biological prior</summary><p>Version a gene-to-pathway mapping, resolve ambiguous identifiers, audit coverage and compare real and rewired graphs. Include fixed dense and fixed biological baselines to isolate the effect of search.</p></details>
+<p class="out"><b>Deliverable</b> Prior manifest, coverage report and checks for degree preservation, edge counts and information leakage.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q2-2027-phase-1-step-2-item-1-implement-and-benchmark-tracks-a-through"> Code development</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/496">#496</a>
+<details open><summary>Implement and benchmark Tracks A through D</summary><p>Build classical models, dense NAS, rewired sparse NAS and strict biological NAS on identical folds. Profile memory, runtime, trial failures and best validation performance at fixed compute checkpoints.</p></details>
+<p class="out"><b>Deliverable</b> Reproducible BRCA comparison, paired predictions on development folds and compute ledger.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q2-2027-phase-1-step-3-item-1-freeze-the-search-budget-and-judge-readi"> Decision</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/497">#497</a>
+<details open><summary>Freeze the search budget and judge readiness</summary><p>By 31 July 2027 review D versus C across seeds. Advance when splits, graph controls and budgets are reproducible even if the estimated benefit is zero. Fix invalid comparisons before scaling.</p></details>
+<p class="out"><b>Deliverable</b> Budget decision, uncertainty estimates and a replication checklist for the second disease.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q2-2027-phase-1-step-4-item-1-prepare-paper-1-on-biological-knowledge"> Publication and writing</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/498">#498</a>
+<details open><summary>Prepare Paper 1 on biological knowledge and sparsity</summary><p>By 15 August 2027 circulate a manuscript on the BRCA benchmark, distinguishing exploratory estimates from the planned independent evaluation. Draft Chapters 3–4.</p></details>
+<p class="out"><b>Deliverable</b> Internal Paper 1 draft with baseline tables, ablations and threats to validity.</p></div></article>
+<article id="s3">
+<header><span class="num">S3</span><span>Fall 2027</span><small>0 / 4</small></header>
+<h3>Adaptive constraints</h3><p class="goal">Demonstrate a reproducible algorithm that learns how much pathway structure to retain.</p>
+<div class="task">
+<label><input type="checkbox" data-key="year-1-q3-2027-phase-2-step-1-item-1-formalize-the-adaptive-search-objective"> Research</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/499">#499</a>
+<details open><summary>Formalize the adaptive search objective</summary><p>Specify feasible graphs, prior retention, complexity, constraint violations and convergence diagnostics. Distinguish learned retention from selecting a fixed mask with more tuning.</p></details>
+<p class="out"><b>Deliverable</b> Algorithm specification, complexity analysis and falsifiable predictions for low-data regimes.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q3-2027-phase-2-step-2-item-1-implement-track-e-and-replicate-on-a-sec"> Code development</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/500">#500</a>
+<details open><summary>Implement Track E and replicate on a second disease</summary><p>Search the retention setting inside development folds, train each candidate independently and test boundary cases. Run A–E on BRCA and the next eligible disease with matched adaptive randomized controls.</p></details>
+<p class="out"><b>Deliverable</b> Versioned implementation, invariant tests, two independent model records and budget-matched learning curves.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q3-2027-phase-2-step-3-item-1-review-the-algorithm-and-data-access-wit"> Decision</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/501">#501</a>
+<details open><summary>Review the algorithm and data access with the committee</summary><p>By 31 October 2027 inspect stability, extra tuning cost, null findings and remaining access gaps. Freeze the algorithm or document revisions before cross-disease evaluation.</p></details>
+<p class="out"><b>Deliverable</b> Protocol amendment log, decision on remaining cohorts and contingency request if needed.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-1-q3-2027-phase-2-step-4-item-1-submit-paper-1-and-draft-the-methods-pap"> Publication and writing</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/502">#502</a>
+<details open><summary>Submit Paper 1 and draft the methods paper</summary><p>Target 15 November 2027 for submission of the BRCA benchmark using nested development estimates. Document remaining limitations. Draft Chapter 5 and Paper 2 on adaptive constraints.</p></details>
+<p class="out"><b>Deliverable</b> Submission record or documented delay, reproducible benchmark supplement and methods draft.</p></div></article>
+<h2>Year 2 <span>Replication, evaluation and defense</span></h2>
+<article id="s4">
+<header><span class="num">S4</span><span>Spring 2028</span><small>0 / 4</small></header>
+<h3>Five independent models</h3><p class="goal">Apply one frozen search protocol independently across the five disease studies.</p>
+<div class="task">
+<label><input type="checkbox" data-key="year-2-q1-2028-phase-3-step-1-item-1-test-transfer-of-the-protocol-across-dis"> Research</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/503">#503</a>
+<details open><summary>Test transfer of the protocol across diseases</summary><p>Compare assay coverage, pathology definitions, prevalence, sample size and site effects. Predefine within-study comparisons and sensitivity analyses for tissue and batch effects.</p></details>
+<p class="out"><b>Deliverable</b> Cross-disease comparability table and study-specific confounder checks.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q1-2028-phase-3-step-2-item-1-complete-five-isolated-ae-training-runs"> Code development</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/504">#504</a>
+<details open><summary>Complete five isolated A–E training runs</summary><p>Finish adapters for breast cancer, rheumatoid arthritis, Alzheimer’s disease, type 2 diabetes and provisional Parkinson’s disease. Keep weights, transformations, search histories and outputs independent.</p></details>
+<p class="out"><b>Deliverable</b> Five target training reports, fitted configurations and separate manifests for every approved study.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q1-2028-phase-3-step-3-item-1-approve-scope-and-lock-model-selection"> Decision</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/505">#505</a>
+<details open><summary>Approve scope and lock model selection</summary><p>By 31 March 2028 verify cohort eligibility and independent evaluation readiness. If fewer than five are feasible, document alternatives and obtain written committee approval for any reduction before proceeding.</p></details>
+<p class="out"><b>Deliverable</b> Scope decision, signed cohort list, frozen configurations and a test-access log with no premature evaluations.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q1-2028-phase-3-step-4-item-1-submit-paper-2-on-adaptive-biological-co"> Publication and writing</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/506">#506</a>
+<details open><summary>Submit Paper 2 on adaptive biological constraints</summary><p>Target 15 April 2028 for the algorithm paper using development experiments and sensitivity analyses. Document adaptive versus fixed and randomized comparisons. Draft Chapter 6.</p></details>
+<p class="out"><b>Deliverable</b> Paper 2 submission record or revised date, methods supplement and cross-disease chapter draft.</p></div></article>
+<article id="s5">
+<header><span class="num">S5</span><span>Summer 2028</span><small>0 / 4</small></header>
+<h3>Frozen evaluation</h3><p class="goal">Quantify predictive benefit, search cost and uncertainty on unseen participants.</p>
+<div class="task">
+<label><input type="checkbox" data-key="year-2-q2-2028-phase-3-step-1-item-1-evaluate-robustness-and-interpretation"> Research</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/507">#507</a>
+<details open><summary>Evaluate robustness and interpretation</summary><p>Prespecify learning-curve fractions, attribution stability and clinically relevant subgroup checks where precision permits. Use independent evidence for biological interpretation and avoid causal claims.</p></details>
+<p class="out"><b>Deliverable</b> Analysis scripts, subgroup eligibility rules and negative-control checklist finalized before opening tests.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q2-2028-phase-3-step-2-item-1-run-the-locked-evaluation-once-per-appro"> Code development</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/508">#508</a>
+<details open><summary>Run the locked evaluation once per approved study</summary><p>Evaluate frozen A–E models on held-out patients or use the prespecified nested protocol for small cohorts. Compute paired uncertainty, calibration, discrimination, runtime and memory. Archive predictions under applicable access controls.</p></details>
+<p class="out"><b>Deliverable</b> Auditable evaluation logs, confidence intervals, effect sizes and publication-ready results tables.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q2-2028-phase-3-step-3-item-1-decide-which-claims-the-evidence-support"> Decision</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/509">#509</a>
+<details open><summary>Decide which claims the evidence supports</summary><p>By 31 July 2028 review missing data, multiplicity, uncertainty, disagreements across cohorts and deviations. Preserve null and adverse findings. Do not reopen model selection after test access.</p></details>
+<p class="out"><b>Deliverable</b> Signed claims matrix linking each conclusion to evidence, uncertainty and limitations.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q2-2028-phase-3-step-4-item-1-submit-paper-3-and-assemble-the-disserta"> Publication and writing</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/510">#510</a>
+<details open><summary>Submit Paper 3 and assemble the dissertation</summary><p>Target 15 August 2028 for the cross-disease analysis. Report only eligible studies, document any scope reduction and complete Chapters 6–8.</p></details>
+<p class="out"><b>Deliverable</b> Submission record or dated revision plan, final figures and a full draft ready for review.</p></div></article>
+<article id="s6">
+<header><span class="num">S6</span><span>Fall 2028</span><small>0 / 4</small></header>
+<h3>Defense and release</h3><p class="goal">Defend the contribution and leave a reproducible, appropriately licensed research record.</p>
+<div class="task">
+<label><input type="checkbox" data-key="year-2-q3-2028-phase-4-step-1-item-1-synthesize-findings-and-limitations"> Research</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/511">#511</a>
+<details open><summary>Synthesize findings and limitations</summary><p>Explain when adaptation helped, failed or remained uncertain. Separate architecture effects from cohort and assay differences. Reconcile all research questions with the evidence.</p></details>
+<p class="out"><b>Deliverable</b> Completed Chapters 8–9, abstract and explicit contribution and limitation statements.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q3-2028-phase-4-step-2-item-1-reproduce-the-package-from-a-clean-envir"> Code development</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/512">#512</a>
+<details open><summary>Reproduce the package from a clean environment</summary><p>Verify documented commands, tests, synthetic fixtures, experiment manifests and figure generation. Check licensing and remove restricted data from distributable artifacts.</p></details>
+<p class="out"><b>Deliverable</b> Versioned software release candidate, reproducibility report and approved artifact inventory.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q3-2028-phase-4-step-3-item-1-complete-the-committee-review-and-defens"> Decision</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/513">#513</a>
+<details open><summary>Complete the committee review and defense</summary><p>Circulate the full draft by 15 September 2028, hold a mock defense in October and target 15 November 2028 for defense subject to graduate school deadlines.</p></details>
+<p class="out"><b>Deliverable</b> Committee feedback log, defense slides, examination outcome and correction checklist.</p></div><div class="task">
+<label><input type="checkbox" data-key="year-2-q3-2028-phase-4-step-4-item-1-file-the-dissertation-and-update-the-pub"> Publication and writing</label><a class="issue" href="https://github.com/AdamCankaya/PhDNeural/issues/514">#514</a>
+<details open><summary>File the dissertation and update the publication record</summary><p>Target 10 December 2028 for final corrections and deposit. Track reviewer responses, manuscript versions and permitted public artifacts. Confirm official deadlines separately.</p></details>
+<p class="out"><b>Deliverable</b> Deposit receipt when available, release tag and publication register distinguishing submitted, accepted and published work.</p></div></article></div>
+<footer>Expand a task for its work plan. Checkboxes record progress in this browser only and do not change GitHub. Submission targets are planning dates. The graduate school sets final deadlines.</footer>
+</main>
+<script>
+const boxes=[...document.querySelectorAll('input')], panels=[...document.querySelectorAll('details')];
+const toggle=document.getElementById('toggle'),key='bio-nas.2027-28.v1';
+let saved={},persistent=true;
+try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{persistent=false}
+function update(){
+ const n=boxes.filter(b=>b.checked).length;
+ document.querySelector('progress').value=n;
+ document.querySelector('output').textContent=n+' of '+boxes.length+' completed · '+(persistent?'local progress':'session only');
+ for(const el of document.querySelectorAll('article'))el.querySelector('small').textContent=el.querySelectorAll(':checked').length+' / '+el.querySelectorAll('input').length;
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(boxes.map(b=>[b.dataset.key,b.checked]))))}catch{persistent=false}update()}
+for(const b of boxes){b.checked=saved[b.dataset.key]===true;b.onchange=save}
+function caption(){toggle.textContent=panels.every(d=>d.open)?'Collapse all tasks':'Expand all tasks'}
+panels.forEach(d=>d.ontoggle=caption);
+toggle.onclick=()=>{const open=!panels.every(d=>d.open);panels.forEach(d=>d.open=open);caption()};
+document.getElementById('reset').onclick=()=>{if(confirm('Clear your local completion checks?')){boxes.forEach(b=>b.checked=false);save()}};
+let before=[];
+window.onbeforeprint=()=>{before=panels.map(d=>d.open);panels.forEach(d=>d.open=true)};
+window.onafterprint=()=>panels.forEach((d,i)=>d.open=before[i]);
+update();caption();
+</script></body></html>

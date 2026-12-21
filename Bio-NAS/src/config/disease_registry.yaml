@@ -1,15 +1,10 @@
-# Per-disease label registry for the Static MTL baseline.
-# Docs-only scope note (no runtime flag): active_for_implementation: [brca, ra, epigenetic_aging]
-# deferred_pending_access: [alzheimers, t2d] — see docs/data/cohort_inventory.md
+# Legacy static MTL configuration. Planning targets are in docs/data/cohort_inventory.md.
+# Parkinson disease is provisional. Aging is auxiliary. No new clinical maps are validated.
 # Maps cohort-specific source columns to canonical {phenotype, severity} labels.
 #
 # phenotype: 0 = Healthy, 1 = Diseased
 # severity:  0..K-1 ordinal (missing → mask loss with severity = -1)
 #
-# Plan 01 inventory (docs/data/cohort_inventory.md): fifth comparative category is
-# Epigenetic Aging, while this registry still has placeholder key `down_syndrome`.
-# Do not invent severity maps here — resolve naming after cohort lock.
-
 diseases:
   brca:
     id: brca
@@ -95,11 +90,10 @@ diseases:
       mapping: {}
       missing_policy: mask
 
+  # Legacy key only, scheduled for retirement in the integrity plan.
   down_syndrome:
     id: down_syndrome
     name: Down Syndrome
-    # NOTE (Plan 01): inventory fifth category is Epigenetic Aging (LBC1936 EGAS00001000910;
-    # SATSA E-MTAB-7309), not Down syndrome — naming mismatch deferred; no severity invent.
     n_severity_classes: 3  # placeholder: severity proxy TBD
     phenotype:
       source_columns:
