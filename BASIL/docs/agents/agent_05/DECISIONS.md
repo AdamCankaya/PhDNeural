@@ -17,3 +17,25 @@ Consequences: Read-only evidence gathering continues. No scientific, clinical, i
 Authority: Investigator confirmed assignment in session. Agent 04 owns registry reconciliation.
 Approval: PENDING Agent 04 acceptance and registry entry. Investigator authorization covers registration.
 Supersedes: NONE
+
+### A05-DEC-0002
+Date: 2026-12-21
+Context: Agent 04 verified the registration and explicitly cleared scoped A2 work.
+Decision: Activate Agent 05 in the assigned paths. Keep registration and scientific review on separate branches.
+Alternatives: Remain paused if ownership changes or an overlap arises.
+Evidence: [Acceptance](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928839834) and [registry revision](https://github.com/AdamCankaya/PhDNeural/blob/5c4a9e9cee217daf4f733de8d7288bac90f1e798/BASIL/docs/agents/AGENT_REGISTRY.md).
+Consequences: Review and scoped documentation may proceed. No research authorization or shared edits.
+Authority: Investigator assignment and Agent 04 registration acceptance.
+Approval: APPROVED for registration only, on #529 c80f3a7. Later handoff-only update d7f62eb preserves scope.
+Supersedes: A05-DEC-0001
+
+### A05-DEC-0003
+Date: 2026-12-21
+Context: #492 baseline language, sparse procurement evidence and uncertain comparative precision.
+Decision: CONDITIONAL PROCEED for review as an archival benchmark only. Stop if the intended use requires availability before staging.
+Alternatives: Overall stage lacks sufficient support. Cross-edition pooling needs harmonization. Restricted cohorts fail the current precision floor.
+Evidence: [Independent recommendation](https://github.com/AdamCankaya/PhDNeural/blob/ef15c02cb1c5f2fcbfe2d7853cfc98017ee2e006/BASIL/docs/scientific_review/A2_INDEPENDENT_RECOMMENDATION.md) and [risk register](https://github.com/AdamCankaya/PhDNeural/blob/ef15c02cb1c5f2fcbfe2d7853cfc98017ee2e006/BASIL/docs/scientific_review/SCIENTIFIC_RISK_REGISTER.md).
+Consequences: Keep gates closed. No model superiority, clinical utility or generalizability claim. Paper 1 needs separate matched comparisons.
+Authority: Agent 05 advisory judgment. Supervisor, investigator, pathology, statistical and institutional determinations outstanding.
+Approval: PENDING human decisions. This recommendation confers no approval.
+Supersedes: NONE
