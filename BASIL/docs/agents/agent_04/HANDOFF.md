@@ -3,7 +3,7 @@
 ## Identity
 
 Agent: 04
-Updated: 2026-12-21T19:25:59Z
+Updated: 2026-12-21T19:28:16Z
 Role: Integration and Research Integrity
 - Status: ACTIVE. Continuing incumbent Agent 04 under investigator instruction. No writer transfer or merge.
 
@@ -17,14 +17,14 @@ Milestone: S1 independent BRCA replay for [#492](https://github.com/AdamCankaya/
 Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/PhDNeural/pull/523), integration/brca-p0-verification for the original overlay, docs/continuity-agent-04 for these records.
 - Observed and published controls HEAD 9b92d9bd33ad8dd571697f7e49c1ce139ddb5717 contains the [register](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/READINESS.md) and [A1/A2 assessment](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/CLOSURE.md).
 - VERIFIED implementation 5d364d6db79afdc9f19970c3810f1330db146847 and [candidate pins](https://github.com/AdamCankaya/PhDNeural/blob/5d364d6db79afdc9f19970c3810f1330db146847/BASIL/verification/candidate.json). Historical verification and initial documentation base 04c56753d59aca772ce1c71de789efb01d35f948.
-- Reviewed open governance [#524](https://github.com/AdamCankaya/PhDNeural/pull/524) at d0f52584b3395cc33e2b9f1431b716f516095c9a without merging. Use the new role PR to reconcile the earlier #523 snapshots and #524 bootstrap before merge.
+- Reviewed open governance [#524](https://github.com/AdamCankaya/PhDNeural/pull/524) at d0f52584b3395cc33e2b9f1431b716f516095c9a without merging. Use [role PR #525](https://github.com/AdamCankaya/PhDNeural/pull/525) from 7ab863b to reconcile the earlier #523 snapshots and #524 bootstrap before merge.
 
 ## Progress
 
 - P0 1.0.0 issued in 7904482795. Initial gate, legacy quarantine, Docker and runner b6ce073 and f132c8f. C migration 2518582. Prior f32c9bf correctly failed on B cb33b9a. B 1.0.0 supersedes those archive/fold assumptions.
 - VERIFIED synthetic engineering H1–H4 and M1–M2 for the pinned paths. M3 ran successfully. UNKNOWN mandatory repository settings. Only mixed-origin cohort refusal and C synthetic output identification are checked in the 18-item register.
 - Controls status has only local docs/GOAL_STATE.md modified. Historical overlay has 28 short-status entries and no staged files. Preserve modified dataset and clinical time source files, local checkpoint, untracked peer overlay, agent4_qa and docs/RESEARCH_READINESS.md. Never stage the overlay.
-- The role worktree was created on fresh origin/main with no predecessor branch. This PR stages only ROLE.md, HANDOFF.md and DECISIONS.md. Shared governance files remain outside it.
+- The role worktree was created on fresh origin/main with no predecessor branch. Published only ROLE.md, HANDOFF.md and DECISIONS.md at 7ab863b. No other pending role edits. Shared governance files remain outside it.
 
 ## Verification
 
@@ -38,6 +38,8 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 
 - P0 ACKs A 7904504476, B 7923180352, C 7922573556. Integration ACKs A 7922804311, C 7923149180, B 7923556225. A and B acknowledged C. A acknowledged B at 7923758744. C ACK to B 7923527422 is 7923819095. No known 1.0.0 ACK remains outstanding. [Retest and blockers](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923857714).
 
+- Retest responses A 7923887812, B 7923872272 and C 7923889969 confirm the restricted scope. Reconcile #519, #521, #522 and #523 role snapshots with #524 and each role owner before any merge.
+
 ## Blockers
 
 - Investigator and supervisor decide scope, precision and split. Clinical reviewer adjudicates nodal variants and timing. Institution confirms permitted use, storage, ethics, retention and disclosure. Protected replay, host identities and permissions, private audit and reporting boundaries remain open. Research preview at risk, date unchanged.
@@ -48,7 +50,7 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 
 ## Next action
 
-Action: Agent 04 must refresh #520, #492 and PR heads, review replies to 7923857714 and compare the current pins with the verified candidate. Re-run the [verification guide](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/README.md) on material changes. Request infrastructure evidence through approved channels.
+Action: Agent 04 must refresh #520, #492 and PR heads, review replies to 7923857714 and compare the current pins with the verified candidate. Re-run the [verification guide](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/README.md) on material changes. Investigator must designate a protected source reviewer. Obtain authorized infrastructure evidence before reevaluating release.
 
 ## Recovery
 
