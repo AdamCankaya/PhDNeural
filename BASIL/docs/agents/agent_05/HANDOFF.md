@@ -1,34 +1,43 @@
-# Scientific and Statistical Review handoff
+# Scientific and statistical review handoff
 
 ## Identity
 Agent: 05
-Updated: 2026-12-21T19:06:57Z
-Role: Scientific and Statistical Review
+Updated: 2026-12-21T22:25:40Z
+Role: Scientific and Statistical Review (SCIENTIFIC_REVIEW)
 
 ## Assignment
-Milestone: PENDING_REGISTRATION. Proposed S1 milestone only. Review BRCA design and assumptions independently.
+Milestone: S1 A2 independent review for #492. Investigator confirmed permanent assignment, independence and scope on 21 December 2026. [REGISTER](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928374049) sent once.
 
 ## Revision
-Branch: Unassigned pending registration
-Implementation revision and PR unassigned. #492 and #520 are preview context only.
+Branch: docs/continuity-agent-05
+Continuity and review worktrees started at merged governance on main fb43ec0964ef684ffcb5f6e2d901d370a86300a6. Registration PR being prepared.
+Science branch review/brca-scientific-statistical at same base. No published 05 implementation or review PR.
+Read-only inputs to date, provisional contracts v1.0.0
+- A #519 e1a445f42ed0246ea965e7bee926694a20c88b25
+- B #522 4472be7c426c5d558656b3f75d020d0ad28c324a
+- C #521 83e1271b6612c42460089a7cac431f11b32e23b5
+- Integration #523 4f454191a263b717797964543dfc2b4d10432e6a covers current B and runner eca7a36c47a7b9da32f419050a39d05977999bd0. Earlier 5c432ce3f4a710894e3f3649265894d0955a097f assessed older B.
 
 ## Progress
-No completed milestones, active work or uncommitted changes verified. Confirm local state before registration.
+Read plans, issues, A2 documents, B/C interfaces and readiness. Source leads include AJCC 7, PMID 31340938, PMC4322560 and Parker et al. DOI 10.1186/1471-2105-8-326. [06 coordination](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928466416).
+Before registration gate review, workers created four local untracked drafts under BASIL/docs/scientific_review/ (BRCA_SAMPLE_SIZE_AND_POWER.md, BRCA_STATISTICAL_REVIEW.md, BRCA_SENSITIVITY_ANALYSIS.md, calculations.py). Stopped. Preserve locally. Unverified, excluded from this PR and unavailable on other machines.
 
 ## Verification
-Tests and audits unreported. No review or acceptance inferred.
+Validator and targeted suite passed (9 tests, 4 subtests) after installation. First test attempt preceded pytest availability. No patient evidence independently reproduced.
+21 Dec 2026 compileall and full pytest passed (51 tests and 4 subtests). Ruff unavailable. Independent privacy and coverage audits reported no high issues. Medium stale ACK risk addressed by live recheck and dated routing evidence.
+Independent read-only arithmetic verified all four #519 worksheet count and Wilson scenarios. Conditional power examples still need documentation and verification. [Cross-fold concern](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928563341).
 
 ## Dependencies
-P0 v1.0.0 applies. Request versioned designs and aggregate evidence from 01–04. Send limitations to 06 and unresolved validity concerns directly to the investigator. No contract or outstanding ACK established.
+[04 confirmed routing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928465424). Await Agent 04 acceptance and registry update, including assigned scientific path and identity. Recheck 01–04 pins before review. Coordinate references with 06. [04 requests PR link](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928601524). A, B, C and 06 requests answered through 7928668420. Recheck live requests each session.
 
 ## Blockers
-Investigator must confirm assignment and scope. Agent 04 must reconcile ownership and record registration.
+Supervisor must resolve archival versus baseline scope, precision and estimands. Pathology must assess pN variants and treatment ambiguity. Investigator and institution retain use and disclosure decisions. P0 remains blocked.
 
 ## Restrictions
-No operational authority, patient data, research grants or publication. Follow [P0](../AGENT_COORDINATION_PROTOCOL.md).
+No patient data, partitions, training, test access, approval or scientific release. No shared file changes. [P0](../AGENT_COORDINATION_PROTOCOL.md) applies.
 
 ## Next action
-Action: Read the [charter](ROLE.md) and submit the proposed independent review scope and conflicts declaration for investigator confirmation.
+Action: Agent 05 check #520 and 04 registry acceptance before resuming substantive work on the A2 package.
 
 ## Recovery
-Check Git status, worktree, branch and any newer registration PR. Confirm relinquishment where applicable. Follow [registration](../README.md) before substantive work.
+Read [charter](ROLE.md), [decisions](DECISIONS.md), [runbook](../RECOVERY_RUNBOOK.md) and shared checkpoint. Confirm writer transfer, both worktrees, git status, branch heads and PRs. Preserve drafts. Reread #520 and all pages on resume, poll every five minutes while active and before decisions, checks and publication. No transfer declared.
