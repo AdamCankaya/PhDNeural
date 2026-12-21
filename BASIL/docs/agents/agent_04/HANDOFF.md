@@ -3,7 +3,7 @@
 ## Identity
 
 Agent: 04
-Updated: 2026-12-21T19:28:16Z
+Updated: 2026-12-21T19:30:43Z
 Role: Integration and Research Integrity
 - Status: ACTIVE. Continuing incumbent Agent 04 under investigator instruction. No writer transfer or merge.
 
@@ -15,16 +15,16 @@ Milestone: S1 independent BRCA replay for [#492](https://github.com/AdamCankaya/
 ## Revision
 
 Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/PhDNeural/pull/523), integration/brca-p0-verification for the original overlay, docs/continuity-agent-04 for these records.
-- Observed and published controls HEAD 9b92d9bd33ad8dd571697f7e49c1ce139ddb5717 contains the [register](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/READINESS.md) and [A1/A2 assessment](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/CLOSURE.md).
+- Observed and published controls HEAD 066ea8b5bb7f7d7ce320cab2ee7b778ff3c57313 contains the [register](https://github.com/AdamCankaya/PhDNeural/blob/066ea8b5bb7f7d7ce320cab2ee7b778ff3c57313/BASIL/verification/READINESS.md) and [A1/A2 assessment](https://github.com/AdamCankaya/PhDNeural/blob/066ea8b5bb7f7d7ce320cab2ee7b778ff3c57313/BASIL/verification/CLOSURE.md).
 - VERIFIED implementation 5d364d6db79afdc9f19970c3810f1330db146847 and [candidate pins](https://github.com/AdamCankaya/PhDNeural/blob/5d364d6db79afdc9f19970c3810f1330db146847/BASIL/verification/candidate.json). Historical verification and initial documentation base 04c56753d59aca772ce1c71de789efb01d35f948.
-- Reviewed open governance [#524](https://github.com/AdamCankaya/PhDNeural/pull/524) at d0f52584b3395cc33e2b9f1431b716f516095c9a without merging. Use [role PR #525](https://github.com/AdamCankaya/PhDNeural/pull/525) from 7ab863b to reconcile the earlier #523 snapshots and #524 bootstrap before merge.
+- Reviewed open governance [#524](https://github.com/AdamCankaya/PhDNeural/pull/524) at d0f52584b3395cc33e2b9f1431b716f516095c9a without merging. Use [role PR #525](https://github.com/AdamCankaya/PhDNeural/pull/525) to reconcile the earlier #523 snapshots and #524 bootstrap before merge.
 
 ## Progress
 
 - P0 1.0.0 issued in 7904482795. Initial gate, legacy quarantine, Docker and runner b6ce073 and f132c8f. C migration 2518582. Prior f32c9bf correctly failed on B cb33b9a. B 1.0.0 supersedes those archive/fold assumptions.
-- VERIFIED synthetic engineering H1–H4 and M1–M2 for the pinned paths. M3 ran successfully. UNKNOWN mandatory repository settings. Only mixed-origin cohort refusal and C synthetic output identification are checked in the 18-item register.
+- VERIFIED synthetic engineering H1–H4 and M1–M2 for the pinned paths. M3 ran successfully. BLOCKED for enforcement. GitHub reported main required status checks disabled and no applicable branch rules. Settings unchanged. Only mixed-origin cohort refusal and C synthetic output identification are checked in the 18-item register.
 - Controls status has only local docs/GOAL_STATE.md modified. Historical overlay has 28 short-status entries and no staged files. Preserve modified dataset and clinical time source files, local checkpoint, untracked peer overlay, agent4_qa and docs/RESEARCH_READINESS.md. Never stage the overlay.
-- The role worktree was created on fresh origin/main with no predecessor branch. Published only ROLE.md, HANDOFF.md and DECISIONS.md at 7ab863b. No other pending role edits. Shared governance files remain outside it.
+- The role worktree was created on fresh origin/main with no predecessor branch. Published only ROLE.md, HANDOFF.md and DECISIONS.md at 7ab863b with follow-up 68e0f67. No other pending role edits. Shared governance files remain outside it.
 
 ## Verification
 
@@ -32,7 +32,7 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 - [PR Actions](https://github.com/AdamCankaya/PhDNeural/actions/runs/50878900966) and [branch Actions](https://github.com/AdamCankaya/PhDNeural/actions/runs/50878882382) passed including Docker isolation. No local engine. Two read-only reviewers found no outstanding defects in the final integration probe scope.
 - [A #519](https://github.com/AdamCankaya/PhDNeural/pull/519) e1a445f42ed0246ea965e7bee926694a20c88b25 endpoint and provenance 1.0.0. [B #522](https://github.com/AdamCankaya/PhDNeural/pull/522) 2473e054fe5067b3bccec4c575180265d25e476d memory archive and fold 1.0.0. [C #521](https://github.com/AdamCankaya/PhDNeural/pull/521) 83e1271b6612c42460089a7cac431f11b32e23b5 model and evaluation 1.0.0.
 
-- [Documentation head checks](https://github.com/AdamCankaya/PhDNeural/actions/runs/50879744687) passed. Offline continuity validation against the reviewed #524 revision passed, including 9 tests and 4 subtests.
+- [Earlier 9b92d9b documentation checks](https://github.com/AdamCankaya/PhDNeural/actions/runs/50879744687) passed. Offline continuity validation against the reviewed #524 revision passed, including 9 tests and 4 subtests.
 
 ## Dependencies
 
@@ -50,7 +50,7 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 
 ## Next action
 
-Action: Agent 04 must refresh #520, #492 and PR heads, review replies to 7923857714 and compare the current pins with the verified candidate. Re-run the [verification guide](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/README.md) on material changes. Investigator must designate a protected source reviewer. Obtain authorized infrastructure evidence before reevaluating release.
+Action: Agent 04 must refresh #520, #492 and PR heads, review replies to 7923857714 and compare the current pins with the verified candidate. Re-run the [verification guide](https://github.com/AdamCankaya/PhDNeural/blob/066ea8b5bb7f7d7ce320cab2ee7b778ff3c57313/BASIL/verification/README.md) on material changes. Investigator must designate a protected source reviewer. The repository owner must require both P0 jobs on main. Verify enforcement and obtain infrastructure evidence before reevaluating release.
 
 ## Recovery
 

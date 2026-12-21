@@ -66,3 +66,15 @@ Consequences: Keep 16 items open. No endpoint or partition freeze, real training
 Authority: Agent 04 for independent engineering evidence and #520 coordination.
 Approval: NOT REQUIRED for recording engineering checks. Investigator, clinical and institutional decisions remain pending.
 Supersedes: NONE
+
+### A04-DEC-0006
+
+Date: 2026-12-21
+Context: Read-only GitHub inspection reported required status checks disabled on main and returned no applicable branch rules.
+Decision: Keep M3 and acceptance item 13 in progress despite successful hosted runs. Escalate enforcement to the repository owner.
+Alternatives: Passing job results alone cannot establish that a missing or failed job prevents a merge.
+Evidence: [Recheck commands](https://github.com/AdamCankaya/PhDNeural/blob/066ea8b5bb7f7d7ce320cab2ee7b778ff3c57313/BASIL/verification/README.md) and [updated #520 blocker](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923857714).
+Consequences: Require Mandatory combined BASIL P0 and Synthetic container isolation and verify the effective rules before accepting enforcement.
+Authority: Agent 04 for evidence classification. Repository protection changes require explicit authorization.
+Approval: NOT REQUIRED for read-only inspection. No settings changed.
+Supersedes: NONE
