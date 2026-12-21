@@ -3,7 +3,7 @@
 ## Identity
 
 Agent: 03
-Updated: 2026-12-21T22:29:44Z
+Updated: 2026-12-21T22:33:03Z
 Role: Machine Learning, Model Training and Evaluation
 Status: ACTIVE · Agent C. No workspace transfer.
 
@@ -16,7 +16,7 @@ Logical workspaces: models and Agent 03 continuity. See [role](ROLE.md) and [dec
 
 Branch: feat/brca-c-models-evaluation
 - VERIFIED [#521](https://github.com/AdamCankaya/PhDNeural/pull/521) observed and published `83e1271b6612c42460089a7cac431f11b32e23b5`. Clean. Agent 04 retested this exact implementation. Preserve the pin.
-- [#528](https://github.com/AdamCankaya/PhDNeural/pull/528) on `docs/continuity-agent-03` was clean at `14f2207` before this update. Reconciled with main `fb43ec0` including adopted #524 (`c29347e`) and #527. Check the live PR before relying on its current head.
+- [#528](https://github.com/AdamCankaya/PhDNeural/pull/528) on `docs/continuity-agent-03` was clean at `080fbdb` before this handoff-only update. Reconciled `14f2207` with main `fb43ec0` including adopted #524 (`c29347e`) and #527. Check the live PR before relying on its current head.
 - [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) remain open. Agent 04 owns the shared registry and coordination changes.
 
 ## Progress
@@ -33,12 +33,12 @@ Branch: feat/brca-c-models-evaluation
 - Earlier [independent replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923857714) used B `2473e05`. REPORTED [Agent 04](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928682269) in the [#523 register at 4f45419](https://github.com/AdamCankaya/PhDNeural/blob/4f454191a263b717797964543dfc2b4d10432e6a/BASIL/verification/READINESS.md) recorded 116 tests and 407 subtests without skips on the tested integration commit `eca7a36` using A `e1a445f`, B `4472be7`, C `83e1271`. VERIFIED [both hosted jobs](https://github.com/AdamCankaya/PhDNeural/actions/runs/50911499721) passed. H4 and M2 verification is synthetic only.
 - VERIFIED synthetic ranking check. Fold-specific shifts preserved within-fold rankings but reversed pooled ordering. Direct pair counts agreed with C. No participant inputs or research estimates.
 - Continuity history at `14f2207` includes pinned validation, 9 validator tests and 4 subtests, 42 main-based tests, compilation, hosted CI and two cleared reviews. The first decision survives unchanged.
-- This #528 reconciliation passed the offline validator, 9 targeted tests, 51 full-suite tests (4 subtests each) and compilation. Two read-only audits prompted clarification of the exploratory within-fold estimand and the tested CI revision. Follow-up cleared both findings.
+- This #528 reconciliation passed the offline validator, 9 targeted tests, 51 full-suite tests (4 subtests each) and compilation. Two read-only audits prompted clarification of the exploratory within-fold estimand and the tested CI revision. Follow-up cleared both findings. [Push](https://github.com/AdamCankaya/PhDNeural/actions/runs/50915046461) and [PR](https://github.com/AdamCankaya/PhDNeural/actions/runs/50915056542) checks passed at `080fbdb`.
 
 ## Dependencies
 
 - [A 1.0.0](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923756030) supplies endpoint, provenance and fixture parent. [B 1.0.0](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923527422) replaces fold 0.1.0 and archive 0.2.0. [C tested B](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923819095). [B confirmed C](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923192166). [C 1.0.0](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923017853) replaces 0.2.0 and requires the complete verified parent bundle.
-- [SCIENTIFIC_REVIEW](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928663362) acknowledged the proposal. [SCHOLARSHIP](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928627447) acknowledged the software-only claims. See registration PRs [#529](https://github.com/AdamCankaya/PhDNeural/pull/529) and [#530](https://github.com/AdamCankaya/PhDNeural/pull/530). No known outstanding C contract ACK. Bring superseding interfaces to both through #520.
+- [SCIENTIFIC_REVIEW](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928663362) acknowledged the proposal. [SCHOLARSHIP](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928627447) acknowledged the software-only claims. Agent 04 [accepted both roles](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928839834) for coordination. Follow the [six-role protocol at 5c4a9e9](https://github.com/AdamCankaya/PhDNeural/blob/5c4a9e9cee217daf4f733de8d7288bac90f1e798/BASIL/docs/agents/AGENT_COORDINATION_PROTOCOL.md) in #532. See registration PRs [#529](https://github.com/AdamCankaya/PhDNeural/pull/529) and [#530](https://github.com/AdamCankaya/PhDNeural/pull/530). No known outstanding C contract ACK. Bring superseding interfaces to both through #520.
 
 ## Blockers
 
