@@ -2,7 +2,7 @@
 
 ## Identity
 Agent: 01
-Updated: 2026-12-21T19:27:07Z
+Updated: 2026-12-21T19:28:28Z
 Role: Data Acquisition, Endpoint Definition and Eligibility
 Status: ACTIVE · A1 engineering complete for review, A2 provisional, research BLOCKED.
 
@@ -13,13 +13,13 @@ Logical workspaces are acquisition and Agent 01 continuity. See [ROLE.md](ROLE.m
 ## Revision
 Branch: feat/brca-a1-a2-endpoint-audit
 VERIFIED research HEAD and published [#519](https://github.com/AdamCankaya/PhDNeural/pull/519) at e1a445f42ed0246ea965e7bee926694a20c88b25. Last source change 496d097, provenance b2cdd18, acquisition 8ddfa14, endpoint 2ba8906.
-Continuity branch docs/continuity-agent-01 from main 04c5675. Inspect the latest PR by branch. [Governance #524](https://github.com/AdamCankaya/PhDNeural/pull/524) open at d0f52584b3395cc33e2b9f1431b716f516095c9a. Apply manually and reconcile overlapping seeds with 04 before merge.
+Continuity branch docs/continuity-agent-01 from main 04c5675. [Draft #527](https://github.com/AdamCankaya/PhDNeural/pull/527) first published at 56d9f08. Verify its newest tip before resuming. [Governance #524](https://github.com/AdamCankaya/PhDNeural/pull/524) open at d0f52584b3395cc33e2b9f1431b716f516095c9a. Apply manually and reconcile overlapping seeds with 04 before merge.
 Keep [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) open. Peer PRs B #522, C #521 and Integration #523.
 
 ## Progress
 VERIFIED GDC 46.0 local offline replay of all 1,111 primary STAR files and 1,098 eligibility decisions. No repeat acquisition needed. Conditional go for review of 401 matches, 192 pN0 and 209 pN1–3.
 Review [A1 acceptance](https://github.com/AdamCankaya/PhDNeural/blob/e1a445f42ed0246ea965e7bee926694a20c88b25/BASIL/docs/data/brca_A1_acceptance.md) and [A2 package](https://github.com/AdamCankaya/PhDNeural/tree/e1a445f42ed0246ea965e7bee926694a20c88b25/BASIL/experiments/brca). The research checkpoint is docs/GOAL_STATE.md on #519. Work in progress is cross-track verification and human review.
-Git status at recovery was clean in both workspaces. Only this role's three records are being prepared for publication. No pending implementation edits.
+VERIFIED clean research and continuity worktrees after publishing 56d9f08. Only this handoff changed for the final checkpoint. No unfinished implementation edits or acquisition jobs. No ownership transfer requested.
 
 ## Verification
 VERIFIED 21 Dec 2026 on #519. Pytest and unittest each passed 74, compileall and both Actions checks passed. Pytest cache warning, Ruff unavailable. A boundary and coverage auditors found no outstanding High or Medium findings on 496d097 or the review documents. No independent protected source replay.
@@ -40,7 +40,7 @@ Investigator owns institutional use, ethics, retention, security and disclosure 
 Preserve all private evidence. No placeholders, prospective claims, real reservation, fitting, release or merge. Use independently fabricated inputs only for engineering. No ACK or CI pass grants permission.
 
 ## Next action
-Action: Agent 01 must check #524 adoption and the Agent 01 PR with 04 before merging any bootstrap overlap. Recheck #520 and [the A1/A2 closure assessment](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/CLOSURE.md). Present A2_SCIENTIFIC_REVIEW.md, STATISTICAL_ANALYSIS_PLAN.md and the institutional checklist for recorded decisions. Arrange protected replay with 04 only after scope and environment approval.
+Action: Agent 01 must check #524 and draft #527 with 04 before resolving bootstrap overlap. Keep both histories. Recheck #520 and [the A1/A2 closure assessment](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/CLOSURE.md). Present A2_SCIENTIFIC_REVIEW.md, STATISTICAL_ANALYSIS_PLAN.md and the institutional checklist for recorded decisions. Arrange protected replay with 04 only after scope and environment approval.
 
 ## Recovery
 Read AGENTS.md, Cursor rules, the [published recovery runbook](https://github.com/AdamCankaya/PhDNeural/blob/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/RECOVERY_RUNBOOK.md), registry, protocols, role files and the research checkpoint. Compare accepted main, open PRs, both worktrees, HEAD, Git status, processes and uncommitted changes.
