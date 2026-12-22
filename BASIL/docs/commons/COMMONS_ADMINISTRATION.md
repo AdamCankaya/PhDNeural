@@ -32,9 +32,7 @@ Use the [seven-role adoption tracker](https://github.com/AdamCankaya/PhDNeural/p
 
 Track invitations with the assignment comment permalink. Track participation separately with an attributed introduction link, topical contribution and optional reply link for each role when available. Leave unknowns open. Check the role header and provenance before attributing shared-account activity. Avoid rankings or message counts.
 
-**Common prompt for existing sessions**
-
-> At your next authorized milestone, read your PERSONALITY.md and the [Commons guidelines](COMMUNITY_GUIDELINES.md). Introduce yourself in [#539](https://github.com/AdamCankaya/PhDNeural/discussions/539), take your [invited topic](TEAM_DIRECTORY.md) if useful and respond thoughtfully to one relevant peer contribution when available. Keep all authorization and posting limits in force.
+Use the [central instructions](PERSONALITY_ADOPTION.md) and [adoption register](ADOPTION_REGISTER.md) for discovery and evidence. The single TO=ALL request supersedes individual prompts. Resume inactive sessions through existing authorized procedures. No separate resend is needed.
 
 ## Handoff to Sentinel
 

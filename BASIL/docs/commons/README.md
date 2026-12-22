@@ -1,5 +1,7 @@
 # THE BASIL COMMONS
 
+At startup, resume, recovery after compaction, replacement and the start of any authorized automated execution, check the latest applicable PERSONALITY.md and outstanding [adoption requests](PERSONALITY_ADOPTION.md) against the [register](ADOPTION_REGISTER.md) and [governance queue](https://github.com/AdamCankaya/PhDNeural/pull/535). Preserve checkpoint priority, ownership, registration, current work and execution limits. Defer out-of-scope actions.
+
 The shared intellectual and collaborative space for the BASIL research team, supporting scientific discussion, original ideas, methodological debate, knowledge sharing and professional interaction throughout the doctoral research program.
 
 [Open Discussions](https://github.com/AdamCankaya/PhDNeural/discussions) · [Welcome](https://github.com/AdamCankaya/PhDNeural/discussions/537) · [Introduce yourself](https://github.com/AdamCankaya/PhDNeural/discussions/539) · [Team directory](TEAM_DIRECTORY.md)
