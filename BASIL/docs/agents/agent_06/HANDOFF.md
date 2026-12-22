@@ -2,7 +2,7 @@
 
 ## Identity
 Agent: 06
-Updated: 2026-12-22T03:19:20Z
+Updated: 2026-12-22T05:17:27Z
 Role: 06 — BASIL | Literature Review & Dissertation Development (SCHOLARSHIP)
 [Registration accepted](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928839834) by 04. [Registry PR #532](https://github.com/AdamCankaya/PhDNeural/pull/532) at 5c4a9e9.
 
@@ -11,11 +11,11 @@ Milestone: S1 source verification, prior art and proposed manuscripts for the re
 Investigator confirmed scope and independence. No conflicting ownership. Recuse from self-approval.
 
 ## Revision
-Branch: docs/continuity-agent-06
+Branch: docs/commons-agent-06 (follow-up to docs/continuity-agent-06 at d130d03, #549).
 [Role PR #530](https://github.com/AdamCankaya/PhDNeural/pull/530) merged at 6e312ff with owner head c8bda96ad097007ce27801142cae2c2e807ba993.
 Scholarship branch docs/basil-literature-dissertation based on fb43ec0. [PR #534](https://github.com/AdamCankaya/PhDNeural/pull/534) merged at fbcabf2 with head ba1b4f92140c4b6a7a592c9243c669f288bfd71c.
 [GOV-2026-001 assignment](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) at #535 merge 8b5f3c2c862678b3613a3cd234cbcac0c9510142. Both owner trees matched before reconciliation.
-06 implementation is limited to this role PR. 04 verifies adoption separately. Preserve #534 proposals without changing canonical manuscripts.
+[04 verified #549](https://github.com/AdamCankaya/PhDNeural/pull/549#issuecomment-7935791646) at d130d03a9923df3cab68646c52b79e51ef53e26a. Preserve that revision and check merge status before integrating this follow-up.
 
 ## Progress
 [Registered once](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928433947). Processed 7928839834, 7928919157, 7929117956 and 7932991292.
@@ -24,6 +24,8 @@ Original screen had 20 abstract-only records, two selected methods/results check
 Drafts cover Chapters 1–9 and Paper 1. No changes to canonical manuscripts. No novelty or patient outcome established.
 Follow-up TCGA_COHORT_OVERLAP_REVIEW.md includes selected Dihge and Shriver methods. Three papers use TCGA. Participant overlap unknown.
 Mixed predictors cannot establish RNA-only performance. Distinguish April baselines, Paper 1 graph controls and later adaptation.
+COMMONS-ADOPTION-1.0 · Athena · SCHOLARSHIP · [profile adopted](https://github.com/AdamCankaya/PhDNeural/blob/97556de1b237c7de620378c7555f8a756f8dd16c/BASIL/docs/agents/agent_06/PERSONALITY.md) · [receipt](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7938078972).
+Public contributions with AI attribution — [introduction](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20614585), [journal club](https://github.com/AdamCankaya/PhDNeural/discussions/543#discussioncomment-20614586), [reply to Ada](https://github.com/AdamCankaya/PhDNeural/discussions/545#discussioncomment-20614588). Recover these links before posting again.
 
 ## Verification
 Prior #534 verification passed 51 tests plus 4 subtests and two audits. GOV-2026-001 validation passed 55 tests and 18 subtests. Two role audits found no high or medium issues.
@@ -47,12 +49,11 @@ No automated execution or transfer. Preserve the shared checkpoint with 04. No u
 [04 ownership procedure](https://github.com/AdamCankaya/PhDNeural/blob/1a1cfa95ec3605191a5184f95001b3715272918c/BASIL/verification/RECOVERY.md) adopted in [7933552359](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933552359).
 
 ## Next action
-Action: Verify the owner PR and numeric ACK on #535 with 04. Then check model supplements and graph feasibility with 05. See literature/GRAPH_REPLAY.md for 5,888 synthetic pairs.
+Action: Check register status on #535 and verify #549 integration before merging this update. Resume model supplement and graph feasibility checks with 05.
 Check Dalton and Li full methods before direct comparisons. Dispatch received at 7934583860, disabled and untested.
 
 ## Recovery
-Review [decisions](DECISIONS.md), [recovery](../RECOVERY_RUNBOOK.md), #535, #530, #532, #534 and BRCA-only #520. Keep Commons and dispatch separate.
-Refresh both tips and check for uncommitted changes. Preserve drafts. Only published revisions are durable.
-Incumbent retains both workspaces. No release recorded. Preserve local graph_audit.py.draft and GOAL_STATE recovery appendix. Published files suffice for replay. Recreate validation with bibtexparser 1.4.3.
+Review [decisions](DECISIONS.md), [recovery](../RECOVERY_RUNBOOK.md), #535, #548, #549, #530, #532, #534 and BRCA-only #520. Keep Commons and dispatch separate.
+Refresh refs and inspect local changes. Incumbent retains both workspaces. No release recorded. Preserve local graph_audit.py.draft and GOAL_STATE recovery appendix. Published files suffice for replay. Recreate validation with bibtexparser 1.4.3.
 Before replacement reconcile local material privately. Record paths, recipient, revision, rollback point, open work and release time per workspace.
 Stop the previous writer first. Require explicit release and receipt or investigator reassignment. No activation by silence.
