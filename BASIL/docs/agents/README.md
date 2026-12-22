@@ -2,7 +2,7 @@
 
 ## Start here
 
-Review the [proposed seven-role machine registry](https://github.com/AdamCankaya/PhDNeural/blob/442d9337f20a368618ab819b0be951f9cbcc2273/BASIL/docs/agents/agent_registry.json) and [investigator guide](https://github.com/AdamCankaya/PhDNeural/blob/442d9337f20a368618ab819b0be951f9cbcc2273/BASIL/docs/agents/INVESTIGATOR_GUIDE.md) alongside the adopted manual register. The proposal reserves 22 paths, including the pending 07 charter. Reconcile all 22 with the ownership table at seven-role adoption before operational use. Do not treat a proposal as current authorization.
+Review the [merged seven-role machine registry](https://github.com/AdamCankaya/PhDNeural/blob/8b5f3c2c862678b3613a3cd234cbcac0c9510142/BASIL/docs/agents/agent_registry.json) and [investigator guide](https://github.com/AdamCankaya/PhDNeural/blob/8b5f3c2c862678b3613a3cd234cbcac0c9510142/BASIL/docs/agents/INVESTIGATOR_GUIDE.md) alongside the adopted manual register. The merged snapshot covers 22 paths, including the 07 bootstrap charter. The investigator confirmed 07 registration separately. Recheck the current operational handoff before any replacement. Reconcile all 22 with the ownership table at seven-role adoption before operational use. Do not treat a proposal as current authorization.
 
 Read the [seven-role dispatch checklist](DISPATCH_ADOPTION.md) before assuming a workspace. Automatic dispatch remains disabled. Use the role-specific ACK route and preserve every local writer until an explicit transfer.
 

@@ -2,7 +2,7 @@
 
 ## Prompt
 
-Read [dispatch adoption](../DISPATCH_ADOPTION.md). For 07 verify investigator designation and registration before accepting work. For every role verify previous writer custody separately for each local and hosted workspace. Preserve unpublished work. An inactive session, elapsed lease, handoff or ACK cannot transfer custody. If uncertain, stay read-only, alert Agent 04 and the investigator and await verified recovery. Do not start automated execution.
+Read [dispatch adoption](../DISPATCH_ADOPTION.md). For registered 07 confirm the role-owned operational handoff, assignment and prior custody before accepting work. For every role verify previous writer custody separately for each local and hosted workspace. Preserve unpublished work. An inactive session, elapsed lease, handoff or ACK cannot transfer custody. If uncertain, stay read-only, alert Agent 04 and the investigator and await verified recovery. Do not start automated execution.
 
 You are replacing BASIL Agent <01–07> in AdamCankaya/PhDNeural. Recover your role and assignment from repository evidence without assuming conversation history.
 

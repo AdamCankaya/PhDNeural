@@ -8,7 +8,7 @@ Use the investigator and scoped PRs for role registration, dissertation work, di
 
 ## Coordination
 
-Keep [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) open during implementation. Use #520 only for its BRCA preview scope. The [registry](AGENT_REGISTRY.md) retains six authorized BRCA senders. Route 07 RESEARCH_GOVERNANCE through the investigator and governance PR pending separate registration and routing approval. Use one as FROM. Use one or ALL as TO. ALL includes A, B, C, INTEGRATION, SCIENTIFIC_REVIEW and SCHOLARSHIP. Read messages to your exact identifier or ALL. Preserve the existing A→B/C endpoint and policy, B→C/A fold and C→B/A evaluation handoffs. Include INTEGRATION for all cross-track controls.
+Keep [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) open during implementation. Use #520 only for its BRCA preview scope. The [registry](AGENT_REGISTRY.md) retains six authorized BRCA senders. Route registered 07 RESEARCH_GOVERNANCE through the investigator and governance PRs. No #520 sender rights follow from registration. Use one of those six as FROM. Address TO to one of those six or ALL. ALL includes A, B, C, INTEGRATION, SCIENTIFIC_REVIEW and SCHOLARSHIP. Read messages to your exact identifier or ALL. Preserve the existing A→B/C endpoint and policy, B→C/A fold and C→B/A evaluation handoffs. Include INTEGRATION for all cross-track controls.
 
 | Participants in both directions | When to coordinate |
 | --- | --- |
