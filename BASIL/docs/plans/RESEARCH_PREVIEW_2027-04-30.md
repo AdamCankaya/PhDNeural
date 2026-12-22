@@ -1,5 +1,7 @@
 # BASIL v0.1 Research Preview · 30 April 2027
 
+> [Seven permanent roles](../agents/INVESTIGATOR_GUIDE.md) · [Operational workstreams](../agents/WORKSTREAMS.md). Agent 04 coordinates engineering and 07 coordinates approval evidence. STREAM-A-01 and STREAM-B-01 are operational priorities, separate from research milestones A1–E5. Only applicable human authorities can approve research.
+
 **Delivery window** · 21 December 2026 – 30 April 2027
 
 **Audience** · Dissertation supervisor and research team

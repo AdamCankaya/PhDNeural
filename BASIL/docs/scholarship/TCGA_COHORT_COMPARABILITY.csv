@@ -1,0 +1,6 @@
+key,pmid,source_scope,series,reported_n,analysis,tcga_use,participant_overlap
+Dalton2025,40769086,abstract,TCGA,749,cross-cohort mRNA,train and test permutations,unknown
+Li2023,37137800,abstract,TCGA,1062,combined nomogram,development,unknown
+Dihge2019,31340938,methods and discussion,SCAN-B,3023,RNA and clinical models,other series below,unknown
+Dihge2019,31340938,discussion,TCGA,503,ER+ HER2- mixed model,additional validation,unknown
+Shriver2014,25551369,methods and results,Clinical Breast Care Project,345,expression contrasts,no use identified in reviewed analysis,unknown

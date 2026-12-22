@@ -1,5 +1,7 @@
 # Adaptive biological constraints for neural architecture search
 
+> [Seven permanent roles](docs/agents/INVESTIGATOR_GUIDE.md) · [Operational workstreams](docs/agents/WORKSTREAMS.md). Agent 04 coordinates engineering and 07 coordinates approval evidence. STREAM-A-01 and STREAM-B-01 are operational priorities, separate from research milestones A1–E5. Only applicable human authorities can approve research.
+
 ## Core Objective
 
 Learn how much pathway structure to retain under a fixed search budget. Test whether adaptation improves prediction over a fixed biological prior, and whether genuine pathway membership contributes beyond matched sparsity. Train five independent disease models using one experimental framework.

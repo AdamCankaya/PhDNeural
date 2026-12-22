@@ -1,0 +1,30 @@
+# BRCA feature eligibility and leakage review · 21 December 2026
+
+**Provisional v1.0.0.** Prediction time is the availability of the archived primary tumor expression profile. The sole candidate input is one expression value per reviewed gene. No clinical input is approved. This is a default-deny projection, including any future column. See the [field dictionary](brca_dictionary.md), [machine contract](../../experiments/brca/endpoint.schema.json) and [audit checks](../../tests/test_brca_research_audit.py).
+
+| Field or group | Source and type | Description and availability | Decision, leakage risk and supporting evidence |
+|---|---|---|---|
+| tpm_unstranded | [STAR TSV](https://docs.gdc.cancer.gov/Data/Bioinformatics_Pipelines/Expression_mRNA_Pipeline/), float64 | Gene abundance in TPM, available at assay readout | Sole provisional measurement. Require finite, nonnegative values and verified order. Still susceptible to tumor purity, handling and batch effects. |
+| gene_id | STAR, string | Versioned Ensembl row key, at readout | Feature axis only. Preserve versions and PAR suffix. A remapped order can silently change the biological input. |
+| gene_name, gene_type | STAR, strings | Annotation, at readout | Exclude as values. Symbols may repeat and drift. |
+| unstranded, stranded_first, stranded_second, fpkm_unstranded, fpkm_uq_unstranded | STAR, integer counts and floats | Alternative quantifications of the same library, at readout | Exclude to avoid duplicate representations and mixing units. |
+| N_unmapped, N_multimapping, N_noFeature, N_ambiguous | STAR, summary rows | Alignment and assignment diagnostics, at readout | QC only. Library and center proxies. |
+| ajcc_pathologic_n, ajcc_pathologic_stage, ajcc_pathologic_t, ajcc_pathologic_m | [Diagnosis](https://api.gdc.cancer.gov/v0/submission/_dictionary/diagnosis), categorical | N defines the target. Other pathology becomes available during staging. | Label or audit only. Overall stage encodes nodal evidence. T and M expose companion staging information. Never recompute a missing label. |
+| ajcc_staging_system_edition, morphology, primary_diagnosis, tissue_or_organ_of_origin, diagnosis_is_primary_disease, classification_of_tumor | Diagnosis, strings or Boolean | Index-pathology context, documentation timing varies | Restrict the cohort or audit only. Edition, subtype, diagnosis text and recurrence can encode stage, era or the observation process. |
+| prior_treatment, treatments.*, days_to_treatment_start | Diagnosis and treatment, categorical and integer days | Prior-treatment flag and therapy records may be completed retrospectively | Use only for the explicit timing screen. Regimen and treatment after pathology can reveal the outcome. A pre-index start is quarantined even when tissue timing is unknown. |
+| vital_status, days_to_death, days_to_last_follow_up, follow_ups.* | Demographic and clinical, strings and days | Future or variable ascertainment | Deny even for imputation, selection and missingness indicators. No survival restriction. Follow-up perturbation is tested. |
+| sample_type, tissue_type, tumor_descriptor, preservation_method | [Sample](https://api.gdc.cancer.gov/v0/submission/_dictionary/sample), strings | Material and handling metadata, known at collection or processing | Selection and QC only. Mixed normal, metastatic and primary sources can create trivial proxies. |
+| days_to_collection, days_to_sample_procurement, days_to_diagnosis, index_date | Sample, diagnosis and [case](https://api.gdc.cancer.gov/v0/submission/_dictionary/case), integer days or anchor string | Receipt, procedure and diagnosis clocks, incompletely observed | Timing audits only. Receipt may be much later than surgery. Missingness and delay can encode site or later care. |
+| case_id, submitter_id, diagnosis_id, sample_id, aliquot_id, file_id, file_name, associated_entities.* | GDC identifiers, strings | Join keys and provenance only | Never covariates or encoded categories. Barcodes can expose site. Repeated aliquots can leak patient identity across folds. |
+| tissue_source_site.code, analysis.workflow_version, data_release, file_size, md5sum | GDC records, strings and byte counts | Collection or technical metadata | Audit only. Geography, calendar time, read depth and pipelines can correlate with nodal status. |
+
+## Uncertain and excluded fields
+
+Age at diagnosis (integer days), demographic categories, ER/PR/HER2 assays and additional molecular modalities are outside this single-assay design. Age is available for 1,081 index diagnoses, but a separate baseline clinical comparison would change the research question. Receptor measurement timing, testing modality and independence require their own review. Unknown preservation is an explicit specimen stratum. It does not establish frozen tissue. Missing dates, prior-treatment documentation and missingness indicators are never substituted for biological measurements.
+
+## Controls required before fitting
+
+1. Group on the verified case UUID with a one-to-one participant cross-check. Retain the deterministic selected specimen, never the best-performing aliquot. No repeated person may span train, validation or test.
+2. Preserve the assay axis as reviewed. B must check identical input order and finite values, fit all learned operations within each training fold and expose the fitted column order only to the paired models. Missing features, invalid TPM or all-missing training columns fail validation. No model may receive clinical metadata via a side channel.
+3. Report internal validity only. Compare site composition across development folds and privately inspect node proportions by site, workflow and preservation. Review a leave-large-site-out sensitivity analysis if supported. Never pool test outcomes into that analysis. Suppress site-specific small cells.
+4. C must reject inconsistent labels and column orders. Mutation of outcome, follow-up and metadata must either be rejected or leave the expression matrix unchanged. Recheck the joined matrix with B before the split freeze. Agent A verifies the source projection and audit logic only.

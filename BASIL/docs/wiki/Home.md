@@ -1,5 +1,7 @@
 # Adaptive biological constraints for neural architecture search
 
+> [Seven permanent roles](https://github.com/AdamCankaya/PhDNeural/blob/main/BASIL/docs/agents/INVESTIGATOR_GUIDE.md) · [Operational workstreams](https://github.com/AdamCankaya/PhDNeural/blob/main/BASIL/docs/agents/WORKSTREAMS.md). Agent 04 coordinates engineering and 07 coordinates approval evidence. STREAM-A-01 and STREAM-B-01 are operational priorities, separate from research milestones A1–E5. Only applicable human authorities can approve research.
+
 BASIL (Biologically Adaptive Search and Informed Learning) is a two-year Computer Science dissertation. Its core contribution is a search method that learns how much biological connectivity to retain while controlling resource use. Its target is five independently trained disease models.
 
 [Interactive timeline](https://adamcankaya.github.io/PhDNeural/BASIL/phd_basil_timeline_dashboard.html) · [Master plan](https://github.com/AdamCankaya/PhDNeural/blob/main/BASIL/phd_basil_master_plan.md) · [Tracking](Roadmap-and-Tracking) · [Dissertation](https://github.com/AdamCankaya/PhDNeural/blob/main/BASIL/docs/dissertation/DISSERTATION_DRAFT.md)

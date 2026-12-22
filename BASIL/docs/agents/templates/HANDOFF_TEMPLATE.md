@@ -20,6 +20,9 @@ Branch: <actual branch or unassigned>
 - Most recently verified implementation commit:
 - Associated PRs and issues:
 
+- Custody per logical workspace and active jobs, including previous writer and unpublished work. Default to UNKNOWN until verified.
+- Dispatch ACK or blocker link, claim or release evidence if authorized, receiving confirmation and next safe action. Never infer release.
+
 ## Progress
 
 - Completed milestones:

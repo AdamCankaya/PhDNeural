@@ -8,6 +8,13 @@ Write access transfers only after the previous writer explicitly relinquishes it
 
 Never automatically reset, clean, force-push, delete worktrees or discard changes. Mark interrupted checks incomplete and rerun them. Recovery records must contain no confidential research information.
 
+## Interrupted or duplicate dispatch
+
+1. Leave local owners and uncommitted work intact. Inventory processes, worktrees, Git state and unrecovered changes per workspace. Never assume a silent IDE or expired lease grants a replacement permission to write.
+2. Stop affected work, preserve evidence and report a sanitized BLOCKER to Agent 04 and the investigator. Use [the emergency procedure](DISPATCH_ADOPTION.md) to suspend execution. A changed setting alone cannot stop an already running job.
+3. Authorized operators compare the ledger generation, owner, source SHA, request, run and any draft ref. Quarantine ambiguous outcomes. Check delivery receipts before retrying notifications. Never blindly retry publication, release or callback.
+4. Reconcile scope and recovery with the incumbent, or obtain documented investigator intervention. Require explicit release or supervised custody recovery, receiver confirmation and a fresh claim before work resumes. Keep real-patient and publication gates closed.
+
 ## Scenarios
 
 - Planned replacement: update and publish the handoff, list exact next action and blockers, then explicitly relinquish the workspace.
@@ -20,8 +27,9 @@ Never automatically reset, clean, force-push, delete worktrees or discard change
 - Stale documentation: verify against current plans and accepted governance. Submit owned updates through the continuity branch.
 - Interrupted execution or testing: mark results incomplete and rerun the applicable command before claiming success.
 - Integration replacement: reconcile all Integration workspaces, shared-file ownership, CI responsibilities, contracts, independent reviews and release restrictions.
-- Agent 01–04 adoption: inspect the reviewed governance revision read-only and update role-owned records through its continuity branch.
-- Agent 05–06 launch: require registration and an investigator-confirmed assignment. Pending status grants no authority.
+- Agents 01–06: inspect the reviewed governance revision read-only and update role-owned records through its continuity branch.
+- Agent 07: registration is investigator-confirmed, but its published charter is a bootstrap record. Confirm title, sender identifier, scope, named branch (`docs/continuity-agent-07`), dependencies, ownership and first deliverable with the investigator and Agent 04. Publish its role-owned continuity PR before operational recovery. Registration grants no human decision authority or research approval.
+- Any replacement: compare main, open role PRs, implementation PRs and issue evidence at exact revisions. Open PRs may contain newer records absent from main. Preserve unique drafts and local work through explicit custodian confirmation. Never infer unpublished work is absent or transfer workspace ownership based on inactivity. Require incumbent release or investigator reassignment for each workspace. Stop writable recovery if custody is uncertain.
 
 ## Offline recovery drills
 
@@ -35,3 +43,7 @@ Use fabricated records in a disposable checkout. Do not simulate a loss by modif
 | New machine has no worktree | Check worktree metadata and published refs. After reassignment use a fresh isolated checkout. Escalate missing local-only work. |
 | Two sessions claim Integration | Freeze writes. Resolve both controls and verification ownership with the investigator before resuming. |
 | Pending reviewer appears in the registry | Seek registration and scope confirmation without undertaking substantive review. |
+
+## Recover governance without conversation history
+
+Use the [startup comparison](AGENT_HANDOFF_PROTOCOL.md) for every session and machine. Confirm writer release or reassignment, last acknowledged change and revision, outstanding dependencies and immediate restrictions. For 04 retrieve [history](GOVERNANCE_CHANGELOG.md), [register](GOVERNANCE_ADOPTION_REGISTER.md), source PRs, [authority](GOVERNANCE_CHANGE_PROTOCOL.md), and all pages of the linked coordination threads. Compare the exact approved commits against main, check supersession and open evidence, reconstruct custody per worktree and resume the oldest unresolved safety action first. Use the offline check and separately inspect replies, role PRs and reviewer evidence. Never replay a notification or dispatch just because context was lost. Preserve live ownership on uncertainty.

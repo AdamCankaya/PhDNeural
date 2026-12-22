@@ -1,0 +1,215 @@
+{
+  "endpoint_id": "tcga-brca-ajcc7-pn",
+  "version": "1.0.0",
+  "date": "2026-12-21",
+  "status": "PROVISIONAL",
+  "feasibility": "CONDITIONAL GO",
+  "research_training_allowed": false,
+  "project": "TCGA-BRCA",
+  "endpoint_type": "binary",
+  "population": "Invasive primary breast carcinoma, single index diagnosis, recorded AJCC 7th edition, archived primary tumor with no reported prior treatment",
+  "prediction_instant": "At availability of archived primary tumor expression for retrospective characterization",
+  "observation_window": "Primary index diagnosis pathology only, no follow-up window",
+  "participant_key": "case_id",
+  "participant_crosscheck": "submitter_id",
+  "specimen_key": "samples.sample_id",
+  "aliquot_key": "samples.portions.analytes.aliquots.aliquot_id",
+  "join": "associated_entities.entity_id equals aliquot_id within case_id. Check full barcodes and case UUIDs.",
+  "required_source_fields": {
+    "cases": [
+      "case_id",
+      "submitter_id",
+      "project.project_id",
+      "index_date",
+      "diagnoses.diagnosis_id",
+      "diagnoses.diagnosis_is_primary_disease",
+      "diagnoses.classification_of_tumor",
+      "diagnoses.tissue_or_organ_of_origin",
+      "diagnoses.morphology",
+      "diagnoses.days_to_diagnosis",
+      "diagnoses.prior_treatment",
+      "diagnoses.ajcc_staging_system_edition",
+      "diagnoses.ajcc_pathologic_n",
+      "samples.sample_id",
+      "samples.submitter_id",
+      "samples.sample_type",
+      "samples.tissue_type",
+      "samples.tumor_descriptor",
+      "samples.preservation_method",
+      "samples.portions.analytes.aliquots.aliquot_id",
+      "samples.portions.analytes.aliquots.submitter_id"
+    ],
+    "files": [
+      "access",
+      "state",
+      "experimental_strategy",
+      "data_type",
+      "data_format",
+      "file_id",
+      "file_name",
+      "md5sum",
+      "file_size",
+      "analysis.workflow_type",
+      "analysis.workflow_version",
+      "cases.case_id",
+      "cases.submitter_id",
+      "cases.project.project_id",
+      "associated_entities.entity_id",
+      "associated_entities.case_id",
+      "associated_entities.entity_type",
+      "associated_entities.entity_submitter_id"
+    ],
+    "optional_audit_only": [
+      "samples.days_to_sample_procurement",
+      "samples.days_to_collection",
+      "diagnoses.treatments.days_to_treatment_start",
+      "tissue_source_site.code"
+    ]
+  },
+  "inclusion": [
+    "Unique case and participant, one index primary breast diagnosis at day 0 with invasive /3 morphology",
+    "prior_treatment = No, AJCC 7th, mapped pathologic N",
+    "Verified primary STAR assay and gene axis"
+  ],
+  "exclusion": [
+    "Missing or ambiguous join, multiple index primaries, invalid dates, recorded treatment before index or known procurement",
+    "Unknown or unsupported edition or N, ineligible specimen, missing or invalid assay"
+  ],
+  "specimen_selection": {
+    "sample_type": "Primary Tumor",
+    "sample_code": "01",
+    "tissue_type": "Tumor",
+    "tumor_descriptor": "Primary",
+    "preservation": [
+      "OCT",
+      "Unknown"
+    ],
+    "order": [
+      "sample_id",
+      "aliquot_id",
+      "file_id"
+    ],
+    "selection": "First eligible specimen per case ordered by ascending canonical UUID tuple before reading outcomes. A failed assay stops the run."
+  },
+  "timing": "For archived characterization only, allow missing procedure or receipt offsets. Receipt and procurement are distinct events. Quarantine reversed, pre-index or invalid offsets and recorded treatment before procurement or index.",
+  "assay": {
+    "workflow": "STAR - Counts",
+    "strategy": "RNA-Seq",
+    "access": "open",
+    "format": "TSV",
+    "gene_model": "GENCODE v36",
+    "gene_key": "gene_id",
+    "units": "TPM",
+    "dtype": "float64",
+    "orientation": "participants_by_genes"
+  },
+  "feature_allowlist": [
+    "tpm_unstranded"
+  ],
+  "feature_policy": "Allow only finite nonnegative TPM for unique versioned ENSG rows in verified order. Deny all other columns. Fit transformations within training folds.",
+  "prohibited_fields": [
+    "gene_name",
+    "gene_type",
+    "unstranded",
+    "stranded_first",
+    "stranded_second",
+    "fpkm_unstranded",
+    "fpkm_uq_unstranded",
+    "ajcc_pathologic_n",
+    "ajcc_pathologic_t",
+    "ajcc_pathologic_m",
+    "ajcc_pathologic_stage",
+    "ajcc_staging_system_edition",
+    "sample_type",
+    "tissue_type",
+    "tumor_descriptor",
+    "prior_treatment",
+    "treatments",
+    "days_to_death",
+    "vital_status",
+    "days_to_last_follow_up",
+    "case_id",
+    "submitter_id",
+    "sample_id",
+    "aliquot_id",
+    "file_id",
+    "tissue_source_site",
+    "workflow_version",
+    "days_to_collection",
+    "days_to_sample_procurement"
+  ],
+  "label_field": "diagnoses.ajcc_pathologic_n",
+  "edition": "7th",
+  "class_labels": [
+    "pN0",
+    "pN1-3"
+  ],
+  "positive_class": "pN1-3",
+  "label_mapping": {
+    "N0": "pN0",
+    "N0 (i-)": "pN0",
+    "N0 (i+)": "pN0",
+    "N0 (mol+)": "pN0",
+    "N1": "pN1-3",
+    "N1mi": "pN1-3",
+    "N1a": "pN1-3",
+    "N1b": "pN1-3",
+    "N1c": "pN1-3",
+    "N2": "pN1-3",
+    "N2a": "pN1-3",
+    "N2b": "pN1-3",
+    "N3": "pN1-3",
+    "N3a": "pN1-3",
+    "N3b": "pN1-3",
+    "N3c": "pN1-3"
+  },
+  "missing_label_policy": "Reject missing, NX, unlisted or conflicting values. Never infer from stage, treatment or follow-up.",
+  "primary_metric": "AUROC",
+  "direction": "maximize",
+  "secondary_metrics": [
+    "average_precision",
+    "sensitivity",
+    "specificity",
+    "positive_predictive_value",
+    "balanced_accuracy",
+    "brier_score",
+    "calibration",
+    "confusion_matrix"
+  ],
+  "decision_rule": {
+    "threshold": 0.5,
+    "operator": ">=",
+    "probability_column": 1
+  },
+  "confidence_interval": {
+    "level": 0.95,
+    "method": "paired percentile bootstrap conditional on fitted models",
+    "unit": "participant",
+    "resamples": 2000,
+    "seed": 492,
+    "contrast": "MLP minus elastic net",
+    "undefined": "Omit undefined replicates per metric and report counts. Withhold interval if fewer than 1900 valid.",
+    "repeats": "Report separately by model seed. Pair identical development patients across models. Never pool repeated rows."
+  },
+  "split": {
+    "version": "a2-proposed-1",
+    "unit": "case_id",
+    "independent_test_fraction": 0.2,
+    "allocation": "ceil per class to sealed test once after freeze",
+    "development_folds": [
+      5,
+      4,
+      3,
+      2
+    ],
+    "min_validation_per_class_per_fold": 20,
+    "min_development_per_class": 93,
+    "max_recall_half_width": 0.1,
+    "rule": "Choose largest feasible stratified patient fold count before fitting. Require both classes in every train and validation fold. Block below minima."
+  },
+  "reviews": [
+    "Pathology review of pN coding and specimen timing",
+    "Institutional use, storage and disclosure review",
+    "Freeze endpoint and patient split after full validation and confounding review"
+  ]
+}

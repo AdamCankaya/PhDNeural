@@ -1,5 +1,7 @@
 # Infrastructure Runbook
 
+> [Seven permanent roles](https://github.com/AdamCankaya/PhDNeural/blob/main/BASIL/docs/agents/INVESTIGATOR_GUIDE.md) · [Operational workstreams](https://github.com/AdamCankaya/PhDNeural/blob/main/BASIL/docs/agents/WORKSTREAMS.md). Agent 04 coordinates engineering and 07 coordinates approval evidence. STREAM-A-01 and STREAM-B-01 are operational priorities, separate from research milestones A1–E5. Only applicable human authorities can approve research.
+
 > The 2027-2028 protocol starts locally. Distributed storage, Slurm and the hub design below are optional and require measured need.
 
 Consult the [current schedule](Roadmap-and-Tracking) before provisioning infrastructure.

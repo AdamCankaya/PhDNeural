@@ -14,8 +14,15 @@ Compare any earlier ROLE, HANDOFF, progress and decision files with the bootstra
 
 Launch one session per role. Give it the replacement prompt and the relevant ID. Read the pending charter and confirm the assignment, independence, logical workspace and boundaries with the investigator. Register via a role continuity PR recording those confirmations, branch, milestone, dependencies and first deliverable. Agent 04 records accepted registration in a separate registry update. Wait for acceptance before substantive edits.
 
-- 05 starts an independent design review of the BRCA preview and records open methodological risks.
-- 06 inventories literature, bibliography and dissertation sources and proposes a reproducible discovery plan.
+### Scientific review and scholarship
+
+Look up 05 SCIENTIFIC_REVIEW and 06 SCHOLARSHIP in the [registry](AGENT_REGISTRY.md) before resuming. Read the [coordination routes](AGENT_COORDINATION_PROTOCOL.md) and current role PR as well as main. Historical pending charters may predate the latest registration. Confirm the investigator assignment, the accepted scope and the current writer before substantive work.
+
+- 05 issues an independent assessment of the BRCA endpoint and design, bias, power and precision, including unresolved risks to dissertation claims.
+- 06 prepares a reproducible search and source inventory, verifies references, and documents positioning, novelty and support for dissertation and Paper 1 claims.
+- Keep role records on the permanent continuity branches. Agent 04 records reviewed registrations in a separate governance PR. Use a scoped review or writing PR for broader work with the investigator. No registration grants patient access or scientific or release approval.
+
+Read the [seven-role dispatch checklist](DISPATCH_ADOPTION.md) before assuming a workspace. Automatic dispatch remains disabled. Use the role-specific ACK route and preserve every local writer until an explicit transfer.
 
 ## Verification
 
@@ -33,3 +40,7 @@ docker run --rm --network none --mount "type=bind,source=$PWD,target=/repo,reado
 ```
 
 Expect exit zero and a validation summary on stdout, with no dataset output or image rebuild. Review failures by path. Humans must still verify ownership, confidentiality, scientific authority and the accuracy of recovery evidence.
+
+## Permanent governance
+
+Read the [protocol](GOVERNANCE_CHANGE_PROTOCOL.md), [open adoption work](GOVERNANCE_ADOPTION_REGISTER.md) and [change history](GOVERNANCE_CHANGELOG.md) at startup. Use the [notice](templates/GOVERNANCE_CHANGE_TEMPLATE.md), [response](templates/GOVERNANCE_ACK_TEMPLATE.md) and [final report](templates/GOVERNANCE_ADOPTION_REPORT.md) for each applicable cycle. Agent 04 coordinates distribution and independent technical checks. Agent 07 coordinates Stream B approval evidence. Neither role grants approval.

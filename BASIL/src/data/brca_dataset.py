@@ -83,12 +83,11 @@ class BrcaMultiOmicDataset(BaseMultiOmicDataset):
         raw_clinical: Mapping[str, Any],
     ) -> torch.Tensor:
         """Assemble clinical branch without severity/stage leakage."""
-        for col in LABEL_SOURCE_COLUMNS:
-            if col in raw_clinical:
-                # Severity and phenotype source columns are labels only.
-                pass
-
-        time_vec = clinical_time_vector(raw_clinical, column_map=TCGA_BRCA_TIME_COLUMN_MAP)
+        if (self.time_zscore_mean is None) != (self.time_zscore_std is None):
+            raise ValueError("both training statistics are required")
+        baseline = {key: raw_clinical[key] for key in TCGA_BRCA_TIME_COLUMN_MAP
+                    if key in raw_clinical and key not in LABEL_SOURCE_COLUMNS}
+        time_vec = clinical_time_vector(baseline, column_map=TCGA_BRCA_TIME_COLUMN_MAP)
         if self.time_zscore_mean is not None and self.time_zscore_std is not None:
             time_vec = apply_zscore(
                 time_vec.reshape(1, -1),

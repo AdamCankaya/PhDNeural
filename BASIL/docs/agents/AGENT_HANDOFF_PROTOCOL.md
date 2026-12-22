@@ -7,6 +7,12 @@
 3. Refresh published refs when available. Compare accepted main, open continuity PR, research head, prior progress files, test evidence and issue updates. Read applicable plans and the full relevant coordination thread. Record stale or unavailable sources as unknown. Git establishes file state, explicit decisions establish authorization. Apply the strictest restriction until conflicts are resolved.
 4. Report the recovered scope, revision, blockers, missing replies and next action. Require explicit previous-writer relinquishment or investigator-confirmed reassignment for each workspace before writing. Verify no pending process can still modify it. Silence, an old timestamp or a shared login proves nothing.
 
+## Dispatch custody
+
+Follow [dispatch adoption](DISPATCH_ADOPTION.md). Retain existing local custody. Link the version-specific ACK or blocker and record the previous writer, verified branch and SHA, active jobs, unpublished work status and next step for every workspace. Keep logical workspace names public and private details local. An ACK is independent of release. A replacement requires preserved evidence, explicit relinquishment and receiving confirmation or investigator-led recovery.
+
+After approval only, verify a signed claim before any write. Renew the same session before continuing. Before release, stop affected writers, verify published recovery for each workspace, account for excluded files, update the handoff and append material decisions. Check the server receipt before transferring. No credentials, signing material or private state in handoffs.
+
 ## Checkpoints
 
 - Keep permanent mandates in ROLE.md and current assignments in HANDOFF.md. Use the [handoff template](templates/HANDOFF_TEMPLATE.md) after material decisions, milestones, contract changes, tests, audits, failures and before any planned transfer. Use UTC to the second and at most 59 physical lines. Include a concrete next command or action, dependencies and responsible owners.
@@ -16,7 +22,11 @@
 
 ## Publication
 
-1. Use a separate documentation worktree per role with branch `docs/continuity-agent-NN` (NN = 01 through 06). Inspect existing branches, open PRs and worktrees before creation. Create from fresh origin/main after adoption. If already present reconcile the existing branch first. Never overwrite a predecessor.
+1. Use a separate documentation worktree per role with branch `docs/continuity-agent-NN` (NN = 01 through 07). Inspect existing branches, open PRs and worktrees before creation. Create from fresh origin/main after adoption. If already present reconcile the existing branch first. Never overwrite a predecessor. Agent 07 was registered by investigator directive. Its role-owned continuity branch is `docs/continuity-agent-07`. Registration does not establish a sender identifier, active writer, human authority or research approval. Agent 07 must confirm ownership and assignment in its role-only PR.
 2. Stage only the role's records. Review the staged content for confidentiality, validate offline and publish safe changes to the role branch with a reviewed PR to main. Keep implementation commits on their authorized research branches. Record pending PRs as provisional and resolve conflicts by preserving both histories. Agent 04 handles shared governance separately.
 3. Before transfer, checkpoint any safe reviewed implementation through the existing authorized workflow. Describe remaining local changes without private content. Identify the last durable revisions and unresolved items. Confirm relinquishment with role, logical workspaces, branch tips, time and recipient in the reviewed transfer record or investigator channel. Stop writing after release.
 4. If offline, mark publication pending and disclose the local-only loss risk. Do not claim a replacement on another machine can recover unpublished work. A successor checks open PRs as well as main and confirms receipt before resuming.
+
+## Mandatory governance comparison
+
+Every incumbent, replacement, newly registered role and authorized automation follows the [change protocol](GOVERNANCE_CHANGE_PROTOCOL.md) before resuming. This includes recovery after context exhaustion, workstation replacement or interruption. Read the [register](GOVERNANCE_ADOPTION_REGISTER.md), compare the current authority with your last evidenced revision, retrieve replies and open requests, and check whether the task and custody still comply. Reconcile your own ROLE, HANDOFF and DECISIONS on the separate role branch. Preserve prior decision IDs. Reply once with the [acknowledgement template](templates/GOVERNANCE_ACK_TEMPLATE.md) or report a blocker before proceeding. Stop noncompliant activity, including any G3 risk.
