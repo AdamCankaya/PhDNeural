@@ -50,3 +50,14 @@ Consequences: Continue independent scientific review through the existing PRs. K
 Authority: Investigator for mandate and reassignment. Agent 04 for shared implementation and operational confirmation.
 Approval: PENDING dispatch activation. No automated execution authorized by this entry.
 Supersedes: NONE
+
+### A05-DEC-0005
+Date: 2026-12-22 UTC
+Context: [04 assignment](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) establishes GOV-2026-001 at merged #535 8b5f3c2c862678b3613a3cd234cbcac0c9510142. Reconciled with the incumbent's #529 records at aee42fdaa03f13feb0278845bf04c47117c1959f and #533 at ef15c02cb1c5f2fcbfe2d7853cfc98017ee2e006.
+Decision: Adopt the seven-role structure and exact 05 title. Coordinate Scientific Research and statistical evaluation while preserving independent review. Work with registered 07 on decision evidence and 06 on scholarship. Require outside review of my work and human adjudication. Escalate the duplicate 05 baseline entry. Accept only the reviewer duty there.
+Alternatives: Reject replacing newer records with bootstrap text, editing 01's plan, accepting my own findings or treating the baseline entry as delegated human authority.
+Evidence: [Matrix](https://github.com/AdamCankaya/PhDNeural/blob/8b5f3c2c862678b3613a3cd234cbcac0c9510142/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md#L14), [plan duties](https://github.com/AdamCankaya/PhDNeural/blob/8b5f3c2c862678b3613a3cd234cbcac0c9510142/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md#L23), [role assignment](https://github.com/AdamCankaya/PhDNeural/pull/529#issuecomment-7934285236) and [dispatch receipt](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7935486215).
+Consequences: Existing writer and file boundaries continue. No transfer or dispatch. Separate Stream A verification from Stream B authorization. Keep the five P0 conditions and 18 criteria intact. #533 remains conditional retrospective advice. Use #535 for formal acknowledgement and #529 for implementation evidence. Independent acceptance remains separate.
+Authority: Investigator for mandate and human routing, 04 for shared governance corrections, 07 for evidence coordination. Qualified humans retain applicable decisions.
+Approval: PENDING human decisions and clarification of the baseline row. No research, clinical, institutional or release authority.
+Supersedes: NONE
