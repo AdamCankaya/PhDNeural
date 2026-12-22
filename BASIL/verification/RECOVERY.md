@@ -1,0 +1,25 @@
+# Agent 04 durable recovery and release
+
+## Incumbent workspaces
+
+The standalone Integration clone is independent of the original repository and its temporary worktrees. Its linked worktrees have distinct roles. Recover the branches by Git identity. Local paths are intentionally omitted.
+
+| Workspace | Branch | Role and custody |
+| --- | --- | --- |
+| Controls | `integration/brca-p0-controls` · #523 | Active shared implementation, candidate manifest and registers. Keep the local project checkpoint out of the PR. |
+| Verification | `integration/brca-p0-verification` · local base `04c56753d59aca772ce1c71de789efb01d35f948` | Historical comparison only. Two modified source files, a local checkpoint and untracked material. No staging, publishing or running this overlay as the current candidate. |
+| Continuity | `docs/continuity-agent-04` · #525 | Current ROLE, HANDOFF, DECISIONS. Main's three seed files and the first parent of the #523 reconciliation are historical. |
+| Registration | `docs/brca-agent-registration` · #532 | Shared registry, coordination protocol and orientation only. |
+
+The old controls, verification, role and registration trees remain intact and inactive. Do not resume a second writer from them. The original controls checkpoint and the six local verification records are also preserved separately under the durable clone's private Git metadata, in `agent04-preservation`. The local inventory records file digests. It is never a commit input. Reconcile each changed file with the custodian before replacement. A remote clone recovers the reviewed implementation, tests and findings. It cannot recreate arbitrary uncommitted historical bytes.
+
+The historical inventory has 28 short-status entries, expanding to 53 files. Of those, 47 are imported A/B/C source, documentation, synthetic contracts and tests. The other six are three earlier QA probes, their package inventory, an earlier readiness register and a checkpoint. We copied these individually and compared all 53 hashes. Keep both histories. Exclude virtual environments, Python caches, generated outputs and raw logs. Do not read, transfer or publish private inputs, credentials or patient material. No research storage is required.
+
+## Replacement exercise
+
+1. Read the current #525 records and adopted protocols, #520 including every page, #492 and the current PRs. Use `git worktree list --porcelain`, `git status --short --branch`, `git rev-parse HEAD` and `git diff --cached --name-only` per workspace. Inspect untracked names privately. Confirm no other active writer and no pending jobs. Require explicit release or investigator reassignment separately for controls and verification. Do not switch somebody else's checkout.
+2. Start a clean Git clone from the public repository outside automatic cleanup. Fetch full history including main and the reviewed A/B/C heads. Check out the exact reviewed Integration commit in a separate checkout, verify every 40-character pin from [candidate.json](candidate.json) using `git cat-file -e <sha>^{commit}`, and compare current owner handoffs. Never substitute the latest tip for a missing object. Preserve pin reachability when merging.
+3. Create a new environment with the locked Python 3.14.8 runtime for these pins. Follow the [verification procedure](README.md). Run dependency validation, offline continuity validation, compilation, the full suite with `-p BASIL.verification.required_suite`, then `BASIL/scripts/verify_candidate.py` with the project interpreter and `-I`. The verifier uses committed Git objects in disposable scratch space. It requires no earlier overlay. Check the five probe results, no skips or missing modules, and the hosted Docker refusals. Compare against [Stream A](STREAM_A.md) and [P0](READINESS.md).
+4. For a true handover, name the receiving role, branch, revision, exact shared paths, open work, evidence, rollback point and release time. Confirm local-only material separately without publishing its contents. Record the release and receiving acknowledgement via #520 for BRCA scope and the role continuity PR for governance. Stop before the receiver starts. Missing local history or competing writers require investigator resolution.
+
+No retirement is authorized. The former controls, registration and continuity workspaces are retirement candidates only after confirming the remote revisions, private checkpoint and absence of new edits. Keep the historical verification original until the custodian confirms an independent durable copy of the overlay and the investigator authorizes retirement. Never delete the common Git directory of a live linked worktree.

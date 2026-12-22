@@ -1,0 +1,40 @@
+{
+  "name": "BASIL reviewed integration checks",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": {
+    "ref_name": {
+      "include": [
+        "refs/heads/main"
+      ],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "required_status_checks": [
+          {
+            "context": "Mandatory combined BASIL P0",
+            "integration_id": 15368
+          },
+          {
+            "context": "Synthetic container isolation",
+            "integration_id": 15368
+          },
+          {
+            "context": "BASIL unit tests",
+            "integration_id": 15368
+          },
+          {
+            "context": "BASIL continuity validation",
+            "integration_id": 15368
+          }
+        ]
+      }
+    }
+  ]
+}

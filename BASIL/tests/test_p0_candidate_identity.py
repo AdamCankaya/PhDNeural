@@ -1,0 +1,129 @@
+"""Fabricated-input tests for the P0 candidate manifest and path identity."""
+
+from __future__ import annotations
+
+import copy
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+
+SCRIPT = Path(__file__).parents[1] / "scripts" / "verify_candidate.py"
+SPEC = importlib.util.spec_from_file_location("basil_verify_candidate", SCRIPT)
+assert SPEC is not None and SPEC.loader is not None
+VERIFY = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(VERIFY)
+
+
+def manifest() -> dict[str, object]:
+    """Return an independently fabricated, structurally valid manifest."""
+    return {
+        "base": "a" * 40,
+        "tracks": {"A": "b" * 40, "B": "c" * 40, "C": "d" * 40},
+        "contracts": {
+            "endpoint": "1.0.0",
+            "provenance": "1.0.0",
+            "archive": "1.0.0",
+            "fold": "1.0.0",
+            "evaluation": "1.0.0",
+        },
+        "governance": "e" * 40,
+    }
+
+
+def test_valid_manifest_is_accepted() -> None:
+    VERIFY.validate_manifest(manifest())
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        lambda value: value.update(extra="x"),
+        lambda value: value.pop("governance"),
+        lambda value: value.update(base=""),
+        lambda value: value.update(base="a" * 39),
+        lambda value: value.update(base="A" * 40),
+        lambda value: value.update(base="g" * 40),
+        lambda value: value.update(tracks={"A": "b" * 40, "B": "c" * 40}),
+        lambda value: value.update(
+            tracks={"A": "b" * 40, "B": "c" * 40, "C": "c" * 40}
+        ),
+        lambda value: value.update(tracks={"A": "b" * 40, "B": "c" * 40, "C": "d" * 40, "D": "f" * 40}),
+        lambda value: value.update(contracts={"endpoint": "1.0.0"}),
+        lambda value: value.update(
+            contracts={
+                "endpoint": "1.0.0",
+                "provenance": "1.0.0",
+                "archive": "1.0.0",
+                "fold": "1.0.0",
+                "evaluation": "2.0.0",
+            }
+        ),
+        lambda value: value.update(contracts={**value["contracts"], "archive": 1.0}),
+        lambda value: value.update(tracks=["b" * 40, "c" * 40, "d" * 40]),
+        lambda value: value.update(governance="e" * 41),
+    ],
+)
+def test_invalid_manifest_is_rejected(mutation) -> None:
+    value = copy.deepcopy(manifest())
+    mutation(value)
+    with pytest.raises(ValueError):
+        VERIFY.validate_manifest(value)
+
+
+@pytest.mark.parametrize(
+    ("path", "head_blob", "peer_blob", "expected"),
+    [
+        ("BASIL/src/brca_feature.py", "same", "same", True),
+        ("BASIL/src/brca_feature.py", None, "peer-only", True),
+        ("BASIL/src/brca_feature.py", "head-version", "peer-version", False),
+        ("README.md", None, None, False),
+        ("BASIL/docs/agents/agent_03/ROLE.md", None, None, False),
+        ("BASIL/.env", None, None, False),
+        (".env", None, None, False),
+        ("BASIL/data/fixture.json", None, None, False),
+    ],
+)
+def test_candidate_path_ownership(path, head_blob, peer_blob, expected) -> None:
+    assert VERIFY.candidate_path_owned(path, head_blob, peer_blob) is expected
+
+def test_duplicate_metadata_is_not_last_writer_wins():
+    with pytest.raises(ValueError):
+        VERIFY.unique_fields([("tracks", {}), ("tracks", {})])
+
+
+def test_integrated_peer_must_match_reviewed_content_and_mode():
+    path = "BASIL/src/brca_feature.py"
+    tree = {path: "100644 blob pinned"}
+    change = "M\t" + path
+    assigned = {}
+    VERIFY.assign_peer(change, "A", {path}, assigned, tree, tree)
+    assert assigned == {path: "A"}
+    for other in ({}, {path: "100644 blob other"}, {path: "100755 blob pinned"}):
+        with pytest.raises(ValueError):
+            VERIFY.assign_peer(change, "A", {path}, {}, other, tree)
+    with pytest.raises(ValueError):
+        VERIFY.assign_peer(change, "B", {path}, assigned, tree, tree)
+    with pytest.raises(ValueError):
+        VERIFY.assign_peer("D\t" + path, "A", set(), {}, {}, {})
+    for forbidden in ("BASIL/src/../private.py", "BASIL/src/.private.py", "BASIL/data/raw.py"):
+        with pytest.raises(ValueError):
+            VERIFY.assign_peer("A\t" + forbidden, "A", set(), {}, {}, {forbidden: "file"})
+
+
+def test_duplicate_metadata_in_committed_manifest_rejected(monkeypatch, tmp_path):
+    monkeypatch.setattr(VERIFY, "git", lambda *args: b'{"tracks": {}, "tracks": {}}')
+    with pytest.raises(ValueError, match="duplicate"):
+        VERIFY.assemble(tmp_path)
+
+
+def test_documentation_overlap_without_assembling_document_contents():
+    docs, assigned = set(), {}
+    change = "M\tBASIL/docs/research/contract.md"
+    VERIFY.assign_peer(change, "A", set(), assigned, {}, {}, docs)
+    assert not assigned
+    with pytest.raises(ValueError, match="overlapping peer documentation"):
+        VERIFY.assign_peer(change, "B", set(), assigned, {}, {}, docs)
+    with pytest.raises(ValueError):
+        VERIFY.assign_peer("A\tBASIL/docs/research/script.py", "C", set(), assigned, {}, {}, docs)

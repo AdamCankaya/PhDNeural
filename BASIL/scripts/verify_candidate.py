@@ -18,7 +18,7 @@ EXPECTED = {
     "brca_loader_combined", "brca_loader_integrity",
     "brca_loader_provisional", "brca_splitting", "brca_preprocessing", "brca_baselines",
     "brca_evaluation", "brca_model_integration", "brca_model_provenance", "p0_gate", "p0_storage", "p0_legacy",
-    "p0_interop", "p0_final_gate", "entrypoint_contract", "build_dashboard",
+    "p0_interop", "p0_final_gate", "p0_candidate_identity", "entrypoint_contract", "build_dashboard",
 }
 
 
@@ -46,6 +46,75 @@ def check_environment():
 GOVERNANCE = "c29347ed81eded09c958b183931fb6f0495f5772"
 
 
+CONTRACTS = dict.fromkeys(("endpoint", "provenance", "archive", "fold", "evaluation"), "1.0.0")
+CONTRACT_FILES = {"BASIL/experiments/brca/" + name for name in (
+    "endpoint.schema.json", "endpoint.validation.schema.json", "precision_worksheet.json",
+    "provenance.json", "synthetic.json")}
+DOCKER_FILES = {"BASIL/docker/entrypoint.sh", "BASIL/docker/Dockerfile",
+                "BASIL/.dockerignore", "BASIL/docker-compose.yml"}
+
+
+def validate_manifest(spec):
+    """Reject drift before using any manifest value in Git commands."""
+    if (not isinstance(spec, dict) or set(spec) != {"base", "governance", "tracks", "contracts"}
+            or not isinstance(spec["tracks"], dict) or list(spec["tracks"]) != ["A", "B", "C"]
+            or spec["contracts"] != CONTRACTS):
+        raise ValueError("unreviewed candidate tracks or contract versions")
+    pins = [spec["base"], spec["governance"], *spec["tracks"].values()]
+    if (any(not isinstance(pin, str) or not re.fullmatch("[a-f0-9]{40}", pin) for pin in pins)
+            or len(set(pins)) != len(pins)):
+        raise ValueError("invalid or duplicate candidate revision")
+
+
+def candidate_path_owned(path, head_blob, peer_blob):
+    """Only admit pinned executable inputs, without masking downstream divergence."""
+    if (not peer_blob or not re.fullmatch(r"BASIL/[a-zA-Z0-9_.\-/]+", path)
+            or any(not part or part.startswith(".") for part in path.split("/"))):
+        return False
+    permitted = path in CONTRACT_FILES or (
+        path.startswith(("BASIL/src/", "BASIL/scripts/", "BASIL/tests/"))
+        and path.endswith((".py", ".yaml")))
+    return permitted and (head_blob is None or head_blob == peer_blob)
+
+
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate candidate field")
+        result[key] = value
+    return result
+
+
+def assign_peer(changed, sha, owners, assigned, head_entries, peer_entries, documents=None):
+    for line in changed.splitlines():
+        status, path = line.split("\t")
+        # Governance records never enter the assembly or confer authority.
+        if path.startswith("BASIL/docs/agents/") and path.endswith(".md"):
+            continue
+        if path.endswith(".md") and path.startswith(("BASIL/docs/", "BASIL/experiments/brca/")):
+            if documents is None or path in documents:
+                raise ValueError("review overlapping peer documentation")
+            documents.add(path)
+            continue
+        if path in assigned or status not in ("A", "M"):
+            raise ValueError("review deleted or overlapping candidate files")
+        peer = peer_entries.get(path)
+        if path in owners and path not in head_entries:
+            raise ValueError("peer input removed in integration")
+        if not candidate_path_owned(path, head_entries.get(path) if path in owners else None, peer):
+            raise ValueError("unreviewed or divergent candidate input: " + path)
+        assigned[path] = sha
+
+
+def tree_entries(revision):
+    entries = {}
+    for row in git("ls-tree", "-r", revision, "--", "BASIL").decode().splitlines():
+        meta, path = row.split("\t")
+        entries[path] = meta
+    return entries
+
+
 def ownership_base(base, revision):
     if git("merge-base", base, revision).decode().strip() != base:
         raise ValueError("candidate base mismatch")
@@ -57,44 +126,46 @@ def ownership_base(base, revision):
 
 
 def assemble(directory):
-    spec = json.loads(git("show", "HEAD:" + QA + "/candidate.json"))
-    if spec != json.loads((ROOT / QA / "candidate.json").read_text(encoding="utf8")):
+    spec = json.loads(git("show", "HEAD:" + QA + "/candidate.json"), object_pairs_hook=unique_fields)
+    validate_manifest(spec)
+    if spec["governance"] != GOVERNANCE:
+        raise ValueError("unreviewed governance pin")
+    local = json.loads((ROOT / QA / "candidate.json").read_text(encoding="utf8"),
+                       object_pairs_hook=unique_fields)
+    validate_manifest(local)
+    if spec != local:
         raise ValueError("commit reviewed candidate pins before verifying HEAD")
-    if list(spec["tracks"]) != ["A", "B", "C"]:
-        raise ValueError("missing or out-of-order candidate")
     base = spec["base"]
     refs = spec["tracks"]
+    if ownership_base(base, "HEAD") != GOVERNANCE:
+        raise ValueError("integration lacks adopted continuity baseline")
     for sha in [base, *refs.values()]:
         if not re.fullmatch("[a-f0-9]{40}", sha) or git("rev-parse", "--verify", sha+"^{commit}").decode().strip() != sha:
             raise ValueError("unavailable or invalid revision")
     print("Integration", git("rev-parse", "HEAD").decode().strip(), "tracks", refs, flush=True)
-    owners = set(git("diff", "--name-only", ownership_base(base, "HEAD"), "HEAD", "--", "BASIL")
+    owners = set(git("diff", "--no-renames", "--name-only", ownership_base(base, "HEAD"), "HEAD", "--", "BASIL")
                  .decode().splitlines())
+    trees = {ref: tree_entries(ref) for ref in ["HEAD", *refs.values()]}
     assigned = {}
+    documents = set()
     for track, sha in refs.items():
         baseline = ownership_base(base, sha)
         print(f"{track} ownership baseline {baseline}", flush=True)
         changed = git("diff", "--no-renames", "--name-status", baseline, sha, "--", "BASIL").decode()
-        for line in changed.splitlines():
-            status, path = line.split("\t")
-            if status not in ("A", "M") or path in owners or path in assigned:
-                raise ValueError("review deleted, overlapping or conflicting candidate files")
-            assigned[path] = sha
+        # Once a pin lands, deletion of a peer addition can disappear from the
+        # baseline-to-HEAD diff. Check the complete pinned tree in that case.
+        landed = git("merge-base", sha, "HEAD").decode().strip() == sha
+        touched = owners | trees[sha].keys() if landed else owners
+        assign_peer(changed, sha, touched, assigned, trees["HEAD"], trees[sha], documents)
     # No checkout of other agents' worktrees. Omit data, secrets and unrelated fixtures.
     selected = []
     for ref in ["HEAD", *refs.values()]:
-        for row in git("ls-tree", "-r", ref, "--", "BASIL").decode().splitlines():
-            meta, path = row.split("\t")
+        for path, meta in trees[ref].items():
             mode, kind, blob = meta.split()
             if assigned.get(path, "HEAD") != ref:
                 continue
-            if not (path.startswith(("BASIL/src/", "BASIL/scripts/", "BASIL/tests/", QA + "/"))
-                    and path.endswith((".py", ".yaml"))
-                    or path in {"BASIL/experiments/brca/" + name for name in (
-                        "endpoint.schema.json", "endpoint.validation.schema.json", "precision_worksheet.json",
-                        "provenance.json", "synthetic.json")}
-                    or path in {"BASIL/docker/entrypoint.sh", "BASIL/docker/Dockerfile",
-                                "BASIL/.dockerignore", "BASIL/docker-compose.yml"}):
+            if not (candidate_path_owned(path, None, meta) or path in DOCKER_FILES
+                    or path.startswith(QA + "/") and path.endswith(".py")):
                 continue
             if (kind != "blob" or mode not in ("100644", "100755") or ".." in Path(path).parts
                     or not re.fullmatch(r"BASIL/[a-zA-Z0-9_.\-/]+", path)):
