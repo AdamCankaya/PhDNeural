@@ -1,0 +1,90 @@
+diff --git a/AGENTS.md b/AGENTS.md
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1 +1,5 @@
++## Adaptive reasoning for BASIL
++
++At startup and before material work read [BASIL-ARP-001](BASIL/docs/agents/ADAPTIVE_REASONING_POLICY.md). Once approved, classify routine work Medium, substantial judgment High by default and consequential work Extra High. Reassess material changes, retain the highest coupled risk and preserve every required worker, test and independent review. On supported hosts use authorized task-specific requests only for permitted optional work. Otherwise keep the fixed workflow and report unverified effort honestly. Give temporary workers only their delegated scope and checks. Never infer authority from a reasoning level.
++
+ ## Project environment and verification
+diff --git a/docs/GOAL_STATE.md b/docs/GOAL_STATE.md
+--- a/docs/GOAL_STATE.md
++++ b/docs/GOAL_STATE.md
+@@ -1,3 +1,5 @@
+ # BASIL research checkpoint
++
++- BASIL-ARP-001 proposal and recovery evidence are in [the reasoning handoff](../BASIL/docs/agents/reasoning/ADOPTION.md). Sentinel checks the exact reviewed revision, approval and independent per-role adoption before rollout.
+
+ - BASIL stands for Biologically Adaptive Search and Informed Learning. The project now lives in BASIL/.
+diff --git a/BASIL/docs/agents/README.md b/BASIL/docs/agents/README.md
+--- a/BASIL/docs/agents/README.md
++++ b/BASIL/docs/agents/README.md
+@@ -1,3 +1,5 @@
+ # BASIL agent continuity
++
++During startup read the [adaptive reasoning policy](ADAPTIVE_REASONING_POLICY.md) at the approved revision. Check [adoption and fallback](reasoning/ADOPTION.md) before relying on any profile. Include the target, delegated scope and required checks in temporary briefs.
+
+ ## Start here
+diff --git a/BASIL/docs/agents/AGENT_REGISTRY.md b/BASIL/docs/agents/AGENT_REGISTRY.md
+--- a/BASIL/docs/agents/AGENT_REGISTRY.md
++++ b/BASIL/docs/agents/AGENT_REGISTRY.md
+@@ -1,3 +1,5 @@
+ # BASIL permanent agent registry
++
++[BASIL-ARP-001](ADAPTIVE_REASONING_POLICY.md) lists recommended parent settings and task examples for 01–07. Reasoning profiles confer no role, authorization, custody or sender rights.
+
+ ## Roles
+diff --git a/BASIL/docs/agents/INVESTIGATOR_GUIDE.md b/BASIL/docs/agents/INVESTIGATOR_GUIDE.md
+--- a/BASIL/docs/agents/INVESTIGATOR_GUIDE.md
++++ b/BASIL/docs/agents/INVESTIGATOR_GUIDE.md
+@@ -1,3 +1,5 @@
+ # Investigator guide
++
++See [BASIL-ARP-001](ADAPTIVE_REASONING_POLICY.md) for role defaults and [setup and verification](reasoning/ADOPTION.md) for optional presets, limitations, seven separate acknowledgements and rollback.
+
+ Use this guide to route questions to the permanent role responsible for the work. The investigator retains project leadership and scientific decisions, subject to supervisory, clinical and institutional authority. Contact Agent 04 for engineering progress and Agent 07 for research readiness and approval requirements.
+diff --git a/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md b/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md
+--- a/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md
++++ b/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md
+@@ -1,3 +1,5 @@
+ # Responsibility and authority matrix
++
++Use the [adaptive reasoning role matrix](ADAPTIVE_REASONING_POLICY.md) for task effort. Preserve the assignments, independent review and human decisions below at every level.
+
+ Responsible identifies the role doing the work. Coordinator organizes dependencies. Independent reviewer must not accept their own implementation. Human decision identifies the accountable person or authority. Stream identifiers refer to operational workstreams documented in [WORKSTREAMS.md](WORKSTREAMS.md).
+diff --git a/BASIL/docs/agents/AGENT_HANDOFF_PROTOCOL.md b/BASIL/docs/agents/AGENT_HANDOFF_PROTOCOL.md
+--- a/BASIL/docs/agents/AGENT_HANDOFF_PROTOCOL.md
++++ b/BASIL/docs/agents/AGENT_HANDOFF_PROTOCOL.md
+@@ -1,3 +1,5 @@
+ # Session handoff protocol
++
++At startup and transfer recover [BASIL-ARP-001](ADAPTIVE_REASONING_POLICY.md) and verify its approved revision. Carry forward unresolved risk, required reviews and any material difference between target, request and verified runtime behavior. Reassess on changed scope.
+
+ ## Startup
+diff --git a/BASIL/docs/agents/RECOVERY_RUNBOOK.md b/BASIL/docs/agents/RECOVERY_RUNBOOK.md
+--- a/BASIL/docs/agents/RECOVERY_RUNBOOK.md
++++ b/BASIL/docs/agents/RECOVERY_RUNBOOK.md
+@@ -1,3 +1,5 @@
+ # Agent recovery runbook
++
++Recover the approved [adaptive reasoning policy](ADAPTIVE_REASONING_POLICY.md) from version control. Recheck client capabilities and outstanding reviews, retain unresolved higher risk and [fall back safely](reasoning/ADOPTION.md) if evidence is missing.
+
+ ## Recovery
+diff --git a/BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md b/BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md
+--- a/BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md
++++ b/BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md
+@@ -1,3 +1,5 @@
+ # Governance change protocol
++
++[BASIL-ARP-001](ADAPTIVE_REASONING_POLICY.md) follows this approval process. Track each affected role separately using the [adoption guide](reasoning/ADOPTION.md). A classification or runtime setting cannot approve a change.
+
+ ## Authority and scope
+diff --git a/BASIL/docs/agents/templates/REPLACEMENT_PROMPT.md b/BASIL/docs/agents/templates/REPLACEMENT_PROMPT.md
+--- a/BASIL/docs/agents/templates/REPLACEMENT_PROMPT.md
++++ b/BASIL/docs/agents/templates/REPLACEMENT_PROMPT.md
+@@ -3,3 +3,5 @@
+ ## Prompt
++
++Read [BASIL-ARP-001](../ADAPTIVE_REASONING_POLICY.md) at the approved revision. Recover the prior risk and open checks, verify the host settings available to you and use the fixed-session fallback when unverified. Report your own adoption evidence or blocker.
+
+ Read [dispatch adoption](../DISPATCH_ADOPTION.md). For registered 07 confirm the role-owned operational handoff, assignment and prior custody before accepting work. For every role verify previous writer custody separately for each local and hosted workspace. Preserve unpublished work. An inactive session, elapsed lease, handoff or ACK cannot transfer custody. If uncertain, stay read-only, alert Agent 04 and the investigator and await verified recovery. Do not start automated execution.
