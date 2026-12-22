@@ -150,3 +150,28 @@ Consequences: Coordinate with 01, 05 and 07 before drafting statistical plan mat
 Authority: Agent 04 owns the shared correction and proposed regression test. The investigator and applicable qualified humans retain all decisions.
 Approval: BLOCKED for affected decisions. No agent can grant scientific, clinical or institutional approval.
 Supersedes: NONE
+
+### A03-DEC-0013
+
+Date: 2026-12-22
+Context: After #521 and #528 merged, the investigator reassigned the stopped session to Max for C1–C3 synthetic engineering.
+Decision: Preserve both histories. Use feat/brca-c-synthetic-replay from 30cd374 and the separate role-only branch. Adopt Max under COMMONS-ADOPTION-1.0 at 97556de. Defer public discussion activity pending authorization.
+Alternatives: Reusing the closed implementation PR or mixing continuity into C would obscure the verified baseline.
+Evidence: [Reassignment receipt](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946413880) and [profile ACK](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7946399679).
+Consequences: Coordinate fixture changes with Ada, shared execution with Sentinel and interpretation with Sage. Recheck any revised candidate. All P0 and manual custody restrictions persist.
+Authority: Investigator reassignment for synthetic development only.
+Approval: NOT REQUIRED for the implementation branch choice under existing ownership. Scientific approval remains pending.
+Supersedes: NONE
+
+
+### A03-DEC-0014
+
+Date: 2026-12-22
+Context: The merged 1.0.0 interfaces support fixture replay. A fit can finish before scoring, and pooled scores can compare participants evaluated by different fits.
+Decision: Keep existing inputs and pooled per-seed evaluation. Require a verified training parent, recomputed summary and attempt-specific completion for the new live replay path. Add a separate within-fold, pair-weighted AUROC check with half credit for ties and an instability flag. Use identical participant draws across models and restart seed 492 for each initialization.
+Alternatives: Treating a training receipt as final would hide failed evaluations. Changing the primary estimand, fitting on the sealed partition or selecting a winner would exceed the assignment.
+Evidence: [C revision](https://github.com/AdamCankaya/PhDNeural/commit/f4e1d569a6756f944e326c7b441f17be4c56b50b), [Sentinel boundary](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946505603) and [Sage request](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946497883).
+Consequences: Use the additive 1.1.0 replay extension for fabricated fixtures only. A missing completion invalidates an attempt. Existing C 1.0.0 summary remains private. Conditional intervals omit refits, split, site and selection uncertainty.
+Authority: Investigator assigned synthetic engineering to 03. Shared execution belongs to 04. Independent scientific review belongs to 05.
+Approval: PENDING for scientific adoption, qualified statistical review, human authorization and independent integration verification.
+Supersedes: NONE
