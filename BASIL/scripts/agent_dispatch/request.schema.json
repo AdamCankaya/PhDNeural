@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://basil.invalid/agent-dispatch/request-1.0.schema.json",
+  "title": "BASIL bounded agent dispatch request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "request_id",
+    "requester",
+    "target",
+    "task_type",
+    "template",
+    "milestone",
+    "priority",
+    "revision",
+    "branch",
+    "scope",
+    "dependencies",
+    "reference",
+    "acceptance",
+    "contracts",
+    "minutes",
+    "retries",
+    "parent",
+    "continuation"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "requester": {
+      "enum": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07"
+      ]
+    },
+    "target": {
+      "enum": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07"
+      ]
+    },
+    "task_type": {
+      "enum": [
+        "review",
+        "reconcile-doc",
+        "test-fix"
+      ]
+    },
+    "template": {
+      "enum": [
+        "review",
+        "reconcile-doc",
+        "test-fix"
+      ]
+    },
+    "milestone": {
+      "const": "bounded engineering"
+    },
+    "priority": {
+      "enum": [
+        "low",
+        "normal"
+      ]
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "branch": {
+      "type": "string",
+      "pattern": "^dispatch/(0[1-7])/([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$"
+    },
+    "scope": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^BASIL/(docs/dispatch_notes/agent_0[1-7]\\.md|tests/dispatch_cases/agent_0[1-7]\\.json)$"
+      },
+      "maxItems": 1
+    },
+    "dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "maxItems": 8
+    },
+    "reference": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "acceptance": {
+      "const": [
+        "Run scoped verification and report evidence or blocker"
+      ]
+    },
+    "contracts": {
+      "const": {
+        "dispatch": "1.0",
+        "P0": "1.0.0"
+      }
+    },
+    "minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+    },
+    "retries": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "parent": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "continuation": {
+      "enum": [
+        "none",
+        "review"
+      ]
+    }
+  }
+}

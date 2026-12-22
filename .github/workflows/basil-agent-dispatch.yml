@@ -1,0 +1,262 @@
+name: BASIL bounded agent dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [dry-run, request, claim, renew, release, reconcile, resume, retry]
+        default: dry-run
+        required: true
+      request:
+        type: string
+        default: '{}'
+        required: true
+
+permissions: {}
+# Never cancel an incumbent. The private ledger additionally limits across all runs.
+concurrency:
+  group: basil-request-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  PYTHONPATH: BASIL/scripts
+  PYTHONDONTWRITEBYTECODE: '1'
+  ENABLED: ${{ vars.BASIL_DISPATCH_ENABLED }}
+  PHASE: ${{ vars.BASIL_DISPATCH_PHASE }}
+  APPROVED_SHA: ${{ vars.BASIL_DISPATCH_SHA }}
+  LIMITS: ${{ vars.BASIL_DISPATCH_LIMITS }}
+
+jobs:
+  dry:
+    if: inputs.operation == 'dry-run'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/basil-agent-verify.yml
+
+  admit:
+    if: >-
+      inputs.operation != 'dry-run' && github.repository == 'AdamCankaya/PhDNeural' &&
+      github.ref == 'refs/heads/main' && github.sha == vars.BASIL_DISPATCH_SHA &&
+      vars.BASIL_DISPATCH_ENABLED == 'true' && github.run_attempt == 1
+    environment: basil-dispatch-state
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: basil-dispatch-admission
+      cancel-in-progress: false
+      queue: max
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+      pull-requests: read
+    outputs:
+      rid: ${{ steps.acquire.outputs.rid }}
+      request: ${{ steps.acquire.outputs.request }}
+      packet: ${{ steps.acquire.outputs.packet }}
+      minutes: ${{ steps.acquire.outputs.minutes }}
+      level: ${{ steps.acquire.outputs.level }}
+      model: ${{ steps.acquire.outputs.model }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            AGENTS.md
+            BASIL/docs/agents
+            BASIL/docs/dispatch_notes
+            BASIL/scripts/agent_dispatch
+            BASIL/tests
+            .github/workflows
+          sparse-checkout-cone-mode: false
+      - id: acquire
+        env:
+          REQUEST: ${{ inputs.request }}
+          OPERATION: ${{ inputs.operation }}
+          MODEL: ${{ vars.BASIL_DISPATCH_MODEL }}
+          GH_TOKEN: ${{ github.token }}
+          LEDGER_TOKEN: ${{ secrets.BASIL_LEDGER_TOKEN }}
+        run: python3 -m agent_dispatch.runner admit
+
+  deny:
+    if: >-
+      inputs.operation != 'dry-run' &&
+      (github.repository != 'AdamCankaya/PhDNeural' || github.ref != 'refs/heads/main' ||
+      github.sha != vars.BASIL_DISPATCH_SHA || vars.BASIL_DISPATCH_ENABLED != 'true' ||
+      github.run_attempt != 1)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - run: echo 'DISPATCH_BLOCKED - unapproved source, replay or disabled deployment' && exit 1
+
+  model:
+    needs: admit
+    if: needs.admit.outputs.rid != '' && needs.admit.outputs.packet != '' && vars.BASIL_DISPATCH_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    environment: basil-dispatch-model
+    timeout-minutes: ${{ fromJSON(needs.admit.outputs.minutes || '1') }}
+    permissions:
+      id-token: write
+    outputs:
+      response: ${{ steps.codex.outputs.final-message }}
+    steps:
+      # This job has no repository checkout, GitHub API scope, ledger or publishing credentials.
+      - name: Materialize reviewed evidence only
+        env:
+          PACKET: ${{ needs.admit.outputs.packet }}
+        run: |
+          set -eu
+          mkdir -m 700 evidence
+          printf '%s' "$PACKET" | base64 --decode > evidence/input.txt
+          test -s evidence/input.txt
+      - id: codex
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1.16
+        with:
+          github-oidc: 'true'
+          identity-provider-id: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          service-account-id: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
+          codex-version: '0.179.0'
+          model: ${{ needs.admit.outputs.model }}
+          effort: low
+          safety-strategy: drop-sudo
+          permission-profile: ':read-only'
+          codex-args: '["--ephemeral","--skip-git-repo-check","-c","features.shell_tool=false","-c","shell_environment_policy.inherit=\"none\""]'
+          prompt-file: evidence/input.txt
+
+  verify:
+    needs: [admit, model]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      decision: ${{ steps.validate.outputs.decision }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            AGENTS.md
+            BASIL/docs/agents
+            BASIL/docs/dispatch_notes
+            BASIL/scripts/agent_dispatch
+            BASIL/tests
+            .github/workflows
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.8'
+      - name: Run offline verification including the two-role replay
+        run: |
+          python3 -m compileall -q BASIL/scripts/agent_dispatch
+          python3 -m agent_dispatch.checks
+          python3 -m agent_dispatch.demo
+      - id: validate
+        env:
+          ADMITTED: ${{ needs.admit.outputs.request }}
+          RESPONSE: ${{ needs.model.outputs.response }}
+        run: python3 -m agent_dispatch.runner verify
+
+  complete:
+    concurrency:
+      group: basil-dispatch-admission
+      cancel-in-progress: false
+      queue: max
+    needs: [admit, model, verify]
+    if: always() && !cancelled() && needs.admit.result == 'success' && needs.admit.outputs.rid != ''
+    environment: basil-dispatch-publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      chain: ${{ steps.finish.outputs.chain }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            AGENTS.md
+            BASIL/docs/agents
+            BASIL/docs/dispatch_notes
+            BASIL/scripts/agent_dispatch
+            BASIL/tests
+            .github/workflows
+          sparse-checkout-cone-mode: false
+      - id: finish
+        env:
+          RID: ${{ needs.admit.outputs.rid }}
+          DECISION: ${{ needs.verify.outputs.decision }}
+          VERIFIED: ${{ needs.verify.result }}
+          GH_TOKEN: ${{ github.token }}
+          LEDGER_TOKEN: ${{ secrets.BASIL_LEDGER_TOKEN }}
+          PR_TOKEN: ${{ needs.admit.outputs.level == '2' && needs.verify.result == 'success' && secrets.BASIL_PR_TOKEN || '' }}
+        run: python3 -m agent_dispatch.runner complete
+
+  notify:
+    concurrency:
+      group: basil-dispatch-admission
+      cancel-in-progress: false
+      queue: max
+    needs: [admit, complete]
+    if: always() && !cancelled() && needs.admit.result == 'success' && needs.admit.outputs.rid != ''
+    environment: basil-dispatch-state
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            AGENTS.md
+            BASIL/docs/agents
+            BASIL/docs/dispatch_notes
+            BASIL/scripts/agent_dispatch
+            BASIL/tests
+            .github/workflows
+          sparse-checkout-cone-mode: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RID: ${{ needs.admit.outputs.rid }}
+          LEDGER_TOKEN: ${{ secrets.BASIL_LEDGER_TOKEN }}
+        run: python3 -m agent_dispatch.runner notify
+
+  continuation:
+    concurrency:
+      group: basil-dispatch-admission
+      cancel-in-progress: false
+      queue: max
+    needs: [admit, complete, notify]
+    if: always() && !cancelled() && needs.notify.result == 'success' && needs.complete.outputs.chain != '' && vars.BASIL_DISPATCH_PHASE == '5'
+    environment: basil-dispatch-state
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            AGENTS.md
+            BASIL/docs/agents
+            BASIL/docs/dispatch_notes
+            BASIL/scripts/agent_dispatch
+            BASIL/tests
+            .github/workflows
+          sparse-checkout-cone-mode: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RID: ${{ needs.admit.outputs.rid }}
+          CHAIN: ${{ needs.complete.outputs.chain }}
+          LEDGER_TOKEN: ${{ secrets.BASIL_LEDGER_TOKEN }}
+        run: python3 -m agent_dispatch.runner chain
