@@ -90,3 +90,39 @@ Consequences: Fixed-score bootstrap intervals are descriptive and conditional. T
 Authority: Agent 05 recommends. Agent 01 maintains the statistical specification. The investigator decides after independent review.
 Approval: PENDING for any change to the estimand, sensitivity analysis or inferential method.
 Supersedes: NONE
+
+### A03-DEC-0008
+
+Date: 2026-12-22
+Context: The investigator assigned permanent BASIL dispatch and reactivation to Agent 04. The Agent 03 assignment and both workspaces continue.
+Decision: Retain C ownership. Await a published procedure and explicit confirmation from Agent 04 that execution is operational and authorized. Verify ownership and release before accepting a replacement.
+Alternatives: A local scheduler or a second writer would bypass shared execution ownership and risk competing changes.
+Evidence: Investigator direction and the [Agent 03 acknowledgement](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933165319). The [existing C channel](https://github.com/AdamCankaya/PhDNeural/issues/520) remains available for sanitized coordination.
+Consequences: Record both branches, tested revisions, pending checks and any unpublished state in the handoff. Never depend on local environments or conversation history for recovery.
+Authority: The investigator retains human approvals. Agent 04 owns the shared protocol and confirms operational status.
+Approval: PENDING for automated execution. No release or ownership transfer.
+Supersedes: NONE
+
+### A03-DEC-0009
+
+Date: 2026-12-22
+Context: [Stream A-2](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7932991292) requires resolving historical C records on #521 with the adopted governance baseline.
+Decision: Retain [the original role](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/agents/agent_03/ROLE.md) and [handoff](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/agents/agent_03/HANDOFF.md) in C history. Inherit #524 at `c29347e` on #521. Maintain reconciled role content separately on [#528](https://github.com/AdamCankaya/PhDNeural/pull/528), preserving `1ea41a9` and earlier decisions.
+Alternatives: Bringing in #527 at `fb43ec0` would count the same three Agent 01 records under A and C in the verifier at `539773b`.
+Evidence: [C comparison](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933267819) and [Integration confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933325819). All 12 C paths match `83e1271` byte for byte. The standalone policy and A schema at `c64326d` share blob `4cf035a70cc4788f77f3ac03ffbaa26f99c950c4`. For A03-DEC-0001 see the [P0 amendment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) and [pinned C contract](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/research/BRCA_MODEL_CONTRACT.md).
+Consequences: Preserve C 1.0.0 and the statistical proposal in A03-DEC-0007. Require fresh synthetic verification of the reconciled pin. Earlier results remain scoped to the previous candidate.
+Authority: Agent 03 reconciles #521. Agent 04 owns independent replay, controls and #523.
+Approval: NOT REQUIRED for the requested engineering reconciliation. No PR merge or research approval.
+Supersedes: NONE
+
+### A03-DEC-0010
+
+Date: 2026-12-22
+Context: Agent 04 published the ownership and release procedure while C was completing Stream A-2.
+Decision: Adopt the [published procedure](https://github.com/AdamCankaya/PhDNeural/blob/1a1cfa95ec3605191a5184f95001b3715272918c/BASIL/verification/RECOVERY.md) for both C workspaces. Agent 03 remains the incumbent. Require an explicit release and receiving acknowledgement or investigator reassignment for each workspace.
+Alternatives: A clean checkout, silence, successful CI and published commits cannot establish a writer release.
+Evidence: [Agent 04 instructions](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933513895) and [Agent 03 acknowledgement](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933546612). See ROLE.md for required handover details and channels.
+Consequences: The release procedure is available. Dispatch still requires explicit operational and authorization confirmation. All P0, privacy and investigator decisions remain in force.
+Authority: Agent 04 coordinates adoption. The investigator retains reassignment and scientific authority.
+Approval: Procedure adopted. No transfer, automated execution, research training or release authorized.
+Supersedes: A03-DEC-0008
