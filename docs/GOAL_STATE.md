@@ -12,6 +12,13 @@
 - Branch docs/agent-continuity-protocol. Added BASIL/docs/agents/, AGENTS.md guidance, BASIL/.cursor/rules/agent-continuity.mdc, BASIL/scripts/validate_agent_continuity.py and BASIL/tests/test_agent_continuity.py.
 - Offline validation and compileall passed. Pytest passed 51 tests and 4 subtests after two audits and stronger handoff checks. Next review the governance PR and reconcile concurrent role records with owners before adoption.
 
+## Seven-role standardization (temporary documentation integration)
+
+- Base fb43ec0. Seven-role registry, pending 07 records, matrix, guides and diagrams under BASIL/docs/agents. Plans, wiki, AGENTS, Cursor, renderer, generated pages and validation tests updated.
+- Full pytest passed (55 tests, 18 subtests). Compile, continuity, changed-file Ruff, 10 Mermaid renders and browser checks passed. Existing repository lint debt remains.
+- Owner adoption is outstanding. Shared and role proposals are separate from this branch. Preserve #532 and role histories. No lease, dispatch or research approval implied.
+- Next 04 reconciles #532 and shared proposals with the seven-agent PR, requests charter adoption from each owner and verifies 07 registration separately before activation.
+
 ## Agent 01 research history on #519
 
 - Agent A · 21 Dec 2026 · `feat/brca-a1-a2-endpoint-audit`, PR #519. Preserve 33a0fdf and 21e79d2. Coordination on #520.
@@ -30,3 +37,11 @@
 - Agent 04 reports 116 tests and 407 subtests on the earlier combined synthetic candidate in #523 at 4f45419. Only P0 items 5 and 10 have engineering acceptance. Recheck the updated candidate separately.
 - On #519 with fb43ec0, the continuity validator, 83 pytest tests, four subtests and compileall passed. Ruff unavailable. Independent review requested an explicit limit on interpreting within-fold rankings from different fits. The SAP now records that limit.
 - Next obtain pathology, supervisor, statistical and institutional decisions. Coordinate independent source replay, isolation and authorization with 04 before any real partition or training. Monitor #520 and the latest Agent 01 continuity PR.
+
+## GOV-2026-001 reconciliation on #519 (22 December 2026)
+
+- Historical next steps above are preserved for recovery. #535 merged at 8b5f3c2, followed by #529 at 1883acf. Agent 04 confirmed 07 registration for governance only in #535 comment 7935485116. Respect the human decision hold in 7935758589. No dispatch or research authorization.
+- #520 comment 7936813169 limits 01 to this checkpoint reconciliation on #519. Only docs/GOAL_STATE.md differs from the combined parent histories. A implementation and statistical plan at c64326d are unchanged. See #531 for the separate Agent 01 records and #533 for independent review.
+- #523 at 539773b replayed c64326d with B 4472be7 and C 83e1271. Agent 04 reported 116 tests and 407 subtests, synthetic only. A changed revision requires a new comparison. No protected replay or research execution.
+- Reconciled #519 passed continuity validation, 87 tests, 18 subtests and compilation. An inaccessible untracked temporary directory blocked root collection. Verified the full unfiltered suite in a clean tracked export and the same counts locally excluding only that directory. Ruff unavailable.
+- Next verify the published #519 tip and writer release on #520, obtain independent comparison from 04 and route clinical, statistical and institutional decisions through the investigator and 07. Keep all P0 conditions in force.
