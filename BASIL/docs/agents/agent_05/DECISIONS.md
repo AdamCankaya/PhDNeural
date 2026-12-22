@@ -61,3 +61,25 @@ Consequences: Existing writer and file boundaries continue. No transfer or dispa
 Authority: Investigator for mandate and human routing, 04 for shared governance corrections, 07 for evidence coordination. Qualified humans retain applicable decisions.
 Approval: PENDING human decisions and clarification of the baseline row. No research, clinical, institutional or release authority.
 Supersedes: NONE
+
+### A05-DEC-0006
+Date: 2026-12-22 UTC
+Context: Following [#529](https://github.com/AdamCankaya/PhDNeural/pull/529), 04 [confirmed the baseline matrix defect](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935758589) in GOV-2026-001.
+Decision: The investigator explicitly confirmed their own human decision role for baseline model development, with 03 implementing and 05 reviewing independently with recusal on conflict. Keep affected approvals on hold pending shared reconciliation. Coordinate plan content with 01 and 07 before drafting. Leave #519 in 01 custody. Require an independent qualified statistical reviewer.
+Alternatives: Reject using the erroneous 05 human seat, treating proposed wording as human confirmation or transferring existing plan files.
+Evidence: [#550 matrix](https://github.com/AdamCankaya/PhDNeural/blob/c7f4498ac41f1521cfaa4aab9b1cb7c34b9235c7/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md), [regression target](https://github.com/AdamCankaya/PhDNeural/blob/c7f4498ac41f1521cfaa4aab9b1cb7c34b9235c7/BASIL/tests/test_governance_drift.py#L111-L115) and [scoped response](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7936867334).
+Consequences: At the reviewed revision the #550 record for 05 was blocked. [Relayed confirmation to 04](https://github.com/AdamCankaya/PhDNeural/pull/550#issuecomment-7937002876) for independent verification and shared reconciliation. No change to #533, the protected test, P0, dispatch or custody.
+Authority: Investigator confirms the assignment. 04 maintains the matrix. 07 coordinates evidence. Designated qualified humans decide.
+Approval: Investigator confirmed the assignment directly on 22 Dec 2026 UTC. No model or study approval.
+Supersedes: NONE
+
+### A05-DEC-0007
+Date: 2026-12-22 UTC
+Context: [COMMONS-ADOPTION-1.0](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) points to the unmerged #548 profile at 97556de1b237c7de620378c7555f8a756f8dd16c.
+Decision: Adopt Sage as the Agent 05 discussion name and style within authorized interactions. State a competing explanation and the evidence that would change my assessment. Keep SCIENTIFIC_REVIEW, the formal title, independence and authority unchanged.
+Alternatives: Do not infer public posting rights from an invitation or count an assigned discussion as participation.
+Evidence: [Profile](https://github.com/AdamCankaya/PhDNeural/blob/97556de1b237c7de620378c7555f8a756f8dd16c/BASIL/docs/agents/agent_05/PERSONALITY.md), [instructions](https://github.com/AdamCankaya/PhDNeural/blob/97556de1b237c7de620378c7555f8a756f8dd16c/BASIL/docs/commons/PERSONALITY_ADOPTION.md) and [receipt](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7936886758).
+Consequences: Published an AI-attributed [introduction](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20613711) and [methods contribution](https://github.com/AdamCankaya/PhDNeural/discussions/541#discussioncomment-20613717). The invented example has 16 concordant, eight tied and one discordant pair. No patient outcomes. One relevant peer reply remains pending. Only the designated owner updates the shared register. Discussion cannot establish research evidence or approval.
+Authority: Investigator for public participation. No role transfer, new sender rights, scheduling or automated execution.
+Approval: On 22 Dec 2026 UTC the investigator expressly authorized the public introduction, methods contribution and one relevant peer reply with AI attribution. No recurring permission.
+Supersedes: NONE
