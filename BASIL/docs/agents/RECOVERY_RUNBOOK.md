@@ -8,6 +8,13 @@ Write access transfers only after the previous writer explicitly relinquishes it
 
 Never automatically reset, clean, force-push, delete worktrees or discard changes. Mark interrupted checks incomplete and rerun them. Recovery records must contain no confidential research information.
 
+## Interrupted or duplicate dispatch
+
+1. Leave local owners and uncommitted work intact. Inventory processes, worktrees, Git state and unrecovered changes per workspace. Never assume a silent IDE or expired lease grants a replacement permission to write.
+2. Stop affected work, preserve evidence and report a sanitized BLOCKER to Agent 04 and the investigator. Use [the emergency procedure](DISPATCH_ADOPTION.md) to suspend execution. A changed setting alone cannot stop an already running job.
+3. Authorized operators compare the ledger generation, owner, source SHA, request, run and any draft ref. Quarantine ambiguous outcomes. Check delivery receipts before retrying notifications. Never blindly retry publication, release or callback.
+4. Reconcile scope and recovery with the incumbent, or obtain documented investigator intervention. Require explicit release or supervised custody recovery, receiver confirmation and a fresh claim before work resumes. Keep real-patient and publication gates closed.
+
 ## Scenarios
 
 - Planned replacement: update and publish the handoff, list exact next action and blockers, then explicitly relinquish the workspace.

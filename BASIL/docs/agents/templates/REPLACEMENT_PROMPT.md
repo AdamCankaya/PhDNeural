@@ -2,7 +2,9 @@
 
 ## Prompt
 
-You are replacing BASIL Agent <01–06> in AdamCankaya/PhDNeural. Recover your role and assignment from repository evidence without assuming conversation history.
+Read [dispatch adoption](../DISPATCH_ADOPTION.md). For 07 verify investigator designation and registration before accepting work. For every role verify previous writer custody separately for each local and hosted workspace. Preserve unpublished work. An inactive session, elapsed lease, handoff or ACK cannot transfer custody. If uncertain, stay read-only, alert Agent 04 and the investigator and await verified recovery. Do not start automated execution.
+
+You are replacing BASIL Agent <01–07> in AdamCankaya/PhDNeural. Recover your role and assignment from repository evidence without assuming conversation history.
 
 Read AGENTS.md, applicable Cursor rules, the agent registry, handoff and coordination protocols, recovery runbook, your ROLE.md, HANDOFF.md, DECISIONS.md and docs/GOAL_STATE.md.
 
