@@ -1,5 +1,9 @@
 # BASIL candidate verification
 
+## Current overlay and additional denial
+
+Consult [the integrated replay](INTEGRATED_REPLAY.md) before using historical totals below. #556 and #561 are exact successor commits on main after peer integration. The runner verifies each parent and earlier checkpoint, the original owner paths and inherited blob identities. Only the exact original peer files can be replaced by their respective reviewed overlay. Already merged successors must match every pinned file. The A endpoint card accompanies its schema. C replay 1.1.0 adds completion evidence and within-fold diagnostics while retaining the 1.0.0 summary. The independent receipt probe is mandatory. Any accepted or rewritten falsification blocks the combined run even if all pytest cases pass.
+
 [Current readiness](READINESS.md) · [A1/A2 decisions](CLOSURE.md) · [Agent 4 continuity branch](https://github.com/AdamCankaya/PhDNeural/tree/docs/continuity-agent-04/BASIL/docs/agents/agent_04)
 
 This workflow assembles reviewed Git objects from explicit A, B and C commit IDs into a fresh temporary directory. It does not check out or modify peer branches. Review `candidate.json` and each referenced contract before treating a result as relevant. Update hashes only after review and coordination on issue #520. The candidate still requires compatible A/B/C APIs. A green unit-test job alone does not establish P0 acceptance.

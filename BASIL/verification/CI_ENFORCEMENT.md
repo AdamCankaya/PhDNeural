@@ -1,5 +1,9 @@
 # Main branch check enforcement · proposed change
 
+## Recheck · 22 December 2026 UTC
+
+The main protection read returned no required status checks, zero required approving reviews, enforced administrators and no applicable branch rules. No administrative change was made. [P0 on the integrated PR](https://github.com/AdamCankaya/PhDNeural/actions/runs/51033966870) and [units and continuity](https://github.com/AdamCankaya/PhDNeural/actions/runs/51033966923) expose all four names. A previously green unit job can coexist with a rejected origin probe. Hold adoption of the proposed rules until trusted workflows land, the receipt failure is corrected and the names run on every applicable event. A failing job alone cannot prove a merge was prevented.
+
 **M3 is open.** This file and [the proposed payload](proposed-main-ruleset.json) do not change repository settings. On 21 December local time, the main protection API reported required reviews configured with zero required approvals, administrator enforcement enabled, no force pushes or deletions, no required status checks and no active repository rulesets. A green run alone supplies no merge enforcement.
 
 ## Four required contexts

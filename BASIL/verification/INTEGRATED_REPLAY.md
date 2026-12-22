@@ -1,0 +1,50 @@
+# Current A1/A2 integrated verification
+
+22 December 2026 UTC · Agent 04 · **Synthetic software verification only. Research blocked.**
+
+[Acceptance decisions](CLOSURE.md) · [18 items, five conditions and findings](READINESS.md) · [Seven engineering items](STREAM_A.md) · [Machine-readable pins](candidate.json)
+
+## Source identities
+
+| Input | Full commit | Relationship |
+|---|---|---|
+| Integration source | 9fd2040465e3c1c31518598e6fc8f66265ac13d1 | Actual #523 branch before refresh. Git contains #553 f5a6ad15f7246f2eb2cb1acfead452dccac866d3 with an identical tree. The earlier PR metadata reported parent 75a6325. |
+| Main | 30cd37443b58d1d5abb86eb2a3080ea2c175ad7b | Main through #554. Common ancestor with Integration fb43ec0964ef684ffcb5f6e2d901d370a86300a6. |
+| Reconciliation | ad4760a8283550975b357f135cfe4ebc207a0243 | Two parents in that order. Tree 63b6e67822c3e0dc6ff0fa3ccab92c0794a0d9cb. No role records, peer branches or project checkpoints replaced. |
+| A | abb09009d72a1e7a171857365fd17c45d2f7d3a9 | [#556](https://github.com/AdamCankaya/PhDNeural/pull/556) on 1ed142a128df182ca0daec5a51eeb42b797e0f13. Retains merged #519 9cce3e6dd25daee856235e51484beb0041553807. Auxiliary brca-recovery/1. |
+| B | 4472be7c426c5d558656b3f75d020d0ad28c324a | #522 merged at 2cf410a. No later B handoff used. |
+| C | f4e1d569a6756f944e326c7b441f17be4c56b50b | [#561](https://github.com/AdamCankaya/PhDNeural/pull/561) on 30cd374 after #521 4ceba33d43ea62dffefa6e5de96f33f7e5ad4478. Additive replay 1.1.0 and c-completion/1. A, B and summary interfaces remain 1.0.0. |
+| Independent methods | 973f46aa0276a4b1bdcc11a89e98eb9b9f79ae61 | #555 after #533 ef15c02cb1c5f2fcbfe2d7853cfc98017ee2e006. Read-only methods review, outside the execution manifest. |
+| Integration verification | 11d0bdf67e6925fba07356b460f36d3d356e6468 | Exact synthetic runner and tests. Preserve full Git history. A green PR for a source branch cannot establish the combined result. |
+
+## Reproduction and independent observations
+
+Use a clean isolated checkout, fetch full history including the published A/B/C branches and inspect each exact object. Install [the lock](requirements.txt) with the CPU wheel for the platform. No acquisitions, mounts, private manifests or external credentials. On Windows run from the repository root with the project interpreter.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m compileall -q BASIL/src BASIL/scripts BASIL/tests BASIL/verification
+.\.venv\Scripts\python.exe BASIL/scripts/validate_agent_continuity.py
+.\.venv\Scripts\python.exe BASIL/scripts/validate_governance.py --base 30cd37443b58d1d5abb86eb2a3080ea2c175ad7b
+.\.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3
+.\.venv\Scripts\python.exe -I BASIL/scripts/verify_candidate.py
+~~~
+
+Windows, CPython 3.14.8, pytest 9.2.0, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, PyTorch 2.16.0. A first collection raced dependency installation and stopped on missing scikit-learn. The completed fresh environment passed pip and the exact version gate. A symbolic base failed the governance check as designed. The full immutable base above resolved it. Parallel reviewers encountered Windows temp directory permission errors. The parent reran with dedicated temporary storage and cache disabled.
+
+| Evidence | Result and interpretation |
+|---|---|
+| Original #553 branch tree | Standalone 106 tests and 366 subtests. The original five probes passed again. See [historical run](A_CHECKPOINT_REVIEW.md). |
+| New A acquisition evidence | A standalone overlay of #556, #555 and #557 passed 46 A1/A2 tests and 44 subtests including one synthetic backup/restore test with four subtests. Sage's nine calculation tests and Atlas review script passed, including 16 permitted codes and 17 refusals. No real snapshot or clinical truth was verified. |
+| Integration regression | The first recovery replay (1246ab0) failed one endpoint-card alignment test because the isolated bundle omitted endpoint.md. Added only the pinned card, checked divergent content and tested inherited, missing, conflicting and already landed files. 35f963e passed 272 tests and 468 subtests locally, then 176 and 451 combined and five probes. |
+| Current exact candidate | Standalone 274 tests and 468 subtests passed. Pinned replay 184 tests and 463 subtests passed. No skips. All five original probes passed including C completion, receipt tampering, class order, deterministic repeat and independently recomputed within-fold pair counts. A sixth mandatory probe failed 8/8 receipt-origin denials. Combined exit 1, acceptance BLOCKED. |
+| Independent reviews | First pair confirmed the upstream origin gap and identified missing coverage of the successor merge path. The added tests exercise exact inherited blobs, deletion, competing owners and already landed pins. Second pair found no other material issue within Integration. The upstream defect remains High. Added C-specific ownership coverage and reran. Technical review does not constitute maintainer approval. |
+| CI and enforcement | [Mandatory combined P0](https://github.com/AdamCankaya/PhDNeural/actions/runs/51033966870/job/157564879113) independently failed on all eight receipt origins after the same 184 tests and 463 subtests passed. [Container isolation](https://github.com/AdamCankaya/PhDNeural/actions/runs/51033966870/job/157564878583), [unit and continuity](https://github.com/AdamCankaya/PhDNeural/actions/runs/51033966923) passed. No local Docker daemon was available. Hosted synthetic mount denial cannot certify a patient host. [M3 is open](CI_ENFORCEMENT.md). |
+
+Counts overlap. The standalone suite exercises the Integration checkout, including the main versions of A and C. The intentionally narrower combined suite reconstructs the listed successors from tracked source, tests, contracts and allowlisted fixtures. It refuses substituted revisions and peer ownership conflicts and fails on skipped or deselected mandatory tests. Each probe also gates the final exit code.
+
+## Newly reproduced acquisition defect
+
+[Reported to Atlas](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946505603). At the inherited assay acquisition boundary, a valid fabricated receipt was first replayed as a positive control. Only the origin was then removed or set to synthetic, empty or unknown. Both offline and restart paths returned verified receipts. The [mandatory independent probe](receipt_origin.py) runs all eight cases and refuses to fetch replacement data. A separate retained parent could detect later changes. That does not justify accepting contradictory origin before first use. No actual participant contamination is inferred.
+
+Atlas owns first-use validation. Require positive controls and explicit rejection without fetch or rewrite, a reviewed source revision, independent repinning and a complete clean local and hosted rerun. Real-data replay remains subject to the [protected procedure](CLOSURE.md).

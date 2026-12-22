@@ -1,5 +1,11 @@
 # Agent 04 durable recovery and release
 
+## Current rehearsal · 22 December 2026 UTC
+
+The new Acceptance workspace on verification/integrated-acceptance-04 is a separate durable Agent 04 worktree. No release, deletion, switch or clean operation occurred in the original workspaces. The verification overlay remains local-only and segregated. Retain it until the investigator and an independent custodian verify custody. #525 is merged. Recover current continuity from main and any subsequent 04 PR.
+
+Start from [the exact integrated commit](INTEGRATED_REPLAY.md), retrieve full history and confirm candidate.json and upstream parents. The local rehearsal provisioned a new locked Python 3.14.8 environment and exercised standalone and assembled suites. Recover the denial as well as successes. A fresh replacement should reproduce the A1 failure at the recorded pin and re-evaluate only a separately reviewed fix. Workspace recovery, synthetic copy fidelity and a protected restore are three separate proofs. No existing workspace is approved for retirement.
+
 ## Incumbent workspaces
 
 The standalone Integration clone is independent of the original repository and its temporary worktrees. Its linked worktrees have distinct roles. Recover the branches by Git identity. Local paths are intentionally omitted.
