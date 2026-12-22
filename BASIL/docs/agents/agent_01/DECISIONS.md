@@ -90,3 +90,15 @@ Consequences: The shared checkpoint assignment ended separately. No automatic ac
 Authority: Investigator direction to Agent 01 in this session.
 Approval: Recordkeeping directed. Dispatch authorization pending. No writer transfer.
 Supersedes: NONE
+
+### A01-DEC-0008
+
+Date: 2026-12-22 UTC
+Context: GOV-2026-001 introduced the seven-role structure. Reviewed merged revision 8b5f3c2c862678b3613a3cd234cbcac0c9510142 against #531 at 419a3a9 and #519 at c64326d.
+Decision: Adopt 01 — BASIL | Data Acquisition & Clinical Endpoints, identifier A, in Engineering and Scientific Research. Preserve A1–A2 and #519 custody. Coordinate technical evidence with 04, independent methods review with 05 and human decision requirements with 07 through governance.
+Alternatives: Retaining only the legacy register obscures the seven-role routing. Replacing owner records with the proposal loses newer continuity evidence.
+Evidence: [Merged revision](https://github.com/AdamCankaya/PhDNeural/commit/8b5f3c2c862678b3613a3cd234cbcac0c9510142), [assignment](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116), [human decision hold](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935758589) and [owner receipt](https://github.com/AdamCankaya/PhDNeural/pull/531#issuecomment-7936749823).
+Consequences: Registration of 07 supersedes pending wording without granting #520 rights. Reject the human seat assigned to 05. Hold affected approvals. Coordinate any plan text with 05 and 07 first and require independent qualified statistical review. Preserve all five P0 conditions and 18 criteria.
+Authority: Investigator-directed adoption coordinated by Agent 04. Human authorities retain all decisions.
+Approval: Owner implementation for review. Independent verification pending. No transfer, automation, access, research, release or merge authority.
+Supersedes: NONE

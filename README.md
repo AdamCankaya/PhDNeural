@@ -4,6 +4,8 @@
 
 [Interactive six-semester timeline](https://adamcankaya.github.io/PhDNeural/BASIL/phd_basil_timeline_dashboard.html) · [Master plan](BASIL/phd_basil_master_plan.md) · [Implementation roadmap](BASIL/docs/plans/ROADMAP.md) · [Dissertation draft](BASIL/docs/dissertation/DISSERTATION_DRAFT.md)
 
+Current BASIL agent roles, coordination and recovery are documented in the [canonical governance guide](BASIL/docs/agents/README.md) and [investigator guide](BASIL/docs/agents/INVESTIGATOR_GUIDE.md). Role definitions do not grant research authorization.
+
 The target is five independently trained disease models using one experimental framework. Breast cancer anchors the benchmark, followed by rheumatoid arthritis, Alzheimer’s disease, type 2 diabetes and provisional Parkinson’s disease in order of eligibility. Aging remains an auxiliary demonstration. Longitudinal modeling is optional.
 
 The study compares classical machine learning, dense NAS, randomized sparse NAS, hard biological NAS and adaptive biological NAS. The main question is whether learning the degree of constraint improves on a fixed prior after accounting for sparsity and search cost.
