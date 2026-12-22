@@ -48,7 +48,7 @@ GOVERNANCE = "c29347ed81eded09c958b183931fb6f0495f5772"
 
 CONTRACTS = dict.fromkeys(("endpoint", "provenance", "archive", "fold", "evaluation"), "1.0.0")
 CONTRACT_FILES = {"BASIL/experiments/brca/" + name for name in (
-    "endpoint.schema.json", "endpoint.validation.schema.json", "precision_worksheet.json",
+    "endpoint.md", "endpoint.schema.json", "endpoint.validation.schema.json", "precision_worksheet.json",
     "provenance.json", "synthetic.json")}
 DOCKER_FILES = {"BASIL/docker/entrypoint.sh", "BASIL/docker/Dockerfile",
                 "BASIL/.dockerignore", "BASIL/docker-compose.yml"}
@@ -107,7 +107,8 @@ def assign_peer(changed, sha, owners, assigned, head_entries, peer_entries, docu
         # Governance records never enter the assembly or confer authority.
         if path.startswith("BASIL/docs/agents/") and path.endswith(".md"):
             continue
-        if path.endswith(".md") and path.startswith(("BASIL/docs/", "BASIL/experiments/brca/")):
+        if path.endswith(".md") and path not in CONTRACT_FILES and path.startswith((
+                "BASIL/docs/", "BASIL/experiments/brca/")):
             if documents is None or path in documents:
                 raise ValueError("review overlapping peer documentation")
             documents.add(path)
@@ -194,6 +195,28 @@ def parse_delta(changes):
         yield path, status
 
 
+def ownership_checks(owners, head, peer, changed, landed, recovery):
+    """Only the exact landed #519 blobs may yield to a pending recovery pin."""
+    if landed:
+        return owners | peer.keys()
+    if not recovery:
+        return owners
+    if git("merge-base", A_CHECKPOINT, "HEAD").decode().strip() != A_CHECKPOINT:
+        raise ValueError("A recovery requires landed A checkpoint")
+    original = tree_entries(A_CHECKPOINT)
+    inherited = set()
+    for path, _ in parse_delta(changed):
+        if path not in original:
+            continue
+        if path not in head:
+            raise ValueError("missing inherited A checkpoint file")
+        if head[path] == original[path]:
+            inherited.add(path)
+        elif head[path] != peer.get(path):
+            raise ValueError("divergent A checkpoint file")
+    return owners - inherited
+
+
 def assemble(directory):
     spec = json.loads(git("show", "HEAD:" + QA + "/candidate.json"), object_pairs_hook=unique_fields)
     validate_manifest(spec)
@@ -226,17 +249,7 @@ def assemble(directory):
         # Once a pin lands, deletion of a peer addition can disappear from the
         # baseline-to-HEAD diff. Check the complete pinned tree in that case.
         landed = git("merge-base", sha, "HEAD").decode().strip() == sha
-        touched = owners | trees[sha].keys() if landed else owners
-        if recovery and not landed:
-            # Only replace exact #519 files, never divergent or missing integration files.
-            original = tree_entries(A_CHECKPOINT)
-            inherited = {p for p, _ in parse_delta(changed)
-                         if p in original and trees["HEAD"].get(p) == original[p]}
-            if git("merge-base", A_CHECKPOINT, "HEAD").decode().strip() != A_CHECKPOINT:
-                raise ValueError("A recovery requires landed A checkpoint")
-            if any(p in original and p not in trees["HEAD"] for p, _ in parse_delta(changed)):
-                raise ValueError("missing inherited A checkpoint file")
-            touched = touched - inherited
+        touched = ownership_checks(owners, trees["HEAD"], trees[sha], changed, landed, recovery)
         assign_peer(changed, sha, touched, assigned, trees["HEAD"], trees[sha], documents,
                     policy_copy=track == "C")
     if assigned.get(A_ENDPOINT) != refs["A"]:

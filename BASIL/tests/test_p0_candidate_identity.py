@@ -202,3 +202,31 @@ def test_recovery_binds_a_without_claiming_integrated_peers(monkeypatch):
 def test_recovery_rejects_deletion():
     with pytest.raises(ValueError, match="unexpected A recovery change"):
         list(VERIFY.parse_delta("D\tBASIL/src/data/adapters/brca/inventory.py"))
+
+
+def test_inherited_and_landed_a_ownership(monkeypatch):
+    path = "BASIL/src/data/adapters/brca/inventory.py"
+    delta = "A\t" + path
+    peer = {path: "proposed"}
+    monkeypatch.setattr(VERIFY, "tree_entries", lambda ref: {path: "original"})
+    monkeypatch.setattr(VERIFY, "git", lambda *args: VERIFY.A_CHECKPOINT.encode())
+    checks = VERIFY.ownership_checks
+    assert checks({path}, {path: "original"}, peer, delta, False, True) == set()
+    assert checks({path}, peer, peer, delta, False, True) == {path}
+    assert checks(set(), {}, peer, delta, True, True) == {path}
+    with pytest.raises(ValueError, match="missing inherited"):
+        checks(set(), {}, peer, delta, False, True)
+    with pytest.raises(ValueError, match="divergent"):
+        checks({path}, {path: "foreign"}, peer, delta, False, True)
+    with pytest.raises(ValueError, match="overlapping"):
+        VERIFY.assign_peer(delta, "A", set(), {path: "B"}, {}, peer)
+
+
+def test_endpoint_card_is_pinned_and_other_markdown_is_excluded():
+    card = "BASIL/experiments/brca/endpoint.md"
+    assert VERIFY.candidate_path_owned(card, None, "card")
+    assert not VERIFY.candidate_path_owned(card, "stale", "card")
+    assert not VERIFY.candidate_path_owned("BASIL/docs/data/brca_recovery.md", None, "note")
+    assigned = {}
+    VERIFY.assign_peer("A\t" + card, "A", set(), assigned, {}, {card: "card"})
+    assert assigned == {card: "A"}
