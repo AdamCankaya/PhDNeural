@@ -1,4 +1,4 @@
-# BASIL research readiness · 21 December 2026
+# BASIL research readiness · 22 December 2026 UTC
 
 **Research training, real-patient partitions and release are BLOCKED.** The 30 April 2027 research preview is at risk. The date is unchanged. [A1/A2 assessment and decisions](CLOSURE.md) · [Reproduction guide](README.md) · [#520 amendment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) · [#492](https://github.com/AdamCankaya/PhDNeural/issues/492)
 
@@ -12,12 +12,12 @@ Every row below uses this exact candidate. I denotes Agent 4. Peer code is assem
 |---|---|---|
 | A · Agent 1 | [c64326d63dfc06e4159bded1ce9c6f2ec29d7204](https://github.com/AdamCankaya/PhDNeural/commit/c64326d63dfc06e4159bded1ce9c6f2ec29d7204) | Endpoint, provenance and fixture parent 1.0.0, provisional |
 | B · Agent 2 | [4472be7c426c5d558656b3f75d020d0ad28c324a](https://github.com/AdamCankaya/PhDNeural/commit/4472be7c426c5d558656b3f75d020d0ad28c324a) | Archive and development fold 1.0.0. First-parent 2473e05, governance parent c29347e. All 21 B engineering files match the earlier pin byte for byte. |
-| C · Agent 3 | [83e1271b6612c42460089a7cac431f11b32e23b5](https://github.com/AdamCankaya/PhDNeural/commit/83e1271b6612c42460089a7cac431f11b32e23b5) | Verified fold and evaluation 1.0.0. |
-| I · Agent 4 | [18e43ae278ac0f1718d422d31ff136fe49eaefb8](https://github.com/AdamCankaya/PhDNeural/commit/18e43ae278ac0f1718d422d31ff136fe49eaefb8) | Research gate 1, P0 1.0.0, pinned checks and independent replay |
+| C · Agent 3 | [4ceba33d43ea62dffefa6e5de96f33f7e5ad4478](https://github.com/AdamCankaya/PhDNeural/commit/4ceba33d43ea62dffefa6e5de96f33f7e5ad4478) | Verified fold and evaluation 1.0.0. |
+| I · Agent 4 | [fefd5907093a20b4f857d9d73907d7b5573d6457](https://github.com/AdamCankaya/PhDNeural/commit/fefd5907093a20b4f857d9d73907d7b5573d6457) | Research gate 1, P0 1.0.0, pinned checks and independent replay |
 
-Local Python 3.14.8, [exact dependencies](requirements.txt), NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, PyTorch 2.16.0 (Linux CPU build in CI), pytest 9.2.0. Compilation and dependency validation passed. Standalone tests passed 53 tests and 345 subtests. The fresh combined candidate assembled 116 files and passed 116 tests and 407 subtests without skips. All five probes exited 0 locally and in the [hosted run][ci] on the exact integration commit. Both Mandatory combined BASIL P0 and Synthetic container isolation passed. Compose configuration validated locally. The local engine was unavailable.
+Local Python 3.14.8, [exact dependencies](requirements.txt), NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, PyTorch 2.16.0 (Linux CPU build in CI), pytest 9.2.0. Compilation and dependency validation passed. Standalone tests passed 95 tests and 366 subtests. A fresh assembly of 120 files passed 144 tests and 407 subtests without skips. All five probes exited 0. The [combined and Docker jobs][ci] and [unit and continuity jobs](https://github.com/AdamCankaya/PhDNeural/actions/runs/50948942822) passed for the reviewed PR head. [Push evidence](https://github.com/AdamCankaya/PhDNeural/actions/runs/50948940293) is separate. Container evidence is hosted. See the [engineering register](STREAM_A.md) for custody and enforcement dependencies.
 
-**Final remediation retest.** [A published c64326d](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928754932) after checkpoint reconciliation. [B confirmed 4472be7](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928222074) after governance adoption. [C confirmed 83e1271](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928561612). All three contracts remain 1.0.0. The exact [governance revision](https://github.com/AdamCankaya/PhDNeural/commit/c29347ed81eded09c958b183931fb6f0495f5772) is the ownership baseline for A and B only. C uses 04c5675. The runner continues to reject competing edits.
+**Reconciled candidate.** [A published c64326d](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928754932) after checkpoint reconciliation. [B confirmed 4472be7](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928222074) after governance adoption. [C confirmed 4ceba33](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933923052). The 12 C implementation files match 83e1271. All three contracts remain 1.0.0. The [governance baseline](https://github.com/AdamCankaya/PhDNeural/commit/c29347ed81eded09c958b183931fb6f0495f5772) now applies to A, B and C. The runner continues to reject competing edits. The [earlier 116-test result](https://github.com/AdamCankaya/PhDNeural/actions/runs/50915011611) belongs to the prior candidate.
 
 The earlier [B 2473e05 run](https://github.com/AdamCankaya/PhDNeural/actions/runs/50910759765) and [A e1a445f run](https://github.com/AdamCankaya/PhDNeural/actions/runs/50911499721) retain their original pins. The fresh run above covers A’s review clarifications and the reconciled checkpoint. No earlier result was transferred to a new pin without replay.
 
@@ -45,7 +45,7 @@ Two independent read-only reviewers examined the initial shared boundary. Furthe
 | H4 · High | A, B, C and I · B1–C3 | **VERIFIED** for pinned synthetic replay. [Projection][bp], [typed payload][bt] and [C bridge][cb] carry and verify ancestry and warnings. Recheck before allowing any persistence or real inputs. |
 | M1 · Medium | B with A · A2/B1 | **VERIFIED** for the synthetic [retrospective projection][br] against [A's policy][at]. Unknowns remain unknown. Prospective interpretation, fabricated offsets and changed evidence were rejected. Clinical approval is outstanding. |
 | M2 · Medium | A, B and C · A2/C3 | **VERIFIED** for the [shared digest][cd]. Sorted ASCII-escaped UTF-8 JSON with default separators and one LF matched all three interfaces. |
-| M3 · Medium | I and repository owner · C2/E1 | **IN PROGRESS**. [Hosted execution][ci] passed. GitHub reported required status checks disabled for main and no applicable branch rules on 21 December 2026. The repository owner must require both jobs. The current evidence is a branch push. A conflicting PR cannot furnish a fresh test of the merge result. No settings changed. |
+| M3 · Medium | I and repository owner · C2/E1 | **IN PROGRESS**. [Hosted execution][ci] passed. On 22 December UTC main had no required status checks and no applicable branch rules. Review [four contexts](CI_ENFORCEMENT.md), authorize configuration separately and demonstrate an enforced negative case before closing. No settings changed. |
 
 ## Five mandatory conditions
 
@@ -54,7 +54,7 @@ Two independent read-only reviewers examined the initial shared boundary. Furthe
 | 1. Lifecycle isolation | H2 memory-only rejection, H3 quarantine and hosted synthetic mount tests | IN PROGRESS. Prove bidirectional host identities, permissions and mount isolation across all storage classes. |
 | 2. Fail-closed provenance | H1 and H4 rejected fabricated source, label, parent and derivative substitutions. M2 matched across A/B/C. | IN PROGRESS. Independently replay protected sources and bind every derivative to the trusted source and exact run. |
 | 3. Zero contamination | Mixed rows and label replacements rejected. Synthetic outputs retained warnings and promotion was denied. | IN PROGRESS. Prove isolation through protected loaders, evaluation, dashboards, committee materials and exports. |
-| 4. Mandatory rejection tests | All five adversarial probes passed. CI rejected omissions in regression tests. | IN PROGRESS. Enforce both jobs on main, then retest the reconciled candidate. |
+| 4. Mandatory rejection tests | All five adversarial probes passed. CI rejected omissions in regression tests. | IN PROGRESS. Enforce all four checks on main, then retest the reconciled candidate. |
 | 5. Research authorization and release | The complete forged chain was denied even with well-formed evidence references. Every gate reported DENIED. | BLOCKED. Trust service, protected audit retention, endpoint and split freezes, external approvals and independent acceptance remain absent. |
 
 ## P0 acceptance checklist
@@ -77,7 +77,7 @@ Implementation and independent evidence are separate. **VERIFIED** applies only 
 | 10 | C | Synthetic output identification | VERIFIED | [C tests][ct] and [independent replay](replay.py) verified warnings, development-only origin and ineligibility in receipts, metrics and restricted metadata. Altered metadata and release attempts failed. | Accepted for C 1.0.0 outputs in this candidate only. Reopen on interface change. D1/D2 release protection is separate. |
 | 11 | I | Storage and permission isolation | BLOCKED | [Storage tests](../tests/test_p0_storage.py) rejected bad identities, roots, symlinks and traversal. [B denials](boundaries.py) prevented simulated foreign writes. | An authorized infrastructure owner must verify separate identities, storage ACLs, temporary space and both access directions. |
 | 12 | I | Docker environment isolation | IN PROGRESS | [Hosted isolation][ci] exercised a clean smoke image and argument, environment, foreign mount, UID and substituted root denials. | Synthetic service passed. A separate protected environment with audited mounts and credentials remains unavailable. |
-| 13 | I | Automated contamination rejection CI | IN PROGRESS | [Workflow](../../.github/workflows/basil-p0.yml) ran [both jobs][ci]. [Guard tests](../tests/test_p0_interop.py) cover omissions and skipped results. The earlier candidate failed the same gate. | M3 execution is verified. Required checks are disabled on main. The repository owner must enable and verify both jobs before acceptance. |
+| 13 | I | Automated contamination rejection CI | IN PROGRESS | [Workflow](../../.github/workflows/basil-p0.yml) ran [both jobs][ci]. [Guard tests](../tests/test_p0_interop.py) cover omissions and skipped results. The earlier candidate failed the same gate. | M3 execution is verified. Required checks are disabled on main. The repository owner must require and verify all four checks before acceptance. |
 | 14 | I | Research authorization gate | IN PROGRESS | [All 19 checks](../tests/test_p0_final_gate.py) denied fabricated authority. [Gate tests](../tests/test_p0_gate.py) rejected forged approvals, evidence gaps and substituted derivatives. | The denial path is enforced. Independent trust service, approved evidence and protected deployment do not exist in this candidate. |
 | 15 | I | Research report and publication protection | IN PROGRESS | [Legacy tests](../tests/test_p0_legacy.py) and [interop tests](../tests/test_p0_interop.py) denied demo routing and forged reports. | H3 quarantine passed. D1/D2 need governed research-only aggregate import and independent export review. |
 | 16 | I | End-to-end research integrity audit | IN PROGRESS | [Gate](../src/integrity/gate.py) emits a sanitized machine-readable denial. [Replay](replay.py) verifies synthetic ancestry. | A private immutable per-run audit and evidence retention service still need infrastructure and independent review. |
@@ -101,7 +101,7 @@ Implementation and independent evidence are separate. **VERIFIED** applies only 
 
 None of the five lifecycle conditions is fully discharged by the software replay. Host segregation, trusted protected provenance and research-side zero contamination require independent evidence. Synthetic Actions coverage passed, with repository enforcement absent at inspection. The gate correctly denies all research while scientific, institutional, infrastructure and independent evidence are missing.
 
-[ci]: https://github.com/AdamCankaya/PhDNeural/actions/runs/50915011611
+[ci]: https://github.com/AdamCankaya/PhDNeural/actions/runs/50948942966
 [av]: https://github.com/AdamCankaya/PhDNeural/blob/c64326d63dfc06e4159bded1ce9c6f2ec29d7204/BASIL/src/data/adapters/brca/fixture_parent.py#L26
 [aa]: https://github.com/AdamCankaya/PhDNeural/blob/c64326d63dfc06e4159bded1ce9c6f2ec29d7204/BASIL/tests/test_brca_research_audit.py
 [at]: https://github.com/AdamCankaya/PhDNeural/blob/c64326d63dfc06e4159bded1ce9c6f2ec29d7204/BASIL/experiments/brca/SOURCE_BINDING.md
@@ -109,8 +109,8 @@ None of the five lifecycle conditions is fully discharged by the software replay
 [bs]: https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/src/data/splitting/brca.py#L222
 [ba]: https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/src/data/splitting/private_archive.py#L66
 [bp]: https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/src/data/adapters/brca/provisional.py#L34
-[cb]: https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/src/models/brca_bridge.py#L33
-[ct]: https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/tests/test_brca_model_provenance.py
-[cd]: https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/src/models/brca_provenance.py#L30
+[cb]: https://github.com/AdamCankaya/PhDNeural/blob/4ceba33d43ea62dffefa6e5de96f33f7e5ad4478/BASIL/src/models/brca_bridge.py#L33
+[ct]: https://github.com/AdamCankaya/PhDNeural/blob/4ceba33d43ea62dffefa6e5de96f33f7e5ad4478/BASIL/tests/test_brca_model_provenance.py
+[cd]: https://github.com/AdamCankaya/PhDNeural/blob/4ceba33d43ea62dffefa6e5de96f33f7e5ad4478/BASIL/src/models/brca_provenance.py#L30
 [bt]: https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/src/data/preprocessing/brca.py#L322
 [br]: https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/src/data/adapters/brca/retrospective.py#L105

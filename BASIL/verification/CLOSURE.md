@@ -2,11 +2,11 @@
 
 The [January milestones](../docs/plans/RESEARCH_PREVIEW_2027-04-30.md) are assessed against [A's published acceptance report](https://github.com/AdamCankaya/PhDNeural/blob/c64326d63dfc06e4159bded1ce9c6f2ec29d7204/BASIL/docs/data/brca_A1_acceptance.md) and [Agent 4's independent synthetic checks](READINESS.md). Private acquisition results below are A-reported. Independent protected replay and permitted-use decisions are outstanding.
 
-## Final combined review · 21 December 2026
+## Reconciled synthetic review · 22 December 2026 UTC
 
-**A1 engineering package ready for independent protected review. A2 remains provisional.** The [exact candidate and 18 decisions](READINESS.md) use A c64326d, B 4472be7, C 83e1271 and Integration 18e43ae. The [hosted run](https://github.com/AdamCankaya/PhDNeural/actions/runs/50915011611) and local replay passed 116 tests and 407 subtests with no skips. These are synthetic software checks. No protected acquisition, real partition, research training or scientific release was performed.
+**A1 engineering package ready for independent protected review. A2 remains provisional.** The [exact candidate and 18 decisions](READINESS.md) use A c64326d, B 4472be7, C 4ceba33 and Integration fefd590. The [hosted run](https://github.com/AdamCankaya/PhDNeural/actions/runs/50948942966) and local replay passed 144 tests and 407 subtests with no skips. These are synthetic software checks. No protected acquisition, real partition, research training or scientific release was performed.
 
-H1–H4 and M1–M2 passed the specific synthetic or denial checks. M3 remains open. The two jobs passed on the integration branch, but main has no required checks or applicable branch rules at inspection. After reconciling continuity and checkpoint conflicts, retest the actual merge candidate and verify repository enforcement. The gate must stay closed until independent source review, host isolation, trusted evidence, retained audits and research-only reporting controls are established.
+H1–H4 and M1–M2 passed the specific synthetic or denial checks. M3 remains open. All four [CI contexts](CI_ENFORCEMENT.md) passed on the reviewed head. Main has no required checks or applicable branch rules at inspection. Recheck the final ordered candidate and verify repository enforcement. [Stream A](STREAM_A.md) tracks the separate governance, recovery and independent review requirements. The gate must stay closed until independent source review, host isolation, trusted evidence, retained audits and research-only reporting controls are established.
 
 Only mixed-origin cohort rejection and permanent identification of synthetic outputs have engineering acceptance. All five P0 conditions remain open as end-to-end requirements. The 252 additional denial subtests cover fabricated authorization and derivative evidence only. They cannot qualify a real source, endpoint, model or report.
 
