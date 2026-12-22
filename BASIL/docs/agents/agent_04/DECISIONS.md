@@ -215,3 +215,14 @@ Consequences: Check current PR heads and local drafts separately. No agent self-
 Authority: Investigator requested post-merge operational assessment only. 04 coordinates shared corrections and cannot independently accept its own material changes.
 Approval: Required for merges, contested transfers, human decisions, protected verification and repository administration.
 Supersedes: NONE
+
+### A04-DEC-0017
+Date: 2026-12-22
+Context: A published the reconciled checkpoint. The original controls and verification worktrees still hold separate local material. #535 and role registrations advanced independently.
+Decision: Keep the replay correction on [#553](https://github.com/AdamCankaya/PhDNeural/pull/553) above #523. Use 1883acf as A ownership base solely for 9cce3e6 with ordered parents c64326d and 1883acf. Preserve #532 while comparing #550 and reconciling #538. Do not merge either alternative by implication.
+Alternatives: A general baseline exception would admit unrelated changes. A verified exact pin preserves rejection for unreviewed revisions. Modifying the parent PR would mix review scopes.
+Evidence: [A result](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7937998518), [C order check](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7937999393), [baseline seat](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937039631), [07 registration](https://github.com/AdamCankaya/PhDNeural/pull/551#issuecomment-7937048990). The previous 144-test replay at fefd590 belongs to A c64326d.
+Consequences: All seven dispatch receipts concern planning only. Recheck 02 and 07 governance acknowledgements, 07 custody corrections and all reviewer evidence separately. A released only its shared checkpoint scope. Keep both original Integration worktrees. No automatic takeover.
+Authority: Investigator holds the baseline decision seat. 03 implements and 05 independently reviews. Registration gives 07 no BRCA sender right or scientific approval.
+Approval: Maintainer review, investigator decisions on competing PRs and protected settings, and all scientific, institutional and research gates remain separate. No real data access, partitioning, training or release.
+Supersedes: NONE
