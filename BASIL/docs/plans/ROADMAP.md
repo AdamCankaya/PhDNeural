@@ -1,5 +1,7 @@
 # Six-semester research roadmap
 
+> [Seven permanent roles](../agents/INVESTIGATOR_GUIDE.md) · [Operational workstreams](../agents/WORKSTREAMS.md). Agent 04 coordinates engineering and 07 coordinates approval evidence. STREAM-A-01 and STREAM-B-01 are operational priorities, separate from research milestones A1–E5. Only applicable human authorities can approve research.
+
 [Open the visual timeline](../../phd_basil_timeline_dashboard.html) · [Canonical task list](../../phd_basil_master_plan.md) · [Live backlog](https://github.com/AdamCankaya/PhDNeural/issues?q=is%3Aissue+is%3Aopen+label%3Aphd-sync)
 
 The dissertation develops an algorithm that learns how much biological connectivity to retain. One framework trains a separate model for each disease. A single reliable assay per study is sufficient. Longitudinal modeling, additional modalities, multitask heads, distributed infrastructure and an interactive clinical interface are optional.

@@ -1,5 +1,7 @@
 # Research integrity and code remediation plan
 
+> [Seven permanent roles](../agents/INVESTIGATOR_GUIDE.md) · [Operational workstreams](../agents/WORKSTREAMS.md). Agent 04 coordinates engineering and 07 coordinates approval evidence. STREAM-A-01 and STREAM-B-01 are operational priorities, separate from research milestones A1–E5. Only applicable human authorities can approve research.
+
 **Owner** — Research software lead with endpoint review by a domain expert. **Window** — S1 Spring 2027 before benchmarking, with regression checks through S6. This is an implementation backlog. The smoke scripts and model scaffolds do not yet satisfy these controls. [Master plan](../../phd_basil_master_plan.md) · [Shared framework](SHARED_FRAMEWORK.md)
 
 ## 1. Block leakage before adding models
