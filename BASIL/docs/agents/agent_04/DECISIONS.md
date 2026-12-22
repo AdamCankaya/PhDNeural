@@ -226,3 +226,14 @@ Consequences: All seven dispatch receipts concern planning only. Recheck 02 and 
 Authority: Investigator holds the baseline decision seat. 03 implements and 05 independently reviews. Registration gives 07 no BRCA sender right or scientific approval.
 Approval: Maintainer review, investigator decisions on competing PRs and protected settings, and all scientific, institutional and research gates remain separate. No real data access, partitioning, training or release.
 Supersedes: NONE
+
+### A04-DEC-0018
+Date: 2026-12-22
+Context: The #532 and #538 proposals conflict with #550 in shared routing and recovery files. All seven dispatch receipts concern planning only.
+Decision: Preserve both original proposals. Offer the combined shared text for independent review on #550, including only the exact Agent 04 dispatch checklist in the additional stewardship entry. Retain separate continuity branches and exclude every role directory from shared changes.
+Alternatives: Applying either old document set wholesale could drop the seven-role routing or manual custody restrictions. No branch was merged, closed or retargeted.
+Evidence: [07 scope](https://github.com/AdamCankaya/PhDNeural/pull/551#issuecomment-7937048990), [02 adoption](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7938268925), [03 order check](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7938241100). #553 totals apply to synthetic replay. For #528, independently compared the three role blobs and 12 engineering blobs in both orders. The 51 tests and four subtests on #528 are C-reported.
+Consequences: Registration, acknowledgement, independent acceptance and authorization remain separate. No inference of release or transfer.
+Authority: Investigator requested comparison and retained the human baseline decision.
+Approval: Proposal choice, independent review and merge approval outstanding. No research or automation rights.
+Supersedes: NONE
