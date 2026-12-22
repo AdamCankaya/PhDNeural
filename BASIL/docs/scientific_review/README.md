@@ -1,0 +1,52 @@
+# BRCA scientific review • Agent 05
+
+21 December 2026 · Independent advice for #492 and #520 · No research authorization
+
+**[Conditional proceed](A2_INDEPENDENT_RECOMMENDATION.md)** for review of an archival benchmark. Start with the [supervisor decisions and defense questions](SUPERVISOR_DECISION_PACKAGE.md). The [risk register](SCIENTIFIC_RISK_REGISTER.md) assigns each material concern, decision and closure test.
+
+| Question | Evidence |
+|---|---|
+| What does the label measure? | [Endpoint review](BRCA_ENDPOINT_INDEPENDENT_REVIEW.md) and [bias analysis](BRCA_BIAS_AND_CONFOUNDING.md) |
+| What can the comparison estimate? | [Statistical review](BRCA_STATISTICAL_REVIEW.md) and [sample size and power](BRCA_SAMPLE_SIZE_AND_POWER.md) |
+| Would a different design be preferable? | [Alternatives](BRCA_ALTERNATIVE_DESIGNS.md) and [sensitivity plan](BRCA_SENSITIVITY_ANALYSIS.md) |
+
+## Review record
+
+The references below distinguish reported aggregates, design proposals and independently checked arithmetic. No private records, study partitions, fitted predictions or clinical approvals were examined. Roles A/B/C are agents 01/02/03. Paper 1 tracks A–D refer to models.
+
+- Base fb43ec0964ef684ffcb5f6e2d901d370a86300a6. [Master plan](../../phd_basil_master_plan.md), [roadmap](../plans/ROADMAP.md), [integrity](../plans/RESEARCH_INTEGRITY.md), [completion criteria](../plans/COMPLETION_CRITERIA.md), [April preview](../plans/RESEARCH_PREVIEW_2027-04-30.md), [Paper 1](../../papers/PAPER_1_BRCA.md), [#492](https://github.com/AdamCankaya/PhDNeural/issues/492), [#520](https://github.com/AdamCankaya/PhDNeural/issues/520), [P0 amendment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) and [role acceptance](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928839834).
+- A · #519 [c64326d63dfc06e4159bded1ce9c6f2ec29d7204](https://github.com/AdamCankaya/PhDNeural/tree/c64326d63dfc06e4159bded1ce9c6f2ec29d7204/BASIL/experiments/brca). Reviewed A2_SCIENTIFIC_REVIEW.md, STATISTICAL_ANALYSIS_PLAN.md, endpoint.md, endpoint.schema.json, feasibility.md, precision_worksheet.json, SOURCE_BINDING.md, provenance.json and handoff.md against the [aggregate inventory](https://github.com/AdamCankaya/PhDNeural/blob/c64326d63dfc06e4159bded1ce9c6f2ec29d7204/BASIL/docs/data/brca_inventory.md). Compared with e1a445f42ed0246ea965e7bee926694a20c88b25. The scientific review and analysis plan add clarifications. The endpoint and provenance are unchanged.
+- B · #522 [4472be7c426c5d558656b3f75d020d0ad28c324a](https://github.com/AdamCankaya/PhDNeural/tree/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/docs/research). BRCA_DATA_CONTRACT.md and BRCA_DATA_PIPELINE.md.
+- C · #521 [83e1271b6612c42460089a7cac431f11b32e23b5](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/research/BRCA_MODEL_CONTRACT.md). Checked paired grid and resampling logic in brca_oof.py and brca.py. [C confirms](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928532499) the older B recipe pins are historical.
+- Integration · #523 [539773b681fcfe9439c101adc00f4665fa33af0a](https://github.com/AdamCankaya/PhDNeural/blob/539773b681fcfe9439c101adc00f4665fa33af0a/BASIL/verification/READINESS.md) and [closure](https://github.com/AdamCankaya/PhDNeural/blob/539773b681fcfe9439c101adc00f4665fa33af0a/BASIL/verification/CLOSURE.md) cover A c64326d, B 4472be7, C 83e1271 and [runner 18e43ae278ac0f1718d422d31ff136fe49eaefb8](https://github.com/AdamCankaya/PhDNeural/blob/539773b681fcfe9439c101adc00f4665fa33af0a/BASIL/verification/candidate.json). Only checklist items 5 and 10 were verified within synthetic scope. Earlier 4f454191a263b717797964543dfc2b4d10432e6a used A e1a445f and runner eca7a36c47a7b9da32f419050a39d05977999bd0. Earlier 5c432ce3f4a710894e3f3649265894d0955a097f used B 2473e054fe5067b3bccec4c575180265d25e476d. Recheck all 18 items at the intended revision.
+
+## Reproduce the planning evidence
+
+Run [calculations.py](calculations.py) from the repository root. It uses only Python's standard library. Expect four retention rows, 5,109 within-fold pairs and nine hypothetical comparisons on stdout. No input files or outputs on disk are required.
+
+```powershell
+.\.venv\Scripts\python.exe BASIL/docs/scientific_review/calculations.py
+```
+
+For a container with an approved local Python image named by BASIL_PYTHON_IMAGE, mount only this review folder. Bypass any default demonstration entry point.
+
+```powershell
+docker run --rm --network none --read-only --mount "type=bind,source=$PWD/BASIL/docs/scientific_review,target=/review,readonly" --entrypoint python $env:BASIL_PYTHON_IMAGE -B /review/calculations.py
+```
+
+## Scientific sources
+
+Targeted search on 21 December 2026 of AJCC, NCI, PubMed, PMC and statistical journals for breast pN definitions, primary expression and nodal discrimination, TCGA site effects, cross-validation bias, paired ROC covariance and validation precision. Selected original reports relevant to the disputed claims. This is a focused review. It does not establish novelty or exhaust the literature. Agent 06 [flagged two additional abstracts](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928581703), checked independently here.
+
+| Key | Original evidence and scope |
+|---|---|
+| S1 | [AJCC breast staging, seventh edition, pathologic N table](https://d2p5mjfnmszg5h.cloudfront.net/pamphlet/breast-cancer-staging_AJCC_7th.pdf). Regional classification including isolated cells, molecular findings and micrometastases. |
+| S2 | [NCI GDC dictionary at 88d66b0](https://github.com/NCI-GDC/gdcdictionary/blob/88d66b0fe361aa638977850c180bd9130d705924/src/gdcdictionary/schemas/_terms.yaml) and [RNA pipeline](https://docs.gdc.cancer.gov/Data/Bioinformatics_Pipelines/Expression_mRNA_Pipeline/). Field meanings and STAR normalization. Archived dictionary receipts govern actual replay. |
+| S3 | [Primary tumor analysis by intrinsic subtype](https://pmc.ncbi.nlm.nih.gov/articles/PMC4322560/). No differential signature detected in the study's overall or within-subtype comparisons. |
+| S4 | [Dalton and Rakha, 2025](https://pubmed.ncbi.nlm.nih.gov/40769086/). Abstract reports limited cross-cohort discrimination from expression using boosting. Includes TCGA. |
+| S5 | [Dihge et al., 2019](https://pubmed.ncbi.nlm.nih.gov/31340938/) and [Li et al., 2023](https://pubmed.ncbi.nlm.nih.gov/37137800/). Abstracts report combined clinical and molecular approaches. Li addresses axillary disease. |
+| S6 | [Monitoring technical variation](https://pmc.ncbi.nlm.nih.gov/articles/PMC3785384/), Figure 1 and discussion. Site and batch patterns in breast RNA data establish a plausible nuisance pathway. |
+| S7 | [Wilson, 1927](https://www.statisticshowto.com/wp-content/uploads/2022/02/wilson_1927.pdf) and [Riley et al., 2021](https://pubmed.ncbi.nlm.nih.gov/34031906/). Score intervals and the distinct inputs required to plan validation precision. Riley concerns external validation. |
+| S8 | [DeLong et al., 1988](https://pubmed.ncbi.nlm.nih.gov/3203132/). Correlated AUROC covariance for paired tests. It does not account for model development. |
+| S9 | [Parker et al., 2007](https://link.springer.com/article/10.1186/1471-2105-8-326). Pooling risk in small low-signal experiments. No estimate of BASIL bias. |
+| S10 | [Bates et al., 2024](https://pubmed.ncbi.nlm.nih.gov/39308484/) and [Varma and Simon, 2006](https://pubmed.ncbi.nlm.nih.gov/16504092/). Interval undercoverage and model-selection bias in cross-validation. Neither guarantees coverage for this paired design. |
