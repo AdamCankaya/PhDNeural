@@ -5,7 +5,7 @@
 - Agent: 04
 - Permanent role: Integration and Research Integrity
 - Operational status: ACTIVE
-- Updated: 2026-12-22T01:46:42Z
+- Updated: 2026-12-22T02:25:11Z
 
 The investigator assigned this role as BASIL Research Integrity, Integration and Quality Assurance Lead. Use INTEGRATION for BRCA coordination. [Registration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904523561) and the [published registry](https://github.com/AdamCankaya/PhDNeural/blob/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/AGENT_REGISTRY.md) identify the same role.
 
@@ -28,6 +28,10 @@ Use isolated worktrees and reviewed Git objects. Synthetic verification uses onl
 Agent 04 exclusively maintains `BASIL/docs/agents/agent_04/` through `docs/continuity-agent-04`. Coordinate shared edits through [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) with one writer, paths, scope and release evidence. The investigator limits this continuity update to Agent 04. Keep registry and shared governance changes separate.
 
 The [integration assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7922527277) covers `BASIL/verification/`, `BASIL/src/integrity/`, shared P0 tests, runners, agreed legacy launchers, Docker and Compose, reporting boundaries and `.github/workflows/basil-p0.yml`. Own cross-track configuration, identity and storage policy, manifests, run audits, gates, reporting and independent replay. Preserve the separate historical verification workspace.
+
+## Permanent dispatch infrastructure
+
+Own the bounded dispatcher, agent dispatch workflows, contract, offline replay, tests and operator guidance in [#536](https://github.com/AdamCankaya/PhDNeural/pull/536). Coordinate eligibility with role owners and the investigator. Require published recovery evidence, signed local custody, explicit release, bounded approvals, isolated task refs, independent checks and fail-closed interruption recovery. A new role execution cannot inherit an IDE conversation. No automated privilege expansion, patient access, approvals, protected merges, activation, credential installation or expenditure.
 
 ## Execution ownership and release
 

@@ -3,7 +3,7 @@
 ## Identity
 
 Agent: 04
-Updated: 2026-12-22T01:51:42Z
+Updated: 2026-12-22T02:25:11Z
 Role: Integration and Research Integrity
 - Status: ACTIVE. Incumbent Agent 04. No writer transfer. Use durable workspaces only. All four original worktrees are preserved. No writes there.
 
@@ -29,17 +29,17 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 ## Verification
 
 - Python 3.14.8, pinned dependencies, offline validation and compileall passed. Full 95 tests / 366 subtests. Combined 144 / 407, zero skips, five probes passed. Independent reviews addressed workflow and ownership checks. Synthetic engineering evidence only.
-- Hosted evidence at [#523](https://github.com/AdamCankaya/PhDNeural/pull/523/checks). Check exact head and four contexts again before each decision. Local Docker engine unavailable. [Prior replay](https://github.com/AdamCankaya/PhDNeural/actions/runs/50915842588) is historical.
+- All four [#523 checks](https://github.com/AdamCankaya/PhDNeural/actions/runs/50948942966) including the [unit and continuity run](https://github.com/AdamCankaya/PhDNeural/actions/runs/50948942822) passed at fefd590. Recheck exact heads. Local Docker unavailable. Historical replay 50915842588.
 - [A #519](https://github.com/AdamCankaya/PhDNeural/pull/519) c64326d63dfc06e4159bded1ce9c6f2ec29d7204 endpoint and provenance 1.0.0. [B #522](https://github.com/AdamCankaya/PhDNeural/pull/522) 4472be7c426c5d558656b3f75d020d0ad28c324a memory archive and fold 1.0.0. [C #521](https://github.com/AdamCankaya/PhDNeural/pull/521) 4ceba33d43ea62dffefa6e5de96f33f7e5ad4478 model and evaluation 1.0.0.
-
+- [Dispatch #536](https://github.com/AdamCankaya/PhDNeural/pull/536) on infra/basil-agent-dispatch-04 at 06e94d2c937ce97069c0f21a5e88d233f9fbbe06. Local checkpoint only unstaged. Dispatch v1.0 disabled. [Hosted synthetic](https://github.com/AdamCankaya/PhDNeural/actions/runs/50953542895) 34 tests passed, no calls or remote writes. Local full 85 tests and 15 subtests. Two audits rechecked. See A04-DEC-0012.
 - Six-role assembly passed validator and 9 targeted tests / 4 subtests. Check current role tips on every review. [05 and 06 accepted](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928839834).
 
-- [Step 3](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7928660923) all owner reports received. A #531 and 05 #529 updated. Recheck #530 for updated acceptance and pins. Keep #533 review independent.
+- [Step 3](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7928660923) reports received. Review newer #531, #529, #530 ae91405, #528 baa8944 and #535 442d9337. Keep #533 independent. 07 pending. 06 retains unpublished work per #520 comment 7934230527.
 ## Dependencies
 
 - P0 ACKs A 7904504476, B 7923180352, C 7922573556. Integration ACKs A 7922804311, C 7923149180, B 7923556225. A and B acknowledged C. A acknowledged B at 7923758744. C ACK to B 7923527422 is 7923819095. No known 1.0.0 ACK remains outstanding. [Retest and blockers](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923857714).
 
-- #520 A 7933163879, C 7933165319, 05 7933176152 and 06 7933187834. C retained ownership and replaced 83e1271 at 7933464793. The 12 engineering files match and both historical role overlaps are resolved. Review subsequent owner updates. Repository administrator must approve M3 settings. Independent maintainer reviews and exact-head merge approvals remain separate.
+- #520 A 7933163879, C 7933165319, 05 7933176152 and 06 7933187834. C retained ownership and replaced 83e1271 at 7933464793. The 12 engineering files match and both historical role overlaps are resolved. C COMPLETE 7933923052 for unchanged 4ceba33. Repository administrator must approve M3 settings. Independent maintainer reviews and exact-head merge approvals remain separate.
 
 ## Blockers
 
@@ -51,7 +51,7 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 
 ## Next action
 
-Action: Check every new #520 page, #492, pending reviews and the Stream A register. Compare current pins to published objects. On any change retest the affected combined candidate before updating acceptance or proposing merges. Verify latest #525, #530 and #532 records. No unattended dispatch.
+Action: Recheck all new #520 pages, #492, #536 checks, #535 and role heads before any rollout. Review signed custody and environment dependencies in #536. Continue Stream A combined governance rehearsal, three registers and #525/#523 reviews. Reverify any change. No live activation.
 
 ## Recovery
 

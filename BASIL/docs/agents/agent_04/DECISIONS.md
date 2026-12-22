@@ -160,3 +160,14 @@ Consequences: [C's handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#
 Authority: Agent 04 coordinates and verifies shared engineering within the investigator assignment. Each role retains its files and the investigator retains merge, deletion, settings and research decisions.
 Approval: NOT REQUIRED for recovery or this checkpoint. Required separately for branch protection changes, PR merges, retirement and any research action.
 Supersedes: NONE
+
+### A04-DEC-0012
+Date: 2026-12-22
+Context: The investigator assigned permanent event-driven dispatch and asked for an isolated dry run with no paid activation.
+Decision: [#536](https://github.com/AdamCankaya/PhDNeural/pull/536) uses a reviewed SHA, signed role principals, explicit custody, an independent private ledger, read-only Codex OIDC, finite results, separate draft publication and a single receipt-bound review callback. Hold ambiguous interruptions. No patient material.
+Alternatives: Issue comments, inactivity and IDE history cannot prove authority or custody. Broad arbitrary patch output is excluded.
+Evidence: [Hosted synthetic replay](https://github.com/AdamCankaya/PhDNeural/actions/runs/50953542895) and [audit record](https://github.com/AdamCankaya/PhDNeural/blob/06e94d2c937ce97069c0f21a5e88d233f9fbbe06/BASIL/docs/agents/dispatch/EVIDENCE.md).
+Consequences: Phase 0 deployment remains disabled. The private ledger, real signing, federation, environment controls and callback delivery require separately authorized trials. No ownership release. Stream A and all P0 gates remain independent.
+Authority: Agent 04 dispatch infrastructure assignment.
+Approval: REQUIRED before commissioning, expense, credentials, security settings, deployment, merges or changes to research restrictions.
+Supersedes: NONE
