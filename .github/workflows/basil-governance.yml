@@ -1,0 +1,40 @@
+name: BASIL governance drift
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: governance-dry-run-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  governance:
+    name: BASIL governance drift (read-only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.8'
+      - name: Check current records and compare with trusted event base
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before || github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$BASE" =~ ^[a-f0-9]{40}$ ]]
+          python3 -I BASIL/scripts/validate_governance.py --root . --base "$BASE"
+      - name: Regression checks on fabricated examples
+        run: |
+          set -euo pipefail
+          python3 -m pip install --only-binary=:all: pytest==9.2.0
+          python3 -I BASIL/scripts/check_governance_tests.py

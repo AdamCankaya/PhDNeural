@@ -33,3 +33,7 @@ docker run --rm --network none --mount "type=bind,source=$PWD,target=/repo,reado
 ```
 
 Expect exit zero and a validation summary on stdout, with no dataset output or image rebuild. Review failures by path. Humans must still verify ownership, confidentiality, scientific authority and the accuracy of recovery evidence.
+
+## Permanent governance
+
+Read the [protocol](GOVERNANCE_CHANGE_PROTOCOL.md), [open adoption work](GOVERNANCE_ADOPTION_REGISTER.md) and [change history](GOVERNANCE_CHANGELOG.md) at startup. Use the [notice](templates/GOVERNANCE_CHANGE_TEMPLATE.md), [response](templates/GOVERNANCE_ACK_TEMPLATE.md) and [final report](templates/GOVERNANCE_ADOPTION_REPORT.md) for each applicable cycle. Agent 04 coordinates distribution and independent technical checks. Agent 07 coordinates Stream B approval evidence. Neither role grants approval.

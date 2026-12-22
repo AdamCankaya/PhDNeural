@@ -17,6 +17,7 @@ def fixture(root: Path) -> None:
         _write(base / name, (source / name).read_text(encoding="utf-8"))
     for name in ("RESEARCH_INTEGRITY.md", "ROADMAP.md"):
         _write(base.parent / "plans" / name, "fixture")
+    _write(base / "GOVERNANCE_ADOPTION_REGISTER.md", "Fabricated adoption register")
     shared = {
         "README.md": ("Start here", "Verification"),
         "AGENT_REGISTRY.md": ("Roles", "Exclusive ownership"),

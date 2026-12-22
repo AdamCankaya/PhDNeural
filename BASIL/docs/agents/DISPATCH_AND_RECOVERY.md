@@ -7,7 +7,7 @@ The repository audit found coordination protocols and manual recovery instructio
 | Capability | Status from inspected repository |
 |---|---|
 | Permanent role definitions 01–07 | Defined in current governance; role registration remains governed by its evidence |
-| Agent 07 role definition | Charter defined. Registration pending |
+| Agent 07 role definition | Investigator confirmed registration. No automatic dispatch or research approval. |
 | Manual session continuation | Documented |
 | Replacement-session initialization | Documented in governance prompt and handoff protocol |
 | Automatic role execution | Not verified |

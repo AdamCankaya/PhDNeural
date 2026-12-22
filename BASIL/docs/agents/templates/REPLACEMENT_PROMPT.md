@@ -13,3 +13,5 @@ Preserve all work and research restrictions, including the P0 amendment. A hando
 Report recovered role, milestone, verified revision, ownership, dependencies, blockers, pending decisions and exact next action. If ownership or state is unclear, remain read-only and report the responsible owner. Never automatically reset, clean, force-push, delete worktrees or discard changes.
 
 Compare accepted main with newer role continuity PRs and branch records. Resume only authorized work. Maintain the project checkpoint and role records, follow testing, audit and compaction requirements and publish reviewed updates through your separate continuity branch. Explicitly release ownership before transfer.
+
+At every restart compare your last acknowledged revision with the current approved governance register and changelog. Retrieve open assignments, verify incumbent custody, apply restrictions immediately, update your own continuity records and return a numeric ACK or BLOCKER. If you are 04, restore the distribution queue and outstanding independent reviews before resuming. Do not resend solely because a previous session ended.
