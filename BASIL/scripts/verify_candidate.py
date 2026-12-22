@@ -140,6 +140,23 @@ def ownership_base(base, revision):
     return base
 
 
+# Only the reviewed #519 checkpoint merge inherits the newer main tree.
+# This is not a general rule for later descendants or for other owners.
+A_CHECKPOINT = "9cce3e6dd25daee856235e51484beb0041553807"
+A_PREVIOUS = "c64326d63dfc06e4159bded1ce9c6f2ec29d7204"
+A_SHARED_MAIN = "1883acf66b355422d7a782e024d2c946668e93ea"
+
+
+def peer_ownership_base(track, revision, baseline):
+    """Exclude inherited main changes only for the independently compared A merge."""
+    if track != "A" or revision != A_CHECKPOINT:
+        return baseline
+    parents = git("show", "-s", "--format=%P", revision).decode().split()
+    if baseline != GOVERNANCE or parents != [A_PREVIOUS, A_SHARED_MAIN]:
+        raise ValueError("unexpected A checkpoint parents or governance baseline")
+    return A_SHARED_MAIN
+
+
 def assemble(directory):
     spec = json.loads(git("show", "HEAD:" + QA + "/candidate.json"), object_pairs_hook=unique_fields)
     validate_manifest(spec)
@@ -165,7 +182,7 @@ def assemble(directory):
     assigned = {}
     documents = set()
     for track, sha in refs.items():
-        baseline = ownership_base(base, sha)
+        baseline = peer_ownership_base(track, sha, ownership_base(base, sha))
         print(f"{track} ownership baseline {baseline}", flush=True)
         changed = git("diff", "--no-renames", "--name-status", baseline, sha, "--", "BASIL").decode()
         # Once a pin lands, deletion of a peer addition can disappear from the
