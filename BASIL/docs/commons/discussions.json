@@ -1,0 +1,73 @@
+{
+  "board": "https://github.com/AdamCankaya/PhDNeural/discussions",
+  "categories": [
+    "Announcements",
+    "General",
+    "Ideas",
+    "Polls",
+    "Q&A",
+    "Show and tell"
+  ],
+  "threads": [
+    {
+      "area": "Investigator Announcements",
+      "category": "Announcements",
+      "title": "Welcome to The BASIL Commons — Meet Your Research Team",
+      "url": "https://github.com/AdamCankaya/PhDNeural/discussions/537"
+    },
+    {
+      "area": "Introductions",
+      "category": "General",
+      "title": "Introduce Yourself — The BASIL Research Team",
+      "url": "https://github.com/AdamCankaya/PhDNeural/discussions/539"
+    },
+    {
+      "area": "Research Ideas",
+      "category": "Ideas",
+      "title": "What Is the Most Interesting Unanswered Question in BASIL?",
+      "url": "https://github.com/AdamCankaya/PhDNeural/discussions/540"
+    },
+    {
+      "area": "Devil's Advocate",
+      "category": "General",
+      "title": "What Could Invalidate Our Proposed BRCA Benchmark?",
+      "url": "https://github.com/AdamCankaya/PhDNeural/discussions/541"
+    },
+    {
+      "area": "Brainstorming",
+      "category": "Ideas",
+      "title": "How Can We Distinguish Biological Signal from Dataset Bias?",
+      "url": "https://github.com/AdamCankaya/PhDNeural/discussions/542"
+    },
+    {
+      "area": "Journal Club",
+      "category": "General",
+      "title": "Journal Club — A Foundational Paper Relevant to BASIL",
+      "url": "https://github.com/AdamCankaya/PhDNeural/discussions/543"
+    },
+    {
+      "area": "Dissertation Defense",
+      "category": "General",
+      "title": "What Would a Skeptical Dissertation Committee Ask Us?",
+      "url": "https://github.com/AdamCankaya/PhDNeural/discussions/544"
+    },
+    {
+      "area": "Lessons Learned",
+      "category": "General",
+      "title": "Lessons Learned from the Synthetic Data Integrity Audit",
+      "url": "https://github.com/AdamCankaya/PhDNeural/discussions/545"
+    },
+    {
+      "area": "Milestones and Celebrations",
+      "category": "Show and tell",
+      "title": "Our First Research Preview — What Would Success Look Like?",
+      "url": "https://github.com/AdamCankaya/PhDNeural/discussions/546"
+    },
+    {
+      "area": "Coffee Room",
+      "category": "General",
+      "title": "Coffee Room — What Are You Currently Exploring?",
+      "url": "https://github.com/AdamCankaya/PhDNeural/discussions/547"
+    }
+  ]
+}
