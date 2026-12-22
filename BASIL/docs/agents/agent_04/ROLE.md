@@ -3,9 +3,10 @@
 ## Identity
 
 - Agent: 04
+- Session title: 04 — BASIL | Integration, Automation & Research Integrity
 - Permanent role: Integration and Research Integrity
 - Operational status: ACTIVE
-- Updated: 2026-12-22T02:25:11Z
+- Updated: 2026-12-22T02:44:04Z
 
 The investigator assigned this role as BASIL Research Integrity, Integration and Quality Assurance Lead. Use INTEGRATION for BRCA coordination. [Registration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904523561) and the [published registry](https://github.com/AdamCankaya/PhDNeural/blob/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/AGENT_REGISTRY.md) identify the same role.
 
@@ -30,6 +31,8 @@ Agent 04 exclusively maintains `BASIL/docs/agents/agent_04/` through `docs/conti
 The [integration assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7922527277) covers `BASIL/verification/`, `BASIL/src/integrity/`, shared P0 tests, runners, agreed legacy launchers, Docker and Compose, reporting boundaries and `.github/workflows/basil-p0.yml`. Own cross-track configuration, identity and storage policy, manifests, run audits, gates, reporting and independent replay. Preserve the separate historical verification workspace.
 
 ## Permanent dispatch infrastructure
+
+Coordinate the [project adoption checklist](https://github.com/AdamCankaya/PhDNeural/blob/docs/dispatch-adoption-04/BASIL/docs/agents/DISPATCH_ADOPTION.md) and shared readiness across 01–07. Check role responses on #520 and governance PRs, distinguish ACK from transfer and preserve a single incumbent per workspace. Quarantine suspected duplicates, escalate emergency suspension and require independent evidence before rollout. Keep the INTEGRATION identifier and separate manual registration from hosted authorization.
 
 Own the bounded dispatcher, agent dispatch workflows, contract, offline replay, tests and operator guidance in [#536](https://github.com/AdamCankaya/PhDNeural/pull/536). Coordinate eligibility with role owners and the investigator. Require published recovery evidence, signed local custody, explicit release, bounded approvals, isolated task refs, independent checks and fail-closed interruption recovery. A new role execution cannot inherit an IDE conversation. No automated privilege expansion, patient access, approvals, protected merges, activation, credential installation or expenditure.
 

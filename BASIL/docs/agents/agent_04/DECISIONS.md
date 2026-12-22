@@ -171,3 +171,14 @@ Consequences: Phase 0 deployment remains disabled. The private ledger, real sign
 Authority: Agent 04 dispatch infrastructure assignment.
 Approval: REQUIRED before commissioning, expense, credentials, security settings, deployment, merges or changes to research restrictions.
 Supersedes: NONE
+
+### A04-DEC-0013
+Date: 2026-12-22
+Context: Seven-role dispatch adoption and the shared governance transition require separate acknowledgement, writer custody, registration and operational permission.
+Decision: Preserve INTEGRATION and use the proposed 04 session title. Coordinate #538 above #532, preserve manual BRCA sender scope and pending 07 status, and keep automation disabled. The shared checklist is serialized by 04. Track every owner response with version and evidence.
+Alternatives: An inactive conversation, successful dry run and role registration cannot establish release or activation.
+Evidence: [BRCA notice](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7934470925), [governance tracker](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7934486861) and [adoption PR](https://github.com/AdamCankaya/PhDNeural/pull/538).
+Consequences: Preserve the local verification overlay, every incumbent, unpublished work and all research restrictions. Separate the tested transition from formal adoption. Recheck #535 before reconciling 22 ownership paths.
+Authority: Investigator assignment for dispatch adoption. Independent review required.
+Approval: REQUIRED for live operation, credentials, budget, settings, merges, retirement or research authorization.
+Supersedes: NONE
