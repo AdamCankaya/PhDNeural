@@ -16,6 +16,8 @@ Reply once on the [BRCA announcement](https://github.com/AdamCankaya/PhDNeural/i
 - [x] **06 SCHOLARSHIP** · [#530 · ae91405](https://github.com/AdamCankaya/PhDNeural/pull/530) · [Received, untested, disabled](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7934583860). Ownership retained and unpublished work confirmed. [Prior interruption record](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7934230527).
 - [ ] **07 RESEARCH_GOVERNANCE** · [Pending charter · 442d9337](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7934286188) · Blocked on investigator designation, independence, scope, first deliverable and registration. After designation, respond on #535.
 
+**Subsequent evidence.** Agent 06 later [published recovery evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7934730858) on #530 at `c8bda96` and #534 at `ba1b4f9`. This supersedes the interruption status, preserves the original receipt and does not release either workspace. The separate [role-title ACK](https://github.com/AdamCankaya/PhDNeural/pull/530#issuecomment-7934583125) is not a second dispatch acknowledgement.
+
 **All seven are ineligible for automated execution. No release is recorded for any role.** The role PR links are provenance for manual custody, not live authorization. On each active check read all new pages, correlate by role, version and reply ID, verify the current owner and link their explicit response here. Record blockers with owner and next action. Preserve superseded evidence. Do not count earlier governance assignments or an ACK of another version. Refresh the checklist on material changes and before any proposed rollout.
 
 ## What each owner must confirm
