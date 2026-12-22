@@ -11,3 +11,9 @@
 
 - Branch docs/agent-continuity-protocol. Added BASIL/docs/agents/, AGENTS.md guidance, BASIL/.cursor/rules/agent-continuity.mdc, BASIL/scripts/validate_agent_continuity.py and BASIL/tests/test_agent_continuity.py.
 - Offline validation and compileall passed. Pytest passed 51 tests and 4 subtests after two audits and stronger handoff checks. Next review the governance PR and reconcile concurrent role records with owners before adoption.
+
+## Temporary Commons implementation
+
+COMMONS_IMPLEMENTATION · feat/basil-commons-personalities on fbcabf2. Profiles in BASIL/docs/agents/agent_*/PERSONALITY.md, BASIL/assets/agents and BASIL/docs/commons at 935ec7b. Welcome #537 and invitations to discuss #539–547 verified. No role replies observed at launch.
+Shared startup proposal in BASIL/docs/agents and offline BASIL/tests/commons at d60df35. Continuity, compileall, 67 tests and 4 subtests passed after two audits and explicit 07 registration safeguard. Commons lint clean. No dispatch or permissions change.
+Next integration milestone is independent review alongside #535. Check its invitation thread and the Commons PR for live status. Preserve #520 routing, registration and custody. No automatic merge.
