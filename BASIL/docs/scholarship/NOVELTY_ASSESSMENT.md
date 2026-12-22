@@ -20,3 +20,7 @@ A high-retention solution can be a consequence of the proposal distribution. Enu
 On 2026-12-21 a web search of Google Patents for `site:patents.google.com biological pathways constrained neural network pathway genes cancer prediction neural network masked patent P-NET` surfaced [US20240395361A1](https://patents.google.com/patent/US20240395361A1/en) through references to activity networks and P-NET. A second query, `site:patents.google.com "neural architecture search" "biological knowledge" genomics AMBER Zhang`, surfaced [CN115810392B](https://patents.google.com/patent/CN115810392B/en) on knowledge-graph gene sequence pretraining. Both are leads only. No claims chart, family search or legal assessment was performed. Screen claims, priority dates, citations and families with institutional support before any intellectual property assertion. No clearance inferred.
 
 See [risks](NOVELTY_RISK_REGISTER.md) and [search limits](SEARCH_LOG.md).
+
+## Follow-up assessment
+
+[Prior work](literature/GRAPH_PRIOR_ART.md) already covers both-margin randomization. The [toy replay](literature/GRAPH_REPLAY.md) explains why matching density or pathway size alone can change feature exposure. A candidate contribution is a prespecified comparison of pathway identity under both constraints, crossed with adaptation under matched budgets. Establish feasibility and movement on each eligible graph before interpreting a null contrast. The [cohort audit](TCGA_COHORT_OVERLAP_REVIEW.md) also rules out counting publications as independent replications without further evidence.

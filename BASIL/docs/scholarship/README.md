@@ -26,3 +26,8 @@ Base fb43ec0. The six-semester plan targets five independent disease models. Ear
 - [05 ef15c02](https://github.com/AdamCankaya/PhDNeural/blob/ef15c02cb1c5f2fcbfe2d7853cfc98017ee2e006/BASIL/docs/scientific_review/A2_INDEPENDENT_RECOMMENDATION.md) supports further review of archival characterization only. Independent statistical decisions remain with 05 and the investigator.
 
 The [later C candidate 4ceba33](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933464793) and [04 update 1a1cfa9](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933513895) require separate verification. Do not transfer earlier results. Recheck pins and approval evidence before integration. Citations use [Pandoc keys](https://pandoc.org/MANUAL.html#citation-syntax) from the local library. Journal selection, scientific use, implementation changes and publication require separate decisions.
+
+## Follow-up audits
+
+- [Nodal study overlap and comparison limits](TCGA_COHORT_OVERLAP_REVIEW.md)
+- [Graph prior art](literature/GRAPH_PRIOR_ART.md) and [synthetic replay](literature/GRAPH_REPLAY.md)
