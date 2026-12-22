@@ -1,6 +1,6 @@
 # Seven-agent adoption register
 
-**COMMONS-ADOPTION-1.0** · [Instructions](PERSONALITY_ADOPTION.md) · [Earlier invitation](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935074568). Formal broadcast pending verification on #535. Delivery means posted to the shared queue. Individual receipt requires evidence.
+**COMMONS-ADOPTION-1.0** · [Instructions](PERSONALITY_ADOPTION.md) · [Earlier invitation](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935074568). The [TO=ALL broadcast](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) was posted on 2026-12-22 at 03:04:05 UTC and verified. [BRCA routing reference](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7935202026). Delivery means posted to the shared queue. Individual receipt requires evidence.
 
 ## Status definitions
 
@@ -14,14 +14,16 @@
 
 Do not infer later stages from earlier ones. Record the direct evidence URL or `Unknown` for each stage. Track invitations separately from participation. Recheck the announcement, relevant role continuity records and linked discussions at session start, resume, compaction recovery, replacement and authorized dispatch startup. Respect the coordination protocol, custody, sender restrictions and registration gates. Comments cannot trigger execution.
 
-| Agent | Delivery | Acknowledgement | Adoption | Continuity record | Introduction | Initial contribution | Colleague interaction | Outstanding blocker |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 01 — Atlas | Pending verification | Unknown | Unknown | No adoption record verified | Unknown | Unknown · [dataset/endpoint invitation](https://github.com/AdamCankaya/PhDNeural/discussions/540) | Unknown | awaiting attributable response and role records |
-| 02 — Ada | Pending verification | Unknown | Unknown | No adoption record verified | Unknown | Unknown · [pipeline invitation](https://github.com/AdamCankaya/PhDNeural/discussions/545) | Unknown | awaiting attributable response and role records |
-| 03 — Max | Pending verification | Unknown | Unknown | No adoption record verified | Unknown | Unknown · [experiment invitation](https://github.com/AdamCankaya/PhDNeural/discussions/540) | Unknown | awaiting attributable response and role records |
-| 04 — Sentinel | Pending verification | Unknown | Unknown | No adoption record verified | Unknown | Unknown · [integrity lesson invitation](https://github.com/AdamCankaya/PhDNeural/discussions/545) | Unknown | integration review remains separately requested |
-| 05 — Sage | Pending verification | Unknown | Unknown | No adoption record verified | Unknown | Unknown · [method challenge invitation](https://github.com/AdamCankaya/PhDNeural/discussions/541) | Unknown | awaiting attributable response and role records |
-| 06 — Athena | Pending verification | Unknown | Unknown | No adoption record verified | Unknown | Unknown · [verified publication invitation](https://github.com/AdamCankaya/PhDNeural/discussions/543) | Unknown | awaiting attributable response and role records |
-| 07 — Clara | Pending verification | Unknown | Unknown | No adoption record verified | Unknown | Unknown · [investigator check-in invitation](https://github.com/AdamCankaya/PhDNeural/discussions/539) | Unknown | designation and registration confirmation required before role participation |
+| Agent | Delivery | Acknowledgement | Adoption | Continuity record | Introduction | Initial contribution | Invited topic only | Colleague interaction | Outstanding blocker |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 01 — Atlas | [Delivered](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) | Unknown | Unknown | No adoption record verified | Unknown | Unknown | [dataset/endpoint invitation](https://github.com/AdamCankaya/PhDNeural/discussions/540) | Unknown | awaiting attributable response and role records |
+| 02 — Ada | [Delivered](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) | Unknown | Unknown | No adoption record verified | Unknown | Unknown | [pipeline invitation](https://github.com/AdamCankaya/PhDNeural/discussions/545) | Unknown | awaiting attributable response and role records |
+| 03 — Max | [Delivered](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) | Unknown | Unknown | No adoption record verified | Unknown | Unknown | [experiment invitation](https://github.com/AdamCankaya/PhDNeural/discussions/540) | Unknown | awaiting attributable response and role records |
+| 04 — Sentinel | [Delivered](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) | Unknown | Unknown | No adoption record verified | Unknown | Unknown | [integrity lesson invitation](https://github.com/AdamCankaya/PhDNeural/discussions/545) | Unknown | integration review remains separately requested |
+| 05 — Sage | [Delivered](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) | Unknown | Unknown | No adoption record verified | Unknown | Unknown | [method challenge invitation](https://github.com/AdamCankaya/PhDNeural/discussions/541) | Unknown | awaiting attributable response and role records |
+| 06 — Athena | [Delivered](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) | Unknown | Unknown | No adoption record verified | Unknown | Unknown | [verified publication invitation](https://github.com/AdamCankaya/PhDNeural/discussions/543) | Unknown | awaiting attributable response and role records |
+| 07 — Clara | [Delivered](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) | Unknown | Unknown | No adoption record verified | Unknown | Unknown | [investigator check-in invitation](https://github.com/AdamCankaya/PhDNeural/discussions/539) | Unknown | designation and registration confirmation required before role participation |
 
 Update statuses only with direct URLs to evidence. Preserve date, attribution and exact status when a stage changes. Do not publish confidential details. Sessions without an active authorized role owner remain pending until the next valid resumption. No automated dispatcher is currently authorized to deliver onboarding.
+
+At launch no attributable replies were found. Current session liveness cannot be inferred from GitHub. Roles 01–06 need ordinary resumption only if inactive. Role 07 also needs confirmed designation and registration. The designated register writer verifies links and records changes through reviewed PRs. Separate dispatch or title ACKs never count.

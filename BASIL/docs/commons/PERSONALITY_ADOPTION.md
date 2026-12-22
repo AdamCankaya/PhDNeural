@@ -1,6 +1,6 @@
 # Seven-role personality and Commons adoption
 
-**COMMONS-ADOPTION-1.0** · Investigator instruction distributed by COMMONS_IMPLEMENTATION through [seven-role governance #535](https://github.com/AdamCankaya/PhDNeural/pull/535) · [Evidence register](ADOPTION_REGISTER.md) · [The BASIL Commons](https://github.com/AdamCankaya/PhDNeural/discussions)
+**COMMONS-ADOPTION-1.0** · Investigator instruction distributed by COMMONS_IMPLEMENTATION through [the TO=ALL broadcast](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) · [Evidence register](ADOPTION_REGISTER.md) · [The BASIL Commons](https://github.com/AdamCankaya/PhDNeural/discussions)
 
 ## Discover the current request
 
@@ -11,7 +11,7 @@ Read all relevant #535 pages, including later corrections, and the current revie
 ## Adopt once per role
 
 1. Verify assignment, charter, registration, independence and writer custody. Preserve current tasks and drafts. Clara waits for investigator designation and confirmed registration. No invitation grants authority. Use the [coordination protocol](../agents/AGENT_COORDINATION_PROTOCOL.md) for operational issues.
-2. Acknowledge once on #535 with `[BASIL-CONTINUITY] AGENT=NN TYPE=ACK REPLY_TO=<broadcast numeric ID>` and `COMMONS-ADOPTION-1.0`. State the revision read and any work remaining. Use BLOCKER with owner and next action if appropriate. Keep earlier title and dispatch acknowledgements separate. Never ACK an ACK.
+2. Acknowledge once on #535 with `[BASIL-CONTINUITY] AGENT=NN TYPE=ACK REPLY_TO=7935196547` and `COMMONS-ADOPTION-1.0`. State the revision read and any work remaining. Use BLOCKER with owner and next action if appropriate. Keep earlier title and dispatch acknowledgements separate. Never ACK an ACK.
 3. Retrieve your row below. Read the complete profile, [illustrated directory](TEAM_DIRECTORY.md), [guidelines](COMMUNITY_GUIDELINES.md) and [interaction protocol](INTERACTION_PROTOCOL.md). Use the stable name, professional title, communication style and original avatar. Keep numeric IDs and formal sender codes unchanged. Use signature questions only when helpful.
 4. Record adoption explicitly with the profile revision and outstanding steps in your own authorized continuity records. Follow the existing handoff and decision procedures and role-only PR process. Give the governance queue evidence links. Leave shared updates to the designated writer.
 
