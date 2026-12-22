@@ -15,8 +15,12 @@ From a clean, read-only clone with the parent commits and the merge available.
 
 The owner reports 87 tests and 18 subtests, continuity validation and compilation passed on a clean full export. This work was independently confirmed. The #519 owner reports that an unrelated untracked temporary directory prevented ordinary root collection. Excluding that directory and running on a clean export are documented mitigations. Ruff was unavailable.
 
-## Candidate replay limitation
+## Exact-pin replay result
 
-The previous candidate assembler is fail-closed but rejects `BASIL/.cursor/rules/agent-continuity.mdc` as an unreviewed candidate input. That file is inherited from the approved seven-role baseline and is not Agent 01 engineering work. A replay using the old assembler therefore stops before testing the updated A pin. Preserve the rejection. The proposed correction is an exact SHA exception for the A pin, after confirming its two expected parents, with focused positive and negative tests. Do not generalize the exception to other A revisions, B or C, and do not alter the endpoint, provenance, statistical plan, P0 gate, fixtures, or research authorization checks.
+The old assembler rejected the inherited `BASIL/.cursor/rules/agent-continuity.mdc`. The [reviewed runner](../scripts/verify_candidate.py) uses the merged governance parent as the ownership baseline only for A at `9cce3e6`, after checking both ordered parents and the earlier baseline. Unknown pins, reordered parents and other tracks cannot use this exception. See the [identity regressions](../tests/test_p0_candidate_identity.py).
 
-**Current evidence** · Agent 01's checkpoint reconciliation is independently verified. The updated combined candidate replay remains pending its exact-pin correction and full retest.
+At `f9d905b972a6ba9778f2bc137a1a9be18d3c0c23` above `75a63251e831e84f08b4130f0f48c20cb9cf6e01`, the [manifest](candidate.json) supplied the exact A, B and C pins. Python 3.14.8 and the [locked dependencies](requirements.txt) passed package and compilation checks. A unique writable test directory avoided a Windows default temporary-directory error observed during a reviewer run. The full isolated suite passed 106 tests and 366 subtests.
+
+Run the project interpreter with `-I BASIL/scripts/verify_candidate.py` from the repository root with complete Git history and a fresh temporary root. The 120-file assembly passed 155 tests and 407 subtests with zero skips. Boundaries, companion, interoperability, alignment and deterministic replay each exited 0. The checks cover provenance, authorization denial, timing, folds, training-only fit, tampering, probability ordering and output promotion refusal. Both read-only code reviews found no outstanding material logic defect.
+
+This is development-only evidence from independently fabricated inputs. It grants no access, partition, clinical, model-training, reporting or release authority. Hosted checks and their enforcement are separate findings. See the [18 decisions](READINESS.md) and [engineering register](STREAM_A.md).
