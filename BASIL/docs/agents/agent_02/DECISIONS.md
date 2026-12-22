@@ -134,3 +134,27 @@ Consequences: Check the register and prior contributions on recovery. Supply lin
 Authority: Investigator instruction to complete the [Commons request](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547).
 Approval: APPROVED for scoped, public-safe participation. Shared register edits stay with the maintainer.
 Supersedes: NONE
+
+### A02-DEC-0011
+
+Date: 2026-12-22
+Context: Main 30cd37443b58d1d5abb86eb2a3080ea2c175ad7b contains #526 and #522. The incumbent verified clean workspaces, the same B records and earlier replies. The merged shared process records B verification as pending.
+Decision: Retain manual custody of both workspaces. Continue publication on the existing role branch from its merged descendant. Preserve decisions 0001–0010 and the assigned title and Commons identity. Rely on the prior numeric receipts unless a new assignment requires a reply.
+Alternatives: A duplicate writer or a second acknowledgement would obscure the original evidence. The shared register remains with Agent 04.
+Evidence: [Owner completion](https://github.com/AdamCankaya/PhDNeural/pull/526#issuecomment-7938255960), [formal ACK](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7938268925), [04 owner comparison](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7938573810), [merged process](https://github.com/AdamCankaya/PhDNeural/pull/550) and [disabled dispatch checklist](../DISPATCH_ADOPTION.md).
+Consequences: Reconcile only B records. The earlier merge-order review supports recovery. Formal governance verification remains separate. A proposal, a merge or a check confers no activation or transfer rights.
+Authority: Investigator reactivation of the incumbent Agent 02 and the merged governance change protocol.
+Approval: APPROVED for manual record maintenance and scoped follow-up. No transfer, automated dispatch or research permission.
+Supersedes: NONE
+
+### A02-DEC-0012
+
+Date: 2026-12-22
+Context: Atlas requested downstream confirmation for #556 abb09009d72a1e7a171857365fd17c45d2f7d3a9. Max requested a receipt check for #561 f4e1d569a6756f944e326c7b441f17be4c56b50b. Integration reported eight failed receipt-origin denials on #523.
+Decision: Retain B 1.0.0 at 4472be7c426c5d558656b3f75d020d0ad28c324a. Accept the unchanged synthetic input interface for development replay only. Keep acquisition and research eligibility blocked.
+Alternatives: Changing the B receipt would break a compatible boundary. Downstream fixture replay cannot authenticate acquisition receipts.
+Evidence: [A confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7957852233), [C confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7957856245) and [independent upstream blocker](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7947311428).
+Consequences: Preserve participant isolation, training-only preprocessing, memory-only replay and the sealed test boundary. Repeat affected synthetic checks at the next reviewed A pin. Agent 04 retains independent negative testing and protected replay controls.
+Authority: Assigned B1–B3 engineering and authorized BRCA coordination.
+Approval: APPROVED for synthetic verification only. No freeze, protected input, research reservation, fitting, publication or release.
+Supersedes: NONE
