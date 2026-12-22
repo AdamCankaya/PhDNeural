@@ -138,3 +138,14 @@ Consequences: Keep A2 provisional. No freeze, patient access, partition, researc
 Authority: Agent 04 classifies engineering evidence. Investigator, clinical reviewer and institution retain their decisions.
 Approval: NOT REQUIRED to record verification. Research authorization remains blocked.
 Supersedes: NONE
+
+### A04-DEC-0010
+Date: 2026-12-22
+Context: Step 3 follows the recorded #524 and #527 merges. [Agent 03 reported](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7929093489) after the earlier assessment. All three findings are now in.
+Decision: Reconcile only the Agent 04 records from [57d5e8a](https://github.com/AdamCankaya/PhDNeural/tree/57d5e8a90a40fe459c75eba0b87d2bda9725e1cc/BASIL/docs/agents/agent_04) and [adopted main](https://github.com/AdamCankaya/PhDNeural/tree/fb43ec0964ef684ffcb5f6e2d901d370a86300a6/BASIL/docs/agents/agent_04) on the role branch. Retain the bootstrap mandate, decision 0001 and all later decisions. A04-DEC-0009 still governs the restricted P0 assessment.
+Alternatives: Restoring a bootstrap snapshot would omit the later replay and two-workspace recovery state. Copying an implementation handoff over a role PR could orphan subsequent decisions.
+Evidence: The [seed handoff](https://github.com/AdamCankaya/PhDNeural/blob/fb43ec0964ef684ffcb5f6e2d901d370a86300a6/BASIL/docs/agents/agent_04/HANDOFF.md) records a201081, f132c8f, the earlier 48 tests with 82 subtests, failed combined run 50873336254 and then-pending B 95a9271. Preserve that history and the [earlier #523 records](https://github.com/AdamCankaya/PhDNeural/tree/539773b681fcfe9439c101adc00f4665fa33af0a/BASIL/docs/agents/agent_04). Replay at 539773b used A c64326d, B 4472be7 and C 83e1271. The [assessment](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7928660923) separates observed state and owner declarations.
+Consequences: Route governance corrections through role PRs and #532. Keep both workspace histories, including the nonportable local overlay. Before any transfer obtain a separate release per workspace and account for every local entry. Preserve the 18 decisions, all five P0 requirements and the investigator hold on research.
+Authority: Agent 04 owns these records. C owns the #521 correction. Authorized reviewers retain PR decisions. The investigator resolves disputed ownership and directs scientific or institutional decisions to the appropriate reviewers.
+Approval: NOT REQUIRED for this record. No PR merge, transfer, clinical decision, scientific authorization, real partition, training, publication or release.
+Supersedes: A04-DEC-0008

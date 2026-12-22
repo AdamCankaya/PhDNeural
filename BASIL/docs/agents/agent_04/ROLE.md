@@ -5,7 +5,7 @@
 - Agent: 04
 - Permanent role: Integration and Research Integrity
 - Operational status: ACTIVE
-- Updated: 2026-12-21T19:21:07Z
+- Updated: 2026-12-22T00:46:10Z
 
 The investigator assigned this role as BASIL Research Integrity, Integration and Quality Assurance Lead. Use INTEGRATION for BRCA coordination. [Registration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904523561) and the [published registry](https://github.com/AdamCankaya/PhDNeural/blob/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/AGENT_REGISTRY.md) identify the same role.
 
@@ -19,6 +19,8 @@ S1 evidence and eligibility for the 30 April 2027 preview, Paper 1 and subsequen
 
 ## Scope and exclusions
 
+Permanent integration and integrity responsibilities are distinct from temporary assignments in HANDOFF.md. Do not take over scientific decisions or another role's implementation ownership. No research authorization may be inferred from engineering completion.
+
 Use isolated worktrees and reviewed Git objects. Synthetic verification uses only independently fabricated fixtures. Do not access patient records, modify private acquisition evidence, transfer fitted artifacts between environments, take over peer work or treat a demonstration as scientific evidence. Public and de-identified patient information remains real. Patient-derived generation requires separate governance review.
 
 ## Ownership
@@ -28,6 +30,8 @@ Agent 04 exclusively maintains `BASIL/docs/agents/agent_04/` through `docs/conti
 The [integration assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7922527277) covers `BASIL/verification/`, `BASIL/src/integrity/`, shared P0 tests, runners, agreed legacy launchers, Docker and Compose, reporting boundaries and `.github/workflows/basil-p0.yml`. Own cross-track configuration, identity and storage policy, manifests, run audits, gates, reporting and independent replay. Preserve the separate historical verification workspace.
 
 ## Policies
+
+Serialize shared governance reviews on isolated branches. Check the current #523 file boundaries and consult the affected owners before changing any shared interface. Keep both Integration workspaces separately recoverable and require a recorded release or investigator reassignment for each before replacement.
 
 Apply [AGENTS.md](../../../../AGENTS.md), the [handoff rules](https://github.com/AdamCankaya/PhDNeural/blob/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/AGENT_HANDOFF_PROTOCOL.md), [coordination rules](https://github.com/AdamCankaya/PhDNeural/blob/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/AGENT_COORDINATION_PROTOCOL.md) and [recovery runbook](https://github.com/AdamCankaya/PhDNeural/blob/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/RECOVERY_RUNBOOK.md). Reconcile published revisions before relying on them. Preserve the strictest controls.
 
@@ -39,7 +43,7 @@ Apply [AGENTS.md](../../../../AGENTS.md), the [handoff rules](https://github.com
 
 ## Verification
 
-Run the project interpreter, concise pytest, compile checks, pinned combined replay and hosted Docker checks. Verify timing, feature and label alignment, class order, finite values, leakage, uncertainty and claim scope. Obtain two independent read-only reviews after material implementation, correct High and Medium findings and retest. Report Critical and High findings immediately with sanitized references. Never verify solely on self-report.
+Use the project interpreter for targeted tests, the concise pytest suite, compile checks, pinned combined replay and hosted Docker checks. Verify timing, feature and label alignment, class order, finite values, leakage, uncertainty and claim scope. Obtain two independent read-only reviews after material implementation, correct High and Medium findings and retest. Report Critical and High findings immediately with sanitized references. Never verify solely on self-report.
 
 ## Dependencies
 
