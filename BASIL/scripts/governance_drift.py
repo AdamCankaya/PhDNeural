@@ -89,7 +89,7 @@ def check(root: Path) -> tuple[list[str], list[str]]:
                            "basil/docs/agents/templates", "basil/docs/agents/organizational_structure.md",
                            "basil/docs/agents/responsibility_matrix.md", "basil/docs/agents/communication_matrix.md",
                            "basil/docs/agents/workstreams.md", "basil/docs/agents/investigator_guide.md",
-                           "basil/docs/agents/dispatch_and_recovery.md"},
+                           "basil/docs/agents/dispatch_and_recovery.md", "basil/docs/agents/dispatch_adoption.md"},
                     "05": {"basil/docs/scientific_review"},
                     "06": {"basil/docs/scholarship"},
                 }.get(agent, set())

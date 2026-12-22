@@ -38,6 +38,22 @@ ACTION=<owner and next step>
 
 Statuses are PROVISIONAL, STABLE, SUPERSEDED and BLOCKED. A policy's STABLE status does not freeze an endpoint.
 
+## Dispatch messages v1.0
+
+Preserve all existing message types and active-session checks. Follow [the adoption checklist](DISPATCH_ADOPTION.md). BRCA participants reply once to [7934470925](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7934470925) with ACK or BLOCKER. Project-wide responses, including any designated 07 response, use [7934486861](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7934486861). Distinguish receipt from validation, current custody, unpublished work and blockers. Do not repeat a response in both channels.
+
+| Event | Meaning and evidence |
+|---|---|
+| DISPATCH_REQUEST | Authenticated structured submission and request ID. Issue text cannot launch work. |
+| DISPATCH_ACCEPTED / DISPATCH_STARTED | Conditional admission and run ID in the private ledger. |
+| DISPATCH_DEFERRED | Unresolved custody, budget, contention or dependency. No takeover. |
+| DISPATCH_COMPLETE | Verified scoped outcome, evidence link and draft PR if applicable. |
+| DISPATCH_FAILED / DISPATCH_BLOCKED | Failure or refused operation. Identify the owner and next safe action. |
+| RESUME_REQUEST | One authorized, explicitly dispatched return review bound to the originating result and returned run ID. |
+| OWNERSHIP_RELEASED | Verified custody transition for the exact workspace or hosted run. A public message alone cannot release ownership. |
+
+Reserve public messages for material sanitized outcomes. Include the request UUID and run link when available. Keep operational state private. Automatic execution stays off. On duplicate execution or an unexpected request, stop affected writes and follow [emergency recovery](RECOVERY_RUNBOOK.md).
+
 ## Research integrity
 
 Apply [RESEARCH_INTEGRITY.md](../plans/RESEARCH_INTEGRITY.md), [preview R1–R6](../plans/RESEARCH_PREVIEW_2027-04-30.md) and [P0 v1.0.0](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) to every role and replacement. Recheck the full [18-item checklist](https://github.com/AdamCankaya/PhDNeural/issues/520#acceptance-checklist) against the candidate. Preserve stricter restrictions.

@@ -97,7 +97,8 @@
         "BASIL/docs/agents/COMMUNICATION_MATRIX.md",
         "BASIL/docs/agents/WORKSTREAMS.md",
         "BASIL/docs/agents/INVESTIGATOR_GUIDE.md",
-        "BASIL/docs/agents/DISPATCH_AND_RECOVERY.md"
+        "BASIL/docs/agents/DISPATCH_AND_RECOVERY.md",
+        "BASIL/docs/agents/DISPATCH_ADOPTION.md"
       ],
       "dependencies": [
         "01",

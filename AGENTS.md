@@ -20,6 +20,11 @@
 - Never schedule local work through Windows automation or a local scheduled agent. Avoid Task Scheduler, detached PowerShell jobs and hidden background launchers.
 - Use GitHub Actions for unattended work. Use an approved self-hosted runner when required. If the necessary runner is unavailable, report the blocker instead of creating a local schedule or detached process.
 
+## Dispatch and session custody
+
+- At startup review the [seven-role adoption checklist](BASIL/docs/agents/DISPATCH_ADOPTION.md). Automatic execution is disabled. Preserve incumbents, active processes and unpublished work in every workspace. Confirm explicit release and receiving ownership or supervised reassignment before a replacement writes. An ACK, timeout, idle IDE, completed task or comment grants no authority.
+- Never run a parallel writer for the same role, branch or exclusive scope. Require signed claim, renewal and release only after approved commissioning. On a collision or uncertain custody stop affected writes, preserve evidence and alert Integration and the investigator. All P0 restrictions remain in force.
+
 ## Permanent agent continuity
 
 - At startup follow [BASIL continuity](BASIL/docs/agents/README.md). Identify your role. Read the registry, shared protocols, recovery runbook, ROLE.md, HANDOFF.md, DECISIONS.md, checkpoint, applicable plans, issues and PRs. Inspect worktree, status, branch and HEAD. Reconcile records and local changes. Confirm previous writer release or investigator reassignment before taking ownership. Preserve all other work.

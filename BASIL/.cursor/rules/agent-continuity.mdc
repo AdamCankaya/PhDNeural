@@ -3,6 +3,8 @@ description: Recover BASIL assignments and preserve research governance in every
 alwaysApply: true
 ---
 
+Read BASIL/docs/agents/DISPATCH_ADOPTION.md. Dispatch is disabled. Keep local owners until explicit release and receiving confirmation. Inventory drafts and processes in every workspace. An ACK, stopped session or expired lease does not transfer ownership. Never run duplicate writers. On uncertainty stop affected writes, preserve evidence and alert Agent 04 and the investigator. Only after approved commissioning use signed claim, renewal and release.
+
 Read AGENTS.md and BASIL/docs/agents/README.md at startup. Follow the registry, handoff, coordination and recovery protocols. Identify your role and read its ROLE.md, HANDOFF.md and DECISIONS.md. Inspect git status, worktree, branch and HEAD. Reconcile docs/GOAL_STATE.md, applicable PRs, plans and issue updates. Preserve all changes and confirm relinquishment before assuming write ownership.
 
 Keep P0 restrictions, testing, independent audits, Docker rules and compaction safeguards in force. Checkpoint after material milestones and before replacement. Record evidence, dependencies, blockers and exact recovery instructions. Publish reviewed records on separate role continuity branches. Keep private material out of records. Never discard changes during recovery.

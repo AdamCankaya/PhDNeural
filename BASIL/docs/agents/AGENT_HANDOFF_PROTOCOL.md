@@ -7,6 +7,12 @@
 3. Refresh published refs when available. Compare accepted main, open continuity PR, research head, prior progress files, test evidence and issue updates. Read applicable plans and the full relevant coordination thread. Record stale or unavailable sources as unknown. Git establishes file state, explicit decisions establish authorization. Apply the strictest restriction until conflicts are resolved.
 4. Report the recovered scope, revision, blockers, missing replies and next action. Require explicit previous-writer relinquishment or investigator-confirmed reassignment for each workspace before writing. Verify no pending process can still modify it. Silence, an old timestamp or a shared login proves nothing.
 
+## Dispatch custody
+
+Follow [dispatch adoption](DISPATCH_ADOPTION.md). Retain existing local custody. Link the version-specific ACK or blocker and record the previous writer, verified branch and SHA, active jobs, unpublished work status and next step for every workspace. Keep logical workspace names public and private details local. An ACK is independent of release. A replacement requires preserved evidence, explicit relinquishment and receiving confirmation or investigator-led recovery.
+
+After approval only, verify a signed claim before any write. Renew the same session before continuing. Before release, stop affected writers, verify published recovery for each workspace, account for excluded files, update the handoff and append material decisions. Check the server receipt before transferring. No credentials, signing material or private state in handoffs.
+
 ## Checkpoints
 
 - Keep permanent mandates in ROLE.md and current assignments in HANDOFF.md. Use the [handoff template](templates/HANDOFF_TEMPLATE.md) after material decisions, milestones, contract changes, tests, audits, failures and before any planned transfer. Use UTC to the second and at most 59 physical lines. Include a concrete next command or action, dependencies and responsible owners.

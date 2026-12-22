@@ -93,6 +93,25 @@ class GovernanceDriftTests(unittest.TestCase):
         errors, _ = check(self.root)
         self.assertTrue(any("scope is not registered for this role" in item for item in errors))
 
+    def test_dispatch_checklist_stewardship_is_path_and_role_specific(self):
+        path, data = self.registry()
+        roles = {role["id"]: role for role in data["roles"]}
+        checklist = "BASIL/docs/agents/DISPATCH_ADOPTION.md"
+        scopes = roles["04"]["exclusive_paths"]
+        if checklist not in scopes:
+            scopes.append(checklist)
+        path.write_text(json.dumps(data), encoding="utf-8")
+        errors, _ = check(self.root)
+        self.assertFalse(errors, errors)
+        scopes.remove(checklist)
+        for role, extra in (("01", checklist), ("04", checklist + ".bak"), ("04", "BASIL/docs/agents/dispatch")):
+            with self.subTest(role=role, path=extra):
+                roles[role]["exclusive_paths"].append(extra)
+                path.write_text(json.dumps(data), encoding="utf-8")
+                errors, _ = check(self.root)
+                self.assertTrue(any("scope is not registered for this role" in error for error in errors))
+                roles[role]["exclusive_paths"].pop()
+
     def test_registration_staleness_is_a_debt_not_a_false_ack(self):
         path, data = self.registry()
         data["roles"][6]["registration"] = "Pending registration"

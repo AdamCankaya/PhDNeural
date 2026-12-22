@@ -22,6 +22,8 @@ Look up 05 SCIENTIFIC_REVIEW and 06 SCHOLARSHIP in the [registry](AGENT_REGISTRY
 - 06 prepares a reproducible search and source inventory, verifies references, and documents positioning, novelty and support for dissertation and Paper 1 claims.
 - Keep role records on the permanent continuity branches. Agent 04 records reviewed registrations in a separate governance PR. Use a scoped review or writing PR for broader work with the investigator. No registration grants patient access or scientific or release approval.
 
+Read the [seven-role dispatch checklist](DISPATCH_ADOPTION.md) before assuming a workspace. Automatic dispatch remains disabled. Use the role-specific ACK route and preserve every local writer until an explicit transfer.
+
 ## Verification
 
 From the repository root run these offline checks with dependencies already installed.

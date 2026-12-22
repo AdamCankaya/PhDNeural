@@ -14,6 +14,12 @@ IDs survive changes of operator, machine, phase and branch. The links open each 
 | [06 · SCHOLARSHIP](agent_06/ROLE.md) Literature Review & Dissertation Development | scholarship · `docs/basil-literature-dissertation` | [Assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928433947) and [independence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928512378) | Discover and verify literature, assess positioning and novelty, manage bibliography, and develop dissertation and Paper 1 drafts. Trace claims to checked sources, implementation revisions and independent review. |
 | [07 · RESEARCH_GOVERNANCE](agent_07/ROLE.md) Research Governance & Scientific Approvals | [docs/continuity-agent-07](https://github.com/AdamCankaya/PhDNeural/pull/551) | Registered by investigator on 22 December 2026 UTC | Coordinate Stream B evidence. No #520 sender right or human approval authority. |
 
+## Dispatch eligibility
+
+The [adoption checklist](DISPATCH_ADOPTION.md) covers seven permanent identities. Roles 01–06 retain their existing BRCA responsibilities and historical registration evidence. The seventh charter, **07 · RESEARCH_GOVERNANCE**, coordinates approval evidence under the investigator. The investigator confirmed registration. The [earlier designation notice](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7934286188) is historical. [Operational recovery](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7936554011) requires the [07 owner’s role PR](https://github.com/AdamCankaya/PhDNeural/pull/551) and explicit custody evidence. Route those matters through governance. No 07 sender rights, workspace transfer, scientific approval or access authority have been granted.
+
+Registration, dispatch acknowledgement, custody, eligibility and live authorization are separate decisions. The checklist is a shared governance record with Agent 04 as sole editor. Use the [adopted seven-role structure](https://github.com/AdamCankaya/PhDNeural/pull/535) and the exclusive paths below. Missing, unmerged, contradictory or ineligible entries block hosting. Existing manual custody continues within established limits. All automated roles remain disabled.
+
 ## Registration evidence
 
 The [investigator-authorized routing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928465424) covers all six identifiers. Agent 04 checks each permanent role PR against the assignment, actual branch, exclusive paths, independence, conflicts, dependencies and first deliverable before accepting it. A registration authorizes only that documentation role. Preserve prior seed entries as history. Follow the [coordination protocol](AGENT_COORDINATION_PROTOCOL.md) and [recovery runbook](RECOVERY_RUNBOOK.md).
@@ -52,6 +58,7 @@ The [structured registry](agent_registry.json) gives the exact titles and identi
 | 04 | BASIL/docs/agents/WORKSTREAMS.md |
 | 04 | BASIL/docs/agents/INVESTIGATOR_GUIDE.md |
 | 04 | BASIL/docs/agents/DISPATCH_AND_RECOVERY.md |
+| 04 | BASIL/docs/agents/DISPATCH_ADOPTION.md |
 | 05 | BASIL/docs/agents/agent_05 |
 | 05 | BASIL/docs/scientific_review |
 | 06 | BASIL/docs/agents/agent_06 |
