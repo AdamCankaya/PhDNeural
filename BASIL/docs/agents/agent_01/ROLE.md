@@ -6,7 +6,7 @@
 - Permanent role: 01 — BASIL | Data Acquisition & Clinical Endpoints
 - Identifier: A · Engineering and Scientific Research divisions
 - Operational status: ACTIVE · existing track A
-- Updated: 2026-12-22T04:15:59Z
+- Updated: 2026-12-22T09:55:09Z
 
 ## Mission
 
@@ -27,7 +27,7 @@ Audit open TCGA-BRCA clinical and specimen records and STAR gene expression firs
 ## Ownership
 
 - Continuity workspace on `docs/continuity-agent-01` owns only ROLE.md, HANDOFF.md and DECISIONS.md in `BASIL/docs/agents/agent_01/`. Agent 04 coordinates shared governance. Never overwrite bootstrap history or peer records.
-- Acquisition workspace on `feat/brca-a1-a2-endpoint-audit` owns `BASIL/scripts/audit_brca_preview.py`, `BASIL/scripts/verify_brca_source.py`, A1/A2 records under `BASIL/experiments/brca/`, and `BASIL/docs/data/brca_*`.
+- Acquisition workspace on `feat/brca-atlas-recovery` follows the merged `feat/brca-a1-a2-endpoint-audit` (#519) and owns `BASIL/scripts/audit_brca_preview.py`, `BASIL/scripts/verify_brca_source.py`, A1/A2 records under `BASIL/experiments/brca/`, and `BASIL/docs/data/brca_*`.
 - Under `BASIL/src/data/adapters/brca/` own A's assay, endpoint, feasibility, fixture_parent, inventory, provenance and snapshot modules. Own `BASIL/tests/test_brca_{endpoint,inventory,research_audit}.py`. Other adapter files belong to B. Agree on a single writer before any shared edit, including project checkpoints.
 
 ## Policies

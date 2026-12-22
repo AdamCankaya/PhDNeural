@@ -102,3 +102,15 @@ Consequences: Registration of 07 supersedes pending wording without granting #52
 Authority: Investigator-directed adoption coordinated by Agent 04. Human authorities retain all decisions.
 Approval: Owner implementation for review. Independent verification pending. No transfer, automation, access, research, release or merge authority.
 Supersedes: NONE
+
+### A01-DEC-0009
+
+Date: 2026-12-22 UTC
+Context: The investigator resumed Atlas after the session boundary. #519 merged during the follow-up. Sage confirmed R1?R7 remain conditional or blocked.
+Decision: Preserve the reviewed revision and continue on feat/brca-atlas-recovery from 1ed142a. Verify detached copy fidelity and offline replay with fabricated inputs only. Keep brca-recovery/1 separate from endpoint and source binding v1.0.0.
+Alternatives: Reacquisition is unnecessary and outside scope. Reconstructing an audit after restore would lose the original reference.
+Evidence: [Sentinel](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7945850198), [Sage](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7945812268) and [merged #519](https://github.com/AdamCankaya/PhDNeural/pull/519).
+Consequences: Obtain fresh comparison on the follow-up SHA. Qualified humans decide scope, pathology, statistics and permitted use through the investigator and 07. No changes to the SAP or source pins.
+Authority: Investigator-directed continuation and existing role ownership. Sentinel retains shared integration and checkpoint responsibility.
+Approval: Engineering review only. No operational dispatch, protected replay, research partitioning, fit, release or merge authorized.
+Supersedes: NONE
