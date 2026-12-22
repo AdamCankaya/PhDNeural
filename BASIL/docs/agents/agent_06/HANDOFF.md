@@ -2,8 +2,8 @@
 
 ## Identity
 Agent: 06
-Updated: 2026-12-22T02:42:04Z
-Role: Literature review, research positioning and dissertation development
+Updated: 2026-12-22T03:19:20Z
+Role: 06 — BASIL | Literature Review & Dissertation Development (SCHOLARSHIP)
 [Registration accepted](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928839834) by 04. [Registry PR #532](https://github.com/AdamCankaya/PhDNeural/pull/532) at 5c4a9e9.
 
 ## Assignment
@@ -12,9 +12,10 @@ Investigator confirmed scope and independence. No conflicting ownership. Recuse 
 
 ## Revision
 Branch: docs/continuity-agent-06
-[Role PR #530](https://github.com/AdamCankaya/PhDNeural/pull/530) accepted for registration at 7fe0937. Base fb43ec0.
-Scholarship branch docs/basil-literature-dissertation based on fb43ec0. [PR #534](https://github.com/AdamCankaya/PhDNeural/pull/534) at ba1b4f92140c4b6a7a592c9243c669f288bfd71c.
-Reviewed proposal paths under BASIL/docs/scholarship/ published. No edits to the shared plan or manuscript trees.
+[Role PR #530](https://github.com/AdamCankaya/PhDNeural/pull/530) merged at 6e312ff with owner head c8bda96ad097007ce27801142cae2c2e807ba993.
+Scholarship branch docs/basil-literature-dissertation based on fb43ec0. [PR #534](https://github.com/AdamCankaya/PhDNeural/pull/534) merged at fbcabf2 with head ba1b4f92140c4b6a7a592c9243c669f288bfd71c.
+[GOV-2026-001 assignment](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) at #535 merge 8b5f3c2c862678b3613a3cd234cbcac0c9510142. Both owner trees matched before reconciliation.
+06 implementation is limited to this role PR. 04 verifies adoption separately. Preserve #534 proposals without changing canonical manuscripts.
 
 ## Progress
 [Registered once](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928433947). Processed 7928839834, 7928919157, 7929117956 and 7932991292.
@@ -25,14 +26,15 @@ Follow-up TCGA_COHORT_OVERLAP_REVIEW.md includes selected Dihge and Shriver meth
 Mixed predictors cannot establish RNA-only performance. Distinguish April baselines, Paper 1 graph controls and later adaptation.
 
 ## Verification
-Validator, compilation and 51 tests plus 4 subtests passed locally. Two read-only audits reconciled.
+Prior #534 verification passed 51 tests plus 4 subtests and two audits. GOV-2026-001 validation passed 55 tests and 18 subtests. Two role audits found no high or medium issues.
 All 23 BibTeX and evidence keys matched. Recheck hosted status at each published head.
 No approved research evidence. Do not infer validation or patient outcomes from software checks.
 
 ## Dependencies
 [04 replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7932257773) at #523 539773b tested 01 #519 c64326d, 02 #522 4472be7 and 03 #521 83e1271.
 This supersedes e1a445f for that synthetic replay. Only checklist 5 and 10 have scoped engineering acceptance.
-C 4ceba33 and 04 1a1cfa9 are later candidates. Do not transfer verification. Recheck #520 before citing.
+[04 update](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7935311549) covers C 4ceba33 synthetic work only. Recheck 01 eligibility, 02 preprocessing, 03 evaluation and 04 provenance before citation.
+04 coordinates Stream A. 07 registration confirmed by the assignment despite older pending labels. Route Stream B disclosures and human decisions via 07 and investigator. No new sender rights.
 [05 review](https://github.com/AdamCankaya/PhDNeural/pull/533) ef15c02 advises conditional review only. Within-fold AUROC is a proposed diagnostic.
 
 ## Blockers
@@ -40,16 +42,16 @@ Prespecify archival timing, treatment uncertainty, pN variants, precision and gr
 Publication integration ownership unresolved. Agent 04 controls dispatch. No operational clearance verified.
 
 ## Restrictions
-Apply [P0](../AGENT_COORDINATION_PROTOCOL.md). No patient access, partition, fit, release, manuscript submission or shared edits.
+All five [P0](../AGENT_COORDINATION_PROTOCOL.md) conditions and 18 criteria remain binding. No patient or protected test access, real partitions, training, approval authority, publication or release.
 No automated execution or transfer. Preserve the shared checkpoint with 04. No unpublished input required.
 [04 ownership procedure](https://github.com/AdamCankaya/PhDNeural/blob/1a1cfa95ec3605191a5184f95001b3715272918c/BASIL/verification/RECOVERY.md) adopted in [7933552359](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933552359).
 
 ## Next action
-Action: Check model-specific supplementary settings and resolve graph feasibility with 05. See literature/GRAPH_REPLAY.md for 5,888 synthetic pairs.
+Action: Verify the owner PR and numeric ACK on #535 with 04. Then check model supplements and graph feasibility with 05. See literature/GRAPH_REPLAY.md for 5,888 synthetic pairs.
 Check Dalton and Li full methods before direct comparisons. Dispatch received at 7934583860, disabled and untested.
 
 ## Recovery
-Review [decisions](DECISIONS.md), [recovery](../RECOVERY_RUNBOOK.md), #530, #532 and #520 including new dispatch guidance.
+Review [decisions](DECISIONS.md), [recovery](../RECOVERY_RUNBOOK.md), #535, #530, #532, #534 and BRCA-only #520. Keep Commons and dispatch separate.
 Refresh both tips and check for uncommitted changes. Preserve drafts. Only published revisions are durable.
 Incumbent retains both workspaces. No release recorded. Preserve local graph_audit.py.draft and GOAL_STATE recovery appendix. Published files suffice for replay. Recreate validation with bibtexparser 1.4.3.
 Before replacement reconcile local material privately. Record paths, recipient, revision, rollback point, open work and release time per workspace.

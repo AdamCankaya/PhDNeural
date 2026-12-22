@@ -82,3 +82,15 @@ Consequences: Original interruption resolved. Check model supplements and two fu
 Authority: Investigator resume and publication direction. #530 assignment 7934285727 and #520 receipt 7934583860.
 Approval: PROVISIONAL for review only. No P0 release or custody transfer.
 Supersedes: NONE
+
+### A06-DEC-0007
+
+Date: 2026-12-22
+Context: [GOV-2026-001](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) requires a new owner response after the governance merge. The previous proposal response did not cover adoption.
+Decision: Adopt the merged 06 mandate. Lead dissertation preparation, support 05 on literature and claim verification, rely on 04 for engineering provenance and route governance evidence through 07 to human decision-makers.
+Alternatives: The original register retains bootstrap labels. Use documented 04 acceptance for 06 and the investigator confirmation of 07 in the assignment. Neither registration nor a listed path transfers custody.
+Evidence: [#535 merge](https://github.com/AdamCankaya/PhDNeural/commit/8b5f3c2c862678b3613a3cd234cbcac0c9510142) preserved the role directory from #530 c8bda96 and scholarship directory from #534 ba1b4f9. Both path comparisons were clean before editing.
+Consequences: Retain both incumbent workspaces and local recovery materials. Preserve all five P0 conditions, 18 criteria and BRCA-only #520 routing. No automated dispatch, research activity, self-approval, submission or release. Agent 04 handles shared corrections and verification.
+Authority: Investigator-directed resumption and 04 assignment 7935485116. The earlier #530 and #534 merges remain in force.
+Approval: Owner acknowledgement only. Independent verification and human decisions remain separate.
+Supersedes: NONE
