@@ -86,9 +86,24 @@ def unique_fields(pairs):
     return result
 
 
-def assign_peer(changed, sha, owners, assigned, head_entries, peer_entries, documents=None):
+C_POLICY = "BASIL/tests/fixtures/brca_c/a2_v1_policy.json"
+A_ENDPOINT = "BASIL/experiments/brca/endpoint.schema.json"
+
+
+def check_policy(a_tree, c_tree):
+    # The standalone C tests carry a copy. The combined replay reads only A.
+    endpoint = a_tree.get(A_ENDPOINT)
+    if not endpoint or c_tree.get(C_POLICY) != endpoint:
+        raise ValueError("standalone C policy differs from the reviewed A endpoint")
+
+
+def assign_peer(changed, sha, owners, assigned, head_entries, peer_entries, documents=None, *, policy_copy=False):
     for line in changed.splitlines():
         status, path = line.split("\t")
+        if policy_copy and path == C_POLICY and status in ("A", "M"):
+            if path in owners and head_entries.get(path) != peer_entries.get(path):
+                raise ValueError("changed standalone C policy in integration")
+            continue
         # Governance records never enter the assembly or confer authority.
         if path.startswith("BASIL/docs/agents/") and path.endswith(".md"):
             continue
@@ -146,6 +161,7 @@ def assemble(directory):
     owners = set(git("diff", "--no-renames", "--name-only", ownership_base(base, "HEAD"), "HEAD", "--", "BASIL")
                  .decode().splitlines())
     trees = {ref: tree_entries(ref) for ref in ["HEAD", *refs.values()]}
+    check_policy(trees[refs["A"]], trees[refs["C"]])
     assigned = {}
     documents = set()
     for track, sha in refs.items():
@@ -156,7 +172,10 @@ def assemble(directory):
         # baseline-to-HEAD diff. Check the complete pinned tree in that case.
         landed = git("merge-base", sha, "HEAD").decode().strip() == sha
         touched = owners | trees[sha].keys() if landed else owners
-        assign_peer(changed, sha, touched, assigned, trees["HEAD"], trees[sha], documents)
+        assign_peer(changed, sha, touched, assigned, trees["HEAD"], trees[sha], documents,
+                    policy_copy=track == "C")
+    if assigned.get(A_ENDPOINT) != refs["A"]:
+        raise ValueError("missing reviewed A endpoint")
     # No checkout of other agents' worktrees. Omit data, secrets and unrelated fixtures.
     selected = []
     for ref in ["HEAD", *refs.values()]:

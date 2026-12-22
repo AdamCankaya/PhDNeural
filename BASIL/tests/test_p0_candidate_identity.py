@@ -127,3 +127,20 @@ def test_documentation_overlap_without_assembling_document_contents():
         VERIFY.assign_peer(change, "B", set(), assigned, {}, {}, docs)
     with pytest.raises(ValueError):
         VERIFY.assign_peer("A\tBASIL/docs/research/script.py", "C", set(), assigned, {}, {}, docs)
+
+
+def test_standalone_policy_cannot_override_the_authoritative_endpoint():
+    a = {VERIFY.A_ENDPOINT: "reviewed"}
+    c = {VERIFY.C_POLICY: "reviewed"}
+    VERIFY.check_policy(a, c)
+    for wrong in ({}, {VERIFY.C_POLICY: "unreviewed"}):
+        with pytest.raises(ValueError):
+            VERIFY.check_policy(a, wrong)
+    change = "A\t" + VERIFY.C_POLICY
+    assigned = {}
+    VERIFY.assign_peer(change, "C", set(), assigned, {}, c, policy_copy=True)
+    assert not assigned
+    with pytest.raises(ValueError):
+        VERIFY.assign_peer(change, "C", set(c), {}, {VERIFY.C_POLICY: "other"}, c, policy_copy=True)
+    with pytest.raises(ValueError):
+        VERIFY.assign_peer(change, "B", set(), {}, {}, c)
