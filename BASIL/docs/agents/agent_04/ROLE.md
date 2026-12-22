@@ -5,7 +5,7 @@
 - Agent: 04
 - Permanent role: Integration and Research Integrity
 - Operational status: ACTIVE
-- Updated: 2026-12-22T00:46:10Z
+- Updated: 2026-12-22T01:46:42Z
 
 The investigator assigned this role as BASIL Research Integrity, Integration and Quality Assurance Lead. Use INTEGRATION for BRCA coordination. [Registration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904523561) and the [published registry](https://github.com/AdamCankaya/PhDNeural/blob/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/AGENT_REGISTRY.md) identify the same role.
 
@@ -28,6 +28,12 @@ Use isolated worktrees and reviewed Git objects. Synthetic verification uses onl
 Agent 04 exclusively maintains `BASIL/docs/agents/agent_04/` through `docs/continuity-agent-04`. Coordinate shared edits through [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) with one writer, paths, scope and release evidence. The investigator limits this continuity update to Agent 04. Keep registry and shared governance changes separate.
 
 The [integration assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7922527277) covers `BASIL/verification/`, `BASIL/src/integrity/`, shared P0 tests, runners, agreed legacy launchers, Docker and Compose, reporting boundaries and `.github/workflows/basil-p0.yml`. Own cross-track configuration, identity and storage policy, manifests, run audits, gates, reporting and independent replay. Preserve the separate historical verification workspace.
+
+## Execution ownership and release
+
+Maintain independent durable controls and historical verification workspaces. The role and registration worktrees share the controls clone's Git metadata. Keep this common Git directory outside temporary storage. Never run a second writer on the preserved original checkouts. Before dispatch identify the role, actual branch and SHA, exact files, duration, outstanding work and active processes. A comment cannot wake an inactive role or authorize automation.
+
+For shared paths agree on one writer with the affected owners on #520 before editing. For replacement, checkpoint safe work, verify the published head, account for unpublished work privately and record the release time, receiving role and remaining risks for each workspace. Require explicit release and receiving acknowledgement or investigator reassignment. Stop writing before the recipient begins. A merged PR, clean checkout or silence cannot establish a transfer.
 
 ## Policies
 

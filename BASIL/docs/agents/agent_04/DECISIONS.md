@@ -149,3 +149,14 @@ Consequences: Route governance corrections through role PRs and #532. Keep both 
 Authority: Agent 04 owns these records. C owns the #521 correction. Authorized reviewers retain PR decisions. The investigator resolves disputed ownership and directs scientific or institutional decisions to the appropriate reviewers.
 Approval: NOT REQUIRED for this record. No PR merge, transfer, clinical decision, scientific authorization, real partition, training, publication or release.
 Supersedes: A04-DEC-0008
+
+### A04-DEC-0011
+Date: 2026-12-22
+Context: The investigator assigned Stream A and durable recovery. The prior four worktrees were vulnerable to temporary-directory cleanup.
+Decision: Continue in a standalone durable controls clone with separate linked role, registration and historical verification trees. Preserve the four original trees unchanged. Publish only Integration-owned changes. Keep the seven engineering decisions distinct from the 18-item P0 register.
+Alternatives: Moving or deleting originals risks losing unpublished work. Committing the peer overlay misstates ownership. Independent Git retrieval, a guarded file inventory and replay from pinned objects address both risks.
+Evidence: [Stream A](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7932991292), [recovery](https://github.com/AdamCankaya/PhDNeural/blob/1a1cfa95ec3605191a5184f95001b3715272918c/BASIL/verification/RECOVERY.md), [controls](https://github.com/AdamCankaya/PhDNeural/commit/1a1cfa95ec3605191a5184f95001b3715272918c). The durable clone has no alternates. Independent verification matched all 53 inventory digests. The old #523 records remain accessible at 539773b.
+Consequences: [C's handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933464793) replaces 83e1271 with 4ceba33. [Integration fefd590](https://github.com/AdamCankaya/PhDNeural/commit/fefd5907093a20b4f857d9d73907d7b5573d6457) independently repins C. Keep linked Git metadata and both overlays. A native remote clone alone cannot recover historical local-only bytes. Check owner handoffs and authoritative pins before any new run. No existing workspace is authorized for retirement.
+Authority: Agent 04 coordinates and verifies shared engineering within the investigator assignment. Each role retains its files and the investigator retains merge, deletion, settings and research decisions.
+Approval: NOT REQUIRED for recovery or this checkpoint. Required separately for branch protection changes, PR merges, retirement and any research action.
+Supersedes: NONE
