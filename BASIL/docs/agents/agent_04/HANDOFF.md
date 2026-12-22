@@ -1,16 +1,41 @@
-# Agent 04 · 2026-12-21 · P0 verification in progress
+# Agent 04 handoff
 
-Read ROLE.md first. Research training and release are **BLOCKED**. No endpoint or partition freeze. Target 30 April 2027.
-- Use isolated branch `integration/brca-p0-controls` at [draft PR #523](https://github.com/AdamCankaya/PhDNeural/pull/523), base 04c56753d59aca772ce1c71de789efb01d35f948. Preserve the separate baseline verification copy and never stage its A/B/C overlay.
-- [#520 coordination](https://github.com/AdamCankaya/PhDNeural/issues/520) and [#492 preview](https://github.com/AdamCankaya/PhDNeural/issues/492) remain open. P0 v1.0.0 comment 7904482795. Original register 7904788830. Integration ownership 7922527277.
-- b6ce073c755ddbf285208ba99e59c437c334cac5 added fail-closed gate, isolated synthetic storage, legacy quarantine, Docker, candidate assembly and combined CI. f132c8f33bec316f1b9b0cb7c1bb120387dce3d6 hardened mount checks and Docker refusals. Two reviewers examined initial implementation.
-- 4da90bd published Agent 04 continuity. 718d883 and 25185823b787cc32f4dfd66780808ea766a36748 migrated to C 1.0.0, retained independent alignment tests, hardened dependency, skip, prediction lineage and metric checks. Two read-only reviews found no remaining issues in their follow-up scope.
-- [Candidate pins](../../../verification/candidate.json) A #519 e1a445f provisional endpoint/provenance 1.0.0, B cb33b9a archive 0.2.0 and fold 0.1.0, C #521 403f4ae models/evaluation 1.0.0. C 83e1271 differs only in handoff.
-- Local Windows 3.14.8 compile, pip check and pytest passed 49 tests and 88 subtests. At f32c9bf7f385015ee3daf83bb8b9245749c10b7c the combined suite passed 104 tests and 140 subtests before independent timing checks passed and [mandatory P0 failed](https://github.com/AdamCankaya/PhDNeural/actions/runs/50877130883). Docker isolation passed on Actions. No local engine.
-- H1 uniform relabel and invented approval, H2 synthetic write into simulated research root and H4 altered projection and lost snapshot/warning remain at B. M1 lacks verified B retrospective import. H3 hosted quarantine and M2 A/C digest passed. C synthetic replay passed. M3 CI runs and correctly rejects. No required-check settings changed.
-- P0 ACK received from A 7904504476, B 7923180352 and C 7922573556. Integration ACK of A parent 7922804311 and C v1 7923149180. C retest response 7923407547. B ACK of C 7923192166. Check A response to C 7923017853 and newer handoffs.
-- B 1.0.0 (95a9271) has now arrived at 7923527422. Integration ACK 7923556225. Retesting with C 83e1271. The register still records the prior candidate. Require protected source and infrastructure verification, investigator/supervisor design, clinical assessment and institutional determinations. No use of protected evidence in this verification.
-- The [register](../../../verification/READINESS.md) and [A1/A2 assessment](../../../verification/CLOSURE.md) cover the 18 items. Only C output identification is verified. The local checkpoint docs/GOAL_STATE.md is the only intended unstaged file. No pending implementation patch.
-- Replacement session must read root AGENTS.md, this directory, git status, local checkpoint if available, both issues and all newer comments and PR heads. Use git worktree list to find the integration worktree. Never stage another track.
-- Review B handoff before repinning. ACK any material contract change on #520. Rebuild an isolated candidate from committed objects, test forged grants even after loader refusal, origin, alias paths, altered parents and timing flags, then verify C and CI.
-- Run the repository pytest and compile commands and `.venv\Scripts\python.exe -I BASIL/scripts/verify_candidate.py` per [guide](../../../verification/README.md). Preserve failures, update register and #520 after re-reading, verify, then refresh this handoff.
+## Identity
+
+Agent: 04
+Updated: 2026-12-21T19:14:21Z
+Role: Integration and Research Integrity
+
+## Assignment
+Milestone: P0 controls and candidate verification for D1–D2 and E1–E5. Confirm ownership of both workspaces. Known active branches are integration/brca-p0-controls (PR #523) and integration/brca-p0-verification. Do not assume which is current.
+
+## Revision
+Branch: integration/brca-p0-controls and integration/brca-p0-verification
+Observed controls tip a201081. Earlier reviewed work b6ce073 and f132c8f. Verification branch observed at 04c5675. Inspect actual tips and PR before reliance. Latest independently verified implementation revision: UNKNOWN.
+
+## Progress
+
+Read BASIL/verification/READINESS.md and CLOSURE.md at a201081. A/C M2 resolved per 7923407547 on older B. B 95a9271 retest pending per 7923556225. Both Integration worktrees had outstanding uncommitted changes in the initial inventory. Inspect and preserve them; no additional completed milestone is asserted here.
+
+## Verification
+
+Reported at f132c8f in PR #523 handoff: 48 tests and 82 subtests passed locally. Two initial reviewers. Actions 50873336254 isolation passed, combined job failed. Preserve verification overlay and local checkpoint. Recheck current results.
+
+## Dependencies
+
+P0 v1.0.0, A v1.0.0, B v1.0.0 superseding archive 0.2.0 and fold 0.1.0, C v1.0.0. Read full #520 and #492. Coordinate A/B/C contracts and inspect PRs #519, #521 and #522. Resolve current pin, C H4/M2 review, release gate and CI evidence with responsible owners.
+
+## Blockers
+
+Workspace ownership and latest independently verified revision UNKNOWN. Research readiness remains blocked absent all five P0 conditions and explicit investigator approval.
+
+## Restrictions
+
+No research training, real split, release or patient access absent required authorization. Preserve isolation, provenance, fail-closed controls and sanitized records.
+
+## Next action
+Action: Inspect both Integration worktrees and their status without changing files. Confirm current owner relinquishment, identify the active PR and exact assignment, read all #520 updates, then compare BASIL/verification/candidate.json with requested pins and rerun isolated verify_candidate.py on approved committed objects. Reconcile H1–H4 and M1–M3 before closure.
+
+## Recovery
+
+Preserve both worktrees and every uncommitted change. Confirm prior writer relinquished or obtain investigator reassignment. Never reset, clean, force-push, delete worktrees or discard changes automatically.
