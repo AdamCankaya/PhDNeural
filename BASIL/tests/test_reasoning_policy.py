@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -70,6 +71,9 @@ class ReasoningPolicyTests(unittest.TestCase):
     def test_15_review_cannot_be_waived(self):
         with self.assertRaisesRegex(ValueError, "cannot waive"):
             classify(("handoff",), mandatory_audit=True, skip_review=True)
+        with self.assertRaisesRegex(ValueError, "cannot waive"):
+            classify(("implementation",), skip_review=True)
+        self.assertIn("Advisory only", classify(("handoff",)).fallback_behavior)
         result = classify(("handoff",), mandatory_audit=True)
         self.assertIn(
             "Mandatory independent audit remains required", result.fallback_behavior
@@ -113,6 +117,21 @@ class ReasoningPolicyTests(unittest.TestCase):
             classify(
                 ("implementation",), role="temporary", claim_permanent_authority=True
             )
+
+    def test_replacement_rejects_misleading_version(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            doc = root / "BASIL/docs/agents/ADAPTIVE_REASONING_POLICY.md"
+            doc.parent.mkdir(parents=True)
+            doc.write_text(
+                "**BASIL-ARP-001 · Version 1.0.01**\nHistory 1.0.0", encoding="utf-8"
+            )
+            self.assertFalse(validate_policy(root))
+
+    def test_runtime_xhigh_alias_preserves_unresolved_risk(self):
+        result = classify(("handoff",), parent_effort="xhigh", prior_effort="xhigh")
+        self.assertEqual(result.recommended_effort, "extra high")
+        self.assertIsNone(result.effective_effort)
 
     def test_20_medium_parent(self):
         result = classify(("endpoint",), parent_effort="medium")

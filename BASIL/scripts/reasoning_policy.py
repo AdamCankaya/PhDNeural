@@ -9,6 +9,7 @@ from pathlib import Path
 
 LEVEL = {"medium": 1, "high": 2, "extra high": 3}
 RUNTIME_EFFORTS = ("medium", "high", "xhigh")
+EFFORT_INPUTS = (*LEVEL, "xhigh")
 FIXED_WORKERS = ("track_worker", "audit_worker")
 TAG_LEVEL = {
     "pr-status": "medium",
@@ -67,6 +68,10 @@ def classify(
     claim_permanent_authority: bool = False,
 ) -> Decision:
     """Apply policy to supplied tags. No runtime calls or authorization decisions."""
+    if parent_effort == "xhigh":
+        parent_effort = "extra high"
+    if prior_effort == "xhigh":
+        prior_effort = "extra high"
     normalized = tuple(t.strip().lower() for t in tags)
     invalid = sorted(set(normalized) - TAG_LEVEL.keys())
     if not normalized or invalid:
@@ -75,8 +80,8 @@ def classify(
         raise ValueError("unsupported role: use 01-07 or temporary")
     if claim_permanent_authority:
         raise ValueError("policy grants no permanent authority")
-    if skip_review and mandatory_audit:
-        raise ValueError("cannot waive mandatory independent review")
+    if skip_review:
+        raise ValueError("this advisory tool cannot waive review or decide exemptions")
     if prior_effort is not None and prior_effort not in LEVEL:
         raise ValueError("unsupported prior effort")
     target = max((TAG_LEVEL[t] for t in normalized), key=LEVEL.get)
@@ -88,7 +93,7 @@ def classify(
         target = max((target, "high"), key=LEVEL.get)
     if parent_effort is not None and parent_effort not in LEVEL:
         raise ValueError("unsupported parent effort")
-    fallback = "Use the current parent session with proportionate planning, required validation, and independent review."
+    fallback = "Advisory only. The parent must verify all required reviews and tests independently of this recommendation."
     if role == "temporary":
         fallback += (
             " Delegated scope only. No permanent authority or additional access."
@@ -98,7 +103,7 @@ def classify(
             " Parent effort unknown. Verify any capability essential for acceptance."
         )
     elif LEVEL[parent_effort] < LEVEL[target]:
-        fallback += f" Parent is {parent_effort}; target is {target}. Request authorized higher-effort review or disclose this limitation."
+        fallback += f" Parent is {parent_effort} and target is {target}. Request authorized higher-effort review or disclose this limitation."
     configured = "medium" if worker in FIXED_WORKERS else None
     if configured:
         fallback += " Fixed gpt-6-luna worker configured at medium in the documented host. Preserve mandatory roles."
@@ -115,7 +120,7 @@ def classify(
         requested_effort,
         None,
         configured,
-        "unverified; this tool cannot observe runtime selection",
+        "unverified (runtime selection unavailable to this tool)",
         fallback,
         "Highest applicable tag, boundary, failure, and unresolved prior-risk classification.",
     )
@@ -133,13 +138,16 @@ def find_policy(start: Path) -> Path:
 
 def validate_policy(start: Path) -> bool:
     text = find_policy(start).read_text(encoding="utf-8")
-    return "BASIL-ARP-001" in text and "1.0.0" in text
+    return any(
+        line.startswith("**BASIL-ARP-001 · Version 1.0.0**")
+        for line in text.splitlines()[:5]
+    )
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tags", nargs="+", choices=sorted(TAG_LEVEL))
-    parser.add_argument("--parent-effort", choices=LEVEL)
+    parser.add_argument("--parent-effort", choices=EFFORT_INPUTS)
     parser.add_argument(
         "--worker", help="Worker name to check against the documented host baseline"
     )
@@ -150,13 +158,16 @@ def main() -> int:
     parser.add_argument("--role", choices=sorted(ROLES))
     parser.add_argument("--boundary-change", action="store_true")
     parser.add_argument("--repeated-failure", action="store_true")
-    parser.add_argument("--prior-effort", choices=LEVEL)
+    parser.add_argument("--prior-effort", choices=EFFORT_INPUTS)
     parser.add_argument("--complexity-resolved", action="store_true")
     parser.add_argument("--independent-remaining", action="store_true")
     parser.add_argument("--mandatory-audit", action="store_true")
     args = parser.parse_args()
-    if not validate_policy(Path(__file__).parent):
-        parser.error("BASIL-ARP-001 version mismatch")
+    try:
+        if not validate_policy(Path(__file__).parent):
+            parser.error("BASIL-ARP-001 version mismatch")
+    except (OSError, UnicodeError) as exc:
+        parser.error(f"Cannot recover the policy ({type(exc).__name__})")
     print(
         json.dumps(
             asdict(

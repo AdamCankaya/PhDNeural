@@ -34,6 +34,8 @@ The five TOML files under [templates](templates/) have no effect in this locatio
 
 ## Offline verification
 
+The helper rejects requests to waive review regardless of how a task was labeled. It cannot enforce a review outside its own call. Owners must verify actual worker assignments, test results and independent receipts separately. For general technical work use `technical-judgment`. Pass all relevant risk tags, including any sensitive boundary. An unknown tag requires classification against the policy before retrying. The effort flags accept `xhigh` or quoted `"extra high"` for the top tier.
+
 Run from the repository root using the project environment. Supply the full trusted base SHA to governance checks. Example task tags are explicit policy inputs. Omit the parent parameter if unknown. Use `--help` for unresolved prior effort, changed boundaries, worker and request fields. The helper cannot launch a child, alter settings, authorize work or waive review.
 
 ```powershell
