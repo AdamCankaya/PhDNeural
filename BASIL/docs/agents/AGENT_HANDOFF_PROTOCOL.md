@@ -7,6 +7,8 @@
 3. Refresh published refs when available. Compare accepted main, open continuity PR, research head, prior progress files, test evidence and issue updates. Read applicable plans and the full relevant coordination thread. Record stale or unavailable sources as unknown. Git establishes file state, explicit decisions establish authorization. Apply the strictest restriction until conflicts are resolved.
 4. Report the recovered scope, revision, blockers, missing replies and next action. Require explicit previous-writer relinquishment or investigator-confirmed reassignment for each workspace before writing. Verify no pending process can still modify it. Silence, an old timestamp or a shared login proves nothing.
 
+At startup and transfer recover [BASIL-ARP-001](ADAPTIVE_REASONING_POLICY.md) and verify its approved revision. Carry forward unresolved risk, required reviews and any material difference between target, request and verified runtime behavior. Reassess on changed scope.
+
 ## Dispatch custody
 
 Follow [dispatch adoption](DISPATCH_ADOPTION.md). Retain existing local custody. Link the version-specific ACK or blocker and record the previous writer, verified branch and SHA, active jobs, unpublished work status and next step for every workspace. Keep logical workspace names public and private details local. An ACK is independent of release. A replacement requires preserved evidence, explicit relinquishment and receiving confirmation or investigator-led recovery.

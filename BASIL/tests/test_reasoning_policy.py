@@ -103,12 +103,26 @@ class ReasoningPolicyTests(unittest.TestCase):
         self.assertEqual(find_policy(start), POLICY)
         self.assertTrue(validate_policy(start))
         instructions = (start / "REPLACEMENT_PROMPT.md").read_text(encoding="utf-8")
-        patch = AGENTS / "reasoning/sentinel-integration.patch"
-        if patch.exists():
-            instructions += patch.read_text(encoding="utf-8").split(
-                "+++ b/BASIL/docs/agents/templates/REPLACEMENT_PROMPT.md"
-            )[-1]
         self.assertIn("../ADAPTIVE_REASONING_POLICY.md", instructions)
+        root = BASIL.parent
+        self.assertIn(
+            "BASIL/docs/agents/ADAPTIVE_REASONING_POLICY.md",
+            (root / "AGENTS.md").read_text(encoding="utf-8"),
+        )
+        for name in (
+            "README",
+            "AGENT_REGISTRY",
+            "INVESTIGATOR_GUIDE",
+            "RESPONSIBILITY_MATRIX",
+            "AGENT_HANDOFF_PROTOCOL",
+            "RECOVERY_RUNBOOK",
+            "GOVERNANCE_CHANGE_PROTOCOL",
+        ):
+            with self.subTest(name=name):
+                self.assertIn(
+                    "](ADAPTIVE_REASONING_POLICY.md)",
+                    (AGENTS / f"{name}.md").read_text(encoding="utf-8"),
+                )
 
     def test_19_temporary_scope(self):
         result = classify(("implementation",), role="temporary")

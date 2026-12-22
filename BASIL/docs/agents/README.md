@@ -4,6 +4,8 @@
 
 Use the [registry](AGENT_REGISTRY.md) to find your charter, then read the handoff and decision history beside it. Follow the [startup and transfer protocol](AGENT_HANDOFF_PROTOCOL.md), [coordination rules](AGENT_COORDINATION_PROTOCOL.md) and [recovery runbook](RECOVERY_RUNBOOK.md). For a new conversation copy the [replacement prompt](templates/REPLACEMENT_PROMPT.md) with your ID. The [role template](templates/ROLE_TEMPLATE.md) defines the charter structure.
 
+During startup read the [adaptive reasoning policy](ADAPTIVE_REASONING_POLICY.md) at the approved revision. Check [adoption and fallback](reasoning/ADOPTION.md) before relying on any profile. Include the target, delegated scope and required checks in temporary briefs.
+
 ### Existing research branches
 
 Agents 01–04 keep their current branches. From a clean, separate documentation workspace fetch the approved governance revision and inspect it with `git show <reviewed-sha>:BASIL/docs/agents/README.md`. Read linked documents at that same revision. Record its SHA and apply the rules manually on branches without them. No research merge is required.

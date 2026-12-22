@@ -1,3 +1,7 @@
+## Adaptive reasoning for BASIL
+
+At startup and before material work read [BASIL-ARP-001](BASIL/docs/agents/ADAPTIVE_REASONING_POLICY.md). Once approved, classify routine work Medium, substantial judgment High by default and consequential work Extra High. Reassess material changes, retain the highest coupled risk and preserve every required worker, test and independent review. On supported hosts use authorized task-specific requests only for permitted optional work. Otherwise keep the fixed workflow and report unverified effort honestly. Give temporary workers only their delegated scope and checks. Never infer authority from a reasoning level.
+
 ## Project environment and verification
 
 - Run commands from the repository root with the project interpreter `.venv\Scripts\python.exe`. Shell activation does not persist across commands. Set `$env:PYTHONIOENCODING="utf-8"` before Python one-liners.

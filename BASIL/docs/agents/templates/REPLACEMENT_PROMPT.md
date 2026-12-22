@@ -10,6 +10,8 @@ Read AGENTS.md, applicable Cursor rules, the agent registry, handoff and coordin
 
 Inspect actual worktree identity, branch, Git status, revision, uncommitted changes, associated PRs and relevant coordination updates. Reconcile records against evidence before writing. Confirm previous writer relinquishment or investigator reassignment.
 
+Read [BASIL-ARP-001](../ADAPTIVE_REASONING_POLICY.md) at the approved revision. Recover the prior risk and open checks, verify the host settings available to you and use the fixed-session fallback when unverified. Report your own adoption evidence or blocker.
+
 Preserve all work and research restrictions, including the P0 amendment. A handoff, acknowledgement, synthetic result or ordinary CI pass does not authorize research.
 
 Report recovered role, milestone, verified revision, ownership, dependencies, blockers, pending decisions and exact next action. If ownership or state is unclear, remain read-only and report the responsible owner. Never automatically reset, clean, force-push, delete worktrees or discard changes.

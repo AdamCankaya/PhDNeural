@@ -1,5 +1,10 @@
 # BASIL research checkpoint
 
+**BASIL-ARP-001 (proposed G2)** [PR #559](https://github.com/AdamCankaya/PhDNeural/pull/559)
+- Added [policy and role matrix](../BASIL/docs/agents/ADAPTIVE_REASONING_POLICY.md), [capability evidence, templates and adoption guide](../BASIL/docs/agents/reasoning/ADOPTION.md), BASIL/scripts/{reasoning_policy,validate_reasoning_profiles}.py and BASIL/tests/test_reasoning_{policy,profiles}.py.
+- Integrated ten references and updated BASIL/tests/test_agent_continuity.py fixtures. Full pytest passed 233 tests and 124 subtests. See the PR for audit evidence and exact revisions.
+- Next Sentinel reviews the new head and #548 overlap, seeks investigator disposition, then coordinates seven individual responses if approved. No automatic dispatch or adoption.
+
 - BASIL stands for Biologically Adaptive Search and Informed Learning. The project now lives in BASIL/.
 - Incorporated the merged #516 research preview and Paper 1 milestones into BASIL/phd_basil_master_plan.md and BASIL/docs/plans/ROADMAP.md.
 - Updated BASIL/src, scripts, tests, Docker configuration, publications, wiki sources, site pages, GitHub workflows and setup instructions. Legacy website links redirect and saved progress remains readable.
