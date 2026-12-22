@@ -1,5 +1,7 @@
 # Session handoff protocol
 
+At startup, resume, recovery after compaction, replacement and the start of any authorized automated execution, check the latest applicable PERSONALITY.md and outstanding [adoption requests](../commons/PERSONALITY_ADOPTION.md) against the [register](../commons/ADOPTION_REGISTER.md) and [governance queue](https://github.com/AdamCankaya/PhDNeural/pull/535). Preserve checkpoint priority, ownership, registration, current work and execution limits. Defer out-of-scope actions.
+
 ## Startup
 
 1. Declare the role ID, logical workspace, assignment and intended write scope. If unknown, stay read-only. Read AGENTS.md, applicable Cursor rules, [registry](AGENT_REGISTRY.md), [coordination](AGENT_COORDINATION_PROTOCOL.md), [recovery](RECOVERY_RUNBOOK.md), the role's ROLE.md, PERSONALITY.md, HANDOFF.md and DECISIONS.md, and [project checkpoint](../../../docs/GOAL_STATE.md).

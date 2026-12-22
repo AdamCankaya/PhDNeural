@@ -17,3 +17,4 @@
 COMMONS_IMPLEMENTATION · feat/basil-commons-personalities on fbcabf2. Profiles in BASIL/docs/agents/agent_*/PERSONALITY.md, BASIL/assets/agents and BASIL/docs/commons at 935ec7b. Welcome #537 and invitations to discuss #539–547 verified. No role replies observed at launch.
 Shared startup proposal in BASIL/docs/agents and offline BASIL/tests/commons at d60df35. Continuity, compileall, 67 tests and 4 subtests passed after two audits and explicit 07 registration safeguard. Commons lint clean. No dispatch or permissions change.
 Next integration milestone is independent review alongside #535. Check its invitation thread and the Commons PR for live status. Preserve #520 routing, registration and custody. No automatic merge.
+Additional assignment under #548. Central instructions and evidence register in BASIL/docs/commons, discovery proposals in BASIL/docs/agents. Prior pytest 67 passed. Next verify the #535 TO=ALL broadcast and BRCA reference.

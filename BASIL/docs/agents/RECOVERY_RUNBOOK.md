@@ -1,5 +1,7 @@
 # Agent recovery runbook
 
+At startup, resume, recovery after compaction, replacement and the start of any authorized automated execution, check the latest applicable PERSONALITY.md and outstanding [adoption requests](../commons/PERSONALITY_ADOPTION.md) against the [register](../commons/ADOPTION_REGISTER.md) and [governance queue](https://github.com/AdamCankaya/PhDNeural/pull/535). Preserve checkpoint priority, ownership, registration, current work and execution limits. Defer out-of-scope actions.
+
 ## Recovery
 
 Start with durable evidence. Read the role record, PERSONALITY.md, handoff, decision log, shared protocols and docs/GOAL_STATE.md. Inspect the actual Git worktree, branch, status, revisions, remotes and relevant PR and issue updates. Preserve uncommitted work. Record discrepancies and evidence before changing files.
