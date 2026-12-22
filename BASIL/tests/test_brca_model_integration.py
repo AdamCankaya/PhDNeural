@@ -7,13 +7,18 @@ import sys
 import unittest
 from dataclasses import replace
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.evaluation.brca import BinaryPolicy, evaluate, report_metadata, verify_summary
+from src.evaluation.brca import (
+    BinaryPolicy,
+    evaluate,
+    record_experiment,
+    report_metadata,
+    verify_completion,
+)
 from src.evaluation.brca_oof import Design, run_oof
 from src.models.brca_bridge import DEVELOPMENT_RECEIPT, verified_fold, verify_source
 from src.models.brca_provenance import WARNING
@@ -22,39 +27,34 @@ from src.models.brca_provenance import WARNING
 def fixture_inputs(endpoint_dir: Path) -> tuple[dict, ...]:
     """Return private synthetic inputs for Agent 4's mutation checks in a combined tree."""
     from src.data.adapters.brca.fixture_parent import fixture_parent
-    from src.data.adapters.brca.provisional import synthetic_projection
-    from src.data.adapters.brca.research_loader import Cohort, Flow, Observation
+    from src.data.adapters.brca.provisional import replay_a_cohort
     from src.data.preprocessing.brca import Options, fit
     from src.data.splitting.brca import SplitPolicy, open_development, reserve_once
+    from src.data.splitting.private_archive import SyntheticArchive
 
     spec = json.loads((endpoint_dir / "endpoint.schema.json").read_bytes())
     example = json.loads((endpoint_dir / "synthetic.json").read_bytes())
     companion = json.loads((endpoint_dir / "provenance.json").read_bytes())
     parent = fixture_parent(example, companion["fixture_policy"])
     verified = verify_source(spec, companion, example, parent)
-    schema, examples = synthetic_projection(spec, example)
-    # Bind the generic legacy projection to A's verified snapshot before partitioning.
-    schema = replace(schema, snapshot_id=verified["snapshot_id"])
-    # Duplicate only the two artificial vectors under distinct artificial keys.
-    # Every label is carried with its own measurement, never derived from a feature.
-    rows = tuple(
-        Observation(f"fake-case-{i}", f"fake-person-{i}", f"fake-specimen-{i}",
-                    f"fake-aliquot-{i}", *examples[i % 2][1:])
-        for i in range(20)
-    )
-    cohort = Cohort(schema, rows, Flow(20, 20, 20, {}, {}, {}))
+    # Use B's actual replay and live reservation. Never recreate fake membership here.
+    cohort = replay_a_cohort()
+    if cohort.schema.snapshot_id != verified["snapshot_id"]:
+        raise ValueError("incompatible fixture snapshot")
     split = SplitPolicy("synthetic-split-v1", 42, 4, 0.2, True, 1, 2, 1, 4)
-    with TemporaryDirectory() as tmp:
-        initial = reserve_once(cohort, split, Path(tmp))
-        dev = open_development(Path(tmp), schema, split, initial.rows, receipt=DEVELOPMENT_RECEIPT)
-        inputs = []
-        for i in range(split.folds):
-            train, _ = dev.partition(i)
-            fitted = fit(dev, i, Options(standardize=True),
-                         train_participant_ids=tuple(r.case_id for r in train))
-            inputs.append(dict(spec=spec, companion=companion, example=example, parent=parent,
-                               development=dev, receipt=dev.receipt, fitted=fitted,
-                               payload=fitted.payload(dev)))
+    archive = SyntheticArchive()
+    initial = reserve_once(cohort, split, archive)
+    dev = open_development(
+        archive, cohort.schema, split, initial.rows, receipt=DEVELOPMENT_RECEIPT,
+    )
+    inputs = []
+    for i in range(split.folds):
+        train, _ = dev.partition(i)
+        fitted = fit(dev, i, Options(standardize=True),
+                     train_participant_ids=tuple(r.case_id for r in train))
+        inputs.append({"spec": spec, "companion": companion, "example": example, "parent": parent,
+                           "development": dev, "receipt": dev.receipt, "fitted": fitted,
+                           "payload": fitted.payload(dev)})
     return tuple(inputs)
 
 
@@ -70,9 +70,15 @@ def replay(endpoint_dir: Path):
     design = Design(roster, axes, dev.schema.class_labels, (13, 29), dev.policy.seed,
                     dev.schema.endpoint_version, dev.policy.split_version, dev.schema.snapshot_id,
                     "synthetic-integration", True)
-    run = run_oof(design, folds)
-    report = evaluate(run, policy)
-    verify_summary(run, policy, report)
+    run, report, completion = record_experiment(design, folds, policy, attempt=1)
+    verify_completion(run, policy, report, completion)
+    expected = {r.case_id: r.label for r in dev.rows}
+    if design.roster() != expected:
+        raise AssertionError("unexpected development population")
+    for seed in design.model_seeds:
+        observed = [key for b in run.blocks if b.model_seed == seed for key in b.participant_ids]
+        if len(observed) != len(expected) or set(observed) != expected.keys():
+            raise AssertionError("incomplete or repeated participant")
     if (len(report["by_seed"]) != 2
             or any(s["pooled"]["n"] != len(dev.rows) for s in report["by_seed"])
             or report != evaluate(run_oof(design, folds), policy)
@@ -82,25 +88,29 @@ def replay(endpoint_dir: Path):
 
 
 def hostile_replay(endpoint_dir: Path):
-    item = fixture_inputs(endpoint_dir)[0]
+    item, other, *_ = fixture_inputs(endpoint_dir)
     dev, fitted, payload = (item[k] for k in ("development", "fitted", "payload"))
     parent = item["parent"]
     altered = json.loads(json.dumps(item["example"]))
     altered["examples"][0]["tpm_unstranded"][0] += 1
     mutated = replace(dev.rows[0], values=dev.rows[1].values[::-1])
     cases = (
-        dict(example=altered), dict(parent={}), dict(parent={**parent, "warning": ""}),
-        dict(parent={**parent, "label_origin": "clinical"}),
-        dict(parent={**parent, "research_training": True}),
-        dict(parent={**parent, "fallback_used": True}),
-        dict(companion={**item["companion"], "endpoint_sha256": "0" * 64}),
-        dict(receipt="fake"), dict(development=replace(dev, rows=(mutated, *dev.rows[1:]))),
-        dict(fitted=replace(fitted, training_hash="fake")),
-        dict(fitted=replace(fitted, means=tuple(m + 1 for m in fitted.means))),
-        dict(payload=replace(payload, is_synthetic=False)),
-        dict(payload=replace(payload, y_valid=payload.y_valid[::-1].copy(), seed=0)),
-        dict(payload=replace(payload, X_train=payload.X_train + 1)),
-        dict(payload=replace(payload, feature_names=payload.feature_names[::-1])),
+        {"example": altered}, {"parent": {}}, {"parent": {**parent, "warning": ""}},
+        {"parent": {**parent, "label_origin": "clinical"}},
+        {"parent": {**parent, "research_training": True}},
+        {"parent": {**parent, "fallback_used": True}},
+        {"companion": {**item["companion"], "endpoint_sha256": "0" * 64}},
+        {"fitted": other["fitted"]}, {"payload": other["payload"]},
+        {"payload": replace(payload, valid_participant_ids=payload.valid_participant_ids[::-1])},
+        {"payload": replace(payload, train_participant_ids=payload.valid_participant_ids)},
+        {"payload": replace(payload, y_train=payload.y_train[:1].copy())},
+        {"receipt": "fake"}, {"development": replace(dev, rows=(mutated, *dev.rows[1:]))},
+        {"fitted": replace(fitted, training_hash="fake")},
+        {"fitted": replace(fitted, means=tuple(m + 1 for m in fitted.means))},
+        {"payload": replace(payload, is_synthetic=False)},
+        {"payload": replace(payload, y_valid=payload.y_valid[::-1].copy(), seed=0)},
+        {"payload": replace(payload, X_train=payload.X_train + 1)},
+        {"payload": replace(payload, feature_names=payload.feature_names[::-1])},
     )
     for change in cases:
         try:
@@ -113,15 +123,32 @@ def hostile_replay(endpoint_dir: Path):
 
 class IntegrationTests(unittest.TestCase):
     def test_dependency_boundary(self):
-        with patch.dict(sys.modules, {"src.data.adapters.brca.fixture_parent": None}):
-            with self.assertRaises(ImportError):
-                fixture_inputs(ROOT / "experiments/brca")
+        with (
+            patch.dict(sys.modules, {"src.data.adapters.brca.fixture_parent": None}),
+            self.assertRaises(ImportError),
+        ):
+            fixture_inputs(ROOT / "experiments/brca")
 
     # Integration requires this exact positive test in the candidate JUnit file.
     # Standalone C has neither peer. A partially assembled candidate must fail.
     if (ROOT / "src/data/preprocessing/brca.py").is_file() or (
         ROOT / "src/data/adapters/brca/fixture_parent.py"
     ).is_file():
+        def test_loader_groups_repeated_observations_without_endpoint_substitution(self):
+            from src.data.adapters.brca.development_fixtures import synthetic
+            from src.data.adapters.brca.research_loader import load_cohort
+
+            data, policy = synthetic(scenario="repeat")
+            cohort = load_cohort(data, policy, synthetic=True)
+            self.assertGreater(len(data["assays"]), len(cohort.rows))
+            self.assertEqual(len({r.participant_id for r in cohort.rows}), len(data["clinical"]))
+            with self.assertRaises(ValueError):
+                load_cohort(data, policy, synthetic=False)
+            # B's independent fixture is not a substitute for A's approved example.
+            item = fixture_inputs(ROOT / "experiments/brca")[0]
+            with self.assertRaises(ValueError):
+                verified_fold(**{**item, "development": cohort})
+
         def test_synthetic_replay(self):
             replay(ROOT / "experiments/brca")
             self.assertGreaterEqual(hostile_replay(ROOT / "experiments/brca"), 15)

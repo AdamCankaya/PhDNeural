@@ -12,7 +12,16 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.evaluation.brca import BinaryPolicy, _interval, _scores, _summary, evaluate
+from src.evaluation.brca import (
+    BinaryPolicy,
+    _interval,
+    _scores,
+    _summary,
+    _within_fold,
+    evaluate,
+    record_experiment,
+    verify_completion,
+)
 from src.evaluation.brca_oof import Design, record_run, run_oof, validate_run
 from src.models.brca_baselines import synthetic_controls
 
@@ -63,6 +72,64 @@ class RunTests(unittest.TestCase):
                 self.assertEqual(sum(b["n"] for b in model["plots"]["calibration"]), 8)
                 self.assertEqual(model["metrics"]["auroc"], 1.0)
 
+    def test_completion_requires_same_attempt_and_unaltered_evidence(self):
+        design, folds = synthetic_inputs()
+        policy = synthetic_policy()
+        run, report, receipt = record_experiment(design, folds, policy, attempt=3)
+        verify_completion(run, policy, report, receipt)
+        self.assertEqual(run.receipt["stage"], "training_only")
+        self.assertTrue(receipt.lineage["completed"])
+        self.assertGreater(receipt.peak_process_bytes, 0)
+        self.assertGreater(receipt.elapsed_seconds, 0)
+        self.assertEqual(tuple(d["model_seed"] for d in receipt.within_fold_auroc), (13, 29))
+        for diagnostic in receipt.within_fold_auroc:
+            self.assertFalse(diagnostic["research_eligible"])
+            self.assertEqual(diagnostic["run_id"], run.run_id)
+            self.assertNotIn("intervals", diagnostic)
+        other, scores, repeated = record_experiment(design, folds, policy, attempt=4)
+        self.assertEqual(run.run_id, other.run_id)
+        self.assertEqual(receipt.summary_sha256, repeated.summary_sha256)
+        with self.assertRaises(ValueError):
+            verify_completion(other, policy, scores, receipt)
+        for invalid in (None, run.receipt, replace(receipt)):
+            with self.assertRaises(ValueError):
+                verify_completion(run, policy, report, invalid)
+        # Mutation is rejected by the live stamp. Even independently stamped
+        # internal errors must fail the comparison to the verified training parent.
+        from src.models.brca_provenance import _issue
+
+        for key, invalid in (("schema", "unknown"), ("attempt", 4), ("completed", False),
+                             ("stage", "training_only"), ("warning", ""), ("research_eligible", True)):
+            with self.subTest(key=key):
+                original = receipt.lineage[key]
+                receipt.lineage[key] = invalid
+                with self.assertRaisesRegex(ValueError, "altered"):
+                    verify_completion(run, policy, report, receipt)
+                receipt.lineage[key] = original
+                inconsistent = _issue(replace(receipt, lineage={**receipt.lineage, key: invalid}))
+                with self.assertRaisesRegex(ValueError, "incompatible completion"):
+                    verify_completion(run, policy, report, inconsistent)
+        receipt.within_fold_auroc[0]["publication_eligible"] = True
+        with self.assertRaises(ValueError):
+            verify_completion(run, policy, report, receipt)
+
+    def test_failed_or_interrupted_attempt_has_no_completion(self):
+        design, folds = synthetic_inputs()
+        for target, error, stage in (
+            ("brca_oof.fit_pair", KeyboardInterrupt(), "training"),
+            ("brca.evaluate", ValueError("private detail"), "evaluation"),
+            ("brca._process_peak", RuntimeError("private detail"), "evaluation"),
+        ):
+            with self.subTest(target=target), patch(
+                "src.evaluation." + target, side_effect=error
+            ), self.assertRaises(type(error)) as caught:
+                record_experiment(design, folds, synthetic_policy(), attempt=5)
+            failed = caught.exception.development_failure
+            self.assertFalse(failed["completed"])
+            self.assertFalse(failed["research_eligible"])
+            self.assertEqual(failed["stage"], stage)
+            self.assertNotIn("private detail", json.dumps(failed))
+
     def test_validate_all_before_fitting(self):
         design, folds = synthetic_inputs()
         a, b = folds
@@ -80,12 +147,12 @@ class RunTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     run_oof(design, changed)
             for updates in (
-                dict(model_seeds=()), dict(model_seeds=(1, 1)), dict(is_synthetic=False),
-                dict(validation=(design.validation[0],) * 2),
-                dict(class_labels=design.class_labels[::-1]),
-                dict(class_labels=(*design.class_labels, "unapproved")),
-                dict(validation=((("bad",),), design.validation[1])),
-                dict(validation=(("ab",), design.validation[1])),
+                {"model_seeds": ()}, {"model_seeds": (1, 1)}, {"is_synthetic": False},
+                {"validation": (design.validation[0],) * 2},
+                {"class_labels": design.class_labels[::-1]},
+                {"class_labels": (*design.class_labels, "unapproved")},
+                {"validation": ((("bad",),), design.validation[1])},
+                {"validation": (("ab",), design.validation[1])},
             ):
                 with self.assertRaises(ValueError):
                     run_oof(replace(design, **updates), folds)
@@ -111,9 +178,9 @@ class RunTests(unittest.TestCase):
         run = run_oof(design, folds)
         a, *rest = run.blocks
         for change in (
-            dict(blocks=tuple(rest)), dict(blocks=(a,) * 4),
-            dict(blocks=(replace(a, participant_ids=a.participant_ids[::-1]), *rest)),
-            dict(design=replace(design, revision="other")), dict(inputs=run.inputs[::-1]),
+            {"blocks": tuple(rest)}, {"blocks": (a,) * 4},
+            {"blocks": (replace(a, participant_ids=a.participant_ids[::-1]), *rest)},
+            {"design": replace(design, revision="other")}, {"inputs": run.inputs[::-1]},
         ):
             with self.assertRaises(ValueError):
                 validate_run(replace(run, **change))
@@ -148,6 +215,18 @@ class EvaluationTests(unittest.TestCase):
         b = np.tile([0., 0.5, 0.4, 1.], 2)
         result = _summary(y, {"elastic_net": a, "mlp": b}, synthetic_policy(), True)
         elastic = result["elastic_net"]
+        self.assertEqual(result["prevalence"], 0.5)
+        self.assertEqual(elastic["plots"]["roc"], {
+            "fpr": [0., 0., 0.5, 0.5, 1.], "tpr": [0., 0.5, 0.5, 1., 1.],
+        })
+        self.assertEqual(elastic["plots"]["precision_recall"], {
+            "precision": [0.5, 2/3, 0.5, 1., 1.], "recall": [1., 1., 0.5, 0.5, 0.],
+        })
+        bins = result["mlp"]["plots"]["calibration"]
+        self.assertEqual([r["bin"] for r in bins], [0, 4, 5, 9])
+        self.assertEqual([r["n"] for r in bins], [2, 2, 2, 2])
+        self.assertEqual([r["mean_probability"] for r in bins], [0., 0.4, 0.5, 1.])
+        self.assertEqual([r["observed_fraction"] for r in bins], [0., 0., 1., 1.])
         self.assertEqual(elastic["confusion_counts"], [[2, 2], [0, 4]])
         self.assertEqual(elastic["confusion_row_fractions"], [[0.5, 0.5], [0., 1.]])
         expected = {
@@ -193,6 +272,59 @@ class EvaluationTests(unittest.TestCase):
         self.assertIsNone(_interval(np.ones(1899), 1900)["bounds"])
         self.assertEqual(_interval(np.ones(1900), 1900)["bounds"], [1., 1.])
 
+    def test_same_fold_pair_weighting_and_direction_change(self):
+        def diagnostic(groups):
+            folds = []
+            for y, a, b in groups:
+                folds.append(_summary(np.array(y, bool), {
+                    "elastic_net": np.array(a), "mlp": np.array(b)
+                }, synthetic_policy(), False))
+            labels, elastic, mlp = (np.concatenate(v) for v in zip(*groups))
+            pooled = _summary(labels.astype(bool), {"elastic_net": elastic, "mlp": mlp},
+                              synthetic_policy(), False)
+            pooled["provenance"] = {"is_synthetic": True}
+            return _within_fold({"folds": folds, "pooled": pooled})
+
+        # Elastic net wins 8/9 pooled pairs but 2/3 same-fold pairs.
+        # Fold-specific offsets give MLP 6/9 pooled pairs despite 3/3 within.
+        changed = diagnostic([
+            ([0, 1], [0.1, 0.95], [0.1, 0.2]),
+            ([0, 1], [0.1, 0.95], [0.3, 0.4]),
+            ([0, 1], [0.6, 0.5], [0.5, 0.6]),
+        ])
+        self.assertAlmostEqual(changed["pooled_contrast"], -2 / 9)
+        self.assertAlmostEqual(changed["mlp_minus_elastic_net"], 1 / 3)
+        self.assertTrue(changed["unstable"])
+        # One tied pair and two concordant pairs. Equal fold weights would give .75.
+        tied = diagnostic([
+            ([0, 1], [0.4, 0.4], [0.5, 0.5]),
+            ([0, 0, 1], [0.1, 0.2, 0.9], [0.1, 0.2, 0.9]),
+        ])
+        self.assertEqual(tied["same_fold_pairs"], 3)
+        self.assertAlmostEqual(tied["elastic_net"], 2.5 / 3)
+        self.assertTrue(tied["unstable"])
+
+    def test_paired_draws_against_direct_participant_resampling(self):
+        y = np.array([False, True, False, True, False, True, False, True])
+        a = np.array([0.1, 0.7, 0.7, 0.4, 0.6, 0.5, 0.8, 0.9])
+        b = np.array([0.1, 0.3, 0.6, 0.8, 0.5, 0.5, 0.2, 0.4])
+        # Independent pair enumeration, including ties and repeated people.
+        def auc(values, positives, negatives):
+            d = values[positives, None] - values[negatives]
+            return ((d > 0) + 0.5 * (d == 0)).mean()
+
+        contrasts = []
+        for ix in np.random.default_rng(492).integers(8, size=(2000, 8)):
+            pos, neg = ix[y[ix]], ix[~y[ix]]
+            if len(pos) and len(neg):
+                contrasts.append(auc(b, pos, neg) - auc(a, pos, neg))
+        stats = _summary(y, {"elastic_net": a, "mlp": b}, synthetic_policy(), True)
+        interval = stats["mlp_minus_elastic_net"]["intervals"]["auroc"]
+        self.assertEqual(interval["valid"], len(contrasts))
+        self.assertEqual(interval["undefined"], 2000 - len(contrasts))
+        self.assertGreater(interval["undefined"], 0)
+        np.testing.assert_allclose(interval["bounds"], np.percentile(contrasts, [2.5, 97.5]))
+
     def test_policy_mismatch(self):
         partial = {
             "endpoint_id": "tcga-brca-ajcc7-pn", "version": "1.0.0",
@@ -202,7 +334,7 @@ class EvaluationTests(unittest.TestCase):
         for spec in (partial, {**partial, "label_field": "other"}):
             with self.assertRaisesRegex(ValueError, "incomplete"):
                 BinaryPolicy.from_endpoint(spec)
-        for bad in (dict(class_labels=("pN1-3", "pN0")), dict(threshold=0.4),
-                    dict(resamples=100), dict(positive_column=0), dict(bootstrap_seed=0)):
+        for bad in ({"class_labels": ("pN1-3", "pN0")}, {"threshold": 0.4},
+                    {"resamples": 100}, {"positive_column": 0}, {"bootstrap_seed": 0}):
             with self.assertRaises(ValueError):
                 replace(synthetic_policy(), **bad).check()

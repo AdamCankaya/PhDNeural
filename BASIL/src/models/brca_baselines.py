@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import re
 import warnings
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, replace
-from typing import Sequence
 
 import numpy as np
 import sklearn
@@ -16,10 +16,18 @@ from sklearn.metrics import log_loss
 from threadpoolctl import threadpool_limits
 from torch import nn
 
-
 from src.models.brca_provenance import (
-    A2_LABELS, A2_SPEC_SHA256, A2_VERSION, Parents, Private, _issue,
-    digest, parents, require_live, restrictions, verify_endpoint,
+    A2_LABELS,
+    A2_SPEC_SHA256,
+    A2_VERSION,
+    Parents,
+    Private,
+    _issue,
+    digest,
+    parents,
+    require_live,
+    restrictions,
+    verify_endpoint,
 )
 
 
@@ -113,6 +121,9 @@ def _training(fold, model_seed, name, configuration):
 
 
 def _prediction(model, parameters, p, loss, iterations):
+    if (not np.isfinite(loss) or loss < 0 or isinstance(iterations, bool)
+            or not isinstance(iterations, (int, np.integer)) or iterations < 1):
+        raise ValueError("invalid training loss or iteration count")
     receipt = model.brca_training
     receipt["model_sha256"] = digest((receipt, parameters))
     receipt["predictions_sha256"] = digest((receipt["model_sha256"], p))
@@ -128,11 +139,15 @@ def validate_pair(pair: Pair, fold: Fold, model_seed: int) -> None:
         if (fit.receipt["input_id"] != digest(fold) or fit.receipt["model"] != name
                 or fit.receipt["model_seed"] != model_seed):
             raise ValueError("prediction from another fold, model or seed")
+        probabilities(fit.probabilities, len(fold.y_valid), len(fold.class_labels))
+        if (not np.isfinite(fit.train_loss) or fit.train_loss < 0
+                or type(fit.iterations) is not int or fit.iterations < 1):
+            raise ValueError("invalid fit diagnostics")
 
 
 def names(values: Sequence[str], field: str) -> tuple[str, ...]:
     if isinstance(values, (str, bytes)):
-        raise ValueError(f"{field} must be a sequence")
+        raise ValueError(f"{field} must be a sequence")  # noqa: TRY004 - contract violation
     items = tuple(values)
     if not items or any(not isinstance(v, str) or not v.strip() or v != v.strip() for v in items):
         raise ValueError(f"invalid {field}")
@@ -208,6 +223,7 @@ def _elastic_net(x: np.ndarray, y: np.ndarray, valid: np.ndarray, seed: int, k: 
     )
     model.brca_training = _training(fold, seed, "elastic_net", {
         "solver": "saga", "l1_ratio": 0.5, "C": 1.0, "tol": 1e-4, "max_iter": 2000,
+        "regularization_argument": "alpha" if "alpha" in kwargs else "C",
     })
     with warnings.catch_warnings():
         warnings.simplefilter("error", ConvergenceWarning)
@@ -264,6 +280,6 @@ def fit_pair(fold: Fold, *, model_seed: int) -> Pair:
             _elastic_net(x, y, valid, model_seed, k, fold),
             _mlp(x, y, valid, model_seed, k, fold),
         )
-    if not np.isfinite([pair.elastic_net.train_loss, pair.mlp.train_loss]).all():
-        raise ValueError("non-finite training loss")
-    return _issue(pair)
+    _issue(pair)
+    validate_pair(pair, fold, model_seed)
+    return pair
