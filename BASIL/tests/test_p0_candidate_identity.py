@@ -200,7 +200,7 @@ def test_recovery_binds_a_without_claiming_integrated_peers(monkeypatch):
 
 
 def test_recovery_rejects_deletion():
-    with pytest.raises(ValueError, match="unexpected A recovery change"):
+    with pytest.raises(ValueError, match="unexpected peer recovery change"):
         list(VERIFY.parse_delta("D\tBASIL/src/data/adapters/brca/inventory.py"))
 
 
@@ -230,3 +230,16 @@ def test_endpoint_card_is_pinned_and_other_markdown_is_excluded():
     assigned = {}
     VERIFY.assign_peer("A\t" + card, "A", set(), assigned, {}, {card: "card"})
     assert assigned == {card: "A"}
+
+
+def test_replay_extension_cannot_acquire_inherited_a_or_b(monkeypatch):
+    owned = "BASIL/src/evaluation/brca.py"
+    monkeypatch.setattr(VERIFY, "git", lambda *args: (
+        VERIFY.C_REPLAY_BASE if args[0] == "show" else VERIFY.C_CHECKPOINT).encode())
+    monkeypatch.setattr(VERIFY, "tree_entries", lambda ref: {owned: "same"})
+    monkeypatch.setattr(VERIFY, "changes_since", lambda base, tip: (
+        f"A\t{owned}" if tip == VERIFY.C_CHECKPOINT else "M\tBASIL/src/data/unrelated.py"))
+    with pytest.raises(ValueError, match="unexpected peer recovery path"):
+        VERIFY.recovery_changes(VERIFY.C_REPLAY, VERIFY.GOVERNANCE, "C")
+    with pytest.raises(ValueError, match="unreviewed"):
+        VERIFY.recovery_changes(VERIFY.C_REPLAY, VERIFY.GOVERNANCE, "A")

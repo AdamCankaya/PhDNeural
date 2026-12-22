@@ -51,8 +51,16 @@ def replay(endpoint_dir: Path, negative: bool = True):
         dev.schema.snapshot_id, "agent4-independent-synthetic", True,
     )
     policy = BinaryPolicy.from_endpoint(inputs[0]["spec"])
-    run = run_oof(design, folds)
-    report = evaluate(run, policy)
+    from src.evaluation.brca import record_experiment, verify_completion
+    run, report, receipt = record_experiment(design, folds, policy, attempt=1)
+    verify_completion(run, policy, report, receipt)
+    assert receipt.peak_process_bytes > 0 and np.isfinite(receipt.elapsed_seconds)
+    if negative:
+        reject("training only", lambda: verify_completion(run, policy, report, run.receipt))
+        forged = replace(receipt, summary_sha256="0" * 64)
+        reject("changed summary receipt", lambda: verify_completion(run, policy, report, forged))
+        partial = replace(run, blocks=run.blocks[:-1])
+        reject("incomplete run completion", lambda: verify_completion(partial, policy, report, receipt))
     verify_summary(run, policy, report)
 
     assert report["is_synthetic"] is True
@@ -93,7 +101,7 @@ def replay(endpoint_dir: Path, negative: bool = True):
         reject('denied-mode-fold',lambda: validate_fold(replace(folds[0],is_synthetic=False)))
     for key in ('endpoint_version','snapshot_id','split_version','revision'):
         assert report[key]==getattr(design,key)
-    for s in report['by_seed']:
+    for s, diagnostic in zip(report["by_seed"], receipt.within_fold_auroc, strict=True):
         blocks=sorted([b for b in run.blocks if b.model_seed==s['model_seed']],key=lambda b:b.fold_id)
         assert len(blocks)==4 and s['pooled']['n']==len(dev.rows)
         for b in blocks:
@@ -108,6 +116,22 @@ def replay(endpoint_dir: Path, negative: bool = True):
                 assert proof["model_seed"] == b.model_seed and np.isfinite(fitted.train_loss)
                 assert fitted.probabilities.shape == (len(b.participant_ids), 2)
                 assert proof["predictions_sha256"] == digest((proof["model_sha256"], fitted.probabilities))
+        totals = {}
+        for model in ("elastic_net", "mlp"):
+            twice_correct = pairs = 0
+            for block in blocks:
+                is_positive = np.asarray(folds[block.fold_id].y_valid) == labels[1]
+                score = getattr(block.pair, model).probabilities[:, 1]
+                diff = score[is_positive, None] - score[~is_positive]
+                pairs += diff.size
+                twice_correct += 2 * np.count_nonzero(diff > 0) + np.count_nonzero(diff == 0)
+            assert diagnostic["same_fold_pairs"] == pairs > 0
+            assert diagnostic[model] == twice_correct / (2 * pairs)
+            totals[model] = twice_correct
+        contrast = (totals["mlp"] - totals["elastic_net"]) / (2 * pairs)
+        assert diagnostic["mlp_minus_elastic_net"] == contrast
+        assert diagnostic["diagnostic_only"] is True
+        assert diagnostic["unstable"] == (diagnostic["pooled_contrast"] * contrast <= 0)
         y=np.concatenate([f.y_valid for f in folds])==labels[1]
         for model in ('elastic_net','mlp'):
             probs=np.vstack([getattr(b.pair,model).probabilities for b in blocks])
@@ -158,5 +182,5 @@ if __name__ == "__main__":
     second, _, repeated = replay(endpoint, negative=False)
     assert summary == repeated and first.run_id == second.run_id
     reject("summary from a different live run", lambda: verify_summary(second, policy, summary))
-    print("PASS two deterministic C 1.0 replays, class order, participants, probabilities, "
+    print("PASS two deterministic C 1.1 replays, completion receipts, within-fold pair counts, class order, participants, probabilities, "
           "AUROC, Brier, threshold counts, lineage, tamper and promotion denials")

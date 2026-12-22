@@ -164,25 +164,38 @@ A_RECOVERY_BASE = "1ed142a128df182ca0daec5a51eeb42b797e0f13"
 A_RECOVERY = "abb09009d72a1e7a171857365fd17c45d2f7d3a9"
 
 
+C_CHECKPOINT = "4ceba33d43ea62dffefa6e5de96f33f7e5ad4478"
+C_REPLAY_BASE = "30cd37443b58d1d5abb86eb2a3080ea2c175ad7b"
+C_REPLAY = "f4e1d569a6756f944e326c7b441f17be4c56b50b"
+
+
 def changes_since(base, tip):
     return git("diff", "--no-renames", "--name-status", base, tip, "--", "BASIL").decode()
 
 
-def recovery_changes(revision, baseline):
-    if revision != A_RECOVERY or baseline != GOVERNANCE:
-        raise ValueError("unreviewed A recovery revision or baseline")
+def recovery_changes(revision, baseline, track="A"):
+    """Map a reviewed successor to its own changes, excluding inherited peers."""
+    if baseline != GOVERNANCE:
+        raise ValueError("unreviewed recovery baseline")
+    if (track, revision) == ("A", A_RECOVERY):
+        checkpoint, parent = A_CHECKPOINT, A_RECOVERY_BASE
+        start = peer_ownership_base(track, checkpoint, baseline)
+    elif (track, revision) == ("C", C_REPLAY):
+        checkpoint, parent, start = C_CHECKPOINT, C_REPLAY_BASE, GOVERNANCE
+    else:
+        raise ValueError("unreviewed recovery revision")
     parents = git("show", "-s", "--format=%P", revision).decode().split()
-    if parents != [A_RECOVERY_BASE] or git("merge-base", A_CHECKPOINT, A_RECOVERY_BASE).decode().strip() != A_CHECKPOINT:
-        raise ValueError("unexpected A recovery ancestry")
-    start = peer_ownership_base("A", A_CHECKPOINT, baseline)
-    original = dict(parse_delta(changes_since(start, A_CHECKPOINT)))
-    inherited = tree_entries(A_RECOVERY_BASE)
-    old = tree_entries(A_CHECKPOINT)
+    ancestor = git("merge-base", checkpoint, parent).decode().strip()
+    if parents != [parent] or ancestor != checkpoint:
+        raise ValueError("unexpected recovery ancestry")
+    original = dict(parse_delta(changes_since(start, checkpoint)))
+    inherited = tree_entries(parent)
+    old = tree_entries(checkpoint)
     if any(old.get(p) != inherited.get(p) for p in original):
-        raise ValueError("A files changed before recovery revision")
-    for path, status in parse_delta(changes_since(A_RECOVERY_BASE, revision)):
-        if path not in original and path != "BASIL/docs/data/brca_recovery.md":
-            raise ValueError("unexpected A recovery path")
+        raise ValueError("peer files changed before recovery revision")
+    for path, status in parse_delta(changes_since(parent, revision)):
+        if path not in original and (track, path) != ("A", "BASIL/docs/data/brca_recovery.md"):
+            raise ValueError("unexpected peer recovery path")
         original.setdefault(path, status)
     return "".join(f"{status}\t{path}\n" for path, status in original.items())
 
@@ -191,29 +204,29 @@ def parse_delta(changes):
     for line in changes.splitlines():
         status, path = line.split("\t")
         if status not in ("A", "M"):
-            raise ValueError("unexpected A recovery change")
+            raise ValueError("unexpected peer recovery change")
         yield path, status
 
 
-def ownership_checks(owners, head, peer, changed, landed, recovery):
-    """Only the exact landed #519 blobs may yield to a pending recovery pin."""
+def ownership_checks(owners, head, peer, changed, landed, recovery, checkpoint=A_CHECKPOINT):
+    """Only the exact landed checkpoint blobs may yield to a pending recovery pin."""
     if landed:
         return owners | peer.keys()
     if not recovery:
         return owners
-    if git("merge-base", A_CHECKPOINT, "HEAD").decode().strip() != A_CHECKPOINT:
-        raise ValueError("A recovery requires landed A checkpoint")
-    original = tree_entries(A_CHECKPOINT)
+    if git("merge-base", checkpoint, "HEAD").decode().strip() != checkpoint:
+        raise ValueError("recovery requires landed checkpoint")
+    original = tree_entries(checkpoint)
     inherited = set()
     for path, _ in parse_delta(changed):
         if path not in original:
             continue
         if path not in head:
-            raise ValueError("missing inherited A checkpoint file")
+            raise ValueError("missing inherited peer checkpoint file")
         if head[path] == original[path]:
             inherited.add(path)
         elif head[path] != peer.get(path):
-            raise ValueError("divergent A checkpoint file")
+            raise ValueError("divergent peer checkpoint file")
     return owners - inherited
 
 
@@ -244,12 +257,13 @@ def assemble(directory):
     for track, sha in refs.items():
         baseline = peer_ownership_base(track, sha, ownership_base(base, sha))
         print(f"{track} ownership baseline {baseline}", flush=True)
-        recovery = track == "A" and sha == A_RECOVERY
-        changed = recovery_changes(sha, baseline) if recovery else changes_since(baseline, sha)
+        recovery = (track, sha) in {("A", A_RECOVERY), ("C", C_REPLAY)}
+        changed = recovery_changes(sha, baseline, track) if recovery else changes_since(baseline, sha)
         # Once a pin lands, deletion of a peer addition can disappear from the
         # baseline-to-HEAD diff. Check the complete pinned tree in that case.
         landed = git("merge-base", sha, "HEAD").decode().strip() == sha
-        touched = ownership_checks(owners, trees["HEAD"], trees[sha], changed, landed, recovery)
+        touched = ownership_checks(owners, trees["HEAD"], trees[sha], changed, landed, recovery,
+                                   C_CHECKPOINT if track == "C" else A_CHECKPOINT)
         assign_peer(changed, sha, touched, assigned, trees["HEAD"], trees[sha], documents,
                     policy_copy=track == "C")
     if assigned.get(A_ENDPOINT) != refs["A"]:
@@ -325,7 +339,7 @@ def main():
         if not failed:
             check_results(work / "checks.xml", modules)
         results = {}
-        for probe in ("boundaries", "companion", "interop", "alignment", "replay"):
+        for probe in ("boundaries", "companion", "interop", "alignment", "replay", "receipt_origin"):
             results[probe] = run(f"{QA}/{probe}.py")
         print("P0 synthetic QA exit codes", results, flush=True)
         if failed or any(results.values()):
