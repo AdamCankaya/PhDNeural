@@ -7,7 +7,7 @@
 
 ## Decisions
 
-Append material decisions in chronological order. Preserve superseded entries.
+Append material decisions in chronological order. Preserve superseded entries. For dispatch permission, custody or suspension decisions record scope, responsible authority, evidence, unresolved risks and conditions for safe resumption. Never record keys or private operational data.
 
 ### ANN-DEC-0001
 

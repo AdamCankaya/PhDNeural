@@ -2,6 +2,10 @@
 
 ## Start here
 
+Review the [merged seven-role machine registry](https://github.com/AdamCankaya/PhDNeural/blob/8b5f3c2c862678b3613a3cd234cbcac0c9510142/BASIL/docs/agents/agent_registry.json) and [investigator guide](https://github.com/AdamCankaya/PhDNeural/blob/8b5f3c2c862678b3613a3cd234cbcac0c9510142/BASIL/docs/agents/INVESTIGATOR_GUIDE.md) alongside the adopted manual register. The merged snapshot covers 22 paths, including the 07 bootstrap charter. The investigator confirmed 07 registration separately. Recheck the current operational handoff before any replacement. Reconcile all 22 with the ownership table at seven-role adoption before operational use. Do not treat a proposal as current authorization.
+
+Read the [seven-role dispatch checklist](DISPATCH_ADOPTION.md) before assuming a workspace. Automatic dispatch remains disabled. Use the role-specific ACK route and preserve every local writer until an explicit transfer.
+
 Use the [registry](AGENT_REGISTRY.md) to find your charter, then read the handoff and decision history beside it. Follow the [startup and transfer protocol](AGENT_HANDOFF_PROTOCOL.md), [coordination rules](AGENT_COORDINATION_PROTOCOL.md) and [recovery runbook](RECOVERY_RUNBOOK.md). For a new conversation copy the [replacement prompt](templates/REPLACEMENT_PROMPT.md) with your ID. The [role template](templates/ROLE_TEMPLATE.md) defines the charter structure.
 
 ### Existing research branches
