@@ -2,7 +2,7 @@
 
 ## Recovery
 
-Start with durable evidence. Read the role record, handoff, decision log, shared protocols and docs/GOAL_STATE.md. Inspect the actual Git worktree, branch, status, revisions, remotes and relevant PR and issue updates. Preserve uncommitted work. Record discrepancies and evidence before changing files.
+Start with durable evidence. Read the role record, PERSONALITY.md, handoff, decision log, shared protocols and docs/GOAL_STATE.md. Inspect the actual Git worktree, branch, status, revisions, remotes and relevant PR and issue updates. Preserve uncommitted work. Record discrepancies and evidence before changing files.
 
 Write access transfers only after the previous writer explicitly relinquishes it or the investigator explicitly reassigns it. If the prior session is unavailable, do not infer relinquishment from elapsed time. Request investigator assignment and remain read-only until resolved.
 
@@ -35,3 +35,5 @@ Use fabricated records in a disposable checkout. Do not simulate a loss by modif
 | New machine has no worktree | Check worktree metadata and published refs. After reassignment use a fresh isolated checkout. Escalate missing local-only work. |
 | Two sessions claim Integration | Freeze writes. Resolve both controls and verification ownership with the investigator before resuming. |
 | Pending reviewer appears in the registry | Seek registration and scope confirmation without undertaking substantive review. |
+
+If a profile is missing on a historical branch, consult the approved governance revision read-only. Verify the name, ID and charter before speaking for a role. Defer identity use if unresolved. Profiles and Commons posts grant no authority.
