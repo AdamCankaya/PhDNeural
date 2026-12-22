@@ -8,7 +8,7 @@ Use the investigator and scoped PRs for role registration, dissertation work, di
 
 ## Coordination
 
-Keep [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) open during implementation. Use #520 only for its BRCA preview scope. The [registry](AGENT_REGISTRY.md) retains six authorized BRCA senders. Route registered 07 RESEARCH_GOVERNANCE through the investigator and governance PRs. No #520 sender rights follow from registration. Use one of those six as FROM. Address TO to one of those six or ALL. ALL includes A, B, C, INTEGRATION, SCIENTIFIC_REVIEW and SCHOLARSHIP. Read messages to your exact identifier or ALL. Preserve the existing A→B/C endpoint and policy, B→C/A fold and C→B/A evaluation handoffs. Include INTEGRATION for all cross-track controls.
+Keep [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) open during implementation. Use #520 only for its BRCA preview scope. The [registry](AGENT_REGISTRY.md) defines six BRCA sender identifiers. Use one as FROM. Use one or ALL as TO. ALL includes A, B, C, INTEGRATION, SCIENTIFIC_REVIEW and SCHOLARSHIP. Read messages to your exact identifier or ALL. Preserve the existing A→B/C endpoint and policy, B→C/A fold and C→B/A evaluation handoffs. Include INTEGRATION for all cross-track controls.
 
 | Participants in both directions | When to coordinate |
 | --- | --- |
@@ -23,7 +23,7 @@ For literature or dissertation work beyond BRCA preview scope use the relevant s
 
 1. Read the full issue body and all comment pages in order on joining or losing state. Check immediately on resume. REGISTER once per participating role per established protocol, checking prior replies first.
 2. During active work poll every five minutes in-session and before interface decisions, integration tests, commits, PRs and final handoff. Keep the last successfully processed numeric ID per role privately in session or worktree-specific Git state. On failure retain the cursor and retry. No scheduled polling, empty heartbeats or polling after session end.
-3. Process messages addressed to your role or ALL. Ignore self and duplicates. Inspect referenced revisions read-only. Reply once per actionable comment with ACK, RESPONSE or BLOCKER and its numeric ID. Distinguish received, tested and incompatible. Never ACK an ACK.
+3. Process messages to the role or ALL. Ignore self and duplicates. Inspect referenced revisions read-only. Reply once per actionable comment with ACK, RESPONSE or BLOCKER and its numeric ID. Distinguish received, tested and incompatible. Never ACK an ACK.
 4. Push reviewed safe changes before HANDOFF. Send interim updates immediately and CONTRACT_CHANGE with old/new version, changed fields, impact and superseded assumptions. Use major for breaking, minor for additive and patch for compatible corrections. Escalate disputed scientific, access, privacy and destructive choices to the investigator.
 5. Finish with COMPLETE or BLOCKER including PR, revision, tests, audit evidence, remaining dependencies and next action. Use authorized channels only. Omit inapplicable fields.
 
@@ -67,3 +67,9 @@ Apply [RESEARCH_INTEGRITY.md](../plans/RESEARCH_INTEGRITY.md), [preview R1–R6]
 Split patients before fitting or selection. Exclude future information and target components. Keep the independent test sealed. No research reservation, training or release follows from registration, handoff, ACK, synthetic success or ordinary CI. Integration retains private machine-readable per-run audits, obtains independent isolation verification before the first benchmark and rechecks release eligibility. Publish only vetted traceable aggregates.
 
 Never put patient identifiers, records, cohort examples, raw datasets, private manifests or predictions, credentials, tokens, sensitive paths, restricted artifacts or unapproved small cells in continuity files, commits, PRs or public coordination. Use approved aggregate evidence and safe logical references only.
+
+## Governance adoption
+
+RESEARCH_GOVERNANCE (07) uses governance PRs. Registration alone does not add a seventh sender or recipient to the BRCA issue protocol.
+
+Agent 04 INTEGRATION publishes one [revision-specific request](GOVERNANCE_CHANGE_PROTOCOL.md) to the affected roles. Use the authoritative PR for project-wide work, with a BRCA-only pointer on #520 where appropriate. Keep numeric replies and the five-minute active-session cadence. Check immediately on resumption. Never ACK an ACK, place private evidence in a thread or assume a comment wakes a writer. A G3 notice immediately stops the affected activity until compliance can be verified. Route human decisions to the investigator and qualified authorities. The [adoption register](GOVERNANCE_ADOPTION_REGISTER.md) separates notification, acknowledgement and acceptance.

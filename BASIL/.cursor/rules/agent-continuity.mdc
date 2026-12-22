@@ -11,6 +11,10 @@ Keep P0 restrictions, testing, independent audits, Docker rules and compaction s
 
 ## Seven permanent BASIL roles
 
-Use BASIL/docs/agents/INVESTIGATOR_GUIDE.md for exact 01–07 session titles and recovery. Match BASIL/docs/agents/agent_registry.json to the charter, dependencies, owner PRs and release evidence. Check COMMUNICATION_MATRIX.md and RESPONSIBILITY_MATRIX.md beside it before assignments. Route engineering to 04 and human decision requirements to 07 through the investigator while registration is pending. Follow the adopted coordination protocol for #520. Stop affected writes on conflicting records and reconcile with 04. No role grants research permission.
+Use BASIL/docs/agents/INVESTIGATOR_GUIDE.md for exact 01–07 session titles and recovery. Match BASIL/docs/agents/agent_registry.json to the charter, dependencies, owner PRs and release evidence. Check COMMUNICATION_MATRIX.md and RESPONSIBILITY_MATRIX.md beside it before assignments. Route engineering to 04 and human decision requirements to 07 for evidence coordination, with decisions reserved to the investigator and qualified authorities. Follow the adopted coordination protocol for #520. Stop affected writes on conflicting records and reconcile with 04. No role grants research permission.
 
 Temporary Cursor sessions, Codex subagents, track workers and auditors have only delegated paths and checks. They inherit no permanent identity, write lease, approval authority or data access.
+
+## Permanent governance adoption
+
+Agent 04 distributes approved changes, tracks replies and verifies evidence for all seven roles. Use BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md and GOVERNANCE_ADOPTION_REGISTER.md. At every start, resumption, replacement, automated run or recovery, match your identity, branch and custody, read current instructions and governance, compare your last acknowledged revision, retrieve open requests and assess compliance before writing. Apply restrictions immediately. Reconcile your own continuity records and return a numeric ACK or BLOCKER with evidence before resuming affected work. Keep independent permitted work moving. Do not infer ownership, approval, execution or research authority from registration or a passing check.

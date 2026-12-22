@@ -122,10 +122,12 @@ def _registry(base, root, errors):
     if streams != [f"STREAM-{s}-{i:02}" for s, count in (("A", 7), ("B", 8)) for i in range(1, count+1)]:
         errors.append("invalid operational stream IDs")
     rows = _rows(docs["RESPONSIBILITY_MATRIX.md"])
-    if len({r[0] for r in rows if r}) != 31 or len(rows) != 31:
+    if (len({r[0] for r in rows if r}) != 32 or len(rows) != 32
+            or not any(row[:3] == ["Permanent governance adoption", "04", "04"] for row in rows)):
         errors.append("missing responsibility rows")
     for row in rows:
         if (len(row) != 9 or not all(row) or row[1] not in ids or row[2] not in ids
+                or re.search(r"\b0[1-7]\b", row[5])
                 or row[1] in re.findall(r"\b\d{2}\b", row[4])
                 or any(n not in ids for n in re.findall(r"\b\d{2}\b", row[3]+ " "+row[4]))):
             errors.append(f"invalid responsibility or self-review {row[0]}")
