@@ -67,3 +67,18 @@ Consequences: Reconcile private materials before replacement. Record scope, revi
 Authority: Investigator direction and published 04 procedure at 1a1cfa9.
 Approval: APPROVED for procedure adoption. No execution authorization.
 Supersedes: A06-DEC-0004
+
+## 2026-12-21 • Public audit checkpoint
+Paused under compaction rule before running synthetic graphs. Preserve local recovery notes. Do not infer study settings from code availability or participant overlap from cohort names. No transfer or release.
+
+### A06-DEC-0006
+
+Date: 2026-12-21
+Context: Resumed the public audit and reconciled #535 proposal 442d9337 against ae91405 and the local interruption.
+Decision: Adopt the role title and retain both workspaces. Separate one-sided and both-margin controls and track potential cohort reuse.
+Alternatives: Density alone cannot fix feature exposure. Shared project labels cannot settle participant overlap.
+Evidence: [Scholarship revision](https://github.com/AdamCankaya/PhDNeural/commit/ba1b4f92140c4b6a7a592c9243c669f288bfd71c) passed 51 tests and 4 subtests twice. Two independent audits. Corrected path quoting and confirmed the R helper by fresh index replay matching CSV after newline normalization.
+Consequences: Original interruption resolved. Check model supplements and two full studies. Await 04 shared reconciliation. #536 received only, disabled and untested.
+Authority: Investigator resume and publication direction. #530 assignment 7934285727 and #520 receipt 7934583860.
+Approval: PROVISIONAL for review only. No P0 release or custody transfer.
+Supersedes: NONE
