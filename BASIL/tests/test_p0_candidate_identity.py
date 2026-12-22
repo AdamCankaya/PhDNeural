@@ -144,3 +144,34 @@ def test_standalone_policy_cannot_override_the_authoritative_endpoint():
         VERIFY.assign_peer(change, "C", set(c), {}, {VERIFY.C_POLICY: "other"}, c, policy_copy=True)
     with pytest.raises(ValueError):
         VERIFY.assign_peer(change, "B", set(), {}, {}, c)
+
+
+def test_reviewed_checkpoint_excludes_only_the_a_merge_parent(monkeypatch):
+    def parents(*args):
+        assert args == ("show", "-s", "--format=%P", VERIFY.A_CHECKPOINT)
+        return f"{VERIFY.A_PREVIOUS} {VERIFY.A_SHARED_MAIN}\n".encode()
+
+    monkeypatch.setattr(VERIFY, "git", parents)
+    assert VERIFY.peer_ownership_base("A", VERIFY.A_CHECKPOINT, VERIFY.GOVERNANCE) == VERIFY.A_SHARED_MAIN
+    with pytest.raises(ValueError, match="governance baseline"):
+        VERIFY.peer_ownership_base("A", VERIFY.A_CHECKPOINT, "a" * 40)
+
+
+@pytest.mark.parametrize("track,revision", [
+    ("A", VERIFY.A_PREVIOUS), ("A", "d" * 40), ("B", VERIFY.A_CHECKPOINT),
+    ("C", VERIFY.A_CHECKPOINT),
+])
+def test_no_shared_baseline_exception_for_another_candidate(track, revision, monkeypatch):
+    monkeypatch.setattr(VERIFY, "git", lambda *args: pytest.fail("unexpected parent exception"))
+    assert VERIFY.peer_ownership_base(track, revision, VERIFY.GOVERNANCE) == VERIFY.GOVERNANCE
+
+
+@pytest.mark.parametrize("parents", [
+    [], [VERIFY.A_PREVIOUS], [VERIFY.A_SHARED_MAIN, VERIFY.A_PREVIOUS],
+    ["b" * 40, VERIFY.A_SHARED_MAIN], [VERIFY.A_PREVIOUS, "c" * 40],
+    [VERIFY.A_PREVIOUS, VERIFY.A_SHARED_MAIN, "d" * 40],
+])
+def test_checkpoint_rejects_wrong_parentage(monkeypatch, parents):
+    monkeypatch.setattr(VERIFY, "git", lambda *args: " ".join(parents).encode())
+    with pytest.raises(ValueError, match="checkpoint parents"):
+        VERIFY.peer_ownership_base("A", VERIFY.A_CHECKPOINT, VERIFY.GOVERNANCE)
