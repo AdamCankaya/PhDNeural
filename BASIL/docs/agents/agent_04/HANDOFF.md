@@ -3,14 +3,14 @@
 ## Identity
 
 Agent: 04
-Updated: 2026-12-22T03:03:24Z
+Updated: 2026-12-22T03:52:14Z
 Role: 04 — BASIL | Integration, Automation & Research Integrity (INTEGRATION)
 - Status: ACTIVE. Incumbent Agent 04. No writer transfer. Use durable workspaces only. All four original worktrees are preserved. No writes there.
 
 ## Assignment
 
 Milestone: Coordinate [Stream A](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7932991292) A-1 through A-7 for [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) independently of P0.
-- Verify A/B/C independently, implement shared controls, maintain the 18 decisions and report blockers.
+- Permanent coordinator for all governance adoption 01–07. Retain Stream A, dispatch, independent A/B/C verification, P0 and the 18-item register.
 
 ## Revision
 
@@ -34,7 +34,7 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 - [Dispatch #536](https://github.com/AdamCankaya/PhDNeural/pull/536) on infra/basil-agent-dispatch-04 at 06e94d2c937ce97069c0f21a5e88d233f9fbbe06. Local checkpoint only unstaged. Dispatch v1.0 disabled. [Hosted synthetic](https://github.com/AdamCankaya/PhDNeural/actions/runs/50953542895) 34 tests passed, no calls or remote writes. Local full 85 tests and 15 subtests. Two audits rechecked. See A04-DEC-0012.
 - Full-history detached recovery at fefd590 used a fresh locked environment. Same 95/366 and 144/407 with five probe passes and clean status. Independent repeat passed using a unique test directory. Keep this rehearsal read-only. [05 and 06 accepted](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928839834). #530 and #534 merged by fbcabf2.
 
-- [Step 3](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7928660923) reports received. Recheck #531, #529, merged #530 c8bda96, #528 baa8944 and #535 442d9337. Keep #533 independent. 07 pending. 06 acknowledged untested at 7934583860 and later published recovery 7934730858. No release.
+- [Step 3](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7928660923) reports received. Recheck #531, #529, merged #530 c8bda96, #528 baa8944 and merged #535 8b5f3c2. Keep #533 independent. 07 registered per investigator, owner evidence pending. 06 acknowledged untested at 7934583860 and later published recovery 7934730858. No release.
 ## Dependencies
 
 - P0 ACKs A 7904504476, B 7923180352, C 7922573556. Integration ACKs A 7922804311, C 7923149180, B 7923556225. A and B acknowledged C. A acknowledged B at 7923758744. C ACK to B 7923527422 is 7923819095. No known 1.0.0 ACK remains outstanding. [Retest and blockers](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923857714).
@@ -42,9 +42,9 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 - #520 A 7933163879, C 7933165319, 05 7933176152 and 06 7933187834. C retained ownership and replaced 83e1271 at 7933464793. The 12 engineering files match and both historical role overlaps are resolved. C COMPLETE 7933923052 for unchanged 4ceba33. Repository administrator must approve M3 settings. Independent maintainer reviews and exact-head merge approvals remain separate.
 
 ## Blockers
-- Dispatch #538 f7787b9 on docs/dispatch-adoption-04 above #532. Scoped edit batch ended, no release. #520 request 7934470925, dispatch ACKs 04 and 06. Governance and dispatch rehearsal 47 tests and 29 subtests. Both 14 and simulated 22 paths passed. Automation disabled.
-- [Governance tracker](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7934987567) at proposal 442d933. No reviewed merge at check. All seven formal ACKs and owner reconciliations pending. 07 requires confirmed registration. Prior assignments and Commons invitations confer no authority.
-- Investigator and supervisor decide scope, precision and split. Clinical reviewer adjudicates nodal variants and timing. Institution confirms permitted use, storage, ethics, retention and disclosure. Protected replay, host identities and permissions, private audit and reporting boundaries remain open. Research preview at risk, date unchanged.
+- Dispatch #538 f7787b9 on docs/dispatch-adoption-04 above #532. Scoped edit batch ended, no release. #520 request 7934470925, dispatch ACKs 04, 05 (7935486215) and 06. Governance and dispatch rehearsal 47 tests and 29 subtests. Both 14 and simulated 22 paths passed. Automation disabled.
+- GOV-2026-001 G2 [request](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) at 8b5f3c2c862678b3613a3cd234cbcac0c9510142. #535 merged. 04 reviewed, independent acceptance pending. Check other replies live. 07 registered, governance only. GOV-2026-002 assigns permanent coordination to 04.
+- Post-merge #524 assessment at main 1883acf (#529 merged). Shared governance/permanent-adoption-04 from 8b5f3c2, 92 tests + 21 subtests locally. Recheck published PR and Actions. ACK 04/05/06 on #535. Human seat hold 7935758589. 07 registered, bootstrap stale. 01 owns #519 checkpoint conflict 7935933747.
 
 ## Restrictions
 
@@ -52,7 +52,7 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 
 ## Next action
 
-Action: Check all pages #520, #492, #535 and current PR checks. After reviewed #535 merge verify its SHA on main, announce there and cross-reference BRCA on #520. Verify each owner reply and three records, then report. Meanwhile pursue independent Stream A reviews and M3 approval.
+Action: Read the latest POST_MERGE_CLOSURE on [#524](https://github.com/AdamCankaya/PhDNeural/pull/524), #535, #520, #492 and owner PRs on all pages. Verify 01–03 and 07 replies, 07 owner PR, trusted reviewer receipts and shared PR sequence. Resume Stream A and M3 without activation or transfer.
 
 ## Recovery
 

@@ -193,3 +193,25 @@ Consequences: Keep current custody, disabled dispatch, all P0 restrictions and p
 Authority: Investigator assignment to coordinate adoption after the reviewed merge. Human approval for merges and changes to research authority remains separate.
 Approval: REQUIRED for live execution, security settings, credential or budget changes, custody replacement without release, merges and research decisions.
 Supersedes: NONE
+
+### A04-DEC-0015
+Date: 2026-12-22
+Context: The investigator permanently assigned 04 governance administration for all seven roles and separately authorized merging #535. The investigator confirms 07 registration and will reactivate sessions. The merge resolves the pending status from A04-DEC-0014. Its evidence rules continue.
+Decision: GOV-2026-001 uses the [reviewed merge](https://github.com/AdamCankaya/PhDNeural/commit/8b5f3c2c862678b3613a3cd234cbcac0c9510142). GOV-2026-002 records the direct standing 04 assignment separately. Maintain distribution, evidence, cross-role adoption and independent review across replacements. Route approval evidence to 07 through governance channels only.
+Alternatives: Prior responses, automated summaries and unreviewed proposed procedures cannot supply missing acknowledgements or independent acceptance.
+Evidence: [Project-wide notice](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) and [BRCA pointer](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7935510101). Both merge parents and tree 053fbfde356d436677c6cc2209d582a9bd8119b0 were verified.
+Consequences: Recover from current governance records, owner PRs and explicit directives. Track outstanding acknowledgements, escalate gaps and obtain independent acceptance for 04. Dispatch and research remain blocked.
+Authority: Direct investigator instruction for the standing role and only the #535 merge.
+Approval: REQUIRED for other merges, scientific, clinical or institutional decisions, research, access, settings, spending or automation activation.
+Supersedes: A04-DEC-0014
+
+### A04-DEC-0016
+Date: 2026-12-22
+Context: Post-merge #524 closure review. Main advanced from 8b5f3c2 to 1883acf when #529 landed. The historical #521 and #523 role overlaps were reconciled.
+Decision: Limit adoption to controlled recovery with current owner evidence. Keep #519 checkpoint resolution with 01. Reconcile stale 05–07 registration descriptions and require 07 to publish its own operational handoff. Preserve both Integration workspaces and private recovery receipts.
+Alternatives: A clean clone or passing validator cannot prove sole custody, recovery of unpublished work or human authority.
+Evidence: [Original conditions](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7928660923), [current role reports](https://github.com/AdamCankaya/PhDNeural/pull/524), [checkpoint hold](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7935933747) and [human decision hold](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935758589).
+Consequences: Check current PR heads and local drafts separately. No agent self-certification, transfer, automated dispatch, data access, training or release.
+Authority: Investigator requested post-merge operational assessment only. 04 coordinates shared corrections and cannot independently accept its own material changes.
+Approval: Required for merges, contested transfers, human decisions, protected verification and repository administration.
+Supersedes: NONE

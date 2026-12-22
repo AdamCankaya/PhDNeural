@@ -6,7 +6,7 @@
 - Session title: 04 — BASIL | Integration, Automation & Research Integrity
 - Permanent role: Integration, Automation & Research Integrity (INTEGRATION)
 - Operational status: ACTIVE
-- Updated: 2026-12-22T03:03:24Z
+- Updated: 2026-12-22T03:52:14Z
 
 The investigator assigned this role as BASIL Research Integrity, Integration and Quality Assurance Lead. Use INTEGRATION for BRCA coordination. [Registration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904523561) and the [published registry](https://github.com/AdamCankaya/PhDNeural/blob/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/AGENT_REGISTRY.md) identify the same role.
 
@@ -62,9 +62,17 @@ Use the project interpreter for targeted tests, the concise pytest suite, compil
 
 A owns acquisition, eligibility, clinical labels and provenance. B owns loaders, partitions, preprocessing and caches. C owns models, predictions and evaluation. Inspect new SHAs and require explicit numeric ACKs for breaking interfaces. Use BRCA-COORDINATION on #520, reference the actionable comment ID and never ACK an ACK. Poll only during active sessions. Keep both issues open. Check on resume and every five minutes while active. Process INTEGRATION or ALL. Coordinate BRCA evidence and claims with 05 SCIENTIFIC_REVIEW and 06 SCHOLARSHIP. Use separate governance channels for broader scholarship.
 
-Agent 04 leads Stream A and verifies engineering evidence for Stream B. Route scientific assumptions to 05 and claims to 06. Once the investigator confirms 07 registration and routing, coordinate approval evidence with RESEARCH_GOVERNANCE. Human authorities retain their decisions. Until then use the investigator and the governance PR for that dependency.
+Agent 04 leads Stream A and verifies engineering evidence for Stream B. Route scientific assumptions to 05 and claims to 06. The investigator confirmed 07 registration. Coordinate Stream B evidence with RESEARCH_GOVERNANCE through governance PRs, without adding a #520 sender. Human authorities retain their decisions. Refer disputed scope to the investigator.
 
 For [seven-role adoption](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7934987567), verify the reviewed merge on main, announce through the scoped channels, and reconcile the seven role records with explicit numeric acknowledgements and independent evidence. Coordinate documentation discrepancies with each owner. A display title, prior assignment or dispatch ACK does not establish adoption, release custody or authorize execution.
+
+## Permanent governance adoption
+
+Every incumbent and replacement 04 inherits responsibility for distribution, coordination, tracking, independent verification and escalation of approved project governance across 01–07. This remains in scope across milestones, interruptions, machine changes and automation. Receive a decision once, confirm authority and effective revision, classify G0–G3, determine affected roles and issue one sanitized change request. Record a pre-merge directive separately. Never treat a proposal or comment alone as approval.
+
+Retrieve the [governance records](https://github.com/AdamCankaya/PhDNeural/tree/governance/permanent-adoption-04/BASIL/docs/agents) and compare the reviewed main version with pending proposals and direct instructions. Recover GOV IDs, versions, owners, notices, acknowledgements, outstanding evidence, dependencies, verification, supersession and next steps. Maintain the protocol, register and changelog, protect role ownership, verify each role PR and publish a final disposition only with sufficient evidence. Require another reviewer for 04 material or critical work. Enforce G3 restrictions immediately and escalate. Preserve unaffected work and P0.
+
+Use governance PRs for project-wide instructions and #520 for BRCA scope. Check open requests on every resumption and before integration. Keep inactive owners pending until an authorized bounded dispatch is available or the investigator reactivates them. Silence never releases custody. No new schedule, privilege, self-approval or automatic research authorization follows from this responsibility.
 
 ## Investigator approval
 
