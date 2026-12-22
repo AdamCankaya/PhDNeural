@@ -1,18 +1,41 @@
 # Agent 03 handoff
 
-**SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE**
+## Identity
 
-- C1–C3 synthetic implementation and P0 H4/M2 candidate on `feat/brca-c-models-evaluation`. [PR #521](https://github.com/AdamCankaya/PhDNeural/pull/521) open against main. [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) stay open.
-- History from `04c5675` includes `310d16e` baselines, `cff302e` paired runs and metrics, `1de6ab0` checkpoint and `e7ab1a0` P0 controls. `403f4ae` adds candidate test discovery and Agent 03 continuity. Its [push](https://github.com/AdamCankaya/PhDNeural/actions/runs/50875269360) and [PR](https://github.com/AdamCankaya/PhDNeural/actions/runs/50875280748) checks passed. This follow-up is continuity only. Use `git log -1 --oneline` and PR checks for the latest tip.
-- [C 1.0.0](../../research/BRCA_MODEL_CONTRACT.md) replaces 0.2.0. Verified A fixture, pinned B development receipt, training-only refit, live evidence and shared endpoint serialization. Private summaries reject bulk serialization. Only verified ineligible metadata is exportable. No checkpoint or cache imports.
-- Dependencies tested with A `e1a445f` (#519, A2 and provenance 1.0.0, fixture_parent 1.0.0) and B `cb33b9a` (#522, archive 0.2.0 and fold 0.1.0). C requires the full parent bundle alongside the payload.
-- Two audits completed. Corrected unrestricted summary serialization and inconsistent cross-fold origins. Follow-up found no remaining high or medium issues for these items. Post-fix pytest passed 66 tests plus 32 subtests. Combined 11 modules passed 83 tests plus 52 subtests, no skips. Compilation passed, Ruff unavailable.
-- Registered on #520. P0, ownership, A and B acknowledgements sent. [C change](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923017853) and [Agent 4 verification request](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923018405) published. [Integration acknowledged receipt](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923149180). [B acknowledged C 1.0.0](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923192166) and [confirmed the signatures](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923240046). A's explicit ACK of C 1.0.0, B's new P0 implementation and Agent 4's independent H4/M2 results are outstanding.
-- The candidate requires separate `test_synthetic_replay` and `test_dependency_boundary` JUnit entries. Combined tests use A's published specification even when Integration omits test JSON. Standalone C uses a public policy test vector.
-- Worktree checkpoint on `feat/brca-c-models-evaluation`. Clean at `403f4ae` before this handoff-only update. No uncommitted implementation files. Verify with Git on resume. No peer branch changes.
-- **Next action** is to inspect #520 and [PR #523](https://github.com/AdamCankaya/PhDNeural/pull/523) for Agent 4's pinned C revision and H4/M2 results. Check #522 for B's updated API. Reproduce any failure using the exact A/B pins before touching C. At last review Integration's `4da90bd` still pinned pre-amendment C `1de6ab0`. Request `403f4ae` or its tested successor. If peer hashes change, review the contract before adjusting known answers. Never derive trust from an arbitrary receipt.
-- Research remains blocked on P0 isolation, independent verification, institutional and scientific decisions, approved endpoint, split and preprocessing. No training on patient records, release, merge or raw data access.
+Agent: 03
+Updated: 2026-12-21T19:14:21Z
+Role: Machine Learning, Model Training and Evaluation
 
-## Replacement prompt
+## Assignment
+Milestone: C1–C3 synthetic implementation and P0 H4/M2 candidate. Branch feat/brca-c-models-evaluation; PR #521 open against main. #492 and #520 remain open.
 
-Resume Agent C only. Read AGENTS.md, ROLE.md and this HANDOFF in the dedicated PR #521 worktree. Check `git status --short --branch`, `git log -4 --oneline` and the entire #520 thread. Preserve edits and do not register twice. Follow the next action above. Run `.\.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3` and `.\.venv\Scripts\python.exe -m compileall -q BASIL/src BASIL/scripts BASIL/tests` from the repository root. Follow the contract's combined synthetic replay instructions. Keep all research and release paths closed.
+## Revision
+Branch: feat/brca-c-models-evaluation
+Observed tip 83e1271. Integration reported independent A/C M2 verification at 403f4ae with B cb33b9a in 7923407547. Full acceptance UNKNOWN. Verify actual tip. Prior P0 candidate e7ab1a0. Inspect branch and PR checks before relying on either.
+
+## Progress
+
+Historical milestones: 310d16e baselines, cff302e paired runs and metrics, 1de6ab0 checkpoint, e7ab1a0 P0 controls, 403f4ae candidate test discovery and continuity. No claim of newer completed work. No uncommitted changes were reported at 403f4ae; inspect actual status.
+
+## Verification
+
+Reported post-fix pytest 66 tests plus 32 subtests; combined 11 modules 83 tests plus 52 subtests; compileall passed; Ruff unavailable. Two audits corrected summary serialization and cross-fold origin issues with no remaining high or medium findings reported. Rerun on actual tip.
+
+## Dependencies
+
+C 1.0.0 replaces 0.2.0. Tested with A e1a445f (#519, A2 and provenance 1.0.0, fixture_parent 1.0.0) and B cb33b9a (#522, archive 0.2.0, fold 0.1.0). C needs the full parent bundle. Candidate expects separate test_synthetic_replay and test_dependency_boundary JUnit entries.
+
+## Blockers
+
+B v1.0.0 at 95a9271 supersedes old B contracts. Check ACK requests 7923527422 and 7923533470. Confirm A identity response and 04 independent replay against the new B boundary.
+
+## Restrictions
+
+Synthetic development only, ineligible for scientific evidence. Research remains blocked on P0 isolation, independent verification, institutional and scientific decisions, approved endpoint, split and preprocessing. No patient access, research training, release or merge without required explicit authorization and all five P0 conditions.
+
+## Next action
+Action: Inspect B 95a9271, reproduce the verified synthetic adapter replay with A e1a445f, check existing replies and report compatibility to B under #520.
+
+## Recovery
+
+Check actual worktree, branch, status, latest commit and PR checks. Preserve uncommitted work. Confirm prior writer relinquishment before write ownership. Never reset, clean, force-push, delete worktrees or discard changes automatically.
