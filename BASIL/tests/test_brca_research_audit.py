@@ -3,6 +3,7 @@ import copy
 import hashlib
 import io
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -15,7 +16,7 @@ BASIL = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASIL / "src"), str(BASIL / "scripts")]
 import audit_brca_preview as cli  # noqa: E402
 import verify_brca_source as boundary  # noqa: E402
-from data.adapters.brca import assay, provenance, snapshot  # noqa: E402
+from data.adapters.brca import assay, inventory, provenance, snapshot  # noqa: E402
 from data.adapters.brca.fixture_parent import fixture_parent, verify_fixture_parent  # noqa: E402
 from data.adapters.brca.endpoint import EXPERIMENT  # noqa: E402
 from data.adapters.brca.feasibility import (  # noqa: E402
@@ -303,6 +304,49 @@ class ResearchTests(unittest.TestCase):
             self.dx["ajcc_pathologic_n"] = "N1mi"
             with self.assertRaises(ValueError):
                 cli.audit(self.root, "replay")
+
+    def test_synthetic_backup_restore_exact_inventory_and_offline_replay(self):
+        """A fabricated snapshot can be copied, restored and verified offline."""
+        data = synthetic_tsv()
+        axis_digest = snapshot.sha(b"\n".join(assay.gene_axis(data)))
+        assay.acquire(self.root, self.row, get=lambda *_: data)
+        (self.root / "metadata.json").write_bytes(b'{"release":"fixture"}')
+        project = {"pagination": {"total": 1}, "aggregations": {"data_category": {"buckets": []}}}
+        with (patch("socket.create_connection", side_effect=AssertionError("network")),
+              patch.object(cli, "metadata", return_value=([self.case], [self.row])),
+              patch.object(cli, "dictionaries", return_value={}),
+              patch.object(cli, "project_totals", return_value=(project, {})),
+              patch.object(cli, "PRIVATE", self.root.parent.parent),
+              patch.object(cli, "AXIS", axis_digest), self.simulated_source(axis_digest),
+              patch.object(snapshot, "retrieve", side_effect=AssertionError("network"))):
+            self.assertEqual(cli.audit(self.root, "acquire"), {})
+            # Seal the completed original, before either copy. Keep the pin outside both.
+            trusted = inventory.recovery_digest(self.root)
+            lineage = json.loads((self.root / "audit.json").read_bytes())["evidence"]["lineage"]
+            work = self.root.parent.parent
+            backup = work / "backup"
+            restored = work / "restore" / "research" / self.root.name
+            shutil.copytree(self.root, backup)
+            inventory.verify_recovery_copy(backup, trusted)
+            shutil.copytree(backup, restored)
+            inventory.verify_recovery_copy(restored, trusted)
+            with patch.object(cli, "PRIVATE", restored.parent.parent):
+                self.assertIsNone(boundary.verify_audit_parent(restored.name, lineage))
+            inventory.verify_recovery_copy(restored, trusted)
+            inventory.verify_recovery_copy(self.root, trusted)
+
+            # Never recreate missing evidence or use the restored copy as its own anchor.
+            for i, mutate in enumerate((
+                lambda p: (p / "metadata.json").write_bytes(b"altered"),
+                lambda p: (p / "extra").write_bytes(b"unexpected"),
+                lambda p: next((p / "star").glob("*.tsv")).unlink(),
+                lambda p: (p / "audit.json").unlink(),
+            )):
+                with self.subTest(damage=i):
+                    damaged = shutil.copytree(backup, work / f"damaged-{i}")
+                    mutate(damaged)
+                    with self.assertRaisesRegex(ValueError, "Missing recovery|inventory mismatch"):
+                        inventory.verify_recovery_copy(damaged, trusted)
 
     def simulated_source(self, axis_digest):
         # Test-only trust root for independently fabricated records, never a CLI option.
