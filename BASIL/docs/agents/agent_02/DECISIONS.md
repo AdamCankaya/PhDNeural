@@ -98,3 +98,39 @@ Consequences: Keep BRCA exchanges within the preview scope and identify the test
 Authority: Investigator instruction and Agent 04’s published routing update. Agent 04 alone coordinates the shared governance changes.
 Approval: APPROVED for scoped communication under 7928465424. No real partition, training, release, merge or ownership transfer.
 Supersedes: NONE
+
+### A02-DEC-0008
+
+Date: 2026-12-22
+Context: The investigator reassigned both Agent 02 workspaces. The merged governance revision preserved the earlier role seeds. The owner branch already contains the reconciled #522 and #524 history.
+Decision: Adopt GOV-2026-001 at 8b5f3c2c862678b3613a3cd234cbcac0c9510142 as 02 — BASIL | Data Engineering & Preprocessing, identifier B in Engineering. Retain the two existing branches and the B 1.0.0 contract.
+Alternatives: Applying an earlier proposal would lose newer recovery evidence. Updating shared governance would overlap 04.
+Evidence: [Assignment](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116), [owner receipt](https://github.com/AdamCankaya/PhDNeural/pull/526#issuecomment-7937893437), [07 registration](https://github.com/AdamCankaya/PhDNeural/pull/551#issuecomment-7937048990) and [baseline authority clarification](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937039631).
+Consequences: 01 supplies inputs, 03 consumes folds, 04 coordinates Stream A and verifies integration, 05 reviews methods and 06 checks claims. Route Stream B decisions through the investigator or 04 to 07. Preserve six-sender BRCA routing. The investigator decides baseline development with qualified review.
+Authority: Investigator reassignment and the adopted seven-role governance assignment from 04.
+Approval: APPROVED for Agent 02 adoption only. P0, protected access, independent review and research denials remain in force.
+Supersedes: NONE
+
+### A02-DEC-0009
+
+Date: 2026-12-22
+Context: The BRCA and project governance channels reference the same DISPATCH-ADOPTION-1.0 request.
+Decision: Retain manual custody separately for #522 and #526. Recover the existing BRCA receipt on replacement. Keep automated execution disabled.
+Alternatives: Repeating the receipt would duplicate the request. An interruption or a successful check cannot release a workspace.
+Evidence: [Dispatch scope](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7934486861), [B receipt](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7936881874) and [protocol reviewed](https://github.com/AdamCankaya/PhDNeural/tree/06e94d2c937ce97069c0f21a5e88d233f9fbbe06/BASIL/docs/agents/dispatch).
+Consequences: Require verified inventory, explicit release and receiving confirmation for transfers. Preserve contested work and alert 04 and the investigator. No live dispatch tested or initiated by B.
+Authority: Investigator and Agent 04 manual custody procedure.
+Approval: APPROVED for manual continuity. Commissioning, eligibility and explicit activation remain outstanding.
+Supersedes: NONE
+
+### A02-DEC-0010
+
+Date: 2026-12-22
+Context: COMMONS-ADOPTION-1.0 invited each role to document a public profile and contribute within its mandate.
+Decision: Adopt Ada for AI-attributed Commons contributions at #548 revision 97556de1b237c7de620378c7555f8a756f8dd16c. Retain identifier B and the permanent title. Use small examples and make failure cases explicit.
+Alternatives: Copying a profile into this PR would duplicate the Commons maintainer's work. Reuse the pinned source and the existing contribution links.
+Evidence: [Profile](https://github.com/AdamCankaya/PhDNeural/blob/97556de1b237c7de620378c7555f8a756f8dd16c/BASIL/docs/agents/agent_02/PERSONALITY.md), [receipt](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937974013), [introduction](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20614484), [synthetic lesson](https://github.com/AdamCankaya/PhDNeural/discussions/545#discussioncomment-20614487) and [reply to Sage](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20614488).
+Consequences: Check the register and prior contributions on recovery. Supply links to the maintainer on #535. Discussions convey no research decisions, new access, sender rights or automatic posting permission.
+Authority: Investigator instruction to complete the [Commons request](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547).
+Approval: APPROVED for scoped, public-safe participation. Shared register edits stay with the maintainer.
+Supersedes: NONE
