@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "endpoint_version": "1.0.0",
+  "endpoint_sha256": "445bd88a88c0b5ac25428b1af1ba2127d885085844a73f1d66f0258b373e600d",
+  "encoding": "sha256 over UTF-8 JSON, sorted keys, default Python separators, ensure_ascii, no NaN, one trailing LF",
+  "authorization": {
+    "open_metadata_audit": true,
+    "open_assay_verification": true,
+    "research_split": false,
+    "research_training": false,
+    "scientific_release": false,
+    "institutional_review": "unconfirmed",
+    "clinical_review": "pending",
+    "independent_gate": "pending"
+  },
+  "source_policy": {
+    "data_origin": "real_patient",
+    "is_synthetic": false,
+    "source": "https://api.gdc.cancer.gov/",
+    "project": "TCGA-BRCA",
+    "release": "Data Release 46.0 - August 10, 2026",
+    "snapshot_id": "b4bbffc957a83b03f95b9ca11513b6441b2b129e8ee6ade35858525537f4723a",
+    "label_origin": "GDC.diagnoses.ajcc_pathologic_n",
+    "run_purpose": "feasibility_audit",
+    "endpoint_version": "1.0.0",
+    "split_version": null,
+    "synthetic_record_count": 0,
+    "fallback_used": false
+  },
+  "source_checksums": {
+    "dictionary_set": "cb41950fc70d4276df16e2e737f62baf3dcf30b6aca0c1993e2664f58c523a0d",
+    "project_facets": "10984ec18a363a523436376af1a38943f37eda444c186b13089a6c4d1197e87f",
+    "gene_axis": "b59e4fa49bce8b8dd16d8a3003ab26aa62981a7981a5e810d0334acb5e2bdb93"
+  },
+  "source_record_fields": [
+    "case_id",
+    "sample_id",
+    "aliquot_id",
+    "file_id",
+    "diagnosis_id",
+    "label",
+    "parent_artifact_ids",
+    "source_checksums",
+    "measurement_origin",
+    "label_origin",
+    "data_origin",
+    "is_synthetic",
+    "source",
+    "snapshot_id",
+    "endpoint_version",
+    "split_version",
+    "synthetic_record_count",
+    "fallback_used",
+    "run_purpose",
+    "project",
+    "release"
+  ],
+  "fixture_policy": {
+    "data_origin": "synthetic",
+    "is_synthetic": true,
+    "source": "independently hand-authored A2 examples",
+    "snapshot_id": "36a2b3e8a40817f9cd541960ce45f2a032705cfe1af011d1fab17ff336406023",
+    "label_origin": "hand-authored fixture",
+    "run_purpose": "development_only",
+    "endpoint_version": "1.0.0",
+    "split_version": null,
+    "synthetic_record_count": 2,
+    "fallback_used": false,
+    "scientific_evidence": false,
+    "warning": "SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE"
+  }
+}
