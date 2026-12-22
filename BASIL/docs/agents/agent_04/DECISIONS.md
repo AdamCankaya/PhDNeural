@@ -182,3 +182,14 @@ Consequences: Preserve the local verification overlay, every incumbent, unpublis
 Authority: Investigator assignment for dispatch adoption. Independent review required.
 Approval: REQUIRED for live operation, credentials, budget, settings, merges, retirement or research authorization.
 Supersedes: NONE
+
+### A04-DEC-0014
+Date: 2026-12-22
+Context: The investigator approved the permanent seven-role structure. Cursor standardization #535 at 442d933 is still a proposal at this checkpoint.
+Decision: Retain the approved 04 title and INTEGRATION identifier. Wait for the reviewed landed revision to request formal adoption. Verify the exact text, seven separate acknowledgements and each owner's ROLE, HANDOFF and append-only DECISIONS evidence before any final report.
+Alternatives: Earlier assignment replies, dispatch responses, green tests and role registration cannot prove adoption of a later merge.
+Evidence: [Seven-role checklist](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7934987567), [recovery](https://github.com/AdamCankaya/PhDNeural/blob/integration/brca-p0-controls/BASIL/verification/RECOVERY.md), [Stream A](https://github.com/AdamCankaya/PhDNeural/blob/integration/brca-p0-controls/BASIL/verification/STREAM_A.md).
+Consequences: Keep current custody, disabled dispatch, all P0 restrictions and protected decision rights. Recover from the published role PR, never from seeds in a detached verification clone. Recheck 07 registration independently.
+Authority: Investigator assignment to coordinate adoption after the reviewed merge. Human approval for merges and changes to research authority remains separate.
+Approval: REQUIRED for live execution, security settings, credential or budget changes, custody replacement without release, merges and research decisions.
+Supersedes: NONE
