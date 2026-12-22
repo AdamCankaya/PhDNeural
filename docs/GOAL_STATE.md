@@ -15,4 +15,4 @@
 ## Seven-role standardization (temporary documentation integration)
 
 - Isolated from implementation. Registry and pending 07 bootstrap in BASIL/docs/agents. Shared edits awaiting #532 coordination.
-- Pytest pending. Next reconcile owner proposals, current plans, dashboard and governance validation.
+- Plans, matrices and generated pages prepared. Pytest pending. Next validate the registry and browser output, audit and route adoption through 04.
