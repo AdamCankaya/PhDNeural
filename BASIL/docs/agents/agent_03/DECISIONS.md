@@ -126,3 +126,27 @@ Consequences: The release procedure is available. Dispatch still requires explic
 Authority: Agent 04 coordinates adoption. The investigator retains reassignment and scientific authority.
 Approval: Procedure adopted. No transfer, automated execution, research training or release authorized.
 Supersedes: A03-DEC-0008
+
+### A03-DEC-0011
+
+Date: 2026-12-22
+Context: [GOV-2026-001](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) took effect at [`8b5f3c2c862678b3613a3cd234cbcac0c9510142`](https://github.com/AdamCankaya/PhDNeural/commit/8b5f3c2c862678b3613a3cd234cbcac0c9510142). The bootstrap charter predates [#528 at baa8944](https://github.com/AdamCankaya/PhDNeural/blob/baa8944a5139a611a21728fd65e3080d640aab51/BASIL/docs/agents/agent_03/HANDOFF.md).
+Decision: Adopt 03 — BASIL | Machine Learning & Model Evaluation. Retain C, Engineering and Scientific Research, the existing C1-C3 contract and both incumbent workspaces. Recognize registered 07 for approval evidence. Preserve six-role BRCA messaging.
+Alternatives: Replacing the newer role records with the bootstrap would lose decision history, the reviewed implementation pin and release safeguards.
+Evidence: [Structured registry](https://github.com/AdamCankaya/PhDNeural/blob/8b5f3c2c862678b3613a3cd234cbcac0c9510142/BASIL/docs/agents/agent_registry.json), [owner acknowledgement](https://github.com/AdamCankaya/PhDNeural/pull/528#issuecomment-7936757076) and [separate dispatch receipt](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7936749996).
+Consequences: Preserve the earlier identity text as history. Keep C 1.0.0, independent review, manual custody, P0 restrictions and the sealed test. No automated execution, writer release or new #520 rights.
+Authority: Investigator direction and Agent 04 coordination. Agent 03 owns its three role records only in this change.
+Approval: Governance adoption only. Independent reconciliation and all research approvals remain separate.
+Supersedes: NONE
+
+### A03-DEC-0012
+
+Date: 2026-12-22
+Context: The [merged responsibility matrix](https://github.com/AdamCankaya/PhDNeural/blob/8b5f3c2c862678b3613a3cd234cbcac0c9510142/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md) lists Agent 05 in the human decision column for baseline model development.
+Decision: Block affected approvals and disregard that entry. Keep 03 as implementer, 04 as coordinator and 05 as independent reviewer. Support correction to the investigator as human decision-maker.
+Alternatives: Treating technical review as human authorization violates the decision boundary. Independent synthetic engineering and review may continue.
+Evidence: [05 finding](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935723225) and [04 clarification](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935758589).
+Consequences: Coordinate with 01, 05 and 07 before drafting statistical plan material. Preserve 01 ownership of #519. Obtain independent qualified statistical review. No change to A03-DEC-0007, the estimand or any research entitlement.
+Authority: Agent 04 owns the shared correction and proposed regression test. The investigator and applicable qualified humans retain all decisions.
+Approval: BLOCKED for affected decisions. No agent can grant scientific, clinical or institutional approval.
+Supersedes: NONE
