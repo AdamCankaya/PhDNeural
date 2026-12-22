@@ -18,7 +18,7 @@ EXPECTED = {
     "brca_loader_combined", "brca_loader_integrity",
     "brca_loader_provisional", "brca_splitting", "brca_preprocessing", "brca_baselines",
     "brca_evaluation", "brca_model_integration", "brca_model_provenance", "p0_gate", "p0_storage", "p0_legacy",
-    "p0_interop", "p0_final_gate", "p0_candidate_identity", "entrypoint_contract", "build_dashboard",
+    "p0_interop", "p0_final_gate", "p0_candidate_identity", "p0_a1_replay", "entrypoint_contract", "build_dashboard",
 }
 
 
@@ -157,6 +157,43 @@ def peer_ownership_base(track, revision, baseline):
     return A_SHARED_MAIN
 
 
+# The A recovery branch starts from main *after* B and C landed. Inheriting
+# their files does not grant A ownership. Only the two immutable A diffs count.
+A_RECOVERY_BASE = "1ed142a128df182ca0daec5a51eeb42b797e0f13"
+A_RECOVERY = "abb09009d72a1e7a171857365fd17c45d2f7d3a9"
+
+
+def changes_since(base, tip):
+    return git("diff", "--no-renames", "--name-status", base, tip, "--", "BASIL").decode()
+
+
+def recovery_changes(revision, baseline):
+    if revision != A_RECOVERY or baseline != GOVERNANCE:
+        raise ValueError("unreviewed A recovery revision or baseline")
+    parents = git("show", "-s", "--format=%P", revision).decode().split()
+    if parents != [A_RECOVERY_BASE] or git("merge-base", A_CHECKPOINT, A_RECOVERY_BASE).decode().strip() != A_CHECKPOINT:
+        raise ValueError("unexpected A recovery ancestry")
+    start = peer_ownership_base("A", A_CHECKPOINT, baseline)
+    original = dict(parse_delta(changes_since(start, A_CHECKPOINT)))
+    inherited = tree_entries(A_RECOVERY_BASE)
+    old = tree_entries(A_CHECKPOINT)
+    if any(old.get(p) != inherited.get(p) for p in original):
+        raise ValueError("A files changed before recovery revision")
+    for path, status in parse_delta(changes_since(A_RECOVERY_BASE, revision)):
+        if path not in original and path != "BASIL/docs/data/brca_recovery.md":
+            raise ValueError("unexpected A recovery path")
+        original.setdefault(path, status)
+    return "".join(f"{status}\t{path}\n" for path, status in original.items())
+
+
+def parse_delta(changes):
+    for line in changes.splitlines():
+        status, path = line.split("\t")
+        if status not in ("A", "M"):
+            raise ValueError("unexpected A recovery change")
+        yield path, status
+
+
 def assemble(directory):
     spec = json.loads(git("show", "HEAD:" + QA + "/candidate.json"), object_pairs_hook=unique_fields)
     validate_manifest(spec)
@@ -184,11 +221,22 @@ def assemble(directory):
     for track, sha in refs.items():
         baseline = peer_ownership_base(track, sha, ownership_base(base, sha))
         print(f"{track} ownership baseline {baseline}", flush=True)
-        changed = git("diff", "--no-renames", "--name-status", baseline, sha, "--", "BASIL").decode()
+        recovery = track == "A" and sha == A_RECOVERY
+        changed = recovery_changes(sha, baseline) if recovery else changes_since(baseline, sha)
         # Once a pin lands, deletion of a peer addition can disappear from the
         # baseline-to-HEAD diff. Check the complete pinned tree in that case.
         landed = git("merge-base", sha, "HEAD").decode().strip() == sha
         touched = owners | trees[sha].keys() if landed else owners
+        if recovery and not landed:
+            # Only replace exact #519 files, never divergent or missing integration files.
+            original = tree_entries(A_CHECKPOINT)
+            inherited = {p for p, _ in parse_delta(changed)
+                         if p in original and trees["HEAD"].get(p) == original[p]}
+            if git("merge-base", A_CHECKPOINT, "HEAD").decode().strip() != A_CHECKPOINT:
+                raise ValueError("A recovery requires landed A checkpoint")
+            if any(p in original and p not in trees["HEAD"] for p, _ in parse_delta(changed)):
+                raise ValueError("missing inherited A checkpoint file")
+            touched = touched - inherited
         assign_peer(changed, sha, touched, assigned, trees["HEAD"], trees[sha], documents,
                     policy_copy=track == "C")
     if assigned.get(A_ENDPOINT) != refs["A"]:

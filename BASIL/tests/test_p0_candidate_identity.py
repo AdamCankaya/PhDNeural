@@ -175,3 +175,30 @@ def test_checkpoint_rejects_wrong_parentage(monkeypatch, parents):
     monkeypatch.setattr(VERIFY, "git", lambda *args: " ".join(parents).encode())
     with pytest.raises(ValueError, match="checkpoint parents"):
         VERIFY.peer_ownership_base("A", VERIFY.A_CHECKPOINT, VERIFY.GOVERNANCE)
+
+
+def test_recovery_binds_a_without_claiming_integrated_peers(monkeypatch):
+    a = "BASIL/src/data/adapters/brca/inventory.py"
+    b = "BASIL/src/other.py"
+    note = "BASIL/docs/data/brca_recovery.md"
+    monkeypatch.setattr(VERIFY, "git", lambda *args: (
+        VERIFY.A_RECOVERY_BASE if args[0] == "show" else VERIFY.A_CHECKPOINT).encode())
+    monkeypatch.setattr(VERIFY, "peer_ownership_base", lambda *args: VERIFY.A_SHARED_MAIN)
+    monkeypatch.setattr(VERIFY, "tree_entries", lambda ref: {a: "original", b: ref})
+    monkeypatch.setattr(VERIFY, "changes_since", lambda base, tip: (
+        f"A\t{a}\n" if tip == VERIFY.A_CHECKPOINT else f"M\t{a}\nA\t{note}\n"))
+    changes = VERIFY.recovery_changes(VERIFY.A_RECOVERY, VERIFY.GOVERNANCE)
+    assert changes == f"A\t{a}\nA\t{note}\n"
+    with pytest.raises(ValueError, match="unreviewed"):
+        VERIFY.recovery_changes("a" * 40, VERIFY.GOVERNANCE)
+    monkeypatch.setattr(VERIFY, "tree_entries", lambda ref: {a: ref})
+    with pytest.raises(ValueError, match="changed before"):
+        VERIFY.recovery_changes(VERIFY.A_RECOVERY, VERIFY.GOVERNANCE)
+    monkeypatch.setattr(VERIFY, "git", lambda *args: b"unexpected")
+    with pytest.raises(ValueError, match="ancestry"):
+        VERIFY.recovery_changes(VERIFY.A_RECOVERY, VERIFY.GOVERNANCE)
+
+
+def test_recovery_rejects_deletion():
+    with pytest.raises(ValueError, match="unexpected A recovery change"):
+        list(VERIFY.parse_delta("D\tBASIL/src/data/adapters/brca/inventory.py"))
