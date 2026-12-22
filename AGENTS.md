@@ -28,3 +28,9 @@
 - Keep parent reads targeted and summaries under 15 lines. Delegate multi-file exploration. For two or more independent implementation tracks use up to three concurrent track_worker agents with disjoint paths and explicit checks. Parent reconciles, integrates shared files and runs combined tests.
 - After the full suite passes for multi-file or logic changes run two parallel read-only audit_worker reviews for leakage, lookahead, shapes, NaNs and assumptions, and for requirements and edge cases. Resolve High and Medium findings and rerun the suite. Single-file documentation, configuration and trivial one-line changes are exempt unless requested.
 - Use .venv/bin/python on Linux and macOS. Create missing Windows environments using Python 3.13 where available. Set PYTHONIOENCODING=utf-8 before PowerShell Python one-liners. Use Select-String or pathlib on Windows, never rg or uv. Use .venv-np311 for run_feature_review.py. Limit Windows NeuralProphet training to two workers with 60-second polling.
+
+## Seven permanent BASIL roles
+
+Use BASIL/docs/agents/INVESTIGATOR_GUIDE.md for exact 01–07 session titles and recovery. Match BASIL/docs/agents/agent_registry.json to the charter, dependencies, owner PRs and release evidence. Check COMMUNICATION_MATRIX.md and RESPONSIBILITY_MATRIX.md beside it before assignments. Route engineering to 04 and human decision requirements to 07 through the investigator while registration is pending. Follow the adopted coordination protocol for #520. Stop affected writes on conflicting records and reconcile with 04. No role grants research permission.
+
+Temporary Cursor sessions, Codex subagents, track workers and auditors have only delegated paths and checks. They inherit no permanent identity, write lease, approval authority or data access.
