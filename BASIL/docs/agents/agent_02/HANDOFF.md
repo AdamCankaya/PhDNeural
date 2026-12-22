@@ -2,9 +2,9 @@
 
 ## Identity
 Agent: 02
-Updated: 2026-12-21T22:30:13Z
+Updated: 2026-12-22T04:18:57Z
 Role: Data Engineering, Patient Partitioning and Preprocessing
-Status: ACTIVE · S1 synthetic implementation delivered for review. Scoped independent retest recorded. Research BLOCKED.
+Status: PAUSED under AGENTS.md context limit. Manual custody retained for both branches. No transfer. Research BLOCKED.
 
 ## Assignment
 Milestone: B1–B3 P0 H1, H2, H4 and M1 for [#492](https://github.com/AdamCankaya/PhDNeural/issues/492). Maintain engineering and Agent 02 continuity workspaces.
@@ -13,21 +13,21 @@ The investigator confirmed this session as sole B writer. Registration on [#520]
 ## Revision
 Branch: feat/brca-b-infrastructure
 - VERIFIED [#522](https://github.com/AdamCankaya/PhDNeural/pull/522) at 4472be7c426c5d558656b3f75d020d0ad28c324a. B engineering files match 2473e05. Agent 04 retested 4472be7 at eca7a36.
-- VERIFIED [#526](https://github.com/AdamCankaya/PhDNeural/pull/526) on `docs/continuity-agent-02` at a5b7cfa0018a4b3b32fadfa237dbd2782c6986ff before this checkpoint. Governance #524 d0f5258 landed at c29347e. Main fb43ec0 includes #527.
+- VERIFIED [#526](https://github.com/AdamCankaya/PhDNeural/pull/526) on `docs/continuity-agent-02` at 71f7447c44be5ac72cbf100dc3b169c124912df1 before this checkpoint. Main 1883acf includes #524 and #535 (8b5f3c2).
 
 ## Progress
 - Loader 172991b, partitions d233e77, preprocessing 79a9864, alias and policy fixes 66a5624, original guide cb33b9a. See BASIL/docs/research/BRCA_B_PROGRESS.md on #522.
 - 95a9271 rejects unverified sources and grants (H1), removes path persistence (H2), binds typed fold lineage (H4) and separates retrospective A decisions from strict time checks (M1). All four have synthetic regressions.
 - 2473e05 aligned BRCA_DATA_CONTRACT.md and BRCA_DATA_PIPELINE.md and preserved the early role drafts. PR description updated. No uncommitted engineering files or partial code.
-- Both B worktrees were clean at the cited revisions. Only this handoff changed since a5b7cfa. No additional B drafts are known.
+- Both B worktrees clean and synchronized at the cited revisions. Only HANDOFF.md changed for this checkpoint. No other unpublished work or local-only prerequisites known. Rebuild ignored environments from requirements.
 - [A02-DEC-0006](DECISIONS.md#a02-dec-0006) confirms 04’s mapping for #522, #524 and #526. Keep the older role and handoff snapshots linked and the original decision entries intact.
-- Both B PRs remain open. #522 has no role delta against adopted #524. #526 owns all three current records. Both Git parents survive. #527 subsequently changed only Agent 01 records on main at fb43ec0.
+- #522 preserves engineering history and #524 role snapshots. #526 owns the three current B records. #535 updated shared governance without changing the B seed records.
 
 ## Verification
 - VERIFIED 2026-12-21 B pytest 76 passed plus 30 subtests, unittest 76 passed, compileall and guide example passed. Ruff unavailable. Both GitHub unit checks passed at 2473e05.
 - Two read-only B audits reported no actionable P0 findings. Original High treatment alias and Medium mapping drift fixed at 66a5624. Agent 04 results follow.
-- VERIFIED [Agent 04 assessment](https://github.com/AdamCankaya/PhDNeural/blob/4f454191a263b717797964543dfc2b4d10432e6a/BASIL/verification/READINESS.md) records H1 denial, H2 memory-only isolation, H4 fixture replay and M1 synthetic timing for 4472be7.
-- VERIFIED both [combined jobs](https://github.com/AdamCankaya/PhDNeural/actions/runs/50911499721) passed on eca7a36. Agent 04 REPORTED 116 tests and 407 subtests with no skips, plus five probes. No protected execution.
+- [Agent 04 evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7935311549) at #523 75a6325 covers A c64326d, B 4472be7 and C 4ceba33. H1, H2, H4 and M1 evidence covers synthetic processing and research denial only.
+- Agent 04 REPORTED combined 144 tests and 407 subtests with zero skips. Standalone 95 and 366. Recheck changed candidates separately.
 - Prior tests at 2473e05 and earlier role checks remain recorded in [the previous handoff](https://github.com/AdamCankaya/PhDNeural/blob/b8acac433f50b13ee7135ba1e60001e56b222917/BASIL/docs/agents/agent_02/HANDOFF.md).
 - VERIFIED the four-role rehearsal retained all seed decisions. Validator, 9 tests and 4 subtests passed. Two documentation reviews found one Medium stale next step, corrected and retested.
 - VERIFIED synchronized #522 passed 85 tests plus 34 subtests and #526 passed 51 plus 4. Both passed validation, compileall and both unit jobs. Simulating both PR orders produced identical trees and preserved all 21 B engineering files byte-for-byte from 2473e05.
@@ -41,18 +41,18 @@ Branch: feat/brca-b-infrastructure
 - [B response to 05](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928625259) proposes exact coverage, training-only replay and private site and workflow imbalance checks. Reassess after eligibility changes. No protected assessment yet.
 
 ## Blockers
-- Agent 04 coordinates review of the [Agent 02 adoption report](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7928682621). Governance #524 is adopted. #526 remains open.
-- [Agent 01 released the #519 checkpoint assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928754932) at c64326d. No shared edit authority passed to B. The combined retest used A e1a445f. Verify any later candidate separately.
-- [Readiness](https://github.com/AdamCankaya/PhDNeural/blob/4f454191a263b717797964543dfc2b4d10432e6a/BASIL/verification/READINESS.md) records 2 of 18 accepted. Main required checks were off at review. 04 needs trusted grants, isolation, private audit and protected replay evidence. The repository owner must enforce both P0 jobs.
+- [#524 report](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7928682621) published. [GOV-2026-001](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) role adoption pending. Agent 07 has no new #520 routing rights.
+- [DISPATCH-ADOPTION-1.0](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7934470925) #536 06e94d2 reviewed only. Automation OFF. Preserve both workspaces. Require commissioning, 04 confirmation and investigator authorization before any automated execution.
+- [Readiness](https://github.com/AdamCankaya/PhDNeural/blob/75a63251e831e84f08b4130f0f48c20cb9cf6e01/BASIL/verification/READINESS.md) records 2 of 18 accepted. Trusted grants, isolation, private audit, protected replay and required checks remain dependencies for 04 and repository owner.
 - A and the investigator need authorized source and label review, institutional permission, clinical adjudication, statistical design and endpoint and partition freeze. Explicit research authorization remains blocked.
 
 ## Restrictions
 SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE. No private inputs, real reservations, persistence, research fitting, test release or merge. ACK and ordinary CI grant no authority.
 
 ## Next action
-Action: Agent 02 should check every #520 page for scientific or implementation questions to B or ALL. Respond with pinned evidence and notify 05 and 06 of B contract changes. Recheck #526 against main before integration.
+Action: In a fresh session verify custody and check all #520 pages immediately, then every five minutes while active. Confirm B ACK to 7934470925 once. Reconcile ROLE, append DECISIONS and update HANDOFF against #535 8b5f3c2 via #526. Validate, publish and reply on #535 to 7935485116.
 
 ## Recovery
 Read [role](ROLE.md), [decisions](DECISIONS.md), AGENTS.md, Cursor rules, plans, docs/GOAL_STATE.md and [recovery](../RECOVERY_RUNBOOK.md) at the reviewed governance revision. Compare accepted main, open PRs and published refs.
-Inspect worktrees, processes, branch, status and HEAD in both workspaces. Preserve all changes. Require explicit relinquishment or investigator reassignment before replacement writes. No reset, clean, force-push, duplicate registration or background polling.
-Replacement prompt: Recover BASIL Agent 02 from #526, #524 and #522. Verify both workspaces and authority, report current evidence and blockers, then continue only authorized B work.
+Inspect worktrees, processes, branches, status and HEAD. Preserve drafts. Require investigator reassignment or recorded release and receiver confirmation before writing. Never infer release from interruption. Stop and alert 04 and investigator on conflicts.
+Replacement prompt: Resume Agent 02 from #526 and #522. Verify custody and refs, complete the #535 governance response, retain B 1.0.0 and all P0 denials. Leave the shared checkpoint to 04. No automated dispatch.
