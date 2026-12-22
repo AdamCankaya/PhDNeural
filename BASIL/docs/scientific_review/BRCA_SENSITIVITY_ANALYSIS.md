@@ -19,3 +19,11 @@ These are proposed checks for review, with no current authority to run a study. 
 The thresholds above are review proposals where the contract is silent. Review any contrast reversal, change exceeding the supervisor's prespecified meaningful margin or material loss of support. Preserve null and conflicting results. Document unavailable checks as limitations. If a primary assumption fails, stop that claim even if an easier secondary comparison succeeds.
 
 No correction can recover absent chronology from these aggregates. No site sensitivity can establish external validity. An independently sourced, comparably adjudicated cohort and prespecified evaluation would be required for that claim.
+
+
+## Prespecified decisions needed for R2–R6
+
+1. Keep ascertainment, exclusion, site, preservation and workflow diagnostics separate from model inputs. A metadata-only comparator would require a separately authorized diagnostic policy. Do not feed metadata through the expression allowlist. A design-only review can first check whether both outcomes even occur within strata.
+2. For a stratum with no class contrast, report the diagnostic as unavailable. If estimable, show within-site concordance weighted by available positive–negative pairs and its population coverage, using comparable scores within each validation fold where feasible. Report the loss of support. This conditional question differs from holding a whole site out. If only pooled performance is favorable, restrict the claim to the observed mixture and investigate technical proxies.
+3. For timing, bound conclusions under retained unknowns and a stricter documented subset. Where admissible and adequately supported, separately assess possible treatment contamination and variant exclusions under reviewed definitions. Recompute participant and fold support *before* any alternate fit. If a sensitivity cannot meet the primary design floor, preserve the limitation and report no comparable estimate.
+4. Lock the sign, tie and clinical or scientific relevance rules before scores. A shift across the chosen margin, inconsistent directions or dominance of one technical stratum must appear in the abstract-level interpretation. An unavailable sensitivity leaves its assumption unverified. Do not use repeated splits to search for a favorable seed. No sensitivity permits opening the independent test.
