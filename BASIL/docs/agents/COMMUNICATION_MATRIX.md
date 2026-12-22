@@ -33,35 +33,12 @@ Agent 04 coordinates Stream A and cross-agent integration, automation, verificat
 ## Communication relationship diagram
 
 ```mermaid
-flowchart LR
-  A[01 — BASIL | Data Acquisition & Clinical Endpoints]
-  B[02 — BASIL | Data Engineering & Preprocessing]
-  C[03 — BASIL | Machine Learning & Model Evaluation]
-  I[04 — BASIL | Integration, Automation & Research Integrity]
-  S[05 — BASIL | Scientific & Statistical Review]
-  L[06 — BASIL | Literature Review & Dissertation Development]
-  G[07 — BASIL | Research Governance & Scientific Approvals]
-  A --- B
-  A --- C
-  A --- I
-  A --- S
-  A --- L
-  A --- G
-  B --- C
-  B --- I
-  B --- S
-  B --- L
-  B --- G
-  C --- I
-  C --- S
-  C --- L
-  C --- G
-  I --- S
-  I --- L
-  I --- G
-  S --- L
-  S --- G
-  L --- G
+flowchart TD
+ I["04 · Integration and verification"] <-->|All roles| E["01 · 02 · 03"]
+ I <-->|All roles| S["05 · 06 · 07"]
+ E <-->|Evidence, methods and governance| S
+ E --- A["01 ↔ 02 ↔ 03 ↔ 01"]
+ S --- B["05 ↔ 06 ↔ 07 ↔ 05"]
 ```
 
 Text alternative: the communication matrix lists every unique pair among seven roles. Agent 04 coordinates technical integration with all roles. The stated pair purposes guide the other routes.

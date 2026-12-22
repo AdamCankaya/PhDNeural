@@ -15,20 +15,10 @@ flowchart TB
   I --> S
   I --> G
   I --> D
-  E --- E1[01 — BASIL | Data Acquisition & Clinical Endpoints]
-  E --- E2[02 — BASIL | Data Engineering & Preprocessing]
-  E --- E3[03 — BASIL | Machine Learning & Model Evaluation]
-  E --- E4[04 — BASIL | Integration, Automation & Research Integrity]
-  S --- S1[01 — BASIL | Data Acquisition & Clinical Endpoints]
-  S --- S3[03 — BASIL | Machine Learning & Model Evaluation]
-  S --- S5[05 — BASIL | Scientific & Statistical Review]
-  S --- S6[06 — BASIL | Literature Review & Dissertation Development]
-  G --- G4[04 — BASIL | Integration, Automation & Research Integrity]
-  G --- G5[05 — BASIL | Scientific & Statistical Review]
-  G --- G7[07 — BASIL | Research Governance & Scientific Approvals]
-  D --- D5[05 — BASIL | Scientific & Statistical Review]
-  D --- D6[06 — BASIL | Literature Review & Dissertation Development]
-  D --- D7[07 — BASIL | Research Governance & Scientific Approvals]
+  E --- ET["01 · 02 · 03 · 04"]
+  S --- ST["01 · 03 · 05 · 06"]
+  G --- GT["04 · 05 · 07"]
+  D --- DT["05 · 06 · 07"]
 ```
 
 Text alternative: the investigator leads the project. Engineering is led by 04 with participants 01–04. Scientific Research is coordinated by 05 with 01, 03, 05 and 06. Research Governance is led by 07 with 04, 05 and 07. Dissertation Development is led by 06 with 05, 06 and 07.
@@ -42,15 +32,15 @@ These are coordination roles. Agent 04 cannot authorize scientific research, ins
 
 ## Permanent roles
 
-| ID | Permanent charter | Coordination identifier |
-|---|---|---|
-| 01 | [01 — BASIL \| Data Acquisition & Clinical Endpoints](agent_01/ROLE.md) | A |
-| 02 | [02 — BASIL \| Data Engineering & Preprocessing](agent_02/ROLE.md) | B |
-| 03 | [03 — BASIL \| Machine Learning & Model Evaluation](agent_03/ROLE.md) | C |
-| 04 | [04 — BASIL \| Integration, Automation & Research Integrity](agent_04/ROLE.md) | INTEGRATION |
-| 05 | [05 — BASIL \| Scientific & Statistical Review](agent_05/ROLE.md) | SCIENTIFIC_REVIEW |
-| 06 | [06 — BASIL \| Literature Review & Dissertation Development](agent_06/ROLE.md) | SCHOLARSHIP |
-| 07 | [07 — BASIL \| Research Governance & Scientific Approvals](agent_07/ROLE.md) | RESEARCH_GOVERNANCE |
+| ID | Permanent charter | Coordination identifier | Divisions |
+|---|---|---|---|
+| 01 | [01 — BASIL \| Data Acquisition & Clinical Endpoints](agent_01/ROLE.md) | A | Engineering, Scientific Research |
+| 02 | [02 — BASIL \| Data Engineering & Preprocessing](agent_02/ROLE.md) | B | Engineering |
+| 03 | [03 — BASIL \| Machine Learning & Model Evaluation](agent_03/ROLE.md) | C | Engineering, Scientific Research |
+| 04 | [04 — BASIL \| Integration, Automation & Research Integrity](agent_04/ROLE.md) | INTEGRATION | Engineering, Research Governance |
+| 05 | [05 — BASIL \| Scientific & Statistical Review](agent_05/ROLE.md) | SCIENTIFIC_REVIEW | Scientific Research, Research Governance, Dissertation Development |
+| 06 | [06 — BASIL \| Literature Review & Dissertation Development](agent_06/ROLE.md) | SCHOLARSHIP | Scientific Research, Dissertation Development |
+| 07 | [07 — BASIL \| Research Governance & Scientific Approvals](agent_07/ROLE.md) | RESEARCH_GOVERNANCE | Research Governance, Dissertation Development |
 
 The [structured registry](agent_registry.json) supplies these titles, dependencies and dashboard descriptions. The [guide](INVESTIGATOR_GUIDE.md) contains copy-ready titles. Read the [responsibility matrix](RESPONSIBILITY_MATRIX.md), [communication matrix](COMMUNICATION_MATRIX.md), [workstreams](WORKSTREAMS.md) and [dispatch and recovery guide](DISPATCH_AND_RECOVERY.md) together.
 

@@ -14,5 +14,7 @@
 
 ## Seven-role standardization (temporary documentation integration)
 
-- Isolated from implementation. Registry and pending 07 bootstrap in BASIL/docs/agents. Shared edits awaiting #532 coordination.
-- Plans, matrices and generated pages prepared. Pytest pending. Next validate the registry and browser output, audit and route adoption through 04.
+- Base fb43ec0. Seven-role registry, pending 07 records, matrix, guides and diagrams under BASIL/docs/agents. Plans, wiki, AGENTS, Cursor, renderer, generated pages and validation tests updated.
+- Full pytest passed (55 tests, 18 subtests). Compile, continuity, changed-file Ruff, 10 Mermaid renders and browser checks passed. Existing repository lint debt remains.
+- Owner adoption is outstanding. Shared and role proposals are separate from this branch. Preserve #532 and role histories. No lease, dispatch or research approval implied.
+- Next 04 reconciles #532 and shared proposals with the seven-agent PR, requests charter adoption from each owner and verifies 07 registration separately before activation.

@@ -136,10 +136,11 @@
       "charter": "BASIL/docs/agents/agent_05/ROLE.md",
       "handoff": "BASIL/docs/agents/agent_05/HANDOFF.md",
       "decisions": "BASIL/docs/agents/agent_05/DECISIONS.md",
-      "registration": "Documentation accepted by 04 in #532",
+      "registration": "Documentation registration accepted by 04. Verify current owner records.",
       "implementation": "Independent review #533",
       "automation_eligible": false,
-      "research_restrictions": "No independent research authorization, protected access or release. P0 applies."
+      "research_restrictions": "No independent research authorization, protected access or release. P0 applies.",
+      "registration_evidence": "https://github.com/AdamCankaya/PhDNeural/pull/532"
     },
     {
       "id": "06",
@@ -161,10 +162,11 @@
       "charter": "BASIL/docs/agents/agent_06/ROLE.md",
       "handoff": "BASIL/docs/agents/agent_06/HANDOFF.md",
       "decisions": "BASIL/docs/agents/agent_06/DECISIONS.md",
-      "registration": "Documentation accepted by 04 in #532",
-      "implementation": "Scholarship registration #530",
+      "registration": "Documentation registration accepted by 04. Verify current owner records.",
+      "implementation": "Scholarship proposal #534",
       "automation_eligible": false,
-      "research_restrictions": "No independent research authorization, protected access or release. P0 applies."
+      "research_restrictions": "No independent research authorization, protected access or release. P0 applies.",
+      "registration_evidence": "https://github.com/AdamCankaya/PhDNeural/pull/532"
     },
     {
       "id": "07",
@@ -191,5 +193,6 @@
       "automation_eligible": false,
       "research_restrictions": "No independent research authorization, protected access or release. P0 applies."
     }
-  ]
+  ],
+  "ownership_status": "Proposed for Agent 04 reconciliation. No write lease."
 }

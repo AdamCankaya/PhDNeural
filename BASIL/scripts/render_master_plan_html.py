@@ -27,12 +27,14 @@ def render_agent_overview():
     for role in registry.get("roles", []):
         charter = escape("https://github.com/AdamCankaya/PhDNeural/blob/main/" + role["charter"], quote=True)
         divisions = ", ".join(escape(value) for value in role.get("divisions", []))
+        evidence = (' <a href="https://github.com/AdamCankaya/PhDNeural/pull/532">Record #532</a>'
+                    if role.get("registration_evidence") else "")
         cards.append(
-            f'<article class="agent-card"><h3>{escape(role["title"])}</h3>'
+            f'<div class="agent-card"><h3>{escape(role["title"])}</h3>'
             f'<p>{escape(role["summary"])}</p><p><b>Division</b> {divisions}</p>'
             f'<p><b>Coordination</b> {escape(role["identifier"])}</p>'
-            f'<p><b>Registration</b> {escape(role["registration"])}</p>'
-            f'<a href="{charter}">Role charter</a></article>')
+            f'<p><b>Registration</b> {escape(role["registration"])}{evidence}</p>'
+            f'<a href="{charter}">Role charter</a></div>')
     return '<section class="agents" id="agents"><h2>Permanent BASIL roles</h2><p>04 leads engineering (Stream A). 07 coordinates research authorization (Stream B). Registration describes a documentation snapshot. It grants no research permission.</p><p><a href="https://github.com/AdamCankaya/PhDNeural/blob/main/BASIL/docs/agents/INVESTIGATOR_GUIDE.md">Investigator guide</a> · <a href="https://github.com/AdamCankaya/PhDNeural/blob/main/BASIL/docs/agents/WORKSTREAMS.md">Workstreams</a></p><div class="agent-grid">' + "".join(cards) + "</div></section>"
 
 

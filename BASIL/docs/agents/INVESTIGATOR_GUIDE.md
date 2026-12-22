@@ -40,7 +40,7 @@ Agents coordinate and document. Agent 04 cannot approve scientific research or g
 ## Replacement-session prompt
 
 ```text
-Recover permanent BASIL role 0N using BASIL/docs/agents/AGENT_REGISTRY.md and BASIL/docs/agents/agent_0N/{ROLE,HANDOFF,DECISIONS}.md. Read AGENTS.md, the coordination and handoff protocols, recovery runbook, checkpoint, applicable issues and PRs. Verify branch, worktree, HEAD, status, ownership, dependencies and any prior writer release before editing. Preserve decision history and sensitive information. Do not infer research authorization from this role or assignment. Report the exact next action, blockers and evidence to the role's coordinating agent.
+Recover permanent BASIL role 0N using BASIL/docs/agents/agent_registry.json, AGENT_REGISTRY.md and BASIL/docs/agents/agent_0N/{ROLE,HANDOFF,DECISIONS}.md. Read AGENTS.md, the coordination and handoff protocols, recovery runbook, checkpoint, applicable issues and PRs. Verify branch, worktree, HEAD, status, ownership, dependencies and any prior writer release before editing. Preserve decision history and sensitive information. Do not infer research authorization from this role or assignment. Report the exact next action, blockers and evidence to the role's coordinating agent.
 ```
 
 Replace both instances of `0N` with the permanent two-digit role number.
