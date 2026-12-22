@@ -204,13 +204,18 @@ def test_recovery_rejects_deletion():
         list(VERIFY.parse_delta("D\tBASIL/src/data/adapters/brca/inventory.py"))
 
 
-def test_inherited_and_landed_a_ownership(monkeypatch):
-    path = "BASIL/src/data/adapters/brca/inventory.py"
+@pytest.mark.parametrize("checkpoint,path", [
+    (VERIFY.A_CHECKPOINT, "BASIL/src/data/adapters/brca/inventory.py"),
+    (VERIFY.C_CHECKPOINT, "BASIL/src/evaluation/brca.py"),
+])
+def test_inherited_and_landed_ownership(monkeypatch, checkpoint, path):
     delta = "A\t" + path
     peer = {path: "proposed"}
     monkeypatch.setattr(VERIFY, "tree_entries", lambda ref: {path: "original"})
-    monkeypatch.setattr(VERIFY, "git", lambda *args: VERIFY.A_CHECKPOINT.encode())
-    checks = VERIFY.ownership_checks
+    monkeypatch.setattr(VERIFY, "git", lambda *args: checkpoint.encode())
+    def checks(*args):
+        return VERIFY.ownership_checks(*args, checkpoint=checkpoint)
+
     assert checks({path}, {path: "original"}, peer, delta, False, True) == set()
     assert checks({path}, peer, peer, delta, False, True) == {path}
     assert checks(set(), {}, peer, delta, True, True) == {path}
