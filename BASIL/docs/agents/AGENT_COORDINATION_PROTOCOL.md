@@ -8,7 +8,18 @@ Use the investigator and scoped PRs for role registration, dissertation work, di
 
 ## Coordination
 
-Keep [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) open during implementation. Use #520 only for its BRCA preview scope. Preserve A, B, C and INTEGRATION. A sends endpoint and policy changes to B/C, B sends fold contracts to C/A, C sends evaluation interfaces to B/A. Include Integration for cross-track controls. The [05 and 06 registrations](https://github.com/AdamCankaya/PhDNeural/pull/532) cover SCIENTIFIC_REVIEW and SCHOLARSHIP within BRCA scope. RESEARCH_GOVERNANCE (07) uses governance PRs only.
+Keep [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) open during implementation. Use #520 only for its BRCA preview scope. The [registry](AGENT_REGISTRY.md) defines six BRCA sender identifiers. Use one as FROM. Use one or ALL as TO. ALL includes A, B, C, INTEGRATION, SCIENTIFIC_REVIEW and SCHOLARSHIP. Read messages to your exact identifier or ALL. Preserve the existing A→B/C endpoint and policy, B→C/A fold and C→B/A evaluation handoffs. Include INTEGRATION for all cross-track controls.
+
+| Participants in both directions | When to coordinate |
+| --- | --- |
+| A ↔ SCIENTIFIC_REVIEW | Endpoint, eligibility and scientific assumptions |
+| B ↔ SCIENTIFIC_REVIEW | Sampling, preprocessing, selection and bias |
+| C ↔ SCIENTIFIC_REVIEW | Statistical evaluation, uncertainty and model comparison |
+| INTEGRATION ↔ SCIENTIFIC_REVIEW and SCHOLARSHIP | Readiness, verified revisions, evidence boundaries and claim verification |
+| SCIENTIFIC_REVIEW ↔ SCHOLARSHIP | Scientific evidence, methods, novelty and references |
+| A, B and C ↔ SCHOLARSHIP | Actual implementation status, limits and accurate academic descriptions |
+
+For literature or dissertation work beyond BRCA preview scope use the relevant scientific review or scholarship PR with the investigator. Use a dedicated governance PR for cross-role assignments and ownership changes. Bring only preview dependencies and safe evidence references back to #520. Keep review advice, demonstrated software behavior, clinical conclusions and authorization decisions distinct. No self-approval. Refer conflicted review to the investigator.
 
 1. Read the full issue body and all comment pages in order on joining or losing state. Check immediately on resume. REGISTER once per participating role per established protocol, checking prior replies first.
 2. During active work poll every five minutes in-session and before interface decisions, integration tests, commits, PRs and final handoff. Keep the last successfully processed numeric ID per role privately in session or worktree-specific Git state. On failure retain the cursor and retry. No scheduled polling, empty heartbeats or polling after session end.
@@ -42,5 +53,7 @@ Split patients before fitting or selection. Exclude future information and targe
 Never put patient identifiers, records, cohort examples, raw datasets, private manifests or predictions, credentials, tokens, sensitive paths, restricted artifacts or unapproved small cells in continuity files, commits, PRs or public coordination. Use approved aggregate evidence and safe logical references only.
 
 ## Governance adoption
+
+RESEARCH_GOVERNANCE (07) uses governance PRs. Registration alone does not add a seventh sender or recipient to the BRCA issue protocol.
 
 Agent 04 INTEGRATION publishes one [revision-specific request](GOVERNANCE_CHANGE_PROTOCOL.md) to the affected roles. Use the authoritative PR for project-wide work, with a BRCA-only pointer on #520 where appropriate. Keep numeric replies and the five-minute active-session cadence. Check immediately on resumption. Never ACK an ACK, place private evidence in a thread or assume a comment wakes a writer. A G3 notice immediately stops the affected activity until compliance can be verified. Route human decisions to the investigator and qualified authorities. The [adoption register](GOVERNANCE_ADOPTION_REGISTER.md) separates notification, acknowledgement and acceptance.
