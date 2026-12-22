@@ -12,7 +12,7 @@ IDs survive changes of operator, machine, phase and branch. The links open each 
 | [04 · INTEGRATION](agent_04/ROLE.md) Integration, Automation & Research Integrity | controls and verification · integration/brca-* | D1–D2, E1–E5 [#523](https://github.com/AdamCankaya/PhDNeural/pull/523) | Verify A/B/C, CI, isolation and replay. Require independent review of own controls. Escalate release to investigator. |
 | [05 · SCIENTIFIC_REVIEW](agent_05/ROLE.md) Scientific & Statistical Review | independent review · `review/brca-scientific-statistical` | [Assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928374049) and [independence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928550367) | Independently assess endpoints, methods, statistical power and precision, bias, confounding and dissertation defensibility. Report assumptions and uncertainty to the investigator. |
 | [06 · SCHOLARSHIP](agent_06/ROLE.md) Literature Review & Dissertation Development | scholarship · `docs/basil-literature-dissertation` | [Assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928433947) and [independence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928512378) | Discover and verify literature, assess positioning and novelty, manage bibliography, and develop dissertation and Paper 1 drafts. Trace claims to checked sources, implementation revisions and independent review. |
-| [07 · RESEARCH_GOVERNANCE](agent_07/ROLE.md) Research Governance & Scientific Approvals | Separate 07 continuity branch, owner to confirm | Registered by investigator on 22 December 2026 UTC | Coordinate Stream B evidence. No #520 sender right or human approval authority. |
+| [07 · RESEARCH_GOVERNANCE](agent_07/ROLE.md) Research Governance & Scientific Approvals | [docs/continuity-agent-07](https://github.com/AdamCankaya/PhDNeural/pull/551) | Registered by investigator on 22 December 2026 UTC | Coordinate Stream B evidence. No #520 sender right or human approval authority. |
 
 ## Registration evidence
 
@@ -29,7 +29,7 @@ Both owners disclose conflicts and recuse from reviewing their own contributions
 
 ## Governance stewardship
 
-The [structured registry](agent_registry.json) gives the exact titles and identifiers. The investigator confirmed 07 registration directly, recorded in the [#535 handoff](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116). Earlier pending bootstrap records are historical. The owner must still confirm custody and reconcile the role. Agent 04 maintains [distribution, adoption and independent technical verification](GOVERNANCE_CHANGE_PROTOCOL.md) for the seven permanent roles and serializes shared edits. The following stewardship paths are separate from live leases and the scope of research approvals.
+The [structured registry](agent_registry.json) gives the exact titles and identifiers. The investigator confirmed 07 registration directly, recorded in the [#535 handoff](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116). Earlier pending bootstrap records are historical. The [07 owner PR](https://github.com/AdamCankaya/PhDNeural/pull/551) records the role. Correct its status and confirm private draft custody before resuming affected work. Agent 04 maintains [distribution, adoption and independent technical verification](GOVERNANCE_CHANGE_PROTOCOL.md) for the seven permanent roles and serializes shared edits. The following stewardship paths are separate from live leases and the scope of research approvals.
 
 ## Exclusive ownership
 
@@ -60,7 +60,7 @@ The [structured registry](agent_registry.json) gives the exact titles and identi
 
 ## Reconciliation after #524
 
-The 05 role records landed in [#529](https://github.com/AdamCankaya/PhDNeural/pull/529) at [1883acf](https://github.com/AdamCankaya/PhDNeural/commit/1883acf66b355422d7a782e024d2c946668e93ea). The 06 baseline landed in [#530](https://github.com/AdamCankaya/PhDNeural/pull/530). Compare the latest role-only PRs with main before resuming any role. The investigator confirmed 07 registration separately. The pending marker in the original charter describes its bootstrap state. Await the 07 owner’s operational handoff and explicit workspace custody. None of these records conveys human approval or writer release.
+The 05 role records landed in [#529](https://github.com/AdamCankaya/PhDNeural/pull/529) at [1883acf](https://github.com/AdamCankaya/PhDNeural/commit/1883acf66b355422d7a782e024d2c946668e93ea). The 06 baseline landed in [#530](https://github.com/AdamCankaya/PhDNeural/pull/530). Compare the latest role-only PRs with main before resuming any role. The investigator confirmed 07 registration separately. The pending marker in the original charter describes its bootstrap state. [Agent 04 confirmed 07 registration](https://github.com/AdamCankaya/PhDNeural/pull/551#issuecomment-7937048990) after reviewing the published handoff. Await owner status correction and preserve private draft custody. None of these records conveys human approval or writer release.
 
 ## Boundaries
 

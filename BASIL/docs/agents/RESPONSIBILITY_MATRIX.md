@@ -43,6 +43,6 @@ For protected verification and independent reproduction the responsible role coo
 
 ## Decision boundaries
 
-The [baseline correction](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935758589) proposes the investigator as human decision-maker. No agent can occupy that seat. Hold the decision until the human authority is confirmed. Agent 03 retains implementation. Agent 05 reviews independently and recuses on conflict.
+The [investigator confirmed the human decision seat](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937039631). The designation approves no model, analysis or research run. No agent can occupy that seat. Agent 03 retains implementation. Agent 05 reviews independently and recuses on conflict.
 
 Agent 01 retains the acquisition, endpoint and feasibility records in [#519](https://github.com/AdamCankaya/PhDNeural/pull/519). Before drafting, 05 coordinates proposed statistical content with 01 and 07. Agent 07 coordinates evidence, a separate qualified reviewer checks the plan, and the investigator and qualified statistical authority decide. The matrix does not transfer file custody.

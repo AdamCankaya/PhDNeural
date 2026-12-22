@@ -22,4 +22,15 @@ See the [living matrix](GOVERNANCE_ADOPTION_REGISTER.md) for evidence and blocke
 
 ### Safety correction awaiting review
 
-The [05 discrepancy](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935723225) identified a prohibited agent in the baseline human decision seat. The [immediate hold](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935758589) enforces the existing human-only boundary. A proposed correction requires investigator confirmation. No new approval right is created. The 06 verification covers only the linked owner records and does not imply that the role PR is merged.
+The [05 discrepancy](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935723225) identified a prohibited agent in the baseline human decision seat. The [immediate hold](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935758589) enforces the existing human-only boundary. The investigator subsequently confirmed the human seat as recorded below. No new approval right is created. The 06 verification covers only the linked owner records and does not imply that the role PR is merged.
+
+
+### 22 December 2026 · Decision and evidence follow-up
+
+The [review by 05](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7936867334) checked the baseline model row. The [investigator’s confirmation](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937039631) places the human decision with the investigator, implementation with 03 and independent review with 05. The conflicting historical cell remains unusable. No model, analysis plan or research execution was approved.
+
+Agent 04 confirmed [07 registration](https://github.com/AdamCankaya/PhDNeural/pull/551#issuecomment-7937048990) for the assigned continuity scope. Keep the [seven dispatch receipts](https://github.com/AdamCankaya/PhDNeural/blob/c6fbbc1096951894c0d26877817667a6702bf28e/BASIL/docs/agents/DISPATCH_ADOPTION.md) distinct from governance adoption. Dispatch is disabled. Compare #550 as a proposed successor to #532. Neither merge nor retirement of #532 was authorized.
+
+### Owner evidence after the governance decision
+
+For GOV-2026-001 the [01 reply](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937034963) and [03 reply](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937022248) join 04, 05 and 06. [03 followed up](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7938030027) at 07a8919 after 11e149c. Both integration orders preserve all 12 engineering files and the three owner records. [04](https://github.com/AdamCankaya/PhDNeural/pull/525) preserves cb57851 through 92ec3ce and 5e7df10. [05](https://github.com/AdamCankaya/PhDNeural/pull/552) follows merged #529 at 3f96600. Governance receipts from 02 and 07 are still needed. Dispatch and Commons replies address distinct assignments. This evidence update starts no new adoption cycle.

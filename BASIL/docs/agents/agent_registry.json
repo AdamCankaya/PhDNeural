@@ -189,7 +189,7 @@
       "handoff": "BASIL/docs/agents/agent_07/HANDOFF.md",
       "decisions": "BASIL/docs/agents/agent_07/DECISIONS.md",
       "registration": "Investigator confirmed registration on 2026-12-22",
-      "implementation": "Stream B evidence coordination. Owner handoff pending.",
+      "implementation": "Stream B evidence coordination. Review #551 for owner corrections and custody before recovery.",
       "automation_eligible": false,
       "research_restrictions": "No independent research authorization, protected access or release. P0 applies."
     }

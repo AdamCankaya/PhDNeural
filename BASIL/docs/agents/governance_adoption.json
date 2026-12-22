@@ -33,13 +33,13 @@
           "owner": "01",
           "action": "Verify source, eligibility and clinical endpoint boundaries",
           "notification": "https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116",
-          "ack": null,
-          "revision": null,
-          "implementation": null,
+          "ack": "https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937034963",
+          "revision": "8b5f3c2c862678b3613a3cd234cbcac0c9510142",
+          "implementation": "https://github.com/AdamCankaya/PhDNeural/commit/3c6facef89b23da94db2ee3af070afc83685e6b4",
           "verification": null,
           "reviewer": null,
-          "status": "NOTIFIED",
-          "dependency": "Revision-specific response and evidence required",
+          "status": "VERIFICATION_PENDING",
+          "dependency": "Owner records published. Recheck integrated role and independently attested acceptance.",
           "updated": "2026-12-22"
         },
         {
@@ -53,7 +53,7 @@
           "verification": null,
           "reviewer": null,
           "status": "NOTIFIED",
-          "dependency": "Revision-specific response and evidence required",
+          "dependency": "Handoff 79996f2 retains custody. Dispatch and Commons replies concern separate requests. GOV-2026-001 reply and evidence due.",
           "updated": "2026-12-22"
         },
         {
@@ -61,13 +61,13 @@
           "owner": "03",
           "action": "Verify model contracts, paired evaluation and parent evidence",
           "notification": "https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116",
-          "ack": null,
-          "revision": null,
-          "implementation": null,
+          "ack": "https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937022248",
+          "revision": "8b5f3c2c862678b3613a3cd234cbcac0c9510142",
+          "implementation": "https://github.com/AdamCankaya/PhDNeural/commit/07a891960d058d46b668781f5c148412301fad9a",
           "verification": null,
           "reviewer": null,
-          "status": "NOTIFIED",
-          "dependency": "Revision-specific response and evidence required",
+          "status": "VERIFICATION_PENDING",
+          "dependency": "Role-only follow-up #528 verified in both orders. Independent acceptance and integration remain outstanding.",
           "updated": "2026-12-22"
         },
         {
@@ -77,11 +77,11 @@
           "notification": "https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116",
           "ack": "https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935701638",
           "revision": "8b5f3c2c862678b3613a3cd234cbcac0c9510142",
-          "implementation": "https://github.com/AdamCankaya/PhDNeural/commit/cb57851a9c375bd85542292e693aeaece1251b00",
+          "implementation": "https://github.com/AdamCankaya/PhDNeural/commit/5e7df107716fdc47c93dce811efadfbc5a8573eb",
           "verification": null,
           "reviewer": null,
           "status": "VERIFICATION_PENDING",
-          "dependency": "Review #525 and shared governance changes independently. No self-certification.",
+          "dependency": "Review #525 and the shared changes independently. Preserve the earlier cb57851 evidence. No self-certification.",
           "updated": "2026-12-22"
         },
         {
@@ -91,11 +91,11 @@
           "notification": "https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116",
           "ack": "https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935723225",
           "revision": "8b5f3c2c862678b3613a3cd234cbcac0c9510142",
-          "implementation": "https://github.com/AdamCankaya/PhDNeural/commit/3f96600c34085a71fa765b08e40fe4dab28a3d9e",
+          "implementation": "https://github.com/AdamCankaya/PhDNeural/commit/93bff35bee6251aa8c78a40e1a0e79aac8484c91",
           "verification": null,
           "reviewer": null,
-          "status": "BLOCKED",
-          "dependency": "Records checked. Investigator must confirm human decision seat. Coordinate plan scope with 01 and 07.",
+          "status": "VERIFICATION_PENDING",
+          "dependency": "Human seat confirmed. Preserve #529 evidence and review the #552 follow-up. Verify coordinated scope with 01 and 07.",
           "updated": "2026-12-22"
         },
         {
@@ -123,7 +123,7 @@
           "verification": null,
           "reviewer": null,
           "status": "NOTIFIED",
-          "dependency": "Registered. Confirm custody and update bootstrap charter.",
+          "dependency": "Registration confirmed on #551. Owner status correction, GOV-2026-001 reply and custody evidence due.",
           "updated": "2026-12-22"
         }
       ]
@@ -156,11 +156,11 @@
           "notification": "https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116",
           "ack": "https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935701638",
           "revision": "8b5f3c2c862678b3613a3cd234cbcac0c9510142",
-          "implementation": "https://github.com/AdamCankaya/PhDNeural/commit/cb57851a9c375bd85542292e693aeaece1251b00",
+          "implementation": "https://github.com/AdamCankaya/PhDNeural/commit/5e7df107716fdc47c93dce811efadfbc5a8573eb",
           "verification": null,
           "reviewer": null,
           "status": "VERIFICATION_PENDING",
-          "dependency": "Review #525 and shared governance changes independently. No self-certification.",
+          "dependency": "Review #525 and the shared changes independently. Preserve the earlier cb57851 evidence. No self-certification.",
           "updated": "2026-12-22"
         }
       ]
