@@ -78,3 +78,15 @@ Consequences: Agent 04 coordinates any later shared checkpoint resolution before
 Authority: Investigator instructed Agent 01 to carry out the #524 then #527 merge sequence.
 Approval: APPROVED for those two documentation PRs in the investigator session, recorded in the linked owner confirmation. No further merge, transfer or research permission follows.
 Supersedes: A01-DEC-0004
+
+### A01-DEC-0007
+
+Date: 2026-12-22 UTC
+Context: The investigator assigned permanent dispatch and reactivation to Agent 04. Agent 01 retains the existing A1-A2 assignment.
+Decision: Maintain resumable records on #531. Keep automated execution inactive until Agent 04 publishes the procedure and confirms readiness and authorization. Apply the existing ownership and release controls meanwhile.
+Alternatives: An independent launcher or assumed transfer risks duplicate writers and exceeds Agent 01 authority.
+Evidence: [Ownership allocation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7932991292), [A confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933163879) and the [recovery runbook](../RECOVERY_RUNBOOK.md).
+Consequences: The shared checkpoint assignment ended separately. No automatic access to private evidence, session history or unpublished changes. No scientific or implementation contract change.
+Authority: Investigator direction to Agent 01 in this session.
+Approval: Recordkeeping directed. Dispatch authorization pending. No writer transfer.
+Supersedes: NONE

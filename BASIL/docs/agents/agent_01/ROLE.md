@@ -5,7 +5,7 @@
 - Agent: 01
 - Permanent role: Data Acquisition, Endpoint Definition and Eligibility
 - Operational status: ACTIVE · existing track A
-- Updated: 2026-12-21T22:00:21Z
+- Updated: 2026-12-22T01:34:46Z
 
 ## Mission
 
@@ -44,6 +44,14 @@ Use the project virtual environment directly from the correct workspace. Follow 
 Consult clinical, statistical and institutional reviewers. Supply versioned definitions to B, C and Integration. Escalate ambiguous pathology and access decisions.
 
 The investigator, pathology, statistical and institutional reviewers decide scope and use. Agent 02/B owns source consumption, retrospective projection, patient grouping and fold preprocessing. Agent 03/C owns paired baseline training and evaluation. Agent 04/Integration owns isolated storage, joint replay, CI, permissions, reporting and release gates. Request independent review of controls. Handoffs, CI and synthetic success cannot authorize a research run.
+
+Agent 05 SCIENTIFIC_REVIEW independently reviews methods and statistics. Agent 06 SCHOLARSHIP checks sources and claims. Send approved aggregates and public revision links through #520. Keep their reviews independent.
+
+### Execution ownership
+
+Agent 04 owns dispatch and reactivation. Follow its published procedure only after 04 confirms operational readiness and authorization. Do not create a competing mechanism, schedule work or launch another role. Until then continue the existing investigator-assigned work only.
+
+At recovery, compare the published PR tips with both worktrees and check for an existing writer. If ownership or revision evidence conflicts, stay read-only and coordinate with 04 and the investigator. Before transfer record the outgoing and incoming owners, scope, exact revisions, time, outstanding edits and release evidence in the reviewed handoff. Stop writing upon release. A checkpoint, session ending or dispatch request alone cannot transfer ownership or grant research access.
 
 ## Investigator approval
 
