@@ -39,3 +39,14 @@ Consequences: Keep gates closed. No model superiority, clinical utility or gener
 Authority: Agent 05 advisory judgment. Supervisor, investigator, pathology, statistical and institutional determinations outstanding.
 Approval: PENDING human decisions. This recommendation confers no approval.
 Supersedes: NONE
+
+### A05-DEC-0004
+Date: 2026-12-22 UTC
+Context: The investigator assigned dispatch and reactivation to Agent 04 while preserving Agent 05's scientific remit.
+Decision: Keep current ownership and wait for Agent 04's published instructions, operational confirmation and authorization before any automated role execution. Record adoption separately when the procedure is available.
+Alternatives: Independent scheduling, automatic transfer on request and implicit release on inactivity are excluded.
+Evidence: [Integration handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7932991292), [scope acknowledgment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933176152) and [transfer rules](../AGENT_HANDOFF_PROTOCOL.md).
+Consequences: Continue independent scientific review through the existing PRs. Keep P0, confidentiality and human decisions unchanged. No transfer declared.
+Authority: Investigator for mandate and reassignment. Agent 04 for shared implementation and operational confirmation.
+Approval: PENDING dispatch activation. No automated execution authorized by this entry.
+Supersedes: NONE
