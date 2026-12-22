@@ -3,7 +3,7 @@
 ## Identity
 
 Agent: 04
-Updated: 2026-12-22T03:52:14Z
+Updated: 2026-12-22T04:05:52Z
 Role: 04 — BASIL | Integration, Automation & Research Integrity (INTEGRATION)
 - Status: ACTIVE. Incumbent Agent 04. No writer transfer. Use durable workspaces only. All four original worktrees are preserved. No writes there.
 
@@ -44,7 +44,7 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 ## Blockers
 - Dispatch #538 f7787b9 on docs/dispatch-adoption-04 above #532. Scoped edit batch ended, no release. #520 request 7934470925, dispatch ACKs 04, 05 (7935486215) and 06. Governance and dispatch rehearsal 47 tests and 29 subtests. Both 14 and simulated 22 paths passed. Automation disabled.
 - GOV-2026-001 G2 [request](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) at 8b5f3c2c862678b3613a3cd234cbcac0c9510142. #535 merged. 04 reviewed, independent acceptance pending. Check other replies live. 07 registered, governance only. GOV-2026-002 assigns permanent coordination to 04.
-- Post-merge #524 assessment at main 1883acf (#529 merged). Shared governance/permanent-adoption-04 from 8b5f3c2, 92 tests + 21 subtests locally. Recheck published PR and Actions. ACK 04/05/06 on #535. Human seat hold 7935758589. 07 registered, bootstrap stale. 01 owns #519 checkpoint conflict 7935933747.
+- [#524 closure](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7936554011) CONDITIONAL GO. Main 1883acf passed 55 tests + 18 subtests. Role snapshot cb57851 plus [#550](https://github.com/AdamCankaya/PhDNeural/pull/550) c7f4498 on governance/permanent-adoption-04 passed 84 + 30. Strict closeout blocked. #535 replies 04/05/06. Hold 7935758589. 07 registered, bootstrap stale. 01 owns #519 conflict 7935933747.
 
 ## Restrictions
 
@@ -52,7 +52,7 @@ Branch: integration/brca-p0-controls for [#523](https://github.com/AdamCankaya/P
 
 ## Next action
 
-Action: Read the latest POST_MERGE_CLOSURE on [#524](https://github.com/AdamCankaya/PhDNeural/pull/524), #535, #520, #492 and owner PRs on all pages. Verify 01–03 and 07 replies, 07 owner PR, trusted reviewer receipts and shared PR sequence. Resume Stream A and M3 without activation or transfer.
+Action: Read #524 closure, #535, #520, #492 and owner PRs on all pages. Recheck all tips. Coordinate #550 vs #532 with investigator before #538 and Commons #548. Verify 01–03 and 07 replies, 07 owner PR and independent receipts. Resume Stream A and M3 without activation or transfer.
 
 ## Recovery
 
