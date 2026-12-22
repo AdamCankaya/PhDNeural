@@ -11,3 +11,10 @@
 
 - Branch docs/agent-continuity-protocol. Added BASIL/docs/agents/, AGENTS.md guidance, BASIL/.cursor/rules/agent-continuity.mdc, BASIL/scripts/validate_agent_continuity.py and BASIL/tests/test_agent_continuity.py.
 - Offline validation and compileall passed. Pytest passed 51 tests and 4 subtests after two audits and stronger handoff checks. Next review the governance PR and reconcile concurrent role records with owners before adoption.
+
+## Seven-role standardization (temporary documentation integration)
+
+- Base fb43ec0. Seven-role registry, pending 07 records, matrix, guides and diagrams under BASIL/docs/agents. Plans, wiki, AGENTS, Cursor, renderer, generated pages and validation tests updated.
+- Full pytest passed (55 tests, 18 subtests). Compile, continuity, changed-file Ruff, 10 Mermaid renders and browser checks passed. Existing repository lint debt remains.
+- Owner adoption is outstanding. Shared and role proposals are separate from this branch. Preserve #532 and role histories. No lease, dispatch or research approval implied.
+- Next 04 reconciles #532 and shared proposals with the seven-agent PR, requests charter adoption from each owner and verifies 07 registration separately before activation.

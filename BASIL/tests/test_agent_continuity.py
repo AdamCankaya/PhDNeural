@@ -1,16 +1,22 @@
 """Fabricated documentation checks for the continuity validator."""
 
-from pathlib import Path
+import json
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.validate_agent_continuity import validate
+from scripts.validate_agent_continuity import GOVERNANCE, validate
 
 
 def fixture(root: Path) -> None:
     base = root / "BASIL" / "docs" / "agents"
+    source = Path(__file__).resolve().parents[1] / "docs" / "agents"
+    for name in (*GOVERNANCE, "agent_registry.json"):
+        _write(base / name, (source / name).read_text(encoding="utf-8"))
+    for name in ("RESEARCH_INTEGRITY.md", "ROADMAP.md"):
+        _write(base.parent / "plans" / name, "fixture")
     shared = {
         "README.md": ("Start here", "Verification"),
         "AGENT_REGISTRY.md": ("Roles", "Exclusive ownership"),
@@ -29,12 +35,12 @@ def fixture(root: Path) -> None:
     with (base / "AGENT_COORDINATION_PROTOCOL.md").open("a", encoding="utf-8") as policy:
         policy.write("P0 #492 #520 RESEARCH_INTEGRITY.md\n")
     with (base / "AGENT_REGISTRY.md").open("a", encoding="utf-8") as registry:
-        for i in range(1, 7):
+        for i in range(1, 8):
             registry.write(f"| 0{i} | BASIL/docs/agents/agent_0{i} |\n")
     fields = {"Assignment": "Milestone: Check fabricated draft",
               "Revision": "Branch: example/sandbox",
               "Next action": "Action: Compare the draft to the approved copy"}
-    for i in range(1, 7):
+    for i in range(1, 8):
         folder = base / f"agent_{i:02}"
         _write(folder / "ROLE.md", f"Agent: {i:02}\n" + "\n".join(f"## {h}\ntext" for h in roles))
         _write(folder / "HANDOFF.md", f"## Identity\nAgent: {i:02}\nUpdated: 2026-12-21T12:00:00Z\nRole: Fixture reviewer\n" + "\n".join(f"## {h}\n{fields.get(h, 'text')}" for h in handoffs[1:]))
@@ -47,6 +53,38 @@ def _write(path: Path, text: str) -> None:
 
 
 class ContinuityValidatorTests(unittest.TestCase):
+    def test_governance_document_drift(self):
+        for name, old, new in (
+            ("COMMUNICATION_MATRIX", "| 01 | 02 |", "| 01 | 99 |"),
+            ("COMMUNICATION_MATRIX", "Source data, eligibility and preprocessing contracts", ""),
+            ("WORKSTREAMS", "STREAM-B-01", "B1"),
+            ("WORKSTREAMS", "```mermaid", "```text"),
+            ("ORGANIZATIONAL_STRUCTURE", "A | Engineering, Scientific Research", "A | Engineering"),
+            ("INVESTIGATOR_GUIDE", "(ORGANIZATIONAL_STRUCTURE.md)", "(missing.md)"),
+            ("RESPONSIBILITY_MATRIX", "| 01 | 04 | 07 | 05 |", "| 01 | 04 | 07 | 01 |"),
+        ):
+            with self.subTest(name=name, old=old), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                fixture(root)
+                path = root / "BASIL/docs/agents" / (name + ".md")
+                text = path.read_text(encoding="utf-8")
+                self.assertIn(old, text)
+                _write(path, text.replace(old, new))
+                self.assertTrue(validate(root))
+
+    def test_registry_rejects_drift(self):
+        for key, value in (("id", "06"), ("identifier", "A"), ("automation_eligible", True),
+                           ("title", "Other"), ("dependencies", ["08"]), ("research_restrictions", ""),
+                           ("exclusive_paths", ["BASIL/docs/agents/agent_07", "BASIL/docs/agents/agent_01/a"])):
+            with self.subTest(key=key), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                fixture(root)
+                path = root / "BASIL/docs/agents/agent_registry.json"
+                data = json.loads(path.read_text(encoding="utf-8"))
+                data["roles"][-1][key] = value
+                _write(path, json.dumps(data))
+                self.assertTrue(validate(root))
+
     def test_fabricated_complete_records_pass(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

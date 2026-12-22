@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+import json
 import posixpath
 import re
+from datetime import datetime
+from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,11 +30,114 @@ LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 DECISION_FIELDS = ("Date", "Context", "Decision", "Alternatives", "Evidence", "Consequences", "Authority", "Approval", "Supersedes")
 
 
+# The investigator-approved identity contract is independent of editable registry data.
+APPROVED = json.loads((ROOT / "BASIL/tests/fixtures/approved_roles.json").read_text(encoding="utf-8"))
+GOVERNANCE = ("ORGANIZATIONAL_STRUCTURE.md", "COMMUNICATION_MATRIX.md",
+              "RESPONSIBILITY_MATRIX.md", "WORKSTREAMS.md", "INVESTIGATOR_GUIDE.md",
+              "DISPATCH_AND_RECOVERY.md")
+
+
+def _rows(text):
+    return [[cell.strip() for cell in line.strip("|").split("|")]
+            for line in text.splitlines() if line.startswith("| ")][1:]
+
+
+def _registry(base, root, errors):
+    try:
+        registry = json.loads((base / "agent_registry.json").read_text(encoding="utf-8"))
+        roles = registry["roles"]
+        if registry.get("ownership_status") != "Proposed for Agent 04 reconciliation. No write lease.":
+            errors.append("Unverified ownership status")
+        if not isinstance(roles, list) or not all(isinstance(r, dict) for r in roles):
+            raise ValueError
+        ids = [r["id"] for r in roles]
+        identifiers = [r["identifier"] for r in roles]
+        if (sorted(ids) != sorted(APPROVED) or len(set(identifiers)) != len(ids)
+                or any(not re.fullmatch(r"[0-9]{2}", n) for n in ids)):
+            raise ValueError
+    except (OSError, KeyError, TypeError, ValueError):
+        errors.append("Missing or invalid agent_registry.json or permanent ID set")
+        return list(APPROVED)
+    docs = {}
+    for name in GOVERNANCE:
+        path = base / name
+        if not path.is_file():
+            errors.append(f"missing required file {name}")
+            docs[name] = ""
+        else:
+            _check(path, (), root, errors)
+            docs[name] = path.read_text(encoding="utf-8")
+    paths = {}
+    for role in roles:
+        n = role["id"]
+        title = APPROVED[n][0]
+        if [role.get(k) for k in ("title", "identifier", "divisions", "registration", "implementation")] != APPROVED[n]:
+            errors.append(f"{n}: invalid title, identifier or divisions")
+        row = f"| {n} | [{title}](agent_{n}/ROLE.md) | {APPROVED[n][1]} | {', '.join(APPROVED[n][2])} |"
+        if title not in docs["INVESTIGATOR_GUIDE.md"] or row not in docs["ORGANIZATIONAL_STRUCTURE.md"].replace(chr(92)+"|", "|"):
+            errors.append(f"{n}: missing approved display title")
+        folder = f"BASIL/docs/agents/agent_{n}"
+        for key, filename in zip(("charter", "handoff", "decisions"), AGENT_FILES):
+            if role.get(key) != f"{folder}/{filename}":
+                errors.append(f"{n}: invalid {key} reference")
+        deps = role.get("dependencies")
+        if not isinstance(deps, list) or not deps or any(d not in ids or d == n for d in deps):
+            errors.append(f"{n}: invalid dependencies")
+        if (role.get("automation_eligible") is not False
+                or role.get("research_restrictions") != "No independent research authorization, protected access or release. P0 applies."
+                or (n in {"05", "06"} and role.get("registration_evidence") != "https://github.com/AdamCankaya/PhDNeural/pull/532")
+                or not all(isinstance(role.get(k), str) and role[k].strip() for k in ("summary", "implementation"))):
+            errors.append(f"{n}: unverified status or missing restrictions")
+        owned = role.get("exclusive_paths")
+        if not isinstance(owned, list) or folder not in owned:
+            errors.append(f"{n}: missing exclusive owner")
+            continue
+        for path in owned:
+            if (not isinstance(path, str) or not path.startswith("BASIL/") or chr(92) in path
+                    or posixpath.normpath(path) != path):
+                errors.append(f"{n}: invalid ownership path")
+                continue
+            key = path.casefold()
+            if any(key == q or key.startswith(q + "/") or q.startswith(key + "/") for q in paths):
+                errors.append(f"{n}: overlapping exclusive ownership {path}")
+            paths[key] = n
+    for name in (*GOVERNANCE, *SHARED, "agent_registry.json"):
+        path = "BASIL/docs/agents/" + name.split("/")[0]
+        if paths.get(path.casefold()) != "04":
+            errors.append(f"missing 04 stewardship for {path}")
+    if sum(doc.count("```mermaid") for doc in docs.values()) < 10:
+        errors.append("missing governance diagrams")
+    legacy = base / "AGENT_REGISTRY.md"
+    if legacy.exists():
+        for owner, path in re.findall(r"(?m)^\| (\d{2}) \| (BASIL/[^|]+?) \|", legacy.read_text(encoding="utf-8")):
+            if paths.get(path.casefold()) != owner:
+                errors.append(f"ownership disagrees with register for {path}")
+    routes = _rows(docs["COMMUNICATION_MATRIX.md"])
+    pairs = [tuple(row[:2]) for row in routes if len(row) == 3 and row[2]]
+    if len(routes) != len(pairs):
+        errors.append("missing communication purpose")
+    if sorted(pairs) != list(combinations(sorted(ids), 2)):
+        errors.append("invalid communication pairs")
+    streams = re.findall(r"(?m)^\| (STREAM-[^ ]+) ", docs["WORKSTREAMS.md"])
+    if streams != [f"STREAM-{s}-{i:02}" for s, count in (("A", 7), ("B", 8)) for i in range(1, count+1)]:
+        errors.append("invalid operational stream IDs")
+    rows = _rows(docs["RESPONSIBILITY_MATRIX.md"])
+    if len({r[0] for r in rows if r}) != 31 or len(rows) != 31:
+        errors.append("missing responsibility rows")
+    for row in rows:
+        if (len(row) != 9 or not all(row) or row[1] not in ids or row[2] not in ids
+                or row[1] in re.findall(r"\b\d{2}\b", row[4])
+                or any(n not in ids for n in re.findall(r"\b\d{2}\b", row[3]+ " "+row[4]))):
+            errors.append(f"invalid responsibility or self-review {row[0]}")
+    return ids
+
+
 def validate(root: Path) -> list[str]:
     base = root / "BASIL" / "docs" / "agents"
     errors: list[str] = []
+    ids = _registry(base, root, errors)
     files = [base / name for name in SHARED]
-    for number in range(1, 7):
+    for number in map(int, ids):
         folder = base / f"agent_{number:02}"
         files.extend(folder / name for name in AGENT_FILES)
     for path in files:
@@ -42,7 +147,7 @@ def validate(root: Path) -> list[str]:
         path = base / name
         if path.is_file():
             _check(path, headings, root, errors)
-    for number in range(1, 7):
+    for number in map(int, ids):
         folder = base / f"agent_{number:02}"
         for name, headings in (("ROLE.md", ROLE_HEADINGS), ("HANDOFF.md", HANDOFF_HEADINGS), ("DECISIONS.md", ("Identity", "Decisions"))):
             path = folder / name
@@ -86,7 +191,7 @@ def validate(root: Path) -> list[str]:
                     if supersedes and supersedes.group(1).strip() not in seen | {"NONE"}:
                         errors.append(f"{path.relative_to(root)}: supersession must name a decision identifier")
                     seen.add(key)
-    _check_ownership(base, root, errors)
+    _check_ownership(base, root, errors, ids)
     coord = base / "AGENT_COORDINATION_PROTOCOL.md"
     if coord.is_file():
         content = coord.read_text(encoding="utf-8").lower()
@@ -122,7 +227,7 @@ def _check(path: Path, headings: tuple[str, ...], root: Path, errors: list[str])
                 errors.append(f"{path.relative_to(root)}: broken anchor {target}")
 
 
-def _check_ownership(base: Path, root: Path, errors: list[str]) -> None:
+def _check_ownership(base: Path, root: Path, errors: list[str], ids) -> None:
     registry = base / "AGENT_REGISTRY.md"
     if not registry.is_file():
         return
@@ -134,10 +239,10 @@ def _check_ownership(base: Path, root: Path, errors: list[str]) -> None:
             continue
         if in_table and line.startswith("## "):
             break
-        if not in_table or not line.startswith("|") or line.startswith("| Agent") or line.startswith("| ---"):
+        if not in_table or not line.startswith("|") or line.startswith(("| Agent", "| ---")):
             continue
         cols = [part.strip().strip("`") for part in line.strip("|").split("|")]
-        if len(cols) != 2 or not re.fullmatch(r"0[1-6]", cols[0]) or not cols[1].startswith("BASIL/"):
+        if len(cols) != 2 or cols[0] not in ids or not cols[1].startswith("BASIL/"):
             errors.append(f"{registry.relative_to(root)}: invalid exclusive ownership row: {line}")
             continue
         path = posixpath.normpath(cols[1]).lower()
@@ -148,7 +253,10 @@ def _check_ownership(base: Path, root: Path, errors: list[str]) -> None:
             if path == previous or path.startswith(previous + "/") or previous.startswith(path + "/"):
                 errors.append(f"{registry.relative_to(root)}: overlapping exclusive ownership {owner} {previous} and {cols[0]} {path}")
         owners[path] = cols[0]
-    for i in range(1, 7):
+    for i in map(int, ids):
+        # The bootstrap Markdown table predates 07. JSON validates every role.
+        if i == 7 and "agent_registry.json" not in registry.read_text(encoding="utf-8"):
+            continue
         if owners.get(f"basil/docs/agents/agent_{i:02}") != f"{i:02}":
             errors.append(f"{registry.relative_to(root)}: missing exclusive owner for agent_{i:02}")
 
