@@ -53,3 +53,15 @@ Consequences: No protected-data proof from synthetic tests. Discuss the scope be
 Authority: Investigator for scheduling and preparation. Human decisions and technical verification remain separate.
 Approval: NOT REQUIRED for preparation. No research permission.
 Supersedes: NONE
+
+### A07-DEC-0005
+
+Date: 2026-12-22
+Context: The investigator requested independent work pending acquisition repair and verification.
+Decision: Prepare a private rehearsal kit with a claim crosswalk, fabricated ranking examples and an aggregate allocation check. Keep the existing decision register authoritative.
+Alternatives: Defer rehearsal until the acquisition review closes or rehearse only the software demonstration.
+Evidence: [Independent synthetic replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7977236602) and [allocation proposal](https://github.com/AdamCankaya/PhDNeural/pull/570).
+Consequences: Distinguish support for a proposed allocation from a freeze. Require upstream rejection evidence and independent replay before revisiting source acceptance.
+Authority: Investigator for preparation. Atlas owns acquisition and Sentinel owns independent technical verification.
+Approval: NOT REQUIRED for preparation. No research permission.
+Supersedes: NONE
