@@ -270,3 +270,15 @@ Consequences: Recover GOV-2026-004, the original seven invitations and later evi
 Authority: Direct investigator assignment for permanent Commons coordination and conditional integration.
 Approval: Both integrations were authorized and verified. Independent governance acceptance and individual adoption remain open.
 Supersedes: NONE
+
+### A04-DEC-0022
+Date: 2026-12-23
+Context: The investigator directed all seven roles to reread the merged review protocol for all open issues and draft PRs. Older branches can lack these instructions.
+Decision: Recover current main AGENTS.md first. Use GitHub MCP as primary for assigned issues, requests, reviews, logs and handoff. Address blockers on the same draft, cap review at three rounds and escalate unresolved decisions. Require explicit human approval before marking ready or merging. Never clear the review gate yourself.
+Alternatives: Neither delivery nor a skipped job proves review. Never start a replacement solely to acknowledge a notice.
+Evidence: [GOV-2026-005](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798), [04 receipt and blocker](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978704630), [BRCA pointer](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7978757537).
+Consequences: MCP unavailable here. Ask the workflow owner to demonstrate draft PR handoff on the exact SHA. The current workflow handles issue labels and selected comments. Keep #523 blocked, verify each role's own response, preserve P0 and keep dispatch disabled.
+Authority: Investigator directive and [merged instructions](https://github.com/AdamCankaya/PhDNeural/blob/9192b9cb571208dc140bb281dd6c20b14cfcdadc/AGENTS.md).
+Approval: Receipt only. No automated review, role release, workflow change, merge or research authorization.
+Scope: A04-DEC-0020 remains historical evidence of merge delegation. Apply the new explicit human approval rule before readiness or merge.
+Supersedes: NONE

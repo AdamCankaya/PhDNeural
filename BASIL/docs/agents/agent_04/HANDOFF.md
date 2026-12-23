@@ -3,7 +3,7 @@
 ## Identity
 
 Agent: 04
-Updated: 2026-12-23T03:01:41Z
+Updated: 2026-12-23T04:06:22Z
 Role: 04 — BASIL | Integration, Automation & Research Integrity (INTEGRATION)
 - Status: ACTIVE. Incumbent Agent 04. No writer transfer. Use durable workspaces only. Preserve original worktrees plus the separate acceptance, queue and governance workspaces.
 
@@ -52,8 +52,8 @@ Branch: docs/continuity-agent-04 for records. Keep integration/brca-p0-controls 
 
 ## Next action
 
-Action: Confirm custody and refresh main, #520, #566, #569. Verify owner revisions and authenticated receipts. Keep #537, [Briefing](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20645693) and [Council](https://github.com/AdamCankaya/PhDNeural/discussions/540#discussioncomment-20645694), initially 04 only. Preserve dissent and memory links without polling. [#523 replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7977236602) 5c68cb9 on 0d970f7 includes #570. 338+486 checkout, 232+500 isolated. Require corrected #556, all eight refusals, R11–R21 follow-up with #567 and independent hosted recheck.
+Action: Confirm custody and refresh main, #520, #566, #569 and [GOV-2026-005](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798) at 9192b9cb571208dc140bb281dd6c20b14cfcdadc. 04 receipt 7978704630 only at last check. Recheck MCP access, the PR label trigger gap and six outstanding replies. See A04-DEC-0022. Verify owner revisions and authenticated receipts. Keep #537, [Briefing](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20645693) and [Council](https://github.com/AdamCankaya/PhDNeural/discussions/540#discussioncomment-20645694), initially 04 only. Preserve dissent and memory links without polling. [#523 replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7977236602) 5c68cb9 on 0d970f7 includes #570. 338+486 checkout, 232+500 isolated. Require corrected #556, all eight refusals, R11–R21 follow-up with #567 and independent hosted recheck.
 
 ## Recovery
 
-Read AGENTS.md, the adopted [protocol](../README.md), registry, handoff rules, recovery runbook, [ROLE.md](ROLE.md), [DECISIONS.md](DECISIONS.md) and each local checkpoint. Inspect both worktrees, tips, staged, unstaged and untracked changes. Require release or reassignment per workspace before replacement. Escalate missing local work. Never reset, clean, discard, force-push or merge automatically.
+Read current origin/main AGENTS.md even on older branches, the adopted [protocol](../README.md), registry, handoff rules, recovery runbook, [ROLE.md](ROLE.md), [DECISIONS.md](DECISIONS.md) and each local checkpoint. Inspect both worktrees, tips, staged, unstaged and untracked changes. Require release or reassignment per workspace before replacement. Escalate missing local work. Never reset, clean, discard, force-push or merge automatically.
