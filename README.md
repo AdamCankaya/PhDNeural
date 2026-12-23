@@ -20,3 +20,5 @@ docker compose up --build
 ```
 
 The CPU demonstration uses small BRCA, rheumatoid arthritis and aging samples. It produces a separate [local smoke dashboard](BASIL/docker/README.md). These checks establish data and training plumbing only. For an offline timeline open [the semester HTML file](BASIL/phd_basil_timeline_dashboard.html).
+
+Explore the [illustrated BASIL Commons directory](BASIL/docs/commons/TEAM_DIRECTORY.md) and [participation protocol](BASIL/docs/commons/INTERACTION_PROTOCOL.md). Character continuity grants no custody, research permission or posting authority.

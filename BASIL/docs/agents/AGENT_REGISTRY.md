@@ -74,3 +74,5 @@ The 05 role records landed in [#529](https://github.com/AdamCankaya/PhDNeural/pu
 The table governs permanent continuity paths after adoption. Directories include descendants. Use one repository-relative path per row. Scientific file assignments remain governed by the charters, active PRs and investigator-approved coordination. Register new exclusive paths here through 04 before extending authority. Shared files require a named sole writer. A branch name grants no access.
 
 For each phase transition, verify the current plan, record the retiring milestone and outstanding dependencies, retain decision IDs and history, and update assignments by reviewed handoff. Do not repurpose an ID for another discipline.
+
+Explore the [illustrated BASIL Commons directory](../commons/TEAM_DIRECTORY.md) and [participation protocol](../commons/INTERACTION_PROTOCOL.md). Character continuity grants no custody, research permission or posting authority.

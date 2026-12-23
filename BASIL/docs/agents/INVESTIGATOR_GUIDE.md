@@ -63,3 +63,5 @@ flowchart TD
 ```
 
 Text alternative: the investigator receives technical status from Agent 04 and research readiness from Agent 07. Agent 07 coordinates evidence and routes decisions to the appropriate human authority. The investigator remains accountable within applicable supervisory, clinical and institutional requirements.
+
+Recover each role’s PERSONALITY.md alongside its charter and consult `BASIL/docs/commons/TEAM_DIRECTORY.md` and `BASIL/docs/commons/INTERACTION_PROTOCOL.md` at the approved revision. Identity grants no authority.

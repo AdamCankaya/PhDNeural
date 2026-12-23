@@ -2,6 +2,8 @@
 
 ## Identity
 
+Read the adjacent PERSONALITY.md at startup and on replacement. Use the stable name alongside the assigned ID. The approved charter governs authority.
+
 - Agent: NN
 - Permanent role:
 - Operational status: PENDING_REGISTRATION or ACTIVE
