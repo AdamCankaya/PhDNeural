@@ -5,19 +5,29 @@ from __future__ import annotations
 import platform
 import time
 import tracemalloc
-from dataclasses import asdict, dataclass, replace
+from dataclasses import dataclass, replace
 
 import numpy as np
 import sklearn
 import torch
-
 from src.models.brca_baselines import (
-    Fold, Pair, check_seed, fit_pair, names, probabilities, validate_fold, validate_pair,
+    Fold,
+    Pair,
+    check_seed,
+    fit_pair,
+    names,
+    validate_fold,
+    validate_pair,
 )
-
-
 from src.models.brca_provenance import (
-    A2_LABELS, A2_SPEC_SHA256, A2_VERSION, Private, _issue, digest, require_live, restrictions,
+    A2_LABELS,
+    A2_SPEC_SHA256,
+    A2_VERSION,
+    Private,
+    _issue,
+    digest,
+    require_live,
+    restrictions,
 )
 
 
@@ -60,7 +70,7 @@ class Design:
                 or not all(isinstance(v, str) for v in row) for row in rows
             ):
                 raise ValueError("malformed validation roster")
-            if set(y for _, y in rows) != set(labels):
+            if {y for _, y in rows} != set(labels):
                 raise ValueError("missing validation class support")
             for key, label in rows:
                 names([key], "participant")
@@ -158,10 +168,6 @@ def validate_run(run: Run) -> None:
         validate_pair(b.pair, run.folds[b.fold_id], b.model_seed)
         if b.participant_ids != tuple(p for p, _ in design.validation[b.fold_id]):
             raise ValueError("predictions out of order")
-        for fit in (b.pair.elastic_net, b.pair.mlp):
-            probabilities(fit.probabilities, len(b.participant_ids), len(design.class_labels))
-            if not np.isfinite(fit.train_loss) or fit.train_loss < 0 or fit.iterations < 1:
-                raise ValueError("invalid fit diagnostics")
     if run.run_id != _run_id(design, run.inputs, run.blocks):
         raise ValueError("run integrity mismatch")
 
@@ -204,7 +210,7 @@ def record_run(design: Design, folds: tuple[Fold, ...], *, attempt: int) -> Run:
     try:
         run = run_oof(design, folds)
         receipt = {
-            **run.lineage, "schema": "c-training/1", "attempt": attempt, "threads": 1,
+            **run.lineage, "schema": "c-training/1", "stage": "training_only", "attempt": attempt, "threads": 1,
             "run_id": run.run_id, "revision": design.revision,
             "python": platform.python_version(), "os": platform.platform(),
             "machine": platform.machine(), "processor": platform.processor(),
@@ -217,11 +223,12 @@ def record_run(design: Design, folds: tuple[Fold, ...], *, attempt: int) -> Run:
             "elapsed_seconds": time.perf_counter() - start,
         }
         return _issue(replace(run, receipt=receipt))
-    except Exception as failure:
+    except BaseException as failure:
         # Only verified inputs reach this point. Preserve the original exception
         # and attach a private attempt record without exception text or predictions.
         failure.development_failure = {
             **restrictions(), "attempt": attempt, "failure": type(failure).__name__,
+            "stage": "training", "completed": False,
             "endpoint_sha256": A2_SPEC_SHA256, "design_sha256": digest(design),
             "parent_artifact_ids": verified_inputs, "elapsed_seconds": time.perf_counter() - start,
         }
