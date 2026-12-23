@@ -8,6 +8,7 @@ Generated from [the evidence ledger](governance_adoption.json). Use the [protoco
 |---|---|---|---|---|---|---|---|---|---|
 | GOV-2026-001 | G2 | OPEN | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING |
 | GOV-2026-002 | G2 | OPEN | Outside scope | Outside scope | Outside scope | VERIFICATION_PENDING | Outside scope | Outside scope | Outside scope |
+| GOV-2026-005 | G2 | OPEN | NOTIFIED | NOTIFIED | NOTIFIED | BLOCKED | NOTIFIED | NOTIFIED | NOTIFIED |
 
 ## GOV-2026-001 · Seven permanent BASIL roles and two workstreams
 
@@ -40,3 +41,22 @@ Shared proposal requires review. No extension of dispatch rights.
 | Owner and permanent title | Required action | Status | Notice | Reply | Implementation | Independent check | Dependency | Updated |
 |---|---|---|---|---|---|---|---|---|
 | 04 — BASIL &#124; Integration, Automation & Research Integrity | Maintain distribution and evidence across sessions and successors | VERIFICATION_PENDING | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) | [Response](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935701638) | [447c1e74d](https://github.com/AdamCankaya/PhDNeural/commit/447c1e74dc3b035bd463ecfbe538ef7f7111e1ea) | — | Review #525 and the shared changes independently. Preserve the earlier cb57851 evidence. No self-certification. | 2026-12-22 |
+
+## GOV-2026-005 · Adversarial review and GitHub MCP for open issues and draft PRs
+
+Effective 2026-12-23 · AGENTS.md at #572 · [Baseline 9192b9cb571208dc140bb281dd6c20b14cfcdadc](https://github.com/AdamCankaya/PhDNeural/commit/9192b9cb571208dc140bb281dd6c20b14cfcdadc) · [#572](https://github.com/AdamCankaya/PhDNeural/pull/572) · [Reported authority reference](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798)
+Independent authority review pending.
+
+Re-read AGENTS.md. Use GitHub MCP first. Observe Gemini review for code, pipeline and modeling changes. Retain the same draft PR, three-round cap and human approval before readiness or merge.
+
+MCP access and a verified draft PR handoff. Keep affected work gated. No permission to edit workflows, bypass review, start dispatch or authorize research.
+
+| Owner and permanent title | Required action | Status | Notice | Reply | Implementation | Independent check | Dependency | Updated |
+|---|---|---|---|---|---|---|---|---|
+| 01 — BASIL &#124; Data Acquisition & Clinical Endpoints | Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798) | — | — | — | Await owner reply and independent evidence. Notify on resumption without starting another writer. | 2026-12-23 |
+| 02 — BASIL &#124; Data Engineering & Preprocessing | Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798) | — | — | — | Await owner reply and independent evidence. Notify on resumption without starting another writer. | 2026-12-23 |
+| 03 — BASIL &#124; Machine Learning & Model Evaluation | Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798) | — | — | — | Await owner reply and independent evidence. Notify on resumption without starting another writer. | 2026-12-23 |
+| 04 — BASIL &#124; Integration, Automation & Research Integrity | Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence. | BLOCKED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798) | [Response](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978704630) | — | — | Receipt confirmed. GitHub MCP unavailable here. Workflow owner must verify draft PR handoff. No skipped run counts as review. | 2026-12-23 |
+| 05 — BASIL &#124; Scientific & Statistical Review | Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798) | — | — | — | Await owner reply and independent evidence. Notify on resumption without starting another writer. | 2026-12-23 |
+| 06 — BASIL &#124; Literature Review & Dissertation Development | Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798) | — | — | — | Await owner reply and independent evidence. Notify on resumption without starting another writer. | 2026-12-23 |
+| 07 — BASIL &#124; Research Governance & Scientific Approvals | Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798) | — | — | — | Await owner reply and independent evidence. Notify on resumption without starting another writer. | 2026-12-23 |
