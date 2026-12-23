@@ -3,6 +3,17 @@
 **Review draft 1.0.0 · 21 December 2026 · H1, H4, M1, M2**
 Two separate environments are required. Only reviewed code crosses the boundary. [Endpoint](endpoint.schema.json), [provenance](provenance.json) and their pinned bytes remain v1.0.0. These checks add no permission and leave B's dated loader unchanged. See [coordination](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904788830).
 
+## STAR receipt verification patch 1.0.1 (23 December 2026 UTC)
+
+[Sentinel's independent probe](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946505603) identified eight accepted invalid origins at abb0900. This correction tightens acquisition validation. The serialized receipt, private parent, endpoint, provenance policy, projection and B/C interfaces retain their existing fields and versions.
+
+1. The audit checks the pinned GDC release and listing before calling the [STAR adapter](../../src/data/adapters/brca/assay.py). The adapter reconstructs the expected GDC origin, URL, file identity, version, release, workflow, size, MD5 and status from fixed source policy and that listing. The API base is fixed by the adapter. A caller-supplied row or a string saying GDC cannot establish authenticity.
+2. For a cached file, offline and restart paths check the canonical receipt bytes, exact field set, UTC timestamp format and SHA-256 syntax before reading measurements. They then check the bytes and recheck receipt stability. Reject absent, empty, synthetic or unknown origins without fetching or rewriting. A timestamp's format does not prove the event occurred. Full source and parent reconciliation remain required.
+3. Only a fresh, verified retrieval can generate a receipt. An orphaned TSV or receipt requires investigation. Preserve the incomplete generation and use a separately authorized new snapshot if necessary. Never generate a new origin for cached bytes.
+4. The recorded software hash for assay.py changes. Full replay of a pre-patch audit under the corrected software must fail the strict evidence comparison. Retain historical bytes and decisions. A prior successful replay does not close the new finding. Before protected use, the custodian and independent reviewer must authorize and document a separately versioned verification against the preserved original, reconciling every change and parent under the corrected code. No automatic migration, historical validator fallback or protected replay is authorized.
+
+Reproduce on fabricated inputs only with the [offline test](../../tests/test_brca_research_audit.py) named `test_receipt_origin_is_strictly_bound_before_use_or_rewrite`. Require both positive controls and four origin refusals per path. The GDC value here is a simulated source designation. **SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE** applies throughout. No source designation or check grants authorization.
+
 ## Private audit parent 1.0.0 · A to B and Integration
 
 In the isolated acquisition environment use [verify_audit_parent](../../scripts/verify_brca_source.py) with the private snapshot name and the complete candidate lineage object. Use the repository scripts directory on the Python import path. The candidate is the exact `evidence.lineage` from the archived audit, including all records in their original order. No subset, path shortcut, renamed fields or additional keys. A reviewed code checkout and protected read-only snapshot throughout verification are prerequisites.

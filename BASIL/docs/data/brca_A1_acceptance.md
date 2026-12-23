@@ -1,6 +1,6 @@
 # A1 acceptance report · TCGA-BRCA
 
-**22 December 2026 · A1 target 8 January 2027 · Engineering evidence submitted for review · Institutional use and independent acceptance pending**
+**23 December 2026 · A1 target 8 January 2027 · Engineering evidence submitted for review · Institutional use and independent acceptance pending**
 
 For [A1 and R1](../plans/RESEARCH_PREVIEW_2027-04-30.md) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492). [P0](https://github.com/AdamCankaya/PhDNeural/issues/520) remains open. The authorized task was acquisition and feasibility verification. Training, research partitioning and release remain disabled.
 
@@ -30,7 +30,7 @@ The [original review revision](https://github.com/AdamCankaya/PhDNeural/commit/9
 |---|---|---|
 | [General inventory](../../src/data/adapters/brca/inventory.py) and [tests](../../tests/test_brca_inventory.py) | Validate page offset/count and total, open records and relationships on receipt and restart, conflicting case identities, unsafe components, duplicate files and checksums. | Atlas maintains this auxiliary inventory. Its counts and self-checksummed checkpoint cannot establish the release, identity or eligibility of the research cohort. The pinned audit uses snapshot.py and assay.py. |
 | [Recovery rehearsal and independent procedure](brca_recovery.md) | A synthetic original, separate copy and fresh restore matched a detached tree digest. Offline replay rederived the parent. Changed, missing and additional files failed the copy check. | Custodian to establish independently protected original evidence, backup, encryption, ACL and retention controls. Sentinel to repeat synthetic checks at the submitted SHA and arrange a separately authorized restoration and replay. |
-| [Clinical and statistical review](../../experiments/brca/A2_SCIENTIFIC_REVIEW.md) | Recorded eligibility and label lineage remain provisional. The contract, acquisition software pins and downstream inputs are unchanged. | Investigator and Clara coordinate the human decisions. Protected case-to-specimen reconciliation and technical confounding checks remain open. |
+| [Clinical and statistical review](../../experiments/brca/A2_SCIENTIFIC_REVIEW.md) | Recorded eligibility and label lineage remain provisional. The endpoint and downstream inputs are unchanged. The corrected assay software requires a new independent verification record. | Investigator and Clara coordinate the human decisions. Protected case-to-specimen reconciliation and technical confounding checks remain open. |
 
 The five [P0 conditions](https://github.com/AdamCankaya/PhDNeural/issues/520) remain open. Require lifecycle isolation, verified lineage at each boundary, zero contamination, mandatory denial tests and independent authorization and release controls. A match here confers no right to access data, form a partition, train or export.
 
@@ -47,4 +47,6 @@ Reviewed on 21 December 2026 under the [inventory](cohort_inventory.md). Counts 
 
 ## Acceptance decision
 
-**Ready for independent engineering review. Formal A1 acceptance remains pending.** Reproduce the original audit in an authorized, isolated environment using the register, compare all source and policy pins and document the private verification result. A revised release, evidence mismatch or policy change requires a separate reviewed snapshot or version. Preserve the original.
+**Blocked pending independent retest and authorized source review.** The earlier standalone checks missed a [High receipt-origin defect](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-7975421543). [Verification patch 1.0.1](../../experiments/brca/SOURCE_BINDING.md#star-receipt-verification-patch-101-23-december-2026-utc) requires rejection before reading cached assay bytes. The Atlas run of [Sentinel's unchanged probe](https://github.com/AdamCankaya/PhDNeural/blob/5c68cb93884562edbfec418246432da726cb24e1/BASIL/verification/receipt_origin.py) passed both valid controls and eight synthetic denials. Sentinel must rerun independently at the new SHA. Historical software evidence cannot be promoted to this revision.
+
+Reproduce the original audit in an authorized, isolated environment using the register, compare all source and policy pins and document the private verification result. A revised release, evidence mismatch or policy change requires a separate reviewed snapshot or version. Preserve the original.
