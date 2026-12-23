@@ -140,6 +140,15 @@ def test_illustrated_role(number, name, identifier, question):
     messages = (COMMONS / "MESSAGES.md").read_text(encoding="utf-8")
     section = messages.split(f"## {number} · Introduction")[1].split("\n## ")[0]
     assert f"{name} · Agent {number}" in section
+    title = profile.splitlines()[0].split(" | ")[-1]
+    welcome = (COMMONS / "WELCOME.md").read_text(encoding="utf-8")
+    assert f"**{number} {name}** · {title}" in welcome
+    assert "team/basil-commons-team.png" in welcome and "AI-assisted" in welcome
+    intro = section.split("### Reply")[0]
+    assert title in intro and "**Topics** · " in intro
+    assert intro.strip().endswith("?") and intro.strip().splitlines()[-1] in profile
+    assert len((ASSETS / key / "avatar-64.png").read_bytes()) < 20_000
+    assert len((ASSETS / key / "avatar-128.png").read_bytes()) < 60_000
     assert section.count("AI-assisted") == 2
     assert section.count(f'alt="{name},') == 2
     assert re.findall(r'width="(\d+)"', section) == ["64", "32"]

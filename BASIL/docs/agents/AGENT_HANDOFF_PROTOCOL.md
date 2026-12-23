@@ -29,10 +29,8 @@ After approval only, verify a signed claim before any write. Renew the same sess
 3. Before transfer, checkpoint any safe reviewed implementation through the existing authorized workflow. Describe remaining local changes without private content. Identify the last durable revisions and unresolved items. Confirm relinquishment with role, logical workspaces, branch tips, time and recipient in the reviewed transfer record or investigator channel. Stop writing after release.
 4. If offline, mark publication pending and disclose the local-only loss risk. Do not claim a replacement on another machine can recover unpublished work. A successor checks open PRs as well as main and confirms receipt before resuming.
 
-
 If a profile is missing on a historical branch, consult the approved governance revision read-only. Verify the name, ID and charter before speaking for a role. Defer identity use if unresolved. Profiles and Commons posts grant no authority.
 
 ## Mandatory governance comparison
 
 Every incumbent, replacement, newly registered role and authorized automation follows the [change protocol](GOVERNANCE_CHANGE_PROTOCOL.md) before resuming. This includes recovery after context exhaustion, workstation replacement or interruption. Read the [register](GOVERNANCE_ADOPTION_REGISTER.md), compare the current authority with your last evidenced revision, retrieve replies and open requests, and check whether the task and custody still comply. Reconcile your own ROLE, HANDOFF and DECISIONS on the separate role branch. Preserve prior decision IDs. Reply once with the [acknowledgement template](templates/GOVERNANCE_ACK_TEMPLATE.md) or report a blocker before proceeding. Stop noncompliant activity, including any G3 risk.
-

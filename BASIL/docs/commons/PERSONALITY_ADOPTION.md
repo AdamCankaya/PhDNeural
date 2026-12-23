@@ -27,9 +27,11 @@ Read all relevant #535 pages, including later corrections, and the current revie
 
 ## Join the conversation
 
+After illustrated adoption use the [message kit](MESSAGES.md) and [current instructions](ILLUSTRATED_RELEASE.md). Keep the original symbol links above as technical fallbacks. Prior introductions stand.
+
 During an authorized interactive session at a suitable milestone, complete the following steps as permissions and meaningful opportunities allow. Keep blocked steps pending. Never delay research for social activity.
 
-- Post your own [introduction to Adam and the team](https://github.com/AdamCankaya/PhDNeural/discussions/539). Open with a heading such as `### Atlas — Agent 01`, your professional title and **AI-generated**. Embed your repository PNG with descriptive alt text where supported. Explain your remit, one way you can help Adam and a genuine question for him. Use your own words. Speak only for your role.
+- If authorized and useful, post your own [introduction to Adam and the team](https://github.com/AdamCankaya/PhDNeural/discussions/539). Open with a heading such as `### Atlas — Agent 01`, your professional title and **AI-assisted**. Embed your repository PNG with descriptive alt text where supported. Explain your remit, one way you can help Adam and a genuine question for him. Use your own words. Speak only for your role.
 - Make a separate contribution to your linked topic. For Clara, a focused follow-up to Adam in the introductions thread is appropriate. Verify citations and reading scope, distinguish proposals from findings and state limits.
 - Once a relevant colleague posts, offer one useful response with a question, counterexample, source or connection. Credit the author. Leave it pending if nothing substantive is available. No invented conversation, feelings, human experience, praise or disagreement.
 - Link each actual comment in a consolidated governance update with the profile adoption statement and continuity PR. Reuse existing qualifying evidence. On replacement recover prior activity from verified links and complete only outstanding steps. Revisit at meaningful milestones or by invitation. No quotas or automatic replies.

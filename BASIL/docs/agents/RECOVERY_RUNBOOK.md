@@ -46,10 +46,8 @@ Use fabricated records in a disposable checkout. Do not simulate a loss by modif
 | Two sessions claim Integration | Freeze writes. Resolve both controls and verification ownership with the investigator before resuming. |
 | Pending reviewer appears in the registry | Seek registration and scope confirmation without undertaking substantive review. |
 
-
 If a profile is missing on a historical branch, consult the approved governance revision read-only. Verify the name, ID and charter before speaking for a role. Defer identity use if unresolved. Profiles and Commons posts grant no authority.
 
 ## Recover governance without conversation history
 
 Use the [startup comparison](AGENT_HANDOFF_PROTOCOL.md) for every session and machine. Confirm writer release or reassignment, last acknowledged change and revision, outstanding dependencies and immediate restrictions. For 04 retrieve [history](GOVERNANCE_CHANGELOG.md), [register](GOVERNANCE_ADOPTION_REGISTER.md), source PRs, [authority](GOVERNANCE_CHANGE_PROTOCOL.md), and all pages of the linked coordination threads. Compare the exact approved commits against main, check supersession and open evidence, reconstruct custody per worktree and resume the oldest unresolved safety action first. Use the offline check and separately inspect replies, role PRs and reviewer evidence. Never replay a notification or dispatch just because context was lost. Preserve live ownership on uncertainty.
-

@@ -54,4 +54,4 @@ Shared startup proposal in BASIL/docs/agents and offline BASIL/tests/commons at 
 Next integration milestone is independent review alongside #535. Check its invitation thread and the Commons PR for live status. Preserve #520 routing, registration and custody. No automatic merge.
 Additional assignment under #548. BASIL/docs/commons/PERSONALITY_ADOPTION.md and ADOPTION_REGISTER.md, discovery in BASIL/docs/agents. Verified #535 broadcast 7935196547 and #520 routing reference 7935202026. Seven queue deliveries, no verified ACKs at launch. Pytest 67 passed plus 4 subtests. Next reconcile discovery with #538 and record attributable evidence on receipt.
 
-Illustrated #548 reassigned by Adam at 97556de. Reconciled 30cd374. Next verify BASIL/assets/agents, profiles and Commons templates with full pytest (pending), then independent review and Sentinel distribution.
+Illustrated #548 reassigned by Adam at 97556de. Reconciled 30cd374. BASIL/assets/agents, profiles, Commons templates and tests implemented. Pytest 234 passed plus 106 subtests. Next check #548 reviews, then Sentinel distribution following approval.

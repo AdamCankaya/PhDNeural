@@ -28,7 +28,7 @@ Do not infer later stages from earlier ones. Record the direct evidence URL or `
 
 Update statuses only with direct URLs to evidence. Preserve date, attribution and exact status when a stage changes. Do not publish confidential details. Sessions without an active authorized role owner remain pending until the next valid resumption. No automated dispatcher is currently authorized to deliver onboarding.
 
-At launch no attributable replies were found. Current session liveness cannot be inferred from GitHub. Roles 01–06 need ordinary resumption only if inactive. Role 07 also needs confirmed designation and registration. The designated register writer verifies links and records changes through reviewed PRs. Separate dispatch or title ACKs never count.
+At launch no attributable replies were found. Current session liveness cannot be inferred from GitHub. Roles 01–06 need ordinary resumption only if inactive. Role 07 has since registered. Confirm designation and custody separately. The designated register writer verifies links and records changes through reviewed PRs. Separate dispatch or title ACKs never count.
 
 ## Illustrated revision · pending independent review
 
