@@ -1,5 +1,7 @@
 # Main branch check enforcement · proposed change
 
+**23 December 2026 UTC.** Main had no required status contexts and no active branch rule returned in the rules query. Admin enforcement was enabled. No setting changed. The mandatory replay now requires B readiness and both cross-component boundary modules plus exact source pins. The A1 refusal defect still blocks this run. See [current evidence](INTEGRATED_REPLAY.md). Recheck successful combined and container jobs and independent enforcement before closing M3.
+
 ## Live protection check · 23 December 2026 UTC
 
 Before #560 and #561 the main protection API confirmed enforced administrators, zero required approving reviews and no required checks or active main rules. PR jobs and post-merge tests passed for those two PRs. #523 still fails the mandatory combined rehearsal on eight incorrect receipt-origin outcomes. That failure must remain visible. No protection edit or enforcement claim. Require corrected probes, stable check names and controlled refusal evidence after separate administrative approval.

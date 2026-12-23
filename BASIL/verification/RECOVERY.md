@@ -1,6 +1,10 @@
 # Agent 04 durable recovery and release
 
-## Merge checkpoint · 23 December 2026 UTC
+## Active verification · 23 December 2026 UTC
+
+Recover [0d970f7](https://github.com/AdamCankaya/PhDNeural/commit/0d970f730af444fc989c148631152beefc3237f3) and the exact [manifest](candidate.json) from #523 with complete Git history including #556 and #570. Verify both main and controls are ancestors. Use the locked environment below and run the [current commands](INTEGRATED_REPLAY.md). The A1 denial failure is expected evidence of an unresolved defect, never a passing gate. Preserve separate controls, overlay, continuity and Commons review workspaces. Use [#566](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) for Commons recovery, never as a research approval.
+
+## Earlier merge checkpoint · 23 December 2026 UTC
 
 Recover main 13b9dc3c31ba4c635976abb182bb73326e0e2390, then [integration replay](INTEGRATED_REPLAY.md) at 2b37104. The prior main 30cd374 and intermediate a2ba35a remain intact. Merge-04 holds the separate merge-management proposal. Queue-04 is a disposable logical rehearsal only after explicit retirement approval. Its local merge commits are never publication inputs. Recreate its tree from 30cd374 in order with #561 f4e1d56, #557 47b923c, #558 588c602, #562 d5c1368, #563 0b652bf and #560 d4898c4. Expected tree 8db6ed414a16de811443956bda4ca110ab6ab6f2. The preserved local four-file resolution 1e3ce6e is superseded by #548 e05002b. Do not publish it over the current branch. Preserve incumbent custody and all original worktrees.
 

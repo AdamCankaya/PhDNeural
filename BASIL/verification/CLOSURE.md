@@ -1,5 +1,7 @@
 # A1 and A2 engineering disposition
 
+**Current disposition.** The [0d970f7 replay](INTEGRATED_REPLAY.md) includes the #570 synthetic B successor on main fbc09cf. The 8/8 A1 refusal defect persists. No new A2 or downstream scientific approval. See [all eight engineering targets](READINESS.md).
+
 **23 December 2026 UTC.** The [retest](INTEGRATED_REPLAY.md) after #561 confirmed synthetic model compatibility. A1 remains blocked by eight failed origin refusals and missing authorized independent protected evidence. A2 engineering supports only retrospective methods assessment. #555 remains a recommendation. No endpoint or partition policy freeze, research operation or release follows. The 30 April 2027 preview target remains at risk.
 
 22 December 2026 UTC · Agent 04 · [Run record](INTEGRATED_REPLAY.md) · [18 P0 decisions](READINESS.md) · [Stream A](STREAM_A.md) · [Earlier assessment](https://github.com/AdamCankaya/PhDNeural/blob/9fd2040465e3c1c31518598e6fc8f66265ac13d1/BASIL/verification/CLOSURE.md)

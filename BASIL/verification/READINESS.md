@@ -1,12 +1,27 @@
-# BASIL research readiness · 22 December 2026 UTC
+# BASIL research readiness · 23 December 2026 UTC
 
 ## Reassessment · 23 December 2026 UTC
 
-The [post-merge replay](INTEGRATED_REPLAY.md) on 2b37104 integrates main 13b9dc3. Rechecked all five conditions and all 18 rows. No P0 promotion follows from #560 or #561. Only items 5 and 10 remain verified, five await verification, seven are in progress and four are blocked. The first five probes passed again. The independent acquisition refusal probe failed again. #556 must supply a reviewed correction. Research access, partitioning, training, holdout use and release remain blocked.
+The [current replay](INTEGRATED_REPLAY.md) at 0d970f7 overlays #556 and #570 on the verified Commons main. The 18 dispositions and five conditions below remain in force. The narrow B and C engineering checks do not establish protected-environment safety. The A1 first-use failure is open.
 
 **Research training, real-patient partitions and release are BLOCKED.** The 30 April 2027 research preview is at risk. The date is unchanged. [A1/A2 assessment and decisions](CLOSURE.md) · [Reproduction guide](README.md) · [#520 amendment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) · [#492](https://github.com/AdamCankaya/PhDNeural/issues/492)
 
 **SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE** applies to all verification here. No private data or evidence was accessed. Two items are verified within the current development-only boundary. Both must be rechecked if that boundary changes.
+
+## Engineering milestones · April preview
+
+All dates are 2027 targets from the [preview plan](../docs/plans/RESEARCH_PREVIEW_2027-04-30.md). Source pins below apply to the [combined candidate](https://github.com/AdamCankaya/PhDNeural/commit/0d970f730af444fc989c148631152beefc3237f3). No formal milestone has been accepted here. All patient operations, independent test access, training, evaluation and release remain blocked. Sage’s [A review](https://github.com/AdamCankaya/PhDNeural/pull/555) and [B/C review](https://github.com/AdamCankaya/PhDNeural/pull/567) are advisory. Clara coordinates human decision evidence. Adam and qualified authorities decide.
+
+| Target | Owner and source | Implementation and independent synthetic evidence | Open decision and exact next action |
+|---|---|---|---|
+| A1 · 8 Jan | Atlas · abb09009 | Inventory and join checks implemented. Eight altered origins still passed or were rewritten. | Atlas must reject them at first use, then 04 retests. Confirm institutional permissions and assign a protected reviewer before any private replay. |
+| A2 · 22 Jan | Atlas · abb09009 | Digest and retrospective timing checks passed. Endpoint provisional. | Investigator and qualified clinical reviewer must settle index, outcome, timing and eligibility before freeze. |
+| B1 · 5 Feb | Ada · 45733ec | Fabricated loader ordering, exclusions and lineage passed. | Resolve A1 trust, verify source and timestamp policy, then recheck corrected A with B. |
+| B2 · 12 Feb | Ada · 45733ec | Deterministic grouped folds and synthetic reserve denials passed. | Approve population and split policy. Provide independent roster custody and enforced holdout denials. No reservation. |
+| B3 · 19 Feb | Ada · 45733ec | Training-only fit, ordering and parent checks passed. | Verify protected identity separation and per-fold artifacts on an authorized protocol. |
+| C1 · 26 Feb | Max · f4e1d56 | Two provisional baselines, configuration and RNG checks passed. | Adam chooses baselines after Sage’s review. Max must preserve initialization and signed input lineage. |
+| C2 · 5 Mar | Max · f4e1d56 | Paired synthetic runs and deterministic completion receipts passed. | Check common omissions against an independent roster, mixed attempts, reserve crossings and durable failure evidence. |
+| C3 · 12 Mar | Max · f4e1d56 | Pair alignment, binary class order and report parent checks passed. | Sage reviews within-fit versus pooled interpretation, uncertainty and decision rules. Investigator approves estimand before research use. |
 
 ## Candidate and independent evidence
 
@@ -15,9 +30,9 @@ Every row below uses the [integrated run and scope](INTEGRATED_REPLAY.md). Do no
 | Owner | Reviewed commit | Interface |
 |---|---|---|
 | A · Agent 1 · #556 | [abb09009d72a1e7a171857365fd17c45d2f7d3a9](https://github.com/AdamCankaya/PhDNeural/commit/abb09009d72a1e7a171857365fd17c45d2f7d3a9) | Endpoint, provenance and fixture parent 1.0.0, provisional |
-| B · Agent 2 | [4472be7c426c5d558656b3f75d020d0ad28c324a](https://github.com/AdamCankaya/PhDNeural/commit/4472be7c426c5d558656b3f75d020d0ad28c324a) | Archive and development fold 1.0.0. First-parent 2473e05, governance parent c29347e. All 21 B engineering files match the earlier pin byte for byte. |
+| B · Agent 2 · #570 | [45733ec0a79fd0c9116429bd5f4ba286f30a656d](https://github.com/AdamCankaya/PhDNeural/commit/45733ec0a79fd0c9116429bd5f4ba286f30a656d) | verified_fold 1.0.0, synthetic overlay on the landed #522 implementation |
 | C · Agent 3 · #561 extension 1.1.0 | [f4e1d569a6756f944e326c7b441f17be4c56b50b](https://github.com/AdamCankaya/PhDNeural/commit/f4e1d569a6756f944e326c7b441f17be4c56b50b) | Verified fold and evaluation 1.0.0. |
-| I · Agent 4 | [11d0bdf67e6925fba07356b460f36d3d356e6468](https://github.com/AdamCankaya/PhDNeural/commit/11d0bdf67e6925fba07356b460f36d3d356e6468) | Research gate 1, P0 1.0.0, pinned checks and independent replay |
+| I · Agent 4 | [0d970f730af444fc989c148631152beefc3237f3](https://github.com/AdamCankaya/PhDNeural/commit/0d970f730af444fc989c148631152beefc3237f3) | basil-integration/2, C replay 1.1.0, c-completion/1. See [pins](candidate.json). |
 
 **Earlier runs only.** Local Python 3.14.8, [exact dependencies](requirements.txt), NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, PyTorch 2.16.0 (Linux CPU build in CI), pytest 9.2.0. Compilation and dependency validation passed. The [checkpoint replay](A_CHECKPOINT_REVIEW.md) passed 106 tests and 366 subtests standalone, 155 tests and 407 subtests combined, zero skips and five probes. The previous A c64326d and Integration fefd590 baseline passed 95 and 144 tests respectively in standalone and combined runs. Its [combined and Docker jobs][ci] and [unit and continuity jobs](https://github.com/AdamCankaya/PhDNeural/actions/runs/50948942822) are historical.
 
@@ -45,7 +60,7 @@ Two independent read-only reviewers examined the initial shared boundary. Furthe
 
 | ID and severity | Owner and milestone | Independent disposition and required action |
 |---|---|---|
-| H1 · High | B, A and I · A1/B1/B2 | **VERIFIED** for denial. [Loader][bl] and [splitter][bs] rejected redesignation and fabricated grants independently. No affirmative trust service is installed. |
+| H1 · High | B, A and I · A1/B1/B2 | **BLOCKED** for A1 first-use origin (8/8 failed). Verified only for the following downstream denial checks. [Loader][bl] and [splitter][bs] rejected redesignation and fabricated grants independently. No affirmative trust service is installed. |
 | H2 · High | B and I · B2/B3 | **VERIFIED** for the memory-only [archive][ba]. The former cross-root write failed with no files created. Host access control is a separate unresolved dependency. |
 | H3 · High | I · shared launchers/D1 | **VERIFIED** for [legacy quarantine](../tests/test_p0_legacy.py) and the hosted synthetic service. Default and explicit input routes fail closed. Reassess before re-enabling any workflow. |
 | H4 · High | A, B, C and I · B1–C3 | **VERIFIED** for pinned synthetic replay. [Projection][bp], [typed payload][bt] and [C bridge][cb] carry and verify ancestry and warnings. Recheck before allowing any persistence or real inputs. |
@@ -111,14 +126,14 @@ None of the five lifecycle conditions is fully discharged by the software replay
 [av]: https://github.com/AdamCankaya/PhDNeural/blob/abb09009d72a1e7a171857365fd17c45d2f7d3a9/BASIL/src/data/adapters/brca/fixture_parent.py#L26
 [aa]: https://github.com/AdamCankaya/PhDNeural/blob/abb09009d72a1e7a171857365fd17c45d2f7d3a9/BASIL/tests/test_brca_research_audit.py
 [at]: https://github.com/AdamCankaya/PhDNeural/blob/abb09009d72a1e7a171857365fd17c45d2f7d3a9/BASIL/experiments/brca/SOURCE_BINDING.md
-[bl]: https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/src/data/adapters/brca/research_loader.py#L113
-[bs]: https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/src/data/splitting/brca.py#L222
-[ba]: https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/src/data/splitting/private_archive.py#L66
-[bp]: https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/src/data/adapters/brca/provisional.py#L34
+[bl]: https://github.com/AdamCankaya/PhDNeural/blob/45733ec0a79fd0c9116429bd5f4ba286f30a656d/BASIL/src/data/adapters/brca/research_loader.py#L113
+[bs]: https://github.com/AdamCankaya/PhDNeural/blob/45733ec0a79fd0c9116429bd5f4ba286f30a656d/BASIL/src/data/splitting/brca.py#L222
+[ba]: https://github.com/AdamCankaya/PhDNeural/blob/45733ec0a79fd0c9116429bd5f4ba286f30a656d/BASIL/src/data/splitting/private_archive.py#L66
+[bp]: https://github.com/AdamCankaya/PhDNeural/blob/45733ec0a79fd0c9116429bd5f4ba286f30a656d/BASIL/src/data/adapters/brca/provisional.py#L34
 [cb]: https://github.com/AdamCankaya/PhDNeural/blob/f4e1d569a6756f944e326c7b441f17be4c56b50b/BASIL/src/models/brca_bridge.py#L33
 [ct]: https://github.com/AdamCankaya/PhDNeural/blob/f4e1d569a6756f944e326c7b441f17be4c56b50b/BASIL/tests/test_brca_model_provenance.py
 [cd]: https://github.com/AdamCankaya/PhDNeural/blob/f4e1d569a6756f944e326c7b441f17be4c56b50b/BASIL/src/models/brca_provenance.py#L30
-[bt]: https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/src/data/preprocessing/brca.py#L322
-[br]: https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/src/data/adapters/brca/retrospective.py#L105
+[bt]: https://github.com/AdamCankaya/PhDNeural/blob/45733ec0a79fd0c9116429bd5f4ba286f30a656d/BASIL/src/data/preprocessing/brca.py#L322
+[br]: https://github.com/AdamCankaya/PhDNeural/blob/45733ec0a79fd0c9116429bd5f4ba286f30a656d/BASIL/src/data/adapters/brca/retrospective.py#L105
 
 [docker]: https://github.com/AdamCankaya/PhDNeural/actions/runs/51033966870/job/157564878583

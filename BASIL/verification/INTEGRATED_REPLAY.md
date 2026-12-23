@@ -1,6 +1,15 @@
 # Current A1/A2 integrated verification
 
-## Post-merge candidate · 23 December 2026 UTC
+## Mandatory replay · 23 December 2026 UTC · BLOCKED
+
+**Independently fabricated inputs only. No patient-derived data or scientific output.** [Integration](https://github.com/AdamCankaya/PhDNeural/commit/0d970f730af444fc989c148631152beefc3237f3) on main `fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a`, prior controls `5c6b81519bf0f48afb8a463e8e0880eea12999f0`. The [manifest](candidate.json) fixes the A and B overlays, landed C, governance and original baseline. A `abb09009d72a1e7a171857365fd17c45d2f7d3a9`, B `45733ec0a79fd0c9116429bd5f4ba286f30a656d`, C `f4e1d569a6756f944e326c7b441f17be4c56b50b`. Both pending overlays require their exact landed parent, checkpoint and scoped paths. C replay 1.1.0 uses c-completion/1 with the 1.0.0 fold contract. Supersedes earlier run counts below.
+
+- Windows, project Python 3.14.8, pytest 9.2.0, NumPy 2.5.5, scikit-learn 1.10.0, torch 2.16.0. Pinned interpreter and package verification, pip check, compileall and continuity passed. Offline governance had 0 errors, 11 pending and three review paths.
+- Full checkout suite `-m pytest -q --tb=short --maxfail=3` passed 338 tests and 486 subtests. Isolated `-I BASIL/scripts/verify_candidate.py` assembled 151 files, passed 232 tests and 500 subtests with no skips, then **exited 1**. Five probes passed. Only receipt_origin failed. All eight altered A origins were accepted or rewritten. Atlas owns the correction. CI must stay red until it passes.
+- [A to B](../tests/test_p0_ab_boundaries.py) and [B to C](../tests/test_p0_bc_boundaries.py) passed eight tests plus six subtests. An initial one-fold four-class fixture could not exercise the binary evaluator. Corrected to paired binary folds with a positive control and retained the independent four-class model check. Two read-only audits rechecked reviewed parent enforcement after correction. No remaining material finding on that change.
+- [B handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7977036094) and [Sage follow-up](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7976641278) remain distinct. A local receipt alone cannot prove independent custody. Retain R11–R21 and the [milestone actions](READINESS.md). No parity claim for an untested successor. Check hosted container results on the exact PR head separately.
+
+## Historical post-merge candidate · 23 December 2026 UTC
 
 [2b37104e4f6a43f67fdf6b4b3feb542e78b87740](https://github.com/AdamCankaya/PhDNeural/commit/2b37104e4f6a43f67fdf6b4b3feb542e78b87740) joins be5c2a270cfd28691dadd2be14220f1f147718a0 with [main 13b9dc3](https://github.com/AdamCankaya/PhDNeural/commit/13b9dc3c31ba4c635976abb182bb73326e0e2390). #560 records receipt only. #561 landed the exact C pin. The [manifest](candidate.json) remains unchanged. It pins the 1.0.0 summary, with additive C replay 1.1.0 identified by the same source commit. No new A or B implementation was available.
 
@@ -10,7 +19,7 @@ In the locked environment below, dependency validation, compilation and continui
 
 [Acceptance decisions](CLOSURE.md) · [18 items, five conditions and findings](READINESS.md) · [Seven engineering items](STREAM_A.md) · [Machine-readable pins](candidate.json)
 
-## Source identities
+## Historical source identities
 
 | Input | Full commit | Relationship |
 |---|---|---|
