@@ -282,3 +282,15 @@ Authority: Investigator directive and [merged instructions](https://github.com/A
 Approval: Receipt only. No automated review, role release, workflow change, merge or research authorization.
 Scope: A04-DEC-0020 remains historical evidence of merge delegation. Apply the new explicit human approval rule before readiness or merge.
 Supersedes: NONE
+
+### A04-DEC-0023
+Date: 2026-12-23
+Context: Adam commissioned governance acknowledgement through hosted dry run and read-only Iris documentation.
+Decision: Keep signed notice observations separate from actual receipts, compliance, custody and engineering completion. Maintain Iris as documentation-only 08 outside dispatch, writing, #520 routing and approval authority.
+Alternatives: A shared actor, notification or mock run cannot demonstrate independent delivery. Preserve seven operational roles.
+Evidence: [#575](https://github.com/AdamCankaya/PhDNeural/pull/575) at e85c52bacc8097d9b8cf4ec23e8b4deb8e276e46, [64 offline checks](https://github.com/AdamCankaya/PhDNeural/actions/runs/51288806942), [#574](https://github.com/AdamCankaya/PhDNeural/pull/574) at 52ce2ad17ea629360c8a7e7f936829b01bfc8701.
+Consequences: 04 maintains advisory docs, 05 challenges statistics, 06 checks sources, 07 coordinates human decisions. Before any pilot verify reviewed source, restricted state environment, private ledger, distinct signers, released or current custody, budget and emergency stop.
+Authority: Adam requested draft Iris documentation and disabled dispatch commissioning through credential-free dry run only.
+Approval: No credentials, paid or live execution, merge, role transfer or research approval.
+Scope: Preserve technical audit evidence independently of formal GitHub review. Do not infer receipt for an inactive role.
+Supersedes: NONE

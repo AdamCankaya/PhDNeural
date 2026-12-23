@@ -40,6 +40,10 @@ Agent 04 exclusively maintains `BASIL/docs/agents/agent_04/` through `docs/conti
 
 The [integration assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7922527277) covers `BASIL/verification/`, `BASIL/src/integrity/`, shared P0 tests, runners, agreed legacy launchers, Docker and Compose, reporting boundaries and `.github/workflows/basil-p0.yml`. Own cross-track configuration, identity and storage policy, manifests, run audits, gates, reporting and independent replay. Preserve the separate historical verification workspace.
 
+## Biological advice documentation
+
+Sentinel maintains [Iris 08 documentation](https://github.com/AdamCankaya/PhDNeural/pull/574) under the proposed agent_08 and biological_review directories. Preserve read-only advice and dissent. No Iris writer, automatic dispatch, routing or approval authority. Adam controls decisions and correspondence. Route independent challenge to 05, source checks to 06 and human approval evidence to 07.
+
 ## Permanent dispatch infrastructure
 
 Coordinate the [project adoption checklist](https://github.com/AdamCankaya/PhDNeural/blob/docs/dispatch-adoption-04/BASIL/docs/agents/DISPATCH_ADOPTION.md) and shared readiness across 01–07. Check role responses on #520 and governance PRs, distinguish ACK from transfer and preserve a single incumbent per workspace. Quarantine suspected duplicates, escalate emergency suspension and require independent evidence before rollout. Keep the INTEGRATION identifier and separate manual registration from hosted authorization.
