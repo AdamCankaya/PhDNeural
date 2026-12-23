@@ -1,5 +1,9 @@
 # Main branch check enforcement · proposed change
 
+## Live protection check · 23 December 2026 UTC
+
+Before #560 and #561 the main protection API confirmed enforced administrators, zero required approving reviews and no required checks or active main rules. PR jobs and post-merge tests passed for those two PRs. #523 still fails the mandatory combined rehearsal on eight incorrect receipt-origin outcomes. That failure must remain visible. No protection edit or enforcement claim. Require corrected probes, stable check names and controlled refusal evidence after separate administrative approval.
+
 ## Recheck · 22 December 2026 UTC
 
 The main protection read returned no required status checks, zero required approving reviews, enforced administrators and no applicable branch rules. No administrative change was made. [P0 on the integrated PR](https://github.com/AdamCankaya/PhDNeural/actions/runs/51033966870) and [units and continuity](https://github.com/AdamCankaya/PhDNeural/actions/runs/51033966923) expose all four names. A previously green unit job can coexist with a rejected origin probe. Hold adoption of the proposed rules until trusted workflows land, the receipt failure is corrected and the names run on every applicable event. A failing job alone cannot prove a merge was prevented.

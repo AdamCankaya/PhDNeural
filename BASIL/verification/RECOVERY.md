@@ -1,5 +1,9 @@
 # Agent 04 durable recovery and release
 
+## Merge checkpoint · 23 December 2026 UTC
+
+Recover main 13b9dc3c31ba4c635976abb182bb73326e0e2390, then [integration replay](INTEGRATED_REPLAY.md) at 2b37104. The prior main 30cd374 and intermediate a2ba35a remain intact. Merge-04 holds the separate merge-management proposal. Queue-04 is a disposable logical rehearsal only after explicit retirement approval. Its local merge commits are never publication inputs. Recreate its tree from 30cd374 in order with #561 f4e1d56, #557 47b923c, #558 588c602, #562 d5c1368, #563 0b652bf and #560 d4898c4. Expected tree 8db6ed414a16de811443956bda4ca110ab6ab6f2. The preserved local four-file resolution 1e3ce6e is superseded by #548 e05002b. Do not publish it over the current branch. Preserve incumbent custody and all original worktrees.
+
 ## Current rehearsal · 22 December 2026 UTC
 
 The new Acceptance workspace on verification/integrated-acceptance-04 is a separate durable Agent 04 worktree. No release, deletion, switch or clean operation occurred in the original workspaces. The verification overlay remains local-only and segregated. Retain it until the investigator and an independent custodian verify custody. #525 is merged. Recover current continuity from main and any subsequent 04 PR.

@@ -1,5 +1,11 @@
 # Current A1/A2 integrated verification
 
+## Post-merge candidate · 23 December 2026 UTC
+
+[2b37104e4f6a43f67fdf6b4b3feb542e78b87740](https://github.com/AdamCankaya/PhDNeural/commit/2b37104e4f6a43f67fdf6b4b3feb542e78b87740) joins be5c2a270cfd28691dadd2be14220f1f147718a0 with [main 13b9dc3](https://github.com/AdamCankaya/PhDNeural/commit/13b9dc3c31ba4c635976abb182bb73326e0e2390). #560 records receipt only. #561 landed the exact C pin. The [manifest](candidate.json) remains unchanged. It pins the 1.0.0 summary, with additive C replay 1.1.0 identified by the same source commit. No new A or B implementation was available.
+
+In the locked environment below, dependency validation, compilation and continuity passed. Governance returned no errors and 11 pending items. Standalone pytest passed 280 tests and 480 subtests with no skips. The C extension is now included in standalone discovery. The combined suite and original five independent probes passed, including deterministic paired evaluation. The sixth again accepted or rewrote all eight altered origins. Overall exit 1. The public [owner correction request](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-7975421543) remains blocking. Do not import private data or weaken the probe. Earlier totals below apply to the named historical candidate.
+
 22 December 2026 UTC · Agent 04 · **Synthetic software verification only. Research blocked.**
 
 [Acceptance decisions](CLOSURE.md) · [18 items, five conditions and findings](READINESS.md) · [Seven engineering items](STREAM_A.md) · [Machine-readable pins](candidate.json)

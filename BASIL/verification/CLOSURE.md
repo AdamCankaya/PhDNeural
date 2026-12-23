@@ -1,10 +1,12 @@
 # A1 and A2 engineering disposition
 
+**23 December 2026 UTC.** The [retest](INTEGRATED_REPLAY.md) after #561 confirmed synthetic model compatibility. A1 remains blocked by eight failed origin refusals and missing authorized independent protected evidence. A2 engineering supports only retrospective methods assessment. #555 remains a recommendation. No endpoint or partition policy freeze, research operation or release follows. The 30 April 2027 preview target remains at risk.
+
 22 December 2026 UTC · Agent 04 · [Run record](INTEGRATED_REPLAY.md) · [18 P0 decisions](READINESS.md) · [Stream A](STREAM_A.md) · [Earlier assessment](https://github.com/AdamCankaya/PhDNeural/blob/9fd2040465e3c1c31518598e6fc8f66265ac13d1/BASIL/verification/CLOSURE.md)
 
 **A1 remains open. A2 is blocked for freeze. Research remains blocked.** The evidence below is synthetic, development-only and ineligible for scientific claims. An independent software replay cannot certify the underlying cohort. A clinical reviewer, institution and investigator each have separate decisions.
 
-## A1 · Access and inventory · 8 January 2027
+## A1 · Access and inventory · target 8 January 2027
 
 | Original requirement | Independent engineering disposition | Required evidence to close |
 |---|---|---|
@@ -20,7 +22,7 @@
 3. An authorized verifier independent of acquisition checks release, query, versioned dictionary and file listings, sizes, source and local checksums, receipts, acquisition software and failure history against retained originals. Freeze writes. Hold the dated authenticated original inventory pin outside both copies. Document any newly witnessed baseline and its limits. Stop if original provenance cannot be established.
 4. The custodian restores a separately verified generation. The authorized verifier checks the pin before and after offline replay, rederives the parent from the approved audit, compares deterministic links and exclusions and retains an access-controlled discrepancy record. Stop on any change. Record the reviewer, scope, generation, timing, outcome and cleared evidence reference. Only approved summaries leave that environment. No partitions or training.
 
-## A2 · Endpoint and feasibility · 22 January 2027
+## A2 · Endpoint and feasibility · target 22 January 2027
 
 The [endpoint and rules][e], schema, exclusion flow, feature allowlist, precision worksheet and label examples exist. Independent synthetic tests exercise mapping, unknowns, incompatible editions, temporal exclusions, outcome substitution and the shared digest. [Sage's updated recommendation][s] permits retrospective methods review only. [R1–R10][risk] remain distinct from the four narrow checks in that review.
 

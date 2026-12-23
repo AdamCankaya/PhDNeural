@@ -1,5 +1,9 @@
 # BASIL research readiness · 22 December 2026 UTC
 
+## Reassessment · 23 December 2026 UTC
+
+The [post-merge replay](INTEGRATED_REPLAY.md) on 2b37104 integrates main 13b9dc3. Rechecked all five conditions and all 18 rows. No P0 promotion follows from #560 or #561. Only items 5 and 10 remain verified, five await verification, seven are in progress and four are blocked. The first five probes passed again. The independent acquisition refusal probe failed again. #556 must supply a reviewed correction. Research access, partitioning, training, holdout use and release remain blocked.
+
 **Research training, real-patient partitions and release are BLOCKED.** The 30 April 2027 research preview is at risk. The date is unchanged. [A1/A2 assessment and decisions](CLOSURE.md) · [Reproduction guide](README.md) · [#520 amendment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) · [#492](https://github.com/AdamCankaya/PhDNeural/issues/492)
 
 **SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE** applies to all verification here. No private data or evidence was accessed. Two items are verified within the current development-only boundary. Both must be rechecked if that boundary changes.
@@ -68,7 +72,7 @@ Implementation and independent evidence are separate. **VERIFIED** applies only 
 | # | Owner | Control | Status | Regression and independent evidence | Rationale and next action |
 |---|---|---|---|---|---|
 | 1 | A | Authoritative data provenance contract | IMPLEMENTED — VERIFICATION PENDING | [A verifier][av] and [parent probes](companion.py) rejected six declaration and six parent changes. | The public contract is pinned. An independent protected replay must bind the actual source. |
-| 2 | A | Acquisition and source integrity verification | BLOCKED | [Inventory and audit tests][aa], fabricated backup and fresh restore passed. [Negative probe](receipt_origin.py) failed offline and on restart. | Reject contradictory or missing origins, repeat all attacks, then independently authenticate retained acquisition evidence and protected restore with approved custody. |
+| 2 | A | Acquisition and source integrity verification | BLOCKED | [Inventory and audit tests][aa], fabricated backup and fresh restore passed. [Independent probe](receipt_origin.py) showed that all eight invalid origins were accepted or rewritten offline and on restart. | Reject contradictory or missing origins, repeat all attacks, then independently authenticate retained acquisition evidence and protected restore with approved custody. |
 | 3 | A | Clinical label provenance enforcement | IN PROGRESS | [Alignment](alignment.py) rejected unknown, missing and target-derived inputs. [Parent checks](companion.py) rejected label substitution. | Clinical reviewer must adjudicate variants and review exclusions. No fallback or clinical freeze. |
 | 4 | B | Dataset and record-level isolation | IMPLEMENTED — VERIFICATION PENDING | [Boundaries](boundaries.py) rejected uniform relabeling, altered measurements, forged origin, approvals and missing or false source checksums. | B 1.0.0 validates the memory-only recipe and denies research. A protected acquisition-to-loader path still requires separate assurance. |
 | 5 | B | Mixed-origin cohort rejection | VERIFIED | [Boundaries](boundaries.py) independently rejected one wrong clinical or assay flag in each direction, uniform relabeling and label or measurement origin substitutions. | Accepted for both directions of the current closed loader. Research input is unconditionally disabled. Reopen before enabling any patient loader. |
