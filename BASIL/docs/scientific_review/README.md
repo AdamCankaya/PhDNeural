@@ -1,5 +1,7 @@
 # BRCA scientific review • Agent 05
 
+**23 December follow-up** · [B1–C3 dispositions, current pins and checks](BRCA_B1_C3_ASSESSMENT.md) · [R11–R21](SCIENTIFIC_RISK_REGISTER.md). The dated A2 assessment below remains provisional.
+
 22 December 2026 · Independent advice for #492 and #520 · No research authorization
 
 **[Conditional proceed](A2_INDEPENDENT_RECOMMENDATION.md)** for review of an archival benchmark. Start with the [supervisor decisions and defense questions](SUPERVISOR_DECISION_PACKAGE.md). The [risk register](SCIENTIFIC_RISK_REGISTER.md) assigns each material concern, decision and closure test.

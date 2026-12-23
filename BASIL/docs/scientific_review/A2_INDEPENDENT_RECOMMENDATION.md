@@ -1,5 +1,7 @@
 # A2 independent scientific recommendation
 
+**23 December follow-up** · [B1–C3 dispositions, current pins and checks](BRCA_B1_C3_ASSESSMENT.md) · [R11–R21](SCIENTIFIC_RISK_REGISTER.md). The dated A2 assessment below remains provisional.
+
 22 December 2026 · Agent 05 · [Pinned inputs](README.md) · [Register](SCIENTIFIC_RISK_REGISTER.md) · [Human decision package](SUPERVISOR_DECISION_PACKAGE.md)
 
 **CONDITIONAL PROCEED for retrospective methods review. A2 is not ready to freeze.** The scientifically defensible question is whether archived primary invasive breast tumor expression ranks recorded AJCC seventh-edition pN1–3 above pN0 in the selected TCGA-BRCA archive. The design links an archived assay to recorded index pathology without establishing their exact temporal order. Pre-staging availability has not been demonstrated. If #492 requires it, **redesign is required**. No recommendation below authorizes patient processing, partitioning, fitting, test access or disclosure.
