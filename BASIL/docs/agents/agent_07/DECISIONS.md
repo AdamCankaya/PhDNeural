@@ -41,3 +41,15 @@ Consequences: The investigator must retain private materials. Do not treat a mis
 Authority: Investigator for preparation, designated human authorities for actual decisions.
 Approval: NOT REQUIRED for preparation within assignment. No scientific approval recorded.
 Supersedes: NONE
+
+### A07-DEC-0004
+
+Date: 2026-12-22
+Context: Investigator requested four April preview review tracks. [Scope request](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-7976363914).
+Decision: Keep faculty preparation and the claims register with the investigator. Reconcile engineering and scientific evidence separately.
+Alternatives: If the time origin requires pre-staging information, pause and redesign. Use a synthetic-only fallback while any research gate is open.
+Evidence: [Integration replay](https://github.com/AdamCankaya/PhDNeural/blob/5c6b81519bf0f48afb8a463e8e0880eea12999f0/BASIL/verification/INTEGRATED_REPLAY.md) and [scientific hold](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7976271151).
+Consequences: No protected-data proof from synthetic tests. Discuss the scope before further institutional preparation. No outreach authorized.
+Authority: Investigator for scheduling and preparation. Human decisions and technical verification remain separate.
+Approval: NOT REQUIRED for preparation. No research permission.
+Supersedes: NONE
