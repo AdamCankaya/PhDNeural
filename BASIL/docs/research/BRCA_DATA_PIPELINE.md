@@ -72,6 +72,12 @@ For binary inputs call `synthetic()`. The fixture generator also takes explicit 
 
 The legacy HDF5 class remains a scaffold. Its clinical tensor now uses a four-column subset of normalized inputs and excludes survival and censoring fields. It rejects arbitrary time aliases and incompatible scaling statistics. Rebuild old five-column scalers. Raw GDC offsets cannot be interpreted as elapsed baseline intervals without explicit normalization. Do not route the assay-only preview through the legacy tensor or demo fallback paths.
 
+### Batch and label controls for scientific review
+
+A separate artificial label rotation holds validation membership fixed by using a label-independent synthetic assignment. Only validation labels and parent evidence should change. This control cannot substitute for the proposed stratified split. The named `a2-proposed-1` rule rejects proportional allocation and changed support parameters.
+
+When every batch identifies its class, subtracting batch means can erase an entire class difference. The synthetic batch probe demonstrates this directly. Withhold any adjusted biological interpretation in that setting. Reject unseen batches. Before considering adjustment, review development-only class by site and batch support, overlap, missingness and assay comparability with Sage. No batch correction is selected for A2. Within-source performance cannot establish transfer to an unseen site or pre-staging availability.
+
 ## Isolation, recovery and migration
 
 B 1.0.0 supersedes the private JSON publication and replay interfaces. Existing artifacts stay untouched. No path can authorize reading, writing, migration or promotion. The generic B generator uses a fresh `SyntheticArchive()` per synthetic run. Both synthetic-to-research and research-to-synthetic persistent transfers are denied because no artifact file operation is available. The only path-shaped argument still supported is C 1.0.0's temporary directory context for its pinned synthetic recipe. B checks the directory location and redirects, reconstructs the fixture independently and uses no artifact files there. The path provides no evidence.
@@ -82,6 +88,24 @@ Use `open_development(store, schema, policy, rows, receipt=dev.receipt)` with th
 
 Future research storage requires Integration-controlled operator identity, independent authorization for the exact run, separate identities and mounts, restricted source and output roots, private verification of A's complete acquisition replay and a protected integrity audit. Version source receipts, axis, exclusions, split and fit memberships, policy, environment, execution logs and evidence in that protected system. These are pending controls. B implements no research grant, persistence or release path.
 
+
+## Synthetic readiness and review gates
+
+The following checks supplement the original denial and integration suites. They do not establish research acceptance.
+
+| Roadmap gate | Engineering evidence under `BASIL/tests/` | Remaining decision and owner |
+| --- | --- | --- |
+| B1 · R1 · 5 February 2027 | `test_brca_loader_readiness.py` denies altered identifiers, future availability, field or class changes, boolean clinical times and synthetic mode substitution. `test_brca_loader_combined.py` checks the A fixture parent and C replay. | Atlas must supply reviewed acquisition and eligibility evidence. The investigator and qualified reviewers must approve the A2 mapping, assay axis, timing and permissions. Sentinel verifies replay. |
+| B2 · R1/R2 · 12 February | `test_brca_splitting_readiness.py` checks both input orders, fixed seeds, disjoint validation rosters, altered sealed parents, receipt types and infeasible support. | Sage reviews the proposed policy below. The investigator must freeze eligibility, support, seed and fold count. Sentinel must verify separated reservation and development access. |
+| B3 · R1/R2 · 19 February | `test_brca_preprocessing_readiness.py` rebuilds independent synthetic parents, checks feature order and fitted statistics across perturbations, constant columns, array substitution and fresh per-fold replay. | Review transformations and missingness policy for the approved assay. Sentinel verifies runtime isolation, private storage and replay. Max checks paired predictions against the same verified memberships. |
+
+### Proposed split review
+
+For the [provisional endpoint](../../experiments/brca/endpoint.md) and [analysis plan](../../experiments/brca/STATISTICAL_ANALYSIS_PLAN.md), review `a2-proposed-1` with the A2 class order and case as the unit. Confirm the case-to-person bijection. Use the per-class ceiling rule and support floors above. With 125 fabricated participants per class, 100 remain per class for five validation folds. With 124, only 99 remain. A four-fold proposal then needs separate approval. A reservation configured for five must fail. Neither a proposal nor the example seed authorizes a reservation. Reject changed eligibility, source, endpoint or policy and obtain a new review before any replacement.
+
+### Interpreting perturbations
+
+The generator alone supplies the artificial source universe. The test changes either the complement of development or the current validation cases and reissues a complete source in a fresh in-memory archive. The snapshot and receipts must change. The ordered training roster, raw training hash, imputation, vocabulary, ranking, selected axis, centering, scaling and training matrix must agree. Validation features change only in the validation perturbation. State from one parent cannot be reused for the other. This checks functional isolation within the synthetic process. It cannot prove filesystem or container isolation.
 
 ## Verification and remaining work
 

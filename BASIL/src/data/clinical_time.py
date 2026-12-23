@@ -158,6 +158,8 @@ class ClinicalTimeFeatureExtractor:
 def _to_float(value: Any) -> float | None:
     if value is None:
         return None
+    if isinstance(value, (bool, np.bool_)):
+        raise ValueError("boolean clinical time")
     if isinstance(value, (float, int, np.floating, np.integer)):
         if np.isnan(float(value)):
             return None

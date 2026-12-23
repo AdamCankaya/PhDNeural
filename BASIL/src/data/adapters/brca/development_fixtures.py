@@ -9,7 +9,7 @@ def synthetic(counts=(10, 10), *, calendar=False, scenario="base", stress=()):
     """Construct binary, multiclass or deliberately imbalanced synthetic records."""
     if (type(calendar) is not bool or type(counts) not in (tuple, list)
             or not 2 <= len(counts) <= 4 or any(type(n) is not int or not 0 <= n <= 500 for n in counts)
-            or scenario not in ("base", "repeat", "flow", "labels", "future", "tie", "stress")
+            or scenario not in ("base", "repeat", "flow", "labels", "future", "tie", "stress", "permute_labels")
             or type(stress) not in (list, tuple) or any(type(k) is not int or not 0 <= k < sum(counts) for k in stress)):
         raise ValueError("unknown development recipe")
     labels = ("zeta", "alpha", "beta", "delta")[:len(counts)]
@@ -51,7 +51,13 @@ def synthetic(counts=(10, 10), *, calendar=False, scenario="base", stress=()):
         clinical[1]["labels"]["fixture_class"] = None
     if scenario == "future":
         clinical[0]["labels"]["follow_up"] = 999
-    for i in stress:
+    if scenario == "permute_labels":
+        if len(stress) < 2 or len(set(stress)) != len(stress):
+            raise ValueError("label rotation needs distinct artificial rows")
+        rotated = [clinical[i]["labels"]["fixture_class"] for i in stress]
+        for i, label in zip(stress, rotated[1:] + rotated[:1], strict=True):
+            clinical[i]["labels"]["fixture_class"] = label
+    for i in (() if scenario == "permute_labels" else stress):
         features = assays[-1 - i]["features"]
         signal = features["signal"]
         if scenario == "stress":
