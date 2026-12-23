@@ -1,8 +1,10 @@
 # Session handoff protocol
 
+At startup, resume, recovery after compaction, replacement and the start of any authorized automated execution, check the latest applicable PERSONALITY.md and outstanding [adoption requests](../commons/PERSONALITY_ADOPTION.md) against the [register](../commons/ADOPTION_REGISTER.md) and [governance queue](https://github.com/AdamCankaya/PhDNeural/pull/535). Preserve checkpoint priority, ownership, registration, current work and execution limits. Defer out-of-scope actions.
+
 ## Startup
 
-1. Declare the role ID, logical workspace, assignment and intended write scope. If unknown, stay read-only. Read AGENTS.md, applicable Cursor rules, [registry](AGENT_REGISTRY.md), [coordination](AGENT_COORDINATION_PROTOCOL.md), [recovery](RECOVERY_RUNBOOK.md), the role's ROLE.md, HANDOFF.md and DECISIONS.md, and [project checkpoint](../../../docs/GOAL_STATE.md).
+1. Declare the role ID, logical workspace, assignment and intended write scope. If unknown, stay read-only. Read AGENTS.md, applicable Cursor rules, [registry](AGENT_REGISTRY.md), [coordination](AGENT_COORDINATION_PROTOCOL.md), [recovery](RECOVERY_RUNBOOK.md), the role's ROLE.md, PERSONALITY.md, HANDOFF.md and DECISIONS.md, and [project checkpoint](../../../docs/GOAL_STATE.md).
 2. Run `git worktree list --porcelain`, `git rev-parse --show-toplevel`, `git status --short --branch`, `git branch --show-current` and `git rev-parse HEAD` locally for both workspaces. Check staged, unstaged and untracked work without printing private content. A detached HEAD, missing branch or unexpected worktree requires reconciliation.
 3. Refresh published refs when available. Compare accepted main, open continuity PR, research head, prior progress files, test evidence and issue updates. Read applicable plans and the full relevant coordination thread. Record stale or unavailable sources as unknown. Git establishes file state, explicit decisions establish authorization. Apply the strictest restriction until conflicts are resolved.
 4. Report the recovered scope, revision, blockers, missing replies and next action. Require explicit previous-writer relinquishment or investigator-confirmed reassignment for each workspace before writing. Verify no pending process can still modify it. Silence, an old timestamp or a shared login proves nothing.
@@ -26,6 +28,8 @@ After approval only, verify a signed claim before any write. Renew the same sess
 2. Stage only the role's records. Review the staged content for confidentiality, validate offline and publish safe changes to the role branch with a reviewed PR to main. Keep implementation commits on their authorized research branches. Record pending PRs as provisional and resolve conflicts by preserving both histories. Agent 04 handles shared governance separately.
 3. Before transfer, checkpoint any safe reviewed implementation through the existing authorized workflow. Describe remaining local changes without private content. Identify the last durable revisions and unresolved items. Confirm relinquishment with role, logical workspaces, branch tips, time and recipient in the reviewed transfer record or investigator channel. Stop writing after release.
 4. If offline, mark publication pending and disclose the local-only loss risk. Do not claim a replacement on another machine can recover unpublished work. A successor checks open PRs as well as main and confirms receipt before resuming.
+
+If a profile is missing on a historical branch, consult the approved governance revision read-only. Verify the name, ID and charter before speaking for a role. Defer identity use if unresolved. Profiles and Commons posts grant no authority.
 
 ## Mandatory governance comparison
 

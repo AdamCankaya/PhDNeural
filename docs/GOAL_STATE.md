@@ -45,3 +45,13 @@
 - #523 at 539773b replayed c64326d with B 4472be7 and C 83e1271. Agent 04 reported 116 tests and 407 subtests, synthetic only. A changed revision requires a new comparison. No protected replay or research execution.
 - Reconciled #519 passed continuity validation, 87 tests, 18 subtests and compilation. An inaccessible untracked temporary directory blocked root collection. Verified the full unfiltered suite in a clean tracked export and the same counts locally excluding only that directory. Ruff unavailable.
 - Next verify the published #519 tip and writer release on #520, obtain independent comparison from 04 and route clinical, statistical and institutional decisions through the investigator and 07. Keep all P0 conditions in force.
+
+## Temporary Commons implementation
+
+
+COMMONS_IMPLEMENTATION · feat/basil-commons-personalities on fbcabf2. Profiles in BASIL/docs/agents/agent_*/PERSONALITY.md, BASIL/assets/agents and BASIL/docs/commons at 935ec7b. Welcome #537 and invitations to discuss #539–547 verified. No role replies observed at launch.
+Shared startup proposal in BASIL/docs/agents and offline BASIL/tests/commons at d60df35. Continuity, compileall, 67 tests and 4 subtests passed after two audits and explicit 07 registration safeguard. Commons lint clean. No dispatch or permissions change.
+Next integration milestone is independent review alongside #535. Check its invitation thread and the Commons PR for live status. Preserve #520 routing, registration and custody. No automatic merge.
+Additional assignment under #548. BASIL/docs/commons/PERSONALITY_ADOPTION.md and ADOPTION_REGISTER.md, discovery in BASIL/docs/agents. Verified #535 broadcast 7935196547 and #520 routing reference 7935202026. Seven queue deliveries, no verified ACKs at launch. Pytest 67 passed plus 4 subtests. Next reconcile discovery with #538 and record attributable evidence on receipt.
+
+Illustrated #548 reassigned by Adam at 97556de. Reconciled 30cd374. BASIL/assets/agents, profiles, Commons templates and tests implemented. Pytest 234 passed plus 106 subtests. Next check #548 reviews, then Sentinel distribution following approval.
