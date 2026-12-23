@@ -14,6 +14,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 QA = "BASIL/verification"
 EXPECTED = {
+    "brca_loader_readiness", "brca_preprocessing_readiness", "brca_splitting_readiness",
+    "p0_ab_boundaries", "p0_bc_boundaries",
     "brca_endpoint", "brca_inventory", "brca_research_audit", "brca_loader",
     "brca_loader_combined", "brca_loader_integrity",
     "brca_loader_provisional", "brca_splitting", "brca_preprocessing", "brca_baselines",
@@ -47,6 +49,19 @@ GOVERNANCE = "c29347ed81eded09c958b183931fb6f0495f5772"
 
 
 CONTRACTS = dict.fromkeys(("endpoint", "provenance", "archive", "fold", "evaluation"), "1.0.0")
+CONTRACTS.update(c_replay="1.1.0", completion="c-completion/1")
+# The authorized assembly inputs are independent of the caller's manifest.
+REVIEWED_REVISIONS = {
+    "main": "fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a",
+    "controls": "5c6b81519bf0f48afb8a463e8e0880eea12999f0",
+    "base": "04c56753d59aca772ce1c71de789efb01d35f948",
+    "governance": "c29347ed81eded09c958b183931fb6f0495f5772",
+    "tracks": {
+        "A": "abb09009d72a1e7a171857365fd17c45d2f7d3a9",
+        "B": "45733ec0a79fd0c9116429bd5f4ba286f30a656d",
+        "C": "f4e1d569a6756f944e326c7b441f17be4c56b50b",
+    },
+}
 CONTRACT_FILES = {"BASIL/experiments/brca/" + name for name in (
     "endpoint.md", "endpoint.schema.json", "endpoint.validation.schema.json", "precision_worksheet.json",
     "provenance.json", "synthetic.json")}
@@ -56,11 +71,12 @@ DOCKER_FILES = {"BASIL/docker/entrypoint.sh", "BASIL/docker/Dockerfile",
 
 def validate_manifest(spec):
     """Reject drift before using any manifest value in Git commands."""
-    if (not isinstance(spec, dict) or set(spec) != {"base", "governance", "tracks", "contracts"}
+    if (not isinstance(spec, dict) or set(spec) != {*REVIEWED_REVISIONS, "schema", "contracts"}
+            or spec["schema"] != "basil-integration/2"
             or not isinstance(spec["tracks"], dict) or list(spec["tracks"]) != ["A", "B", "C"]
             or spec["contracts"] != CONTRACTS):
         raise ValueError("unreviewed candidate tracks or contract versions")
-    pins = [spec["base"], spec["governance"], *spec["tracks"].values()]
+    pins = [spec["main"], spec["controls"], spec["base"], spec["governance"], *spec["tracks"].values()]
     if (any(not isinstance(pin, str) or not re.fullmatch("[a-f0-9]{40}", pin) for pin in pins)
             or len(set(pins)) != len(pins)):
         raise ValueError("invalid or duplicate candidate revision")
@@ -164,6 +180,14 @@ A_RECOVERY_BASE = "1ed142a128df182ca0daec5a51eeb42b797e0f13"
 A_RECOVERY = "abb09009d72a1e7a171857365fd17c45d2f7d3a9"
 
 
+B_CHECKPOINT = "4472be7c426c5d558656b3f75d020d0ad28c324a"
+B_PROBE_BASE = "13b9dc3c31ba4c635976abb182bb73326e0e2390"
+B_PROBE = "45733ec0a79fd0c9116429bd5f4ba286f30a656d"
+B_NEW_TESTS = {
+    "BASIL/tests/test_brca_loader_readiness.py",
+    "BASIL/tests/test_brca_splitting_readiness.py",
+    "BASIL/tests/test_brca_preprocessing_readiness.py",
+}
 C_CHECKPOINT = "4ceba33d43ea62dffefa6e5de96f33f7e5ad4478"
 C_REPLAY_BASE = "30cd37443b58d1d5abb86eb2a3080ea2c175ad7b"
 C_REPLAY = "f4e1d569a6756f944e326c7b441f17be4c56b50b"
@@ -180,6 +204,8 @@ def recovery_changes(revision, baseline, track="A"):
     if (track, revision) == ("A", A_RECOVERY):
         checkpoint, parent = A_CHECKPOINT, A_RECOVERY_BASE
         start = peer_ownership_base(track, checkpoint, baseline)
+    elif (track, revision) == ("B", B_PROBE):
+        checkpoint, parent, start = B_CHECKPOINT, B_PROBE_BASE, GOVERNANCE
     elif (track, revision) == ("C", C_REPLAY):
         checkpoint, parent, start = C_CHECKPOINT, C_REPLAY_BASE, GOVERNANCE
     else:
@@ -194,7 +220,10 @@ def recovery_changes(revision, baseline, track="A"):
     if any(old.get(p) != inherited.get(p) for p in original):
         raise ValueError("peer files changed before recovery revision")
     for path, status in parse_delta(changes_since(parent, revision)):
-        if path not in original and (track, path) != ("A", "BASIL/docs/data/brca_recovery.md"):
+        new_b_test = (track == "B" and path in B_NEW_TESTS and status == "A"
+                      and path not in inherited)
+        if (path not in original and not new_b_test
+                and (track, path) != ("A", "BASIL/docs/data/brca_recovery.md")):
             raise ValueError("unexpected peer recovery path")
         original.setdefault(path, status)
     return "".join(f"{status}\t{path}\n" for path, status in original.items())
@@ -230,9 +259,25 @@ def ownership_checks(owners, head, peer, changed, landed, recovery, checkpoint=A
     return owners - inherited
 
 
+def verify_revisions(spec):
+    """Reject substituted commits, including another valid-looking branch tip."""
+    validate_manifest(spec)
+    if any(spec[key] != expected for key, expected in REVIEWED_REVISIONS.items()):
+        raise ValueError("unreviewed source revision")
+    # Only these two exact, unmerged pins may overlay their landed parents.
+    # recovery_changes separately checks the sole parent, checkpoint and delta.
+    overlays = {("A", A_RECOVERY): A_RECOVERY_BASE, ("B", B_PROBE): B_PROBE_BASE}
+    required = {key: spec[key] for key in ("main", "controls", "base", "governance")}
+    for track, pin in spec["tracks"].items():
+        required[track] = overlays.get((track, pin), pin)
+    for key, parent in required.items():
+        if git("merge-base", parent, "HEAD").decode().strip() != parent:
+            raise ValueError("integration lacks reviewed " + key)
+
+
 def assemble(directory):
     spec = json.loads(git("show", "HEAD:" + QA + "/candidate.json"), object_pairs_hook=unique_fields)
-    validate_manifest(spec)
+    verify_revisions(spec)
     if spec["governance"] != GOVERNANCE:
         raise ValueError("unreviewed governance pin")
     local = json.loads((ROOT / QA / "candidate.json").read_text(encoding="utf8"),
@@ -257,13 +302,13 @@ def assemble(directory):
     for track, sha in refs.items():
         baseline = peer_ownership_base(track, sha, ownership_base(base, sha))
         print(f"{track} ownership baseline {baseline}", flush=True)
-        recovery = (track, sha) in {("A", A_RECOVERY), ("C", C_REPLAY)}
+        recovery = (track, sha) in {("A", A_RECOVERY), ("B", B_PROBE), ("C", C_REPLAY)}
         changed = recovery_changes(sha, baseline, track) if recovery else changes_since(baseline, sha)
         # Once a pin lands, deletion of a peer addition can disappear from the
         # baseline-to-HEAD diff. Check the complete pinned tree in that case.
         landed = git("merge-base", sha, "HEAD").decode().strip() == sha
         touched = ownership_checks(owners, trees["HEAD"], trees[sha], changed, landed, recovery,
-                                   C_CHECKPOINT if track == "C" else A_CHECKPOINT)
+                                   {"A": A_CHECKPOINT, "B": B_CHECKPOINT, "C": C_CHECKPOINT}[track])
         assign_peer(changed, sha, touched, assigned, trees["HEAD"], trees[sha], documents,
                     policy_copy=track == "C")
     if assigned.get(A_ENDPOINT) != refs["A"]:

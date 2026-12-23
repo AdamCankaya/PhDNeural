@@ -19,6 +19,9 @@ SPEC.loader.exec_module(VERIFY)
 def manifest() -> dict[str, object]:
     """Return an independently fabricated, structurally valid manifest."""
     return {
+        "schema": "basil-integration/2",
+        "main": "1" * 40,
+        "controls": "2" * 40,
         "base": "a" * 40,
         "tracks": {"A": "b" * 40, "B": "c" * 40, "C": "d" * 40},
         "contracts": {
@@ -27,6 +30,8 @@ def manifest() -> dict[str, object]:
             "archive": "1.0.0",
             "fold": "1.0.0",
             "evaluation": "1.0.0",
+            "c_replay": "1.1.0",
+            "completion": "c-completion/1",
         },
         "governance": "e" * 40,
     }
@@ -40,6 +45,10 @@ def test_valid_manifest_is_accepted() -> None:
     "mutation",
     [
         lambda value: value.update(extra="x"),
+        lambda value: value.update(schema="basil-integration/1"),
+        lambda value: value["contracts"].update(c_replay="1.0.0"),
+        lambda value: value["contracts"].update(completion="c-completion/0"),
+        lambda value: value.update(controls=value["main"]),
         lambda value: value.pop("governance"),
         lambda value: value.update(base=""),
         lambda value: value.update(base="a" * 39),
@@ -248,3 +257,75 @@ def test_replay_extension_cannot_acquire_inherited_a_or_b(monkeypatch):
         VERIFY.recovery_changes(VERIFY.C_REPLAY, VERIFY.GOVERNANCE, "C")
     with pytest.raises(ValueError, match="unreviewed"):
         VERIFY.recovery_changes(VERIFY.C_REPLAY, VERIFY.GOVERNANCE, "A")
+
+
+@pytest.mark.parametrize("field", ("main", "controls", "base", "governance", "A", "B", "C"))
+def test_revision_substitution_denied_before_checkout(field, monkeypatch):
+    import copy
+
+    policy = manifest()
+    reviewed = {k: copy.deepcopy(policy[k]) for k in VERIFY.REVIEWED_REVISIONS}
+    monkeypatch.setattr(VERIFY, "REVIEWED_REVISIONS", reviewed)
+    monkeypatch.setattr(VERIFY, "git", lambda *args: pytest.fail("untrusted commit reached Git"))
+    (policy["tracks"] if field in ("A", "B", "C") else policy)[field] = "9" * 40
+    with pytest.raises(ValueError, match="unreviewed source"):
+        VERIFY.verify_revisions(policy)
+
+
+@pytest.mark.parametrize("missing", ("main", "controls", "base", "governance", "A", "B", "C", None))
+def test_both_integration_ancestors_required(missing, monkeypatch):
+    policy = manifest()
+    reviewed = {k: policy[k] for k in VERIFY.REVIEWED_REVISIONS}
+    monkeypatch.setattr(VERIFY, "REVIEWED_REVISIONS", reviewed)
+
+    def merge_base(command, parent, head):
+        assert (command, head) == ("merge-base", "HEAD")
+        return ("9" * 40 if parent == policy.get(missing, policy["tracks"].get(missing)) else parent).encode()
+
+    monkeypatch.setattr(VERIFY, "git", merge_base)
+    if missing:
+        with pytest.raises(ValueError, match="integration lacks reviewed " + missing):
+            VERIFY.verify_revisions(policy)
+    else:
+        VERIFY.verify_revisions(policy)
+
+
+@pytest.mark.parametrize("track,pin,parent", [
+    ("A", VERIFY.A_RECOVERY, VERIFY.A_RECOVERY_BASE),
+    ("B", VERIFY.B_PROBE, VERIFY.B_PROBE_BASE),
+])
+def test_reviewed_overlay_requires_its_landed_parent(monkeypatch, track, pin, parent):
+    policy = manifest()
+    policy["tracks"][track] = pin
+    monkeypatch.setattr(VERIFY, "REVIEWED_REVISIONS", {k: policy[k] for k in VERIFY.REVIEWED_REVISIONS})
+    checked = []
+
+    def inspect(command, value, head):
+        assert (command, head) == ("merge-base", "HEAD")
+        checked.append(value)
+        return value.encode()
+
+    monkeypatch.setattr(VERIFY, "git", inspect)
+    VERIFY.verify_revisions(policy)
+    assert parent in checked and pin not in checked
+    monkeypatch.setattr(VERIFY, "git", lambda _, value, head: ("0"*40 if value == parent else value).encode())
+    with pytest.raises(ValueError, match="integration lacks reviewed " + track):
+        VERIFY.verify_revisions(policy)
+
+
+def test_b_delta_only_adds_named_new_probes(monkeypatch):
+    test = "BASIL/tests/test_brca_loader_readiness.py"
+    original = "BASIL/src/data/clinical_time.py"
+    monkeypatch.setattr(VERIFY, "git", lambda *args: (
+        VERIFY.B_PROBE_BASE if args[0] == "show" else VERIFY.B_CHECKPOINT).encode())
+    monkeypatch.setattr(VERIFY, "tree_entries", lambda ref: {original: "same"})
+
+    def check(delta):
+        monkeypatch.setattr(VERIFY, "changes_since", lambda base, tip: (
+            f"A\t{original}" if tip == VERIFY.B_CHECKPOINT else delta))
+        return VERIFY.recovery_changes(VERIFY.B_PROBE, VERIFY.GOVERNANCE, "B")
+
+    assert test in check("A\t" + test)
+    for delta in ("M\t" + test, "A\tBASIL/tests/unrelated.py", "M\tBASIL/src/evaluation/brca.py"):
+        with pytest.raises(ValueError, match="unexpected peer recovery path"):
+            check(delta)
