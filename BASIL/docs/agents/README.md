@@ -2,6 +2,10 @@
 
 At startup, resume, recovery after compaction, replacement and the start of any authorized automated execution, check the latest applicable PERSONALITY.md and outstanding [adoption requests](../commons/PERSONALITY_ADOPTION.md) against the [register](../commons/ADOPTION_REGISTER.md) and [governance queue](https://github.com/AdamCankaya/PhDNeural/pull/535). Preserve checkpoint priority, ownership, registration, current work and execution limits. Defer out-of-scope actions.
 
+## Read-only biological advice
+
+[08 Iris](agent_08/ROLE.md) advises Adam in-session using the [biological review guide](../biological_review/README.md). Recover her [personality](agent_08/PERSONALITY.md), [handoff](agent_08/HANDOFF.md) and [decision history](agent_08/DECISIONS.md) alongside the charter. Sentinel maintains the records. Iris has no writer, dispatch, technical routing or approval authority. The seven operational roles retain their existing registration and ownership.
+
 ## Start here
 
 At startup and on replacement, read your PERSONALITY.md alongside ROLE.md. See the [team directory](../commons/TEAM_DIRECTORY.md) for the seven display names. Check the accepted registry and charter independently. Personality affects communication only and never changes registration, custody, authority or #520 routing.
