@@ -2,7 +2,7 @@
 
 ## Status
 
-- Documentation proposal commissioned by Adam. Custodian 04. No Iris writer, automatic enrollment or activation. No clinical or institutional approval recorded here.
+- [Documentation proposal #574](https://github.com/AdamCankaya/PhDNeural/pull/574) commissioned by Adam. Confirm the [adoption checkpoints](../../biological_review/README.md#adoption-checkpoints) before relying on any rollout. Custodian 04. No Iris writer, automatic enrollment or activation. No clinical or institutional approval recorded here.
 - Baseline reviewed for the initial queue is [main at 9192b9c](https://github.com/AdamCankaya/PhDNeural/commit/9192b9cb571208dc140bb281dd6c20b14cfcdadc). Documentation branch `docs/iris-biological-advisor-04` belongs to Sentinel. Check the current reviewed revision and [decision history](DECISIONS.md) on recovery.
 - [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) is the preview milestone. [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) carries P0 requirements. Neither grants Iris a sender identity.
 - Eight open biological questions and two draft consultations. No human answers, research findings, approved endpoint or new data access inferred. Keep partitioning, training, evaluation, test access and release blocked.
