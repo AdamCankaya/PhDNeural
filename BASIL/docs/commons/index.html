@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BASIL Commons · Doctoral study rooms</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1220px;background:#faf6ec;color:#16253a;font:1.05rem/1.55 system-ui}
+a{color:#12605b;text-underline-offset:.2em}header,section{background:#142540;color:#fff6df;padding:clamp(20px,4vw,60px);border-radius:20px}
+header{background:linear-gradient(90deg,#101e35 25%,#101e35ed 50%,#101e3522),url(../../assets/agents/rooms/library.jpg) right center/auto 145% no-repeat,#101e35}
+header a,section a{color:#ffdc96}h1,h2,#prompt{font: bold clamp(2rem,5vw,4.3rem)/1.12 Georgia;margin:.35em 0}
+h2{font-size:1.85rem;margin-top:1.45em}#prompt{font-size:1.55rem}header p{max-width:30em}
+.grid,.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin:1.3rem 0}
+.team{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:start}
+.grid img{display:block;width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:14px;margin-bottom:.4em}
+summary,button{cursor:pointer;font-weight:bold}summary img{display:block;border-radius:50%;margin:0 auto .6em}.team details{text-align:center}
+select,button{max-width:100%;padding:.65em;border-radius:8px;font:inherit;margin:.3em 0;background:#fff6df;color:#102039}
+button{background:#ffc96d;font-weight:bold}nav a{display:inline-block;margin:.45em 1em .45em 0}
+:focus-visible{outline:4px solid #e77941;outline-offset:3px}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-color-scheme:dark){body{background:#101923;color:#fff6df}a{color:#8de0da}}
+@media(max-width:680px){header{background:#142540}.team{grid-template-columns:1fr 1fr}}
+</style>
+<main><header>DOCTORAL STUDIES　 /　 COMMON ROOM<h1>BASIL Commons</h1>
+<p>What would make BASIL a genuinely original doctoral contribution?</p>
+<a href="research_council/COUNCIL_PROTOCOL.md">Prepare the first Council →</a></header>
+<h2>Meet the team</h2>Choose a fictional AI-assisted voice to explore its questions. Participation is voluntary and confers no authority.
+<div class="team"><details><summary><img width="96" height="96" src="../../assets/agents/atlas/expressions/1-128.png" alt="">Atlas</summary><p>Trace one number back to its source.</p><a href="features/profiles/atlas.md">Profile</a> · <a href="features/THE_CURIOUS_CASE_OF.md">The Curious Case Of…</a></details><details><summary><img width="96" height="96" src="../../assets/agents/ada/expressions/1-128.png" alt="">Ada</summary><p>Find the smallest test that would catch a failure.</p><a href="features/profiles/ada.md">Profile</a> · <a href="features/UNDER_THE_HOOD.md">Under the Hood</a></details><details><summary><img width="96" height="96" src="../../assets/agents/max/expressions/1-128.png" alt="">Max</summary><p>Design a comparison that could surprise you.</p><a href="features/profiles/max.md">Profile</a> · <a href="features/THE_WHAT_IF_LAB.md">The What-If Lab</a></details><details><summary><img width="96" height="96" src="../../assets/agents/sentinel/expressions/1-128.png" alt="">Sentinel</summary><p>Separate delivery from independent verification.</p><a href="features/profiles/sentinel.md">Profile</a> · <a href="features/THE_BASIL_BRIEFING.md">The BASIL Briefing</a></details><details><summary><img width="96" height="96" src="../../assets/agents/sage/expressions/1-128.png" alt="">Sage</summary><p>Try to explain the result another way.</p><a href="features/profiles/sage.md">Profile</a> · <a href="features/THE_SKEPTICS_CORNER.md">The Skeptic’s Corner</a></details><details><summary><img width="96" height="96" src="../../assets/agents/athena/expressions/1-128.png" alt="">Athena</summary><p>Locate the claim in the literature.</p><a href="features/profiles/athena.md">Profile</a> · <a href="features/FROM_THE_READING_ROOM.md">From the Reading Room</a></details><details><summary><img width="96" height="96" src="../../assets/agents/clara/expressions/1-128.png" alt="">Clara</summary><p>Prepare one decision for your supervisor.</p><a href="features/profiles/clara.md">Profile</a> · <a href="features/THE_DOCTORAL_COMPASS.md">The Doctoral Compass</a></details></div>
+<section><h2 style="margin-top:0">Practice at the lectern</h2>
+<label>Topic <select id="topic"><option value="">All topics</option></select></label>
+<label>Level <select id="level"><option value="">Any</option></select></label>
+<button id="draw">Draw a question</button>
+<div aria-live="polite"><p id="prompt"></p><details id="hint"><summary>Evidence to prepare</summary><p id="evidence"></p></details></div>
+<noscript><a href="memory/DISSERTATION_QUESTION_BANK.md">Browse the question bank</a></noscript></section>
+<h2>Study rooms</h2><div class="grid"><a href="https://github.com/AdamCankaya/PhDNeural/discussions/542"><img loading="lazy" src="../../assets/agents/rooms/lab.jpg" alt="Network diagrams in the blue lab">Research Laboratory</a><a href="https://github.com/AdamCankaya/PhDNeural/discussions/547"><img loading="lazy" src="../../assets/agents/rooms/cafe.jpg" alt="Coffee bar beside a teal sofa">BASIL Café</a><a href="https://github.com/AdamCankaya/PhDNeural/discussions/543"><img loading="lazy" src="../../assets/agents/rooms/library.jpg" alt="Reading table between bookshelves">Journal Club</a><a href="research_council/README.md"><img loading="lazy" src="../../assets/agents/rooms/council.jpg" alt="Round table under a brass lamp">Research Council</a><a href="practice/DEFENSE.md"><img loading="lazy" src="../../assets/agents/rooms/defense.jpg" alt="Lectern and green chalkboard">Mock Defense Room</a><a href="memory/HALL_OF_MILESTONES.md"><img loading="lazy" src="../../assets/agents/rooms/milestones.jpg" alt="Flowers and bunting">Hall of Milestones</a></div>
+<h2>Continue exploring</h2><nav><a href="https://github.com/AdamCankaya/PhDNeural/discussions/537">Common Room</a> <a href="https://github.com/AdamCankaya/PhDNeural/discussions/541">Debate Hall</a> <a href="https://github.com/AdamCankaya/PhDNeural/discussions/545">Engineering Workshop</a> <a href="practice/README.md">Doctoral Journey</a> <a href="memory/DISSERTATION_QUESTION_BANK.md">Dissertation Question Bank</a> <a href="memory/IDEA_VAULT.md">Idea Vault</a> <a href="memory/DISCOVERY_JOURNAL.md">Discovery Journal</a> <a href="memory/RESEARCH_GRAVEYARD.md">Research Graveyard</a> <a href="memory/GREAT_DEBATES.md">Great Debates</a> <a href="memory/README.md">Memory index</a> <a href="research_council/COUNCIL_REGISTER.md">Council archive</a> <a href="GALLERY.md">Illustrated gallery</a> <a href="COMMUNITY_GUIDELINES.md">Guidelines</a> <a href="https://github.com/AdamCankaya/PhDNeural/discussions">Discussions</a> </nav></main>
+<script>
+const bank = [
+ [
+  "Q01",
+  "Originality",
+  "5",
+  "Scholarship",
+  "What precise algorithmic contribution remains after comparison with BioNAS, AMBER, P-NET and adaptive constrained methods?",
+  "Verified literature matrix, formal distinction, limitations"
+ ],
+ [
+  "Q02",
+  "Originality",
+  "4",
+  "Scholarship",
+  "Which part is new: retention selection, search allocation, controls or evaluation?",
+  "Prior-art synthesis, ablations, explicit claims"
+ ],
+ [
+  "Q03",
+  "Originality",
+  "3",
+  "Scholarship",
+  "How will you avoid calling a useful integration a novel algorithm without evidence?",
+  "Claim-to-literature mapping, examiner-reviewed wording"
+ ],
+ [
+  "Q04",
+  "Originality",
+  "5",
+  "Scholarship",
+  "If adaptive retention is not novel, what defensible contribution remains?",
+  "Revised contribution options and evidence boundaries"
+ ],
+ [
+  "Q05",
+  "Motivation",
+  "2",
+  "Research methods",
+  "Why study biological constraints in architecture search?",
+  "Research gap, testable questions, scope"
+ ],
+ [
+  "Q06",
+  "Motivation",
+  "4",
+  "Research methods",
+  "What result would make you recommend against biological constraints?",
+  "Falsification criteria and prespecified comparisons"
+ ],
+ [
+  "Q07",
+  "Motivation",
+  "3",
+  "Research methods",
+  "Why does the project separate prediction from biological interpretation?",
+  "Distinct estimands, metrics and limitations"
+ ],
+ [
+  "Q08",
+  "Motivation",
+  "5",
+  "Research methods",
+  "What valuable contribution remains if conventional models perform best?",
+  "Reproducible benchmark, negative-result value, cost analysis"
+ ],
+ [
+  "Q09",
+  "Literature",
+  "3",
+  "Scholarship",
+  "How do BioNAS, AMBER and P-NET differ in their use of biological structure?",
+  "Verified papers and comparison matrix"
+ ],
+ [
+  "Q10",
+  "Literature",
+  "4",
+  "Scholarship",
+  "Which published result most challenges the premise of this work?",
+  "Verified source, methods comparison, applicability limits"
+ ],
+ [
+  "Q11",
+  "Literature",
+  "2",
+  "Scholarship",
+  "How will you distinguish precedent from analogy in interdisciplinary literature?",
+  "Source traceability and claim classification"
+ ],
+ [
+  "Q12",
+  "Literature",
+  "5",
+  "Scholarship",
+  "What evidence would show that the claimed gap is already addressed?",
+  "Search strategy, inclusion criteria, updated review"
+ ],
+ [
+  "Q13",
+  "Data quality",
+  "3",
+  "Data science",
+  "How will identifiers and pathway annotations be reconciled?",
+  "Versioned mapping, ambiguity and coverage audit"
+ ],
+ [
+  "Q14",
+  "Data quality",
+  "4",
+  "Data science",
+  "What does the unit of analysis become when people contribute repeated samples?",
+  "Cohort-specific inclusion rules and patient-level manifest"
+ ],
+ [
+  "Q15",
+  "Data quality",
+  "5",
+  "Data science",
+  "How could cohort selection create an apparently strong result?",
+  "Flow diagram, exclusions, site and missingness analysis"
+ ],
+ [
+  "Q16",
+  "Data quality",
+  "2",
+  "Data science",
+  "How will you separate preliminary engineering evidence from research evidence?",
+  "Provenance, labels, eligibility and reproducible artifact boundaries"
+ ],
+ [
+  "Q17",
+  "Clinical endpoints",
+  "4",
+  "Biomedical research",
+  "How are index date, outcome, prediction window and assay defined for a study?",
+  "Approved endpoint card and source definitions"
+ ],
+ [
+  "Q18",
+  "Clinical endpoints",
+  "5",
+  "Biomedical research",
+  "Could endpoint components or later follow-up leak into baseline inputs?",
+  "Feature allowlist, temporal audit and leakage tests"
+ ],
+ [
+  "Q19",
+  "Clinical endpoints",
+  "3",
+  "Biomedical research",
+  "What makes a proposed endpoint clinically or scientifically meaningful?",
+  "Literature, construct definition and qualified review where needed"
+ ],
+ [
+  "Q20",
+  "Clinical endpoints",
+  "2",
+  "Biomedical research",
+  "Why must each disease study have its own endpoint and assay rationale?",
+  "Study-specific endpoint cards and framework plan"
+ ],
+ [
+  "Q21",
+  "Experimental design",
+  "5",
+  "Statistics",
+  "What is the strongest argument against the central hypothesis?",
+  "Alternative explanations, falsification test and uncertainty"
+ ],
+ [
+  "Q22",
+  "Experimental design",
+  "4",
+  "Statistics",
+  "Why compare E with D and D with C?",
+  "Prespecified estimands and matched controls"
+ ],
+ [
+  "Q23",
+  "Experimental design",
+  "4",
+  "Statistics",
+  "Why include an adaptive randomized prior?",
+  "Control for tuning flexibility and equal budgets"
+ ],
+ [
+  "Q24",
+  "Experimental design",
+  "3",
+  "Statistics",
+  "How will paired seeds and partitions improve comparisons?",
+  "Split and seed protocol, paired estimates"
+ ],
+ [
+  "Q25",
+  "Architecture search",
+  "3",
+  "Machine learning",
+  "How is retention measured when edge swaps preserve degrees?",
+  "Realized overlap calculation, valid graph checks"
+ ],
+ [
+  "Q26",
+  "Architecture search",
+  "4",
+  "Machine learning",
+  "How will infeasible retention bins and failed proposals be reported?",
+  "Bounded sampler, attempt logs and failure accounting"
+ ],
+ [
+  "Q27",
+  "Architecture search",
+  "5",
+  "Machine learning",
+  "Could adaptive allocation overfit inner validation scores?",
+  "Nested design, fixed budgets, untouched evaluation and sensitivity analysis"
+ ],
+ [
+  "Q28",
+  "Architecture search",
+  "2",
+  "Machine learning",
+  "What does a masked layer enforce during training?",
+  "Effective-weight and gradient tests, checkpoint checks"
+ ],
+ [
+  "Q29",
+  "Biological interpretation",
+  "5",
+  "Biology",
+  "What would make a neural architecture biologically meaningful?",
+  "Operational definition, curated prior provenance, validation boundaries"
+ ],
+ [
+  "Q30",
+  "Biological interpretation",
+  "4",
+  "Biology",
+  "Does pathway membership imply regulatory direction or causality?",
+  "Clear distinction, source annotation and restrained claims"
+ ],
+ [
+  "Q31",
+  "Biological interpretation",
+  "3",
+  "Biology",
+  "How will ambiguous or unmapped genes be handled?",
+  "Versioned mapping and exclusion accounting"
+ ],
+ [
+  "Q32",
+  "Biological interpretation",
+  "5",
+  "Biology",
+  "Could a stable predictive structure still have a misleading biological interpretation?",
+  "Stability analysis, alternative explanations, external evidence"
+ ],
+ [
+  "Q33",
+  "Statistical validity",
+  "5",
+  "Statistics",
+  "How could a significant result be practically unimportant?",
+  "Effect size, uncertainty, calibration and context"
+ ],
+ [
+  "Q34",
+  "Statistical validity",
+  "4",
+  "Statistics",
+  "How will multiple seeds, folds and metrics affect interpretation?",
+  "Prespecified primary metric and transparent uncertainty"
+ ],
+ [
+  "Q35",
+  "Statistical validity",
+  "3",
+  "Statistics",
+  "When can accuracy mislead in an imbalanced outcome?",
+  "Class balance, suitable metrics and prevalence baseline"
+ ],
+ [
+  "Q36",
+  "Statistical validity",
+  "5",
+  "Statistics",
+  "What confounding or selection effect could explain an apparent advantage?",
+  "Cohort, site and sampling analyses with limits"
+ ],
+ [
+  "Q37",
+  "Reproducibility",
+  "3",
+  "Engineering",
+  "Which artifacts are required to reproduce a comparison?",
+  "Code revision, environment, seeds, manifests and logs"
+ ],
+ [
+  "Q38",
+  "Reproducibility",
+  "4",
+  "Engineering",
+  "How would you detect a result produced by an accidental test-set leak?",
+  "Access boundary, audit trail and leakage regression tests"
+ ],
+ [
+  "Q39",
+  "Reproducibility",
+  "2",
+  "Engineering",
+  "Which compute and memory costs should accompany predictive scores?",
+  "Resource ledger and measurement method"
+ ],
+ [
+  "Q40",
+  "Reproducibility",
+  "5",
+  "Engineering",
+  "Why might zeroing forbidden weights fail to reduce runtime?",
+  "Implementation behavior and measured latency vs active connections"
+ ],
+ [
+  "Q41",
+  "Limitations",
+  "4",
+  "Research methods",
+  "What can five separate disease models support, and what can they not support?",
+  "Study-specific design and no unsupported cross-disease inference"
+ ],
+ [
+  "Q42",
+  "Limitations",
+  "3",
+  "Research methods",
+  "How should a null result be reported?",
+  "Prespecified comparisons, uncertainty and limitations"
+ ],
+ [
+  "Q43",
+  "Limitations",
+  "5",
+  "Research methods",
+  "Which conclusion would be least defensible even if E wins?",
+  "Claim boundaries and alternative explanations"
+ ],
+ [
+  "Q44",
+  "Ethics and governance",
+  "4",
+  "Governance",
+  "What approvals or access conditions apply before any cohort work?",
+  "Applicable authority records and data-rights evidence"
+ ],
+ [
+  "Q45",
+  "Ethics and governance",
+  "5",
+  "Governance",
+  "What would you do if a useful analysis conflicts with an access restriction?",
+  "Stop, preserve evidence and route through formal authority"
+ ],
+ [
+  "Q46",
+  "Generalization",
+  "4",
+  "Machine learning",
+  "How will site or cohort shift affect the meaning of generalization?",
+  "External validation plan and explicit target population"
+ ],
+ [
+  "Q47",
+  "Generalization",
+  "5",
+  "Statistics",
+  "What evidence would justify claims beyond the evaluated cohorts?",
+  "Independent data, prespecified design and uncertainty"
+ ],
+ [
+  "Q48",
+  "Future research",
+  "3",
+  "Research methods",
+  "Which optional extension should wait until the core framework is tested?",
+  "Dependencies, scope and evidence priorities"
+ ],
+ [
+  "Q49",
+  "Future research",
+  "4",
+  "Machine learning",
+  "What evidence would justify increasing model complexity?",
+  "Baseline comparison, added value and resource cost"
+ ],
+ [
+  "Q50",
+  "Doctoral contribution",
+  "5",
+  "Scholarship",
+  "What constitutes a successful doctorate independently of a particular performance result?",
+  "Original defensible contribution, rigorous methods and institutional criteria confirmed by authorities"
+ ]
+];
+const get=id=>document.getElementById(id);
+const topic=get('topic'),level=get('level');
+let previous;
+function draw(){
+ const rows=bank.filter(q=>(!topic.value||topic.value===q[1])&&(!level.value||level.value===q[2]));
+ const pool=rows.length>1?rows.filter(q=>q!==previous):rows;
+ const q=pool[Math.floor(Math.random()*pool.length)];
+ previous=q;
+ get('prompt').textContent=q?q.slice(0,5).join(' · '):'No match. Try any level or all topics.';
+ get('hint').open=false;
+ get('hint').hidden=!q;
+ get('evidence').textContent=q?q[5]:'';
+}
+for(const [field,index] of [[topic,1],[level,2]]){
+ for(const value of [...new Set(bank.map(q=>q[index]))].sort()) field.add(new Option(value,value));
+ field.onchange=draw;
+}
+get('draw').onclick=draw;
+draw();
+</script></html>
