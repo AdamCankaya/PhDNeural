@@ -19,6 +19,10 @@ The authoritative revision is the reviewed, merged revision on the approved targ
 
 A G3 safety restriction applies while the complete record is assembled. That does not adopt unrelated parts of a draft.
 
+## Merge management
+
+Consult the [merge policy](PR_MERGE_AND_RELEASE_POLICY.md) before integration. Merge risk and governance impact are separate classifications. The investigator must approve the exact revision of permanent governance changes. Register snapshots alone do not trigger adoption.
+
 ## Change lifecycle
 
 1. Verify authority, source and merged or directive revision. Inspect concurrent work and identify affected paths and roles.

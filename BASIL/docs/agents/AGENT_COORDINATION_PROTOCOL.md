@@ -1,5 +1,7 @@
 # Coordination across BASIL roles
 
+Route merge-ready work to 04 on its PR with exact revision, target, dependencies, checks, audits and recovery evidence. Apply the [risk and review policy](PR_MERGE_AND_RELEASE_POLICY.md). Keep governance requests on the authoritative PR and BRCA dependencies on #520.
+
 ## Ownership
 
 Each registered owner maintains its charter, current handoff and append-only decisions via [role branches](AGENT_HANDOFF_PROTOCOL.md). Agent 04 serializes shared updates. Before shared edits agree on one writer, paths, base, duration and release evidence in a reviewed PR or approved coordination channel. Check concurrent PRs and prior relinquishment. Stop on overlapping claims. Do not edit peer files, shared CI or access controls without the responsible owner's coordination. Obtain independent review of Integration's own controls.

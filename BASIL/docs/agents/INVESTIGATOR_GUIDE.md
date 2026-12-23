@@ -27,6 +27,10 @@ Agent 07 is registered for governance coordination. Send an approved change once
 
 Agents coordinate and document. Agent 04 cannot approve scientific research or grant institutional or protected-data access. Agent 07 cannot independently grant clinical, institutional, ethical, supervisory or research authorization. Agents are not human reviewers or academic authors.
 
+## Merge management
+
+Send reserved merge decisions to 04 with the exact PR, full head SHA and scope. [Sentinel manages routine merges](PR_MERGE_AND_RELEASE_POLICY.md) within standing delegation. Check the [register](PR_MERGE_REGISTER.md) for dependencies and evidence. A merge never conveys release authority.
+
 ## Copy-ready permanent session titles
 
 - 01 — BASIL | Data Acquisition & Clinical Endpoints

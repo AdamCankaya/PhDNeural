@@ -13,6 +13,10 @@ Follow [dispatch adoption](DISPATCH_ADOPTION.md). Retain existing local custody.
 
 After approval only, verify a signed claim before any write. Renew the same session before continuing. Before release, stop affected writers, verify published recovery for each workspace, account for excluded files, update the handoff and append material decisions. Check the server receipt before transferring. No credentials, signing material or private state in handoffs.
 
+## Merge management
+
+Include PR revision, review scope, blockers and recovery point at handoff. Agent 04 also checkpoints the [merge register](PR_MERGE_REGISTER.md) and reconciles pending merges, reviews and investigator decisions under the [merge policy](PR_MERGE_AND_RELEASE_POLICY.md).
+
 ## Checkpoints
 
 - Keep permanent mandates in ROLE.md and current assignments in HANDOFF.md. Use the [handoff template](templates/HANDOFF_TEMPLATE.md) after material decisions, milestones, contract changes, tests, audits, failures and before any planned transfer. Use UTC to the second and at most 59 physical lines. Include a concrete next command or action, dependencies and responsible owners.

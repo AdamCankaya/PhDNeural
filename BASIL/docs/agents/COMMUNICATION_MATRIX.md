@@ -1,5 +1,7 @@
 # Inter-agent communication matrix
 
+All seven roles route merge requests and evidence to 04 on the relevant PR. 04 returns verified SHA or blockers and bundles reserved decisions for the investigator. 07 coordinates human evidence. Follow the [merge policy](PR_MERGE_AND_RELEASE_POLICY.md).
+
 Use the coordination identifiers in the canonical registry. This matrix describes useful routes, not task assignment, ownership transfer or approval. Preserve the established #520 message format, numeric reply references, acknowledgement rules and active-session polling requirements in the coordination protocol.
 
 | First ID | Second ID | Coordination purpose |

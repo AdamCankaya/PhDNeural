@@ -34,7 +34,8 @@ DECISION_FIELDS = ("Date", "Context", "Decision", "Alternatives", "Evidence", "C
 APPROVED = json.loads((ROOT / "BASIL/tests/fixtures/approved_roles.json").read_text(encoding="utf-8"))
 GOVERNANCE = ("ORGANIZATIONAL_STRUCTURE.md", "COMMUNICATION_MATRIX.md",
               "RESPONSIBILITY_MATRIX.md", "WORKSTREAMS.md", "INVESTIGATOR_GUIDE.md",
-              "DISPATCH_AND_RECOVERY.md")
+              "DISPATCH_AND_RECOVERY.md", "PR_MERGE_AND_RELEASE_POLICY.md",
+              "PR_MERGE_REGISTER.md")
 
 
 def _rows(text):

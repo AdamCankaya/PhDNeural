@@ -24,6 +24,10 @@ Look up 05 SCIENTIFIC_REVIEW and 06 SCHOLARSHIP in the [registry](AGENT_REGISTRY
 
 Read the [seven-role dispatch checklist](DISPATCH_ADOPTION.md) before assuming a workspace. Automatic dispatch remains disabled. Use the role-specific ACK route and preserve every local writer until an explicit transfer.
 
+## Merge management
+
+Route merge requests to 04 through the [merge policy](PR_MERGE_AND_RELEASE_POLICY.md). Check its effective revision and the [PR register](PR_MERGE_REGISTER.md) on resumption.
+
 ## Verification
 
 From the repository root run these offline checks with dependencies already installed.

@@ -15,6 +15,10 @@ Never automatically reset, clean, force-push, delete worktrees or discard change
 3. Authorized operators compare the ledger generation, owner, source SHA, request, run and any draft ref. Quarantine ambiguous outcomes. Check delivery receipts before retrying notifications. Never blindly retry publication, release or callback.
 4. Reconcile scope and recovery with the incumbent, or obtain documented investigator intervention. Require explicit release or supervised custody recovery, receiver confirmation and a fresh claim before work resumes. Keep real-patient and publication gates closed.
 
+## Merge management
+
+On replacement recover [PR management](PR_MERGE_AND_RELEASE_POLICY.md) and the [register](PR_MERGE_REGISTER.md). After custody confirmation 04 checks every live PR, target, approval and CI result. Resolve uncertain merge outcomes from GitHub and Git before any retry. Keep all branches and worktrees.
+
 ## Scenarios
 
 - Planned replacement: update and publish the handoff, list exact next action and blockers, then explicitly relinquish the workspace.
