@@ -5,7 +5,7 @@
 Agent: 04
 Updated: 2026-12-23T01:51:08Z
 Role: 04 — BASIL | Integration, Automation & Research Integrity (INTEGRATION)
-- Status: ACTIVE. Incumbent Agent 04. No writer transfer. Use durable workspaces only. All four original worktrees are preserved. No writes there.
+- Status: ACTIVE. Incumbent Agent 04. No writer transfer. Use durable workspaces only. Preserve original worktrees plus the separate acceptance, queue and governance workspaces.
 
 ## Assignment
 
@@ -15,7 +15,7 @@ Milestone: Permanent PR management and A1/A2 engineering verification. Keep [#52
 ## Revision
 
 Branch: docs/continuity-agent-04 for records. Keep integration/brca-p0-controls (#523), integration/brca-p0-verification (preserved overlay) and verification/a-checkpoint-replay-04 (#553) separate.
-- #553 in 9fd2040. Historical [#523 replay](https://github.com/AdamCankaya/PhDNeural/blob/be5c2a270cfd28691dadd2be14220f1f147718a0/BASIL/verification/INTEGRATED_REPLAY.md). Acceptance-04 verification/integrated-acceptance-04 reconciles main 13b9dc3 at 2b37104. Check published head and exact pins.
+- #553 in 9fd2040. Historical [#523 replay](https://github.com/AdamCankaya/PhDNeural/blob/be5c2a270cfd28691dadd2be14220f1f147718a0/BASIL/verification/INTEGRATED_REPLAY.md). Acceptance-04 verification/integrated-acceptance-04 reconciled main 13b9dc3 at 2b37104. [Evidence](https://github.com/AdamCankaya/PhDNeural/commit/5c6b81519bf0f48afb8a463e8e0880eea12999f0) includes the A1 hold. Check published head and exact pins.
 - Reconciled 539773b with fb43ec0 as 5ef19aa, no role delta. Historical replay base 04c56753d59aca772ce1c71de789efb01d35f948. Authoritative 04 records on [#525](https://github.com/AdamCankaya/PhDNeural/pull/525). Keep role and implementation histories separate.
 - #524 and #525 merged. Preserve records 0001–0020, Governance-04 local checkpoint, Merge-04 policy edits and Queue-04 synthetic rehearsal. Role-only successor from main 13b9dc3. No release.
 
@@ -28,7 +28,7 @@ Branch: docs/continuity-agent-04 for records. Keep integration/brca-p0-controls 
 
 ## Verification
 
-- #523 11d0bdf locked Python 3.14.8 passed compilation, continuity, 274 tests + 468 subtests and combined 184 + 463, zero skips. Five probes passed. A1 backup 1+4, A1/A2 46+44, Sage 9 passed. Fabricated inputs only.
+- Historical #523 11d0bdf locked Python 3.14.8 passed compilation, continuity, 274 tests + 468 subtests and combined 184 + 463, zero skips. Five probes passed. A1 backup 1+4, A1/A2 46+44, Sage 9 passed. Post-merge 2b37104 standalone 280+480 passed. The receipt probe still failed all eight cases. Fabricated inputs only.
 - [CI](https://github.com/AdamCankaya/PhDNeural/actions/runs/51034671233) container passed, combined failed. [Units](https://github.com/AdamCankaya/PhDNeural/actions/runs/51034671122) passed. Sixth probe showed altered or missing origins accepted offline and on restart in all eight cases. Keep #523 draft.
 - A #519 9cce3e6 plus #556 abb09009 endpoint/provenance 1.0.0. B #522 4472be7 archive/fold 1.0.0. C #521 4ceba33 plus #561 f4e1d56 additive replay 1.1.0 and c-completion/1. Exact pins in candidate.json.
 - [Dispatch #536](https://github.com/AdamCankaya/PhDNeural/pull/536) on infra/basil-agent-dispatch-04 at 06e94d2c937ce97069c0f21a5e88d233f9fbbe06. Local checkpoint only unstaged. Dispatch v1.0 disabled. [Hosted synthetic](https://github.com/AdamCankaya/PhDNeural/actions/runs/50953542895) 34 tests passed, no calls or remote writes. Local full 85 tests and 15 subtests. Two audits rechecked. See A04-DEC-0012.
