@@ -259,3 +259,14 @@ Consequences: 04 must verify the latest target and merge approvals, preserve pen
 Authority: Direct Principal Investigator instruction on operational PR management, effective immediately subject to existing requirements.
 Approval: Policy adoption pending explicit approval of the reviewed final revision. No new scientific, institutional, protected-data, automation or release approval.
 Supersedes: NONE
+
+### A04-DEC-0021
+Date: 2026-12-23
+Context: The investigator permanently assigned Sentinel coordination, review, distribution and verification for Commons 2.0 across seven roles.
+Decision: Preserve the distinction between the merged Commons foundation and its Commons 2.0 successor. Track formal acknowledgements and independent evidence by approved revision. Participation stays voluntary. Coordinate the existing illustrated welcome through its release checklist and use verified public material for The BASIL Briefing and advisory Council. Do not imply a missing role contributed.
+Alternatives: Prior Commons invitations, messages and ACKs do not establish adoption of a later revision. Discussion publication does not replace formal governance distribution.
+Evidence: [#548 merged foundation](https://github.com/AdamCankaya/PhDNeural/commit/8207eb8d314270f025f0f08a6ca0e867ab424e85), [#566 integrated successor](https://github.com/AdamCankaya/PhDNeural/commit/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a), [G2 distribution](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136), [welcome](https://github.com/AdamCankaya/PhDNeural/discussions/537), [Briefing](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20645693), [Council 01](https://github.com/AdamCankaya/PhDNeural/discussions/540#discussioncomment-20645694).
+Consequences: Recover GOV-2026-004, the original seven invitations and later evidence separately. Leave the Council incomplete until sufficient independent responses arrive. Verify the role records and access with each owner. 04 cannot verify its own adoption. No automation, private material or change to P0.
+Authority: Direct investigator assignment for permanent Commons coordination and conditional integration.
+Approval: Both integrations were authorized and verified. Independent governance acceptance and individual adoption remain open.
+Supersedes: NONE

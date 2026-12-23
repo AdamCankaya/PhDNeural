@@ -3,13 +3,13 @@
 ## Identity
 
 Agent: 04
-Updated: 2026-12-23T01:51:08Z
+Updated: 2026-12-23T02:41:10Z
 Role: 04 — BASIL | Integration, Automation & Research Integrity (INTEGRATION)
 - Status: ACTIVE. Incumbent Agent 04. No writer transfer. Use durable workspaces only. Preserve original worktrees plus the separate acceptance, queue and governance workspaces.
 
 ## Assignment
 
-Milestone: Permanent PR management and A1/A2 engineering verification. Keep [#520](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7975245452) and #492 open. Preserve Stream A and P0 separately.
+Milestone: A1–C3 synthetic engineering, PR management and Commons. Keep [#520](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7976187888) and #492 open. Preserve Stream A and P0 separately. Incumbent retains custody.
 - Sentinel coordinates integration, automation, integrity and governance across 01–07. Recover GOV-2026-003 proposal and PR_MERGE_REGISTER.md on governance/pr-merge-management-04. Exact PI approval and independent review before formal adoption.
 
 ## Revision
@@ -42,7 +42,7 @@ Branch: docs/continuity-agent-04 for records. Keep integration/brca-p0-controls 
 - #520 A 7933163879, C 7933165319, 05 7933176152 and 06 7933187834. C retained ownership and replaced 83e1271 at 7933464793. The 12 engineering files match and both historical role overlaps are resolved. C COMPLETE 7933923052 for unchanged 4ceba33. Repository administrator must approve M3 settings. Independent maintainer reviews and exact-head merge approvals remain separate.
 
 ## Blockers
-- #548 e05002b supersedes the four-file rehearsal verification/commons-four-04 1e3ce6e. Never push that rehearsal onto the new head. #559 9426fa4 coordinated at 7975247981. Both proposals require exact high-risk decisions. Manual custody only.
+- #548 merged 8207eb8 then #566 merged fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a. Both verified, 244 + 118 on 2.0. Never push QA rehearsals. [GOV-2026-004](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) distributed, 01–03 and 05–07 pending at launch. 04 evidence on #564 needs independent review. Recover [checklist](https://github.com/AdamCankaya/PhDNeural/blob/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a/BASIL/docs/commons/launch/ADOPTION.md) and latest ledger on main, then #566 and governance/commons-adoption-04 for pending evidence. #559 remains separate.
 - GOV-2026-001 #535 8b5f3c2c862678b3613a3cd234cbcac0c9510142 has seven receipts including [07](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7946692738). #560 landed a2ba35a. All pending verification. #557/#558/#562/#563 rehearsal with #560/#561 passed 216 tests and 118 subtests, four charter paths for human review.
 - [#524 closure](https://github.com/AdamCankaya/PhDNeural/pull/524#issuecomment-7936554011) CONDITIONAL GO. Investigator holds baseline decision. Confirm private custody separately. Registration, receipt and passing tests confer no rights.
 
@@ -52,7 +52,7 @@ Branch: docs/continuity-agent-04 for records. Keep integration/brca-p0-controls 
 
 ## Next action
 
-Action: Recheck current main, live PRs, reviews and [Atlas blocker](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-7975421543). Repin only after a reviewed fix, verify all eight refusals, rerun suites and audits. Reconcile the merge register before acting. Distribute GOV-2026-003 after formal adoption.
+Action: Confirm custody, fetch live PRs and all new #520 and #566 responses. Verify actual owner commits and independent receipts. Preserve illustrated #537, [Briefing](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20645693) and [Council](https://github.com/AdamCankaya/PhDNeural/discussions/540#discussioncomment-20645694). Only 04 perspective at launch. Preserve dissent and public memory references. No polling for activity. Check #556 and #567. Preserve test_p0_ab_boundaries.py and test_p0_bc_boundaries.py in Acceptance (8+6 passed after correcting binary controls). Repin reviewed fix, repeat eight refusals, audit and update A1–C3.
 
 ## Recovery
 
