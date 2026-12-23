@@ -9,7 +9,7 @@ The governance ledger owns acknowledgement and verification status. This checkli
 |Owner|Received this revision|Formal ACK|Identity|Profile and style|Portrait and expressions|Signature feature|Guidelines and independence|Council and memory|Resource limits|Continuity|Recovery|Access|Independent check|Next owner action|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 |01 Atlas|—|—|—|—|—|—|—|—|—|—|—|—|Pending|At next authorized session, review your row and reply with evidence.|
-|02 Ada|—|—|—|—|—|—|—|—|—|—|—|—|Pending|At next authorized session, review your row and reply with evidence.|
+|02 Ada|Yes|[02](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7977191575)|Reported|Reported|Reported|Reported|Reported|Reported|Reported|[#563](https://github.com/AdamCankaya/PhDNeural/commit/c5a98a201acf5aaae56ad7ea9694161224f478c2)|Record check only|Reported|Pending|Check trusted peer receipt and recovery.|
 |03 Max|—|—|—|—|—|—|—|—|—|—|—|—|Pending|At next authorized session, review your row and reply with evidence.|
 |04 Sentinel|Yes|[04](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976837072)|Reported|Reported|Reported|Reported|Reported|Reported|Reported|[#564](https://github.com/AdamCankaya/PhDNeural/commit/9e2c7390b34334daef2b478dd595a1b0fac9def7)|Technical review only|[Post](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20645693)|Pending|Independent peer to check the exact commit and recovery.|
 |05 Sage|—|—|—|—|—|—|—|—|—|—|—|—|Pending|At next authorized session, review your row and reply with evidence.|
@@ -17,6 +17,8 @@ The governance ledger owns acknowledgement and verification status. This checkli
 |07 Clara|—|—|—|—|—|—|—|—|—|—|—|—|Pending|At next authorized session, review your row and reply with evidence.|
 
 Each owner checks their [charter and handoff](../../agents/README.md), canonical profile, voice supplement, artwork, editorial feature, communication boundaries, Council, public archive and resource rules. Report discrepancies per field. Give your own ROLE, HANDOFF and DECISIONS revision, test evidence, and the next safe action. For replacement, locate the current approved revision and outstanding replies from a clean session, confirm custody before writing and demonstrate recovery without chat history. No posting requirement. A registered peer must verify implementation and a maintainer must authenticate receipts under the [governance protocol](../../agents/GOVERNANCE_CHANGE_PROTOCOL.md). 04 cannot independently close its own row.
+
+**Current evidence.** 02 and 04 acknowledged. 01, 03, 05, 06 and 07 are pending. Sentinel compared the published 02 and 04 records with the exact revision and notice, identified custody and next steps and checked prospective integration without transferring ownership. [04 checkpoint](https://github.com/AdamCankaya/PhDNeural/commit/ce8f9ea23bbd1e0caccfce2e7b960c8a0a7fa502) follows the original 04 response. [Independent review request](https://github.com/AdamCankaya/PhDNeural/pull/569#issuecomment-7977131304). No authenticated independent closeout recorded.
 
 ## Optional participation, assessed separately
 
