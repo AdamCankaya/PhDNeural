@@ -1,0 +1,72 @@
+{
+  "01": [
+    "01 — BASIL | Data Acquisition & Clinical Endpoints",
+    "A",
+    [
+      "Engineering",
+      "Scientific Research"
+    ],
+    "Existing role",
+    "Endpoint audit #519"
+  ],
+  "02": [
+    "02 — BASIL | Data Engineering & Preprocessing",
+    "B",
+    [
+      "Engineering"
+    ],
+    "Existing role",
+    "Infrastructure #522"
+  ],
+  "03": [
+    "03 — BASIL | Machine Learning & Model Evaluation",
+    "C",
+    [
+      "Engineering",
+      "Scientific Research"
+    ],
+    "Existing role",
+    "Evaluation #521"
+  ],
+  "04": [
+    "04 — BASIL | Integration, Automation & Research Integrity",
+    "INTEGRATION",
+    [
+      "Engineering",
+      "Research Governance"
+    ],
+    "Existing role",
+    "Integration controls #523"
+  ],
+  "05": [
+    "05 — BASIL | Scientific & Statistical Review",
+    "SCIENTIFIC_REVIEW",
+    [
+      "Scientific Research",
+      "Research Governance",
+      "Dissertation Development"
+    ],
+    "Documentation registration accepted by 04. Verify current owner records.",
+    "Independent review #533"
+  ],
+  "06": [
+    "06 — BASIL | Literature Review & Dissertation Development",
+    "SCHOLARSHIP",
+    [
+      "Scientific Research",
+      "Dissertation Development"
+    ],
+    "Documentation registration accepted by 04. Verify current owner records.",
+    "Scholarship proposal #534"
+  ],
+  "07": [
+    "07 — BASIL | Research Governance & Scientific Approvals",
+    "RESEARCH_GOVERNANCE",
+    [
+      "Research Governance",
+      "Dissertation Development"
+    ],
+    "Investigator confirmed registration on 2026-12-22",
+    "Stream B evidence coordination. Review #551 for owner corrections and custody before recovery."
+  ]
+}

@@ -2,6 +2,8 @@
 
 [Semester timeline](phd_basil_timeline_dashboard.html) · [Live timeline](https://adamcankaya.github.io/PhDNeural/BASIL/phd_basil_timeline_dashboard.html) · [Master plan](phd_basil_master_plan.md) · [Roadmap](docs/plans/ROADMAP.md) · [Dissertation](docs/dissertation/DISSERTATION_DRAFT.md)
 
+See [BASIL agent governance](docs/agents/README.md), the [investigator guide](docs/agents/INVESTIGATOR_GUIDE.md) and [dispatch and recovery status](docs/agents/DISPATCH_AND_RECOVERY.md) for current operational coordination.
+
 ## 1. Research question
 
 Does learning how much pathway connectivity to retain improve predictive generalization over a fixed biological architecture under matched search budgets? Which gains can be explained by sparsity alone?

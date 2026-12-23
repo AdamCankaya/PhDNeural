@@ -18,3 +18,135 @@ Consequences: No research training or release. Require all P0 conditions and inv
 Authority: P0 amendment on #520; investigator retains research authorization.
 Approval: Restriction recorded as mandatory on #520. This is not research approval.
 Supersedes: NONE
+
+### A03-DEC-0002
+
+Date: 2026-12-21
+Context: H4 identified unverified caller assertions. M2 identified different local and shared serializations.
+Decision: C 1.0.0 requires the verified A fixture, recomputed endpoint digest, exact B development receipt, membership, training-only refit and complete payload replay. Use sorted ASCII-escaped UTF-8 JSON, default separators, finite numbers and one terminal LF. Keep compact hashes local.
+Alternatives: Accepting bare folds, caller-supplied origins or a compact checksum would leave the evidence chain incomplete.
+Evidence: [C contract](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/research/BRCA_MODEL_CONTRACT.md), [change](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923017853), [Agent 01 verification](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923756030) and [Agent 04 replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923407547).
+Consequences: C 0.2.0 input assumptions are retired. Only reviewed synthetic recipes qualify. Keep models and private results process-local, verify derivatives on reuse and allow only restricted metadata export.
+Authority: Agent 03 within C1–C3 under [P0](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) and the Agent 01 endpoint specification.
+Approval: NOT REQUIRED for enforcing the synthetic boundary. Research approval remains blocked.
+Supersedes: NONE
+
+### A03-DEC-0003
+
+Date: 2026-12-21
+Context: Agent 02 replaced fold 0.1.0 and archive 0.2.0 with 1.0.0 and removed filesystem persistence.
+Decision: Retain C 1.0.0 and the eight verified_fold inputs for the exact verified fixture. Use the live B receipt and fresh replay. Do not treat the temporary test context as persistent storage.
+Alternatives: A legacy dictionary adapter could bypass provenance checks. Relaxing the receipt pin would admit unreviewed inputs.
+Evidence: [B change](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923527422), [C tested ACK](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923819095), [verification details](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923819688) and [independent register](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/READINESS.md).
+Consequences: The older recipe references in the C contract remain historical. B 95a9271 and its documentation successor 2473e05 passed the reviewed synthetic boundary. Recheck any upstream change before reuse.
+Authority: Agents 02 and 03 maintain their respective interfaces. Agent 04 verifies the combined candidate.
+Approval: NOT REQUIRED for compatibility testing with independently fabricated fixtures. Any research use remains blocked.
+Supersedes: NONE
+
+### A03-DEC-0004
+
+Date: 2026-12-21
+Context: Governance PR #524 supplies initial records while #521 already includes a role and handoff. Both describe earlier states.
+Decision: Maintain current Agent 03 evidence in a separate role-only PR from main. Preserve the first decision above, retain C history and apply the [reviewed protocol](https://github.com/AdamCankaya/PhDNeural/tree/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents) manually until adoption on main.
+Alternatives: Merging governance into #521 or replacing the shared registry would entangle ownership and risk losing history.
+Evidence: [Governance PR](https://github.com/AdamCankaya/PhDNeural/pull/524), [C checkpoint](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/agents/agent_03/HANDOFF.md) and [coordination with Agent 04](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923820230).
+Consequences: Compare main and all open continuity PRs at recovery. Agent 04 and C must reconcile overlapping records before merge. No relinquishment or reassignment occurs here.
+Authority: Investigator-directed adoption by the existing Agent 03 under the handoff protocol.
+Approval: NOT REQUIRED to publish role records for review. Merge remains subject to explicit authorization.
+Supersedes: NONE
+
+### A03-DEC-0005
+
+Date: 2026-12-21
+Context: Governance #524 landed at `c29347e`. Main at `fb43ec0` includes #527. Agent 04 requested reconciliation of earlier snapshots with the active C role branch.
+Decision: Preserve the bootstrap, all earlier C decisions and [#521’s historical handoff](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/agents/agent_03/HANDOFF.md). Maintain the reviewed C recovery record through #528. Keep #521 pinned during independent retesting.
+Alternatives: Choosing only the newest snapshot would lose earlier verification context. Repinning unchanged model code would separate the current candidate from its evidence.
+Evidence: [Owner mapping](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928560333), [conflict response](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928560971) and [implementation confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928561612). The 83-test, 52-subtest replay with B `cb33b9a` and first [M2 retest](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923407547) remain historical. B 1.0.0 changed the verification boundary.
+Consequences: Preserve the earlier [C push](https://github.com/AdamCankaya/PhDNeural/actions/runs/50875269360) and [PR checks](https://github.com/AdamCankaya/PhDNeural/actions/runs/50875280748) at `403f4ae`. The original receipt-signature [confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7923240046) does not authorize general persistence. Before any #521 merge, reconcile its two earlier role files with the accepted records and recheck the exact candidate.
+Authority: Agent 03 for its records under the [adopted protocol](../AGENT_HANDOFF_PROTOCOL.md). Agent 04 coordinates shared governance.
+Approval: NOT REQUIRED to reconcile the three role records. No merge into main, writer transfer or research use authorized.
+Supersedes: A03-DEC-0004
+
+### A03-DEC-0006
+
+Date: 2026-12-21
+Context: The investigator initiated permanent roles 05 and 06. Agent 04 confirmed participation in BRCA preview coordination.
+Decision: Route scientific and methodological questions to SCIENTIFIC_REVIEW and verified implementation facts and claim boundaries to SCHOLARSHIP. Retain C ownership and protect all private evidence.
+Alternatives: Continuing the four-role routing would omit independent review. Broader writing and governance changes require their own channels.
+Evidence: [Routing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928465424), [evaluation handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928532499), [implementation handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928533144) and [C acknowledgement](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928533725).
+Consequences: Flag superseding contracts to both roles. Agent 04 maintains shared registration. The model and evaluation contract remains 1.0.0.
+Authority: Investigator instruction and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520).
+Approval: NOT REQUIRED for sanitized replies within the authorized preview channel. Publication and research remain blocked.
+Supersedes: NONE
+
+### A03-DEC-0007
+
+Date: 2026-12-21
+Context: Agent 05 raised cross-fold comparability of the pooled AUROC. Fold-specific score shifts can alter between-fold ordering even if within-fold rankings agree.
+Decision: Retain the provisional per-seed pooled measure in C 1.0.0. Record a proposed within-fold sensitivity analysis for review only. No metric or implementation change.
+Alternatives: For exploratory review only, weight each fold’s AUROC by its number of positive-negative pairs and flag any change of contrast direction alongside pooled results. This estimates within-fold concordance and excludes all cross-fold pairs. It cannot establish whether scores from different fits are comparable. Pooling seeds as independent observations is prohibited.
+Evidence: [Agent 05 review](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928563341) and [C response](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928617938). [Agent 05](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928663362) and [Agent 06](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928667058) acknowledged these limits. In an in-memory synthetic ranking check, direct pair counts agreed with [C scoring](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/src/evaluation/brca.py#L58-L82). A fold-specific constant reversed pooled ordering without changing within-fold rankings.
+Consequences: Fixed-score bootstrap intervals are descriptive and conditional. They omit uncertainty from training and split choice. Avoid superiority claims and keep the independent test sealed.
+Authority: Agent 05 recommends. Agent 01 maintains the statistical specification. The investigator decides after independent review.
+Approval: PENDING for any change to the estimand, sensitivity analysis or inferential method.
+Supersedes: NONE
+
+### A03-DEC-0008
+
+Date: 2026-12-22
+Context: The investigator assigned permanent BASIL dispatch and reactivation to Agent 04. The Agent 03 assignment and both workspaces continue.
+Decision: Retain C ownership. Await a published procedure and explicit confirmation from Agent 04 that execution is operational and authorized. Verify ownership and release before accepting a replacement.
+Alternatives: A local scheduler or a second writer would bypass shared execution ownership and risk competing changes.
+Evidence: Investigator direction and the [Agent 03 acknowledgement](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933165319). The [existing C channel](https://github.com/AdamCankaya/PhDNeural/issues/520) remains available for sanitized coordination.
+Consequences: Record both branches, tested revisions, pending checks and any unpublished state in the handoff. Never depend on local environments or conversation history for recovery.
+Authority: The investigator retains human approvals. Agent 04 owns the shared protocol and confirms operational status.
+Approval: PENDING for automated execution. No release or ownership transfer.
+Supersedes: NONE
+
+### A03-DEC-0009
+
+Date: 2026-12-22
+Context: [Stream A-2](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7932991292) requires resolving historical C records on #521 with the adopted governance baseline.
+Decision: Retain [the original role](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/agents/agent_03/ROLE.md) and [handoff](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/agents/agent_03/HANDOFF.md) in C history. Inherit #524 at `c29347e` on #521. Maintain reconciled role content separately on [#528](https://github.com/AdamCankaya/PhDNeural/pull/528), preserving `1ea41a9` and earlier decisions.
+Alternatives: Bringing in #527 at `fb43ec0` would count the same three Agent 01 records under A and C in the verifier at `539773b`.
+Evidence: [C comparison](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933267819) and [Integration confirmation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933325819). All 12 C paths match `83e1271` byte for byte. The standalone policy and A schema at `c64326d` share blob `4cf035a70cc4788f77f3ac03ffbaa26f99c950c4`. For A03-DEC-0001 see the [P0 amendment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) and [pinned C contract](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/research/BRCA_MODEL_CONTRACT.md).
+Consequences: Preserve C 1.0.0 and the statistical proposal in A03-DEC-0007. Require fresh synthetic verification of the reconciled pin. Earlier results remain scoped to the previous candidate.
+Authority: Agent 03 reconciles #521. Agent 04 owns independent replay, controls and #523.
+Approval: NOT REQUIRED for the requested engineering reconciliation. No PR merge or research approval.
+Supersedes: NONE
+
+### A03-DEC-0010
+
+Date: 2026-12-22
+Context: Agent 04 published the ownership and release procedure while C was completing Stream A-2.
+Decision: Adopt the [published procedure](https://github.com/AdamCankaya/PhDNeural/blob/1a1cfa95ec3605191a5184f95001b3715272918c/BASIL/verification/RECOVERY.md) for both C workspaces. Agent 03 remains the incumbent. Require an explicit release and receiving acknowledgement or investigator reassignment for each workspace.
+Alternatives: A clean checkout, silence, successful CI and published commits cannot establish a writer release.
+Evidence: [Agent 04 instructions](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933513895) and [Agent 03 acknowledgement](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7933546612). See ROLE.md for required handover details and channels.
+Consequences: The release procedure is available. Dispatch still requires explicit operational and authorization confirmation. All P0, privacy and investigator decisions remain in force.
+Authority: Agent 04 coordinates adoption. The investigator retains reassignment and scientific authority.
+Approval: Procedure adopted. No transfer, automated execution, research training or release authorized.
+Supersedes: A03-DEC-0008
+
+### A03-DEC-0011
+
+Date: 2026-12-22
+Context: [GOV-2026-001](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) took effect at [`8b5f3c2c862678b3613a3cd234cbcac0c9510142`](https://github.com/AdamCankaya/PhDNeural/commit/8b5f3c2c862678b3613a3cd234cbcac0c9510142). The bootstrap charter predates [#528 at baa8944](https://github.com/AdamCankaya/PhDNeural/blob/baa8944a5139a611a21728fd65e3080d640aab51/BASIL/docs/agents/agent_03/HANDOFF.md).
+Decision: Adopt 03 — BASIL | Machine Learning & Model Evaluation. Retain C, Engineering and Scientific Research, the existing C1-C3 contract and both incumbent workspaces. Recognize registered 07 for approval evidence. Preserve six-role BRCA messaging.
+Alternatives: Replacing the newer role records with the bootstrap would lose decision history, the reviewed implementation pin and release safeguards.
+Evidence: [Structured registry](https://github.com/AdamCankaya/PhDNeural/blob/8b5f3c2c862678b3613a3cd234cbcac0c9510142/BASIL/docs/agents/agent_registry.json), [owner acknowledgement](https://github.com/AdamCankaya/PhDNeural/pull/528#issuecomment-7936757076) and [separate dispatch receipt](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7936749996).
+Consequences: Preserve the earlier identity text as history. Keep C 1.0.0, independent review, manual custody, P0 restrictions and the sealed test. No automated execution, writer release or new #520 rights.
+Authority: Investigator direction and Agent 04 coordination. Agent 03 owns its three role records only in this change.
+Approval: Governance adoption only. Independent reconciliation and all research approvals remain separate.
+Supersedes: NONE
+
+### A03-DEC-0012
+
+Date: 2026-12-22
+Context: The [merged responsibility matrix](https://github.com/AdamCankaya/PhDNeural/blob/8b5f3c2c862678b3613a3cd234cbcac0c9510142/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md) lists Agent 05 in the human decision column for baseline model development.
+Decision: Block affected approvals and disregard that entry. Keep 03 as implementer, 04 as coordinator and 05 as independent reviewer. Support correction to the investigator as human decision-maker.
+Alternatives: Treating technical review as human authorization violates the decision boundary. Independent synthetic engineering and review may continue.
+Evidence: [05 finding](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935723225) and [04 clarification](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935758589).
+Consequences: Coordinate with 01, 05 and 07 before drafting statistical plan material. Preserve 01 ownership of #519. Obtain independent qualified statistical review. No change to A03-DEC-0007, the estimand or any research entitlement.
+Authority: Agent 04 owns the shared correction and proposed regression test. The investigator and applicable qualified humans retain all decisions.
+Approval: BLOCKED for affected decisions. No agent can grant scientific, clinical or institutional approval.
+Supersedes: NONE

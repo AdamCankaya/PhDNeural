@@ -20,6 +20,11 @@
 - Never schedule local work through Windows automation or a local scheduled agent. Avoid Task Scheduler, detached PowerShell jobs and hidden background launchers.
 - Use GitHub Actions for unattended work. Use an approved self-hosted runner when required. If the necessary runner is unavailable, report the blocker instead of creating a local schedule or detached process.
 
+## Dispatch and session custody
+
+- At startup review the [seven-role adoption checklist](BASIL/docs/agents/DISPATCH_ADOPTION.md). Automatic execution is disabled. Preserve incumbents, active processes and unpublished work in every workspace. Confirm explicit release and receiving ownership or supervised reassignment before a replacement writes. An ACK, timeout, idle IDE, completed task or comment grants no authority.
+- Never run a parallel writer for the same role, branch or exclusive scope. Require signed claim, renewal and release only after approved commissioning. On a collision or uncertain custody stop affected writes, preserve evidence and alert Integration and the investigator. All P0 restrictions remain in force.
+
 ## Permanent agent continuity
 
 - At startup follow [BASIL continuity](BASIL/docs/agents/README.md). Identify your role. Read the registry, shared protocols, recovery runbook, ROLE.md, HANDOFF.md, DECISIONS.md, checkpoint, applicable plans, issues and PRs. Inspect worktree, status, branch and HEAD. Reconcile records and local changes. Confirm previous writer release or investigator reassignment before taking ownership. Preserve all other work.
@@ -28,3 +33,13 @@
 - Keep parent reads targeted and summaries under 15 lines. Delegate multi-file exploration. For two or more independent implementation tracks use up to three concurrent track_worker agents with disjoint paths and explicit checks. Parent reconciles, integrates shared files and runs combined tests.
 - After the full suite passes for multi-file or logic changes run two parallel read-only audit_worker reviews for leakage, lookahead, shapes, NaNs and assumptions, and for requirements and edge cases. Resolve High and Medium findings and rerun the suite. Single-file documentation, configuration and trivial one-line changes are exempt unless requested.
 - Use .venv/bin/python on Linux and macOS. Create missing Windows environments using Python 3.13 where available. Set PYTHONIOENCODING=utf-8 before PowerShell Python one-liners. Use Select-String or pathlib on Windows, never rg or uv. Use .venv-np311 for run_feature_review.py. Limit Windows NeuralProphet training to two workers with 60-second polling.
+
+## Seven permanent BASIL roles
+
+Use BASIL/docs/agents/INVESTIGATOR_GUIDE.md for exact 01–07 session titles and recovery. Match BASIL/docs/agents/agent_registry.json to the charter, dependencies, owner PRs and release evidence. Check COMMUNICATION_MATRIX.md and RESPONSIBILITY_MATRIX.md beside it before assignments. Route engineering to 04 and human decision requirements to 07 for evidence coordination, with decisions reserved to the investigator and qualified authorities. Follow the adopted coordination protocol for #520. Stop affected writes on conflicting records and reconcile with 04. No role grants research permission.
+
+Temporary Cursor sessions, Codex subagents, track workers and auditors have only delegated paths and checks. They inherit no permanent identity, write lease, approval authority or data access.
+
+## Permanent governance adoption
+
+Agent 04 distributes approved changes, tracks replies and verifies evidence for all seven roles. Use BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md and GOVERNANCE_ADOPTION_REGISTER.md. At every start, resumption, replacement, automated run or recovery, match your identity, branch and custody, read current instructions and governance, compare your last acknowledged revision, retrieve open requests and assess compliance before writing. Apply restrictions immediately. Reconcile your own continuity records and return a numeric ACK or BLOCKER with evidence before resuming affected work. Keep independent permitted work moving. Do not infer ownership, approval, execution or research authority from registration or a passing check.

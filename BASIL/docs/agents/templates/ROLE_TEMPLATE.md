@@ -25,6 +25,8 @@ Describe authorized scope and explicit exclusions, including protected data and 
 
 List repository-relative exclusive and shared paths. Name the coordination owner for shared paths.
 
+Document exclusive scopes, approved reviewers and dispatch exclusions. Default to manual only. Point to [dispatch adoption](../DISPATCH_ADOPTION.md). Registration never grants a lease.
+
 ## Policies
 
 Link applicable research-integrity, project and coordination policies. Preserve P0 restrictions.

@@ -1,0 +1,36 @@
+name: BASIL agent dispatch dry run
+on:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  offline:
+    name: BASIL offline agent dispatch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      PYTHONPATH: BASIL/scripts
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            AGENTS.md
+            BASIL/docs/agents
+            BASIL/docs/dispatch_notes
+            BASIL/scripts/agent_dispatch
+            BASIL/tests
+            .github/workflows
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.8'
+      - name: Run offline verification including the two-role replay
+        run: |
+          python3 -m compileall -q BASIL/scripts/agent_dispatch
+          python3 -m agent_dispatch.checks
+          python3 -m agent_dispatch.demo

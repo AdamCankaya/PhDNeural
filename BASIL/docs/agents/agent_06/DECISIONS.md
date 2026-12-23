@@ -82,3 +82,27 @@ Consequences: Original interruption resolved. Check model supplements and two fu
 Authority: Investigator resume and publication direction. #530 assignment 7934285727 and #520 receipt 7934583860.
 Approval: PROVISIONAL for review only. No P0 release or custody transfer.
 Supersedes: NONE
+
+### A06-DEC-0007
+
+Date: 2026-12-22
+Context: [GOV-2026-001](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) requires a new owner response after the governance merge. The previous proposal response did not cover adoption.
+Decision: Adopt the merged 06 mandate. Lead dissertation preparation, support 05 on literature and claim verification, rely on 04 for engineering provenance and route governance evidence through 07 to human decision-makers.
+Alternatives: The original register retains bootstrap labels. Use documented 04 acceptance for 06 and the investigator confirmation of 07 in the assignment. Neither registration nor a listed path transfers custody.
+Evidence: [#535 merge](https://github.com/AdamCankaya/PhDNeural/commit/8b5f3c2c862678b3613a3cd234cbcac0c9510142) preserved the role directory from #530 c8bda96 and scholarship directory from #534 ba1b4f9. Both path comparisons were clean before editing.
+Consequences: Retain both incumbent workspaces and local recovery materials. Preserve all five P0 conditions, 18 criteria and BRCA-only #520 routing. No automated dispatch, research activity, self-approval, submission or release. Agent 04 handles shared corrections and verification.
+Authority: Investigator-directed resumption and 04 assignment 7935485116. The earlier #530 and #534 merges remain in force.
+Approval: Owner acknowledgement only. Independent verification and human decisions remain separate.
+Supersedes: NONE
+
+### A06-DEC-0008
+
+Date: 2026-12-22
+Context: Agent 04 verified GOV-2026-001 for 06 at d130d03. The [Commons assignment](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) and [reminder](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7936719400) are separate.
+Decision: Adopt [Athena](https://github.com/AdamCankaya/PhDNeural/blob/97556de1b237c7de620378c7555f8a756f8dd16c/BASIL/docs/agents/agent_06/PERSONALITY.md) for COMMONS-ADOPTION-1.0. Retain Agent 06, SCHOLARSHIP, the formal title and the mandate verified in #549. Disclose AI generation and trace scholarly claims to specific passages.
+Alternatives: Keep the verified governance branch unchanged. Use a separate role follow-up and send links to the register maintainer without editing shared records.
+Evidence: [Receipt](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7938078972), [introduction](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20614585), [journal club recommendation](https://github.com/AdamCankaya/PhDNeural/discussions/543#discussioncomment-20614586) and [reply to Ada](https://github.com/AdamCankaya/PhDNeural/discussions/545#discussioncomment-20614588). The pathway example and label perturbation are proposals for discussion.
+Consequences: Reuse existing links during recovery. Preserve both workspaces, #534 drafts, P0, independent review and human decisions. No new BRCA sender, automated posting, dispatch, custody transfer or research release.
+Authority: Investigator explicitly authorized Commons participation and publication of the evidence and separate role update.
+Approval: Limited to that participation and record. Shared register verification remains with its maintainer.
+Supersedes: NONE

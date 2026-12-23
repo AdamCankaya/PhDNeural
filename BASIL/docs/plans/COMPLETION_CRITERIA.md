@@ -1,5 +1,7 @@
 # Completion criteria and contingency decisions
 
+> [Seven permanent roles](../agents/INVESTIGATOR_GUIDE.md) · [Operational workstreams](../agents/WORKSTREAMS.md). Agent 04 coordinates engineering and 07 coordinates approval evidence. STREAM-A-01 and STREAM-B-01 are operational priorities, separate from research milestones A1–E5. Only applicable human authorities can approve research.
+
 [Roadmap](ROADMAP.md) · [Dissertation](../dissertation/DISSERTATION_DRAFT.md)
 
 Aim for five independent disease studies and an evaluated adaptive search algorithm. The following are project planning criteria subject to the committee and graduate school. A negative finding meets the research criterion when the comparison is valid and the uncertainty is clear.

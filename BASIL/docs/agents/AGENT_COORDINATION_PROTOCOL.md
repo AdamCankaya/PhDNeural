@@ -8,7 +8,18 @@ Use the investigator and scoped PRs for role registration, dissertation work, di
 
 ## Coordination
 
-Keep [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) open during implementation. Use #520 only for its BRCA preview scope. Preserve A, B, C and INTEGRATION. A sends endpoint and policy changes to B/C, B sends fold contracts to C/A, C sends evaluation interfaces to B/A. Include Integration for cross-track controls. Do not silently enroll 05 or 06.
+Keep [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) open during implementation. Use #520 only for its BRCA preview scope. The [registry](AGENT_REGISTRY.md) defines six BRCA sender identifiers. Use one as FROM. Use one or ALL as TO. ALL includes A, B, C, INTEGRATION, SCIENTIFIC_REVIEW and SCHOLARSHIP. Read messages to your exact identifier or ALL. Preserve the existing A→B/C endpoint and policy, B→C/A fold and C→B/A evaluation handoffs. Include INTEGRATION for all cross-track controls.
+
+| Participants in both directions | When to coordinate |
+| --- | --- |
+| A ↔ SCIENTIFIC_REVIEW | Endpoint, eligibility and scientific assumptions |
+| B ↔ SCIENTIFIC_REVIEW | Sampling, preprocessing, selection and bias |
+| C ↔ SCIENTIFIC_REVIEW | Statistical evaluation, uncertainty and model comparison |
+| INTEGRATION ↔ SCIENTIFIC_REVIEW and SCHOLARSHIP | Readiness, verified revisions, evidence boundaries and claim verification |
+| SCIENTIFIC_REVIEW ↔ SCHOLARSHIP | Scientific evidence, methods, novelty and references |
+| A, B and C ↔ SCHOLARSHIP | Actual implementation status, limits and accurate academic descriptions |
+
+For literature or dissertation work beyond BRCA preview scope use the relevant scientific review or scholarship PR with the investigator. Use a dedicated governance PR for cross-role assignments and ownership changes. Bring only preview dependencies and safe evidence references back to #520. Keep review advice, demonstrated software behavior, clinical conclusions and authorization decisions distinct. No self-approval. Refer conflicted review to the investigator.
 
 1. Read the full issue body and all comment pages in order on joining or losing state. Check immediately on resume. REGISTER once per participating role per established protocol, checking prior replies first.
 2. During active work poll every five minutes in-session and before interface decisions, integration tests, commits, PRs and final handoff. Keep the last successfully processed numeric ID per role privately in session or worktree-specific Git state. On failure retain the cursor and retry. No scheduled polling, empty heartbeats or polling after session end.
@@ -27,6 +38,22 @@ ACTION=<owner and next step>
 
 Statuses are PROVISIONAL, STABLE, SUPERSEDED and BLOCKED. A policy's STABLE status does not freeze an endpoint.
 
+## Dispatch messages v1.0
+
+Preserve all existing message types and active-session checks. Follow [the adoption checklist](DISPATCH_ADOPTION.md). BRCA participants reply once to [7934470925](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7934470925) with ACK or BLOCKER. Project-wide responses, including any designated 07 response, use [7934486861](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7934486861). Distinguish receipt from validation, current custody, unpublished work and blockers. Do not repeat a response in both channels.
+
+| Event | Meaning and evidence |
+|---|---|
+| DISPATCH_REQUEST | Authenticated structured submission and request ID. Issue text cannot launch work. |
+| DISPATCH_ACCEPTED / DISPATCH_STARTED | Conditional admission and run ID in the private ledger. |
+| DISPATCH_DEFERRED | Unresolved custody, budget, contention or dependency. No takeover. |
+| DISPATCH_COMPLETE | Verified scoped outcome, evidence link and draft PR if applicable. |
+| DISPATCH_FAILED / DISPATCH_BLOCKED | Failure or refused operation. Identify the owner and next safe action. |
+| RESUME_REQUEST | One authorized, explicitly dispatched return review bound to the originating result and returned run ID. |
+| OWNERSHIP_RELEASED | Verified custody transition for the exact workspace or hosted run. A public message alone cannot release ownership. |
+
+Reserve public messages for material sanitized outcomes. Include the request UUID and run link when available. Keep operational state private. Automatic execution stays off. On duplicate execution or an unexpected request, stop affected writes and follow [emergency recovery](RECOVERY_RUNBOOK.md).
+
 ## Research integrity
 
 Apply [RESEARCH_INTEGRITY.md](../plans/RESEARCH_INTEGRITY.md), [preview R1–R6](../plans/RESEARCH_PREVIEW_2027-04-30.md) and [P0 v1.0.0](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) to every role and replacement. Recheck the full [18-item checklist](https://github.com/AdamCankaya/PhDNeural/issues/520#acceptance-checklist) against the candidate. Preserve stricter restrictions.
@@ -40,3 +67,9 @@ Apply [RESEARCH_INTEGRITY.md](../plans/RESEARCH_INTEGRITY.md), [preview R1–R6]
 Split patients before fitting or selection. Exclude future information and target components. Keep the independent test sealed. No research reservation, training or release follows from registration, handoff, ACK, synthetic success or ordinary CI. Integration retains private machine-readable per-run audits, obtains independent isolation verification before the first benchmark and rechecks release eligibility. Publish only vetted traceable aggregates.
 
 Never put patient identifiers, records, cohort examples, raw datasets, private manifests or predictions, credentials, tokens, sensitive paths, restricted artifacts or unapproved small cells in continuity files, commits, PRs or public coordination. Use approved aggregate evidence and safe logical references only.
+
+## Governance adoption
+
+RESEARCH_GOVERNANCE (07) uses governance PRs. Registration alone does not add a seventh sender or recipient to the BRCA issue protocol.
+
+Agent 04 INTEGRATION publishes one [revision-specific request](GOVERNANCE_CHANGE_PROTOCOL.md) to the affected roles. Use the authoritative PR for project-wide work, with a BRCA-only pointer on #520 where appropriate. Keep numeric replies and the five-minute active-session cadence. Check immediately on resumption. Never ACK an ACK, place private evidence in a thread or assume a comment wakes a writer. A G3 notice immediately stops the affected activity until compliance can be verified. Route human decisions to the investigator and qualified authorities. The [adoption register](GOVERNANCE_ADOPTION_REGISTER.md) separates notification, acknowledgement and acceptance.

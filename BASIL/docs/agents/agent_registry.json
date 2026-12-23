@@ -1,0 +1,199 @@
+{
+  "roles": [
+    {
+      "id": "01",
+      "title": "01 — BASIL | Data Acquisition & Clinical Endpoints",
+      "identifier": "A",
+      "divisions": [
+        "Engineering",
+        "Scientific Research"
+      ],
+      "summary": "Identify and acquire eligible datasets. Verify access, provenance, integrity and reproducibility. Document patient and specimen eligibility, label mappings, feasibility and approved clinical endpoint contracts.",
+      "exclusive_paths": [
+        "BASIL/docs/agents/agent_01"
+      ],
+      "dependencies": [
+        "05",
+        "07"
+      ],
+      "charter": "BASIL/docs/agents/agent_01/ROLE.md",
+      "handoff": "BASIL/docs/agents/agent_01/HANDOFF.md",
+      "decisions": "BASIL/docs/agents/agent_01/DECISIONS.md",
+      "registration": "Existing role",
+      "implementation": "Endpoint audit #519",
+      "automation_eligible": false,
+      "research_restrictions": "No independent research authorization, protected access or release. P0 applies."
+    },
+    {
+      "id": "02",
+      "title": "02 — BASIL | Data Engineering & Preprocessing",
+      "identifier": "B",
+      "divisions": [
+        "Engineering"
+      ],
+      "summary": "Build adapters, normalized loaders, patient splits, sealed test reservations and reproducible folds. Validate lineage, fit feature transformations on training data only and prevent leakage or synthetic mixing.",
+      "exclusive_paths": [
+        "BASIL/docs/agents/agent_02"
+      ],
+      "dependencies": [
+        "01",
+        "04",
+        "07"
+      ],
+      "charter": "BASIL/docs/agents/agent_02/ROLE.md",
+      "handoff": "BASIL/docs/agents/agent_02/HANDOFF.md",
+      "decisions": "BASIL/docs/agents/agent_02/DECISIONS.md",
+      "registration": "Existing role",
+      "implementation": "Infrastructure #522",
+      "automation_eligible": false,
+      "research_restrictions": "No independent research authorization, protected access or release. P0 applies."
+    },
+    {
+      "id": "03",
+      "title": "03 — BASIL | Machine Learning & Model Evaluation",
+      "identifier": "C",
+      "divisions": [
+        "Engineering",
+        "Scientific Research"
+      ],
+      "summary": "Build baselines, neural models and authorized architecture search. Track training and predictions, reproduce paired comparisons, metrics and statistical evaluation. Separate synthetic tests from approved research.",
+      "exclusive_paths": [
+        "BASIL/docs/agents/agent_03"
+      ],
+      "dependencies": [
+        "01",
+        "02",
+        "05",
+        "07"
+      ],
+      "charter": "BASIL/docs/agents/agent_03/ROLE.md",
+      "handoff": "BASIL/docs/agents/agent_03/HANDOFF.md",
+      "decisions": "BASIL/docs/agents/agent_03/DECISIONS.md",
+      "registration": "Existing role",
+      "implementation": "Evaluation #521",
+      "automation_eligible": false,
+      "research_restrictions": "No independent research authorization, protected access or release. P0 applies."
+    },
+    {
+      "id": "04",
+      "title": "04 — BASIL | Integration, Automation & Research Integrity",
+      "identifier": "INTEGRATION",
+      "divisions": [
+        "Engineering",
+        "Research Governance"
+      ],
+      "summary": "Coordinate Stream A, CI, Actions, dispatch controls, shared governance, recovery and technical dependencies. Maintain P0, isolation and authorization checks, independently verify integration and assess release readiness.",
+      "exclusive_paths": [
+        "BASIL/docs/agents/agent_04",
+        "BASIL/docs/agents/README.md",
+        "BASIL/docs/agents/AGENT_REGISTRY.md",
+        "BASIL/docs/agents/agent_registry.json",
+        "BASIL/docs/agents/AGENT_COORDINATION_PROTOCOL.md",
+        "BASIL/docs/agents/AGENT_HANDOFF_PROTOCOL.md",
+        "BASIL/docs/agents/RECOVERY_RUNBOOK.md",
+        "BASIL/docs/agents/templates",
+        "BASIL/docs/agents/ORGANIZATIONAL_STRUCTURE.md",
+        "BASIL/docs/agents/RESPONSIBILITY_MATRIX.md",
+        "BASIL/docs/agents/COMMUNICATION_MATRIX.md",
+        "BASIL/docs/agents/WORKSTREAMS.md",
+        "BASIL/docs/agents/INVESTIGATOR_GUIDE.md",
+        "BASIL/docs/agents/DISPATCH_AND_RECOVERY.md",
+        "BASIL/docs/agents/DISPATCH_ADOPTION.md"
+      ],
+      "dependencies": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "07"
+      ],
+      "charter": "BASIL/docs/agents/agent_04/ROLE.md",
+      "handoff": "BASIL/docs/agents/agent_04/HANDOFF.md",
+      "decisions": "BASIL/docs/agents/agent_04/DECISIONS.md",
+      "registration": "Existing role",
+      "implementation": "Integration controls #523",
+      "automation_eligible": false,
+      "research_restrictions": "No independent research authorization, protected access or release. P0 applies."
+    },
+    {
+      "id": "05",
+      "title": "05 — BASIL | Scientific & Statistical Review",
+      "identifier": "SCIENTIFIC_REVIEW",
+      "divisions": [
+        "Scientific Research",
+        "Research Governance",
+        "Dissertation Development"
+      ],
+      "summary": "Independently assess design, endpoints, sample size, power, precision, uncertainty, bias, confounding, sensitivity and validity. Challenge claims, maintain scientific risks and prepare committee questions.",
+      "exclusive_paths": [
+        "BASIL/docs/agents/agent_05",
+        "BASIL/docs/scientific_review"
+      ],
+      "dependencies": [
+        "01",
+        "02",
+        "03"
+      ],
+      "charter": "BASIL/docs/agents/agent_05/ROLE.md",
+      "handoff": "BASIL/docs/agents/agent_05/HANDOFF.md",
+      "decisions": "BASIL/docs/agents/agent_05/DECISIONS.md",
+      "registration": "Documentation registration accepted by 04. Verify current owner records.",
+      "implementation": "Independent review #533",
+      "automation_eligible": false,
+      "research_restrictions": "No independent research authorization, protected access or release. P0 applies.",
+      "registration_evidence": "https://github.com/AdamCankaya/PhDNeural/pull/532"
+    },
+    {
+      "id": "06",
+      "title": "06 — BASIL | Literature Review & Dissertation Development",
+      "identifier": "SCHOLARSHIP",
+      "divisions": [
+        "Scientific Research",
+        "Dissertation Development"
+      ],
+      "summary": "Discover and verify literature, manage citations and bibliography, assess gaps, novelty and competing methods. Develop dissertation, papers, publication strategy and supervisor materials with traceable claims.",
+      "exclusive_paths": [
+        "BASIL/docs/agents/agent_06",
+        "BASIL/docs/scholarship"
+      ],
+      "dependencies": [
+        "04",
+        "05"
+      ],
+      "charter": "BASIL/docs/agents/agent_06/ROLE.md",
+      "handoff": "BASIL/docs/agents/agent_06/HANDOFF.md",
+      "decisions": "BASIL/docs/agents/agent_06/DECISIONS.md",
+      "registration": "Documentation registration accepted by 04. Verify current owner records.",
+      "implementation": "Scholarship proposal #534",
+      "automation_eligible": false,
+      "research_restrictions": "No independent research authorization, protected access or release. P0 applies.",
+      "registration_evidence": "https://github.com/AdamCankaya/PhDNeural/pull/532"
+    },
+    {
+      "id": "07",
+      "title": "07 — BASIL | Research Governance & Scientific Approvals",
+      "identifier": "RESEARCH_GOVERNANCE",
+      "divisions": [
+        "Research Governance",
+        "Dissertation Development"
+      ],
+      "summary": "Coordinate Stream B, institutional and ethics determinations, clinical and statistical review, reviewer designation, policy freezes, confidentiality, approval evidence and investigator actions.",
+      "exclusive_paths": [
+        "BASIL/docs/agents/agent_07"
+      ],
+      "dependencies": [
+        "01",
+        "04",
+        "05"
+      ],
+      "charter": "BASIL/docs/agents/agent_07/ROLE.md",
+      "handoff": "BASIL/docs/agents/agent_07/HANDOFF.md",
+      "decisions": "BASIL/docs/agents/agent_07/DECISIONS.md",
+      "registration": "Investigator confirmed registration on 2026-12-22",
+      "implementation": "Stream B evidence coordination. Review #551 for owner corrections and custody before recovery.",
+      "automation_eligible": false,
+      "research_restrictions": "No independent research authorization, protected access or release. P0 applies."
+    }
+  ],
+  "ownership_status": "Proposed for Agent 04 reconciliation. No write lease."
+}
