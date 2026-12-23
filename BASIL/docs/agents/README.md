@@ -52,3 +52,7 @@ Expect exit zero and a validation summary on stdout, with no dataset output or i
 ## Permanent governance
 
 Read the [protocol](GOVERNANCE_CHANGE_PROTOCOL.md), [open adoption work](GOVERNANCE_ADOPTION_REGISTER.md) and [change history](GOVERNANCE_CHANGELOG.md) at startup. Use the [notice](templates/GOVERNANCE_CHANGE_TEMPLATE.md), [response](templates/GOVERNANCE_ACK_TEMPLATE.md) and [final report](templates/GOVERNANCE_ADOPTION_REPORT.md) for each applicable cycle. Agent 04 coordinates distribution and independent technical checks. Agent 07 coordinates Stream B approval evidence. Neither role grants approval.
+
+## Eight identities, seven operational roles
+
+[Proposed GOV-2026-006](GOVERNANCE_CHANGELOG.md#iris-08) records Iris separately in the structured registry’s advisors list. [Desk copy](../commons/ASK_IRIS.md) is unpublished. [Gateway limits](IRIS_GATEWAY.md) preserve the default denial. The operational roster, Commons history and all seven existing writers retain their prior scope.

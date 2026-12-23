@@ -82,3 +82,7 @@ The ledger's approval URL is a reported reference only. An independent reviewer 
 ### Trusted review evidence
 
 Keep ordinary comments as supporting evidence while verification is pending. For VERIFIED or an authority review, a designated independent maintainer first checks the GitHub PR review author against the assigned peer, the exact reviewed subject and scope, and any investigator directive. Preserve that check in a separately reviewed base commit in `BASIL/docs/agents/review_receipts.json`. The file is an array of objects with change (GOV ID), owner (two digits or authority), reviewer (peer ID), revision (governance SHA), subject (implementation commit URL or directive URL), and receipt (exact GitHub PR review permalink). Require one exact match. A same-PR declaration, unauthenticated comment or missing record cannot close verification. No receipt is seeded by this proposal. Ensure independent review and protected base custody before relying on these records. The offline check cannot authenticate a human. A technical review of a role PR remains valid within its original scope.
+
+## Advisory participation
+
+For [GOV-2026-006](GOVERNANCE_CHANGELOG.md#iris-08), keep the seven operational acknowledgements and one advisor response distinct. Sentinel records Iris’s attributable in-session acknowledgement with evidence after approved distribution. Iris cannot write the register, post PR replies or certify compliance. Separate technical review and Adam’s decision precede any live exception. Expansions require a new approved change.

@@ -18,6 +18,9 @@ def fixture(root: Path) -> None:
     for name in ("RESEARCH_INTEGRITY.md", "ROADMAP.md"):
         _write(base.parent / "plans" / name, "fixture")
     _write(base / "GOVERNANCE_ADOPTION_REGISTER.md", "Fabricated adoption register")
+    # Advisory links exist independently of the seven operational writers.
+    _write(base / "IRIS_GATEWAY.md", "Fabricated offline boundary")
+    _write(base / "agent_08/HANDOFF.md", "Advisory handoff, no custody")
     shared = {
         "README.md": ("Start here", "Verification"),
         "AGENT_REGISTRY.md": ("Roles", "Exclusive ownership"),

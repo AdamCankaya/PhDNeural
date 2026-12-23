@@ -195,5 +195,17 @@
       "research_restrictions": "No independent research authorization, protected access or release. P0 applies."
     }
   ],
+  "advisors": [
+    {
+      "id": "08",
+      "name": "Iris",
+      "title": "Biological Expert Advisor",
+      "custodian": "04",
+      "automation_eligible": false,
+      "write_lease": false,
+      "direct_posting": false,
+      "status": "proposed"
+    }
+  ],
   "ownership_status": "Proposed for Agent 04 reconciliation. No write lease."
 }

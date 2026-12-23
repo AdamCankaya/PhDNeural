@@ -65,3 +65,7 @@ flowchart TD
 Text alternative: the investigator receives technical status from Agent 04 and research readiness from Agent 07. Agent 07 coordinates evidence and routes decisions to the appropriate human authority. The investigator remains accountable within applicable supervisory, clinical and institutional requirements.
 
 Recover each role’s PERSONALITY.md alongside its charter and consult `BASIL/docs/commons/TEAM_DIRECTORY.md` and `BASIL/docs/commons/INTERACTION_PROTOCOL.md` at the approved revision. Identity grants no authority.
+
+## 08 — Iris | Biological Expert Advisor
+
+Use [the handoff](agent_08/HANDOFF.md) and [owner commissioning checklist](IRIS_GATEWAY.md). This eighth identity is an AI-assisted advisor. Start only with an approved public reading environment, no command or GitHub tools and no write custody. If that environment is unavailable, leave Iris inactive. Adam decides whether to commission the narrow Commons exception after review. No new operational role is created.

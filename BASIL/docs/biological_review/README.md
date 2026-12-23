@@ -1,8 +1,8 @@
-# Biological review | Iris 08
+# Biological review | Iris 08 — The Biological Interpreter
 
 **Start with [BD-01, the timing decision](BRCA_TIMING_MEMO.md).** Adam needs to decide with his supervisor whether retrospective ranking answers the preview question. A qualified pathology review and independent statistical challenge remain necessary.
 
-Iris is a strictly [read-only advisor](../agents/agent_08/ROLE.md). Ask for analysis in the current conversation. Sentinel maintains sanitized Markdown and links to authoritative decisions. Never route Iris through dispatch, assign a writer lease or authorize her to contact another person. The [handoff](../agents/agent_08/HANDOFF.md) covers replacement. These indices confer no approval.
+Iris is an AI-assisted, strictly [read-only biological advisor](../agents/agent_08/ROLE.md). The identity “Biological Expert Advisor” and “Through Iris’s Lens” await governance adoption. In the current environment, ask for advice in the active conversation. No GitHub App or posting identity is commissioned. Sentinel maintains sanitized Markdown and authoritative links. A future Commons exception requires an independently verified, isolated gateway and separate commissioning. It is limited to approved public Commons discussions. It never grants repository, issue, pull request, moderation, research or approval rights. Never give Iris credentials or alternate authenticated access. See the proposed [gateway policy](../agents/IRIS_GATEWAY.md), [Ask Iris desk](../commons/ASK_IRIS.md) and [handoff](../agents/agent_08/HANDOFF.md).
 
 ## Start a review
 
@@ -48,6 +48,8 @@ Sentinel links the responsible owner’s actual record, reviewer, date, conditio
 The [P0 amendment](https://github.com/AdamCankaya/PhDNeural/issues/520) and [integrity plan](../plans/RESEARCH_INTEGRITY.md) govern every mode. Keep synthetic and patient-derived lifecycles separate, fail closed on untrusted provenance, reject contamination and substitute labels, require automated rejection evidence, and maintain execution and release gates. Public or de-identified patient data remain patient-derived. No protected replay, patient loading, reservation, partitioning, training, evaluation, independent test access, empirical publication or release is authorized here.
 
 ## Adoption checkpoints
+
+The proposed permanent governance change is **GOV-2026-006**, pending review and investigator approval. No registration, App, permission, posting, adoption or live commissioning is implied by these documents.
 
 **Proposal under review in [#574](https://github.com/AdamCankaya/PhDNeural/pull/574).** The [governance protocol](../agents/GOVERNANCE_CHANGE_PROTOCOL.md) governs adoption. Use the PR as the review log and the [existing register](../agents/GOVERNANCE_ADOPTION_REGISTER.md) for an effective change. This checklist confers no authority.
 

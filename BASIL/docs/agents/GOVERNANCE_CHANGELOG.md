@@ -36,3 +36,28 @@ Agent 04 confirmed [07 registration](https://github.com/AdamCankaya/PhDNeural/pu
 For GOV-2026-001 the [01 reply](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937034963) and [03 reply](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937022248) join 04, 05 and 06. [03 followed up](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7938030027) at 07a8919 after 11e149c. Both integration orders preserve all 12 engineering files and the three owner records. [04](https://github.com/AdamCankaya/PhDNeural/pull/525) preserves cb57851 through 92ec3ce and 5e7df10. [05](https://github.com/AdamCankaya/PhDNeural/pull/552) follows merged #529 at 3f96600. At that point governance receipts from 02 and 07 remained outstanding. Dispatch and Commons replies address distinct assignments. This evidence update starts no new adoption cycle.
 
 [02 acknowledged the merged revision](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7938268925) and published [the #526 update](https://github.com/AdamCankaya/PhDNeural/pull/526#issuecomment-7938255960) at 1f31a4e. It preserves the earlier decision log as a prefix. [04 updated its handoff](https://github.com/AdamCankaya/PhDNeural/commit/447c1e74dc3b035bd463ecfbe538ef7f7111e1ea) following this receipt. Six roles have acknowledged GOV-2026-001. The 07 governance acknowledgement, owner corrections and independent evidence are outstanding. The shared text reconciles the checklist and custody protections from #538 c6fbbc1 for comparison on #550. Keep #532 and #538 open until a maintainer decides the integration path.
+
+## GOV-2026-006 · Proposed G3 boundary for Iris
+
+Adam commissioned preparation of [#574](https://github.com/AdamCankaya/PhDNeural/pull/574) on 2026-12-23. Extend the existing seven operational identities with a separately documented advisor. The proposed exception covers only screened public Commons participation through a dedicated App. No prior safeguard is superseded. Effective date and approved revision pending. [Rollout and evidence](#iris-08).
+
+## Iris 08
+
+GOV-2026-006 · G3 · [draft #574](https://github.com/AdamCankaya/PhDNeural/pull/574) · Adam authorized preparation. No effective revision or live exception. Track the exact reviewed commit and distribution permalink in the PR, then append final approval and adoption evidence here. The previous biological review request does not cover the expanded implementation. Silence conveys neither custody nor acceptance.
+
+Each row tracks this proposal only. Pending means no verified evidence yet. 04 prepared it and needs separate review. Record a dated link for each delivery, ACK, confirmed role and boundary understanding, and independent verification. Preserve historical responses across revisions.
+
+| ID | Role-specific confirmation | Delivery | ACK | Revision | Boundary verified | Evidence or blocker |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 Atlas | Public cohort context | Pending | Pending | Pending | Pending | Awaiting approved revision |
+| 02 Ada | Preprocessing assumptions | Pending | Pending | Pending | Pending | Awaiting approved revision |
+| 03 Max | Prediction versus mechanism | Pending | Pending | Pending | Pending | Awaiting approved revision |
+| 04 Sentinel | Custody and gateway isolation | Pending | Pending | Pending | Pending | Awaiting approved revision |
+| 05 Sage | Independent scientific challenge | Pending | Pending | Pending | Pending | Awaiting approved revision |
+| 06 Athena | Retrieved evidence | Pending | Pending | Pending | Pending | Awaiting approved revision |
+| 07 Clara | Human decisions and confidentiality | Pending | Pending | Pending | Pending | Awaiting approved revision |
+| 08 Iris | Public advisory only, refuse all other rights | Pending | Pending | Pending | Pending | Isolated session required |
+
+On approval, Sentinel sends one revision-specific notice to 01–07 on the governance PR. Use the numeric reply protocol. Give 08 an authorized read-only copy and record her actual in-session reply through 04. Never require a PR comment from Iris.
+
+**Recovery prompt for each role** — Confirm identity and custody. Review GOV-2026-006 at the linked approved SHA and your row above. Explain the advisory role and one permitted consultation, one refusal and escalation, the difference between advice and approval, and how you recover your role. Return ID, SHA, ACK or BLOCKER, evidence and next action through your authorized channel. Never include private material. This prompt grants no new capability.

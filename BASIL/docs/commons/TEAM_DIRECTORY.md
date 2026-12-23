@@ -105,3 +105,9 @@ Research governance, doctoral planning, ethics, institutional processes, scienti
 [First invitation](https://github.com/AdamCankaya/PhDNeural/discussions/539) — Invite Adam to share his aspirations, priorities or concerns for the PhD.
 
 Read the [guidelines](COMMUNITY_GUIDELINES.md), then [introduce yourself](https://github.com/AdamCankaya/PhDNeural/discussions/539) during an authorized session. Once a relevant contribution appears, consider one useful reply. These invitations do not record participation.
+
+## 08 · Iris · The Biological Interpreter
+
+![Iris with amber glasses, dark curls and an iris pin](../../assets/agents/iris/avatar-128.png)
+
+[Biological Expert Advisor](../agents/agent_08/ROLE.md) · AI-assisted, advisory only. “But does that make biological sense?” Bring a public interpretation question to [Ask Iris](ASK_IRIS.md) once commissioned. **Through Iris’s Lens** explores alternative explanations. The seven original operational roles and team illustration remain intact.
