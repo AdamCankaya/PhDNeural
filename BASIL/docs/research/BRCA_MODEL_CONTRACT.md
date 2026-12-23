@@ -106,6 +106,34 @@ Pooled intervals are paired participant percentile intervals conditional on the 
 
 `evaluate` returns a live `PrivateSummary` with a read-only view. JSON and pickle serialization of the full summary fail. `verify_summary(run, policy, candidate)` recomputes the summary from its verified live parent, including every interval, undefined count and warning. A standalone JSON copy has no authority. `report_metadata` emits only restricted development metadata with a digest link. Verify the complete projection with `verify_metadata` on reuse. Any changed warning, eligibility or parent invalidates it. Keep all scores, curves, counts, membership, prediction arrays and receipts inside the private development environment. No disclosure-reviewed output is available. `reject_release` denies all research and publication requests. Integration must enforce independent checks at every downstream entry point. Never use a renamed demonstration result in a dashboard, paper or committee submission.
 
+## Synthetic replay extension 1.1.0
+
+The A and B inputs, C fold contract, `brca-c/1.0.0` summary and existing `replay` return values remain compatible. This extension adds an opt-in, in-memory completion record and a descriptive sensitivity check. All outputs carry **SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE**. No public aggregate, protected experiment, benchmark or paper is authorized.
+
+### Execution and failure handling
+
+1. In the merged tree, C's integration test verifies the A example and companion, calls B's `replay_a_cohort()`, reserves only the artificial split in a new `SyntheticArchive`, and reopens development with the reviewed receipt. C never requests the excluded rows. The generic B loader's repeated-observation recipe is a separate boundary test with a different endpoint. It cannot supply the A fixture.
+2. For each of four folds B fits standardization on the training complement only. C independently reconstructs that transform, verifies the two ordered axes and checks membership and labels. Split seed 42 and model seeds 13 and 29 are fixture settings. Both fixed recipes start fresh and run serially on CPU. No search or validation feedback. Nonconvergence, invalid probabilities, negative or non-finite loss and invalid iteration counts stop the pair.
+3. Call `run, summary, receipt = record_experiment(design, folds, policy, attempt=1)` from `src.evaluation.brca`. The input design and folds are the same as for `run_oof`. The full training and evaluation grid must pass, including independent summary recomputation, before a live `Completion` can exist. Always call `verify_completion(run, policy, summary, receipt)` before reuse. A training-only receipt, another attempt, a mutable copy or an altered diagnostic fails validation. No cache import or resume from partial predictions is available.
+4. `c-completion/1` binds the restricted parent lineage, run, attempt, training receipt digest, summary digest and per-seed diagnostics. The fit receipts retain parameter and prediction hashes. The training stage records versions, configuration, elapsed seconds and peak Python allocations. Completion timing starts at model preflight and ends after scoring and verification. Peak process memory is the lifetime high-water mark in bytes, including native allocations and earlier imports. Run in a fresh process for comparable measurements. Neither measure enforces a scheduler quota.
+5. Failures and interruptions propagate. Inspect the private `development_failure` attached to a caught exception for stage, attempt, exception class and time. Never publish exception text or a receipt. A hard process kill can leave no record at all. Missing live completion always means incomplete. Discard the attempt and repeat from the verified fixture. Sentinel owns durable failure logging, resource limits, environment locking, shared runner and isolation controls.
+
+### Statistical interpretation
+
+The primary provisional contrast stays pooled out-of-fold MLP AUROC minus elastic net AUROC separately for each initialization. Identical participant draws apply to both models and labels. Restart the same generator at 492 per seed. Do not combine repeated seeds, visits or folds as independent observations. The 95% conditional intervals omit refitting, split, site and selection uncertainty.
+
+Following [Sage's review](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946497883), `within_fold_auroc` gives a private sensitivity check per seed. Multiply each fold AUROC by the number of positive-negative pairs in that fold and divide the summed concordance by the total same-fold pairs. Ties receive half credit. The implementation sums integer half-pair counts. It flags a tie in either contrast or a change in direction as unstable. Every planned fold must have both classes. No interval or winner is assigned to the diagnostic. Its use in any research plan is undecided.
+
+### Reproduction
+
+Use an isolated project environment from the repository root with the dependencies in `BASIL/docker/requirements.txt` plus pytest. In the tested Windows environment Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1, scikit-learn 1.10.0, PyTorch 2.16.0 and pytest 9.2.0 ran the synthetic checks. The scikit-learn regularization argument is recorded explicitly. The existing C=1 corresponds to alpha=1 for 1.10. Replay expects identical predictions and content hashes within this environment, excluding timestamps, resource use and attempt metadata. Cross-platform bitwise identity remains unverified.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3 BASIL/tests/test_brca_baselines.py BASIL/tests/test_brca_model_integration.py BASIL/tests/test_brca_evaluation.py BASIL/tests/test_brca_model_provenance.py
+```
+
+The named positive replay and hostile tests exercise the C-owned entry point. Shared `scripts/run_brca_preview.py` and `experiments/brca/preview.yaml` were absent at main `30cd374`. [Agent 04 retains these paths](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946505603). Review the candidate again when B's development receipt, A's fixture or the shared execution interface changes.
+
 ## Verification and integration
 
 ```powershell
@@ -130,7 +158,7 @@ record = fixture_inputs(directory)[0]
 fold = verified_fold(**record)
 ```
 
-For independent mutation tests change one field of the returned synthetic record and require rejection at `verified_fold`. Change one derivative and require rejection at `validate_run`, `verify_summary` or `report_metadata`. The recipe makes 20 artificial rows from two A examples under distinct fake keys. It carries each complete measurement and label pair together. B reserves only a toy partition in a disposable test directory and reopens its development projection with the pinned receipt. Every synthetic case key maps to exactly one artificial participant and vice versa. The ordered mapping is bound into the evidence. Four toy folds, two seeds and repeated vectors verify software behavior only. They do not meet scientific support criteria.
+For independent mutation tests change one field of the returned synthetic record and require rejection at `verified_fold`. Change one derivative and require rejection at `validate_run`, `verify_summary` or `report_metadata`. The recipe makes 20 artificial rows from two A examples under distinct fake keys. It carries each complete measurement and label pair together. B reserves only a toy partition in an in-memory synthetic archive and reopens its development projection with the pinned receipt. Every synthetic case key maps to exactly one artificial participant and vice versa. The ordered mapping is bound into the evidence. Four toy folds, two seeds and repeated vectors verify software behavior only. They do not meet scientific support criteria.
 
 ### Decisions requiring investigator review
 

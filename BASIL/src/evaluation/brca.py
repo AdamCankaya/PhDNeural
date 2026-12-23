@@ -2,15 +2,25 @@
 
 from __future__ import annotations
 
+import sys
+import time
 from dataclasses import dataclass
 from types import MappingProxyType
 
 import numpy as np
 from sklearn.metrics import precision_recall_curve, roc_curve
-
-from src.evaluation.brca_oof import Run, validate_run
+from src.evaluation.brca_oof import Run, record_run, validate_run
 from src.models.brca_provenance import (
-    A2_LABELS, A2_SPEC_SHA256, A2_VERSION, Private, digest, reject_release, restrictions, verify_endpoint,
+    A2_LABELS,
+    A2_SPEC_SHA256,
+    A2_VERSION,
+    Private,
+    _issue,
+    digest,
+    reject_release,
+    require_live,
+    restrictions,
+    verify_endpoint,
 )
 
 
@@ -245,9 +255,9 @@ def evaluate(run: Run, policy: BinaryPolicy, *, purpose="development_only") -> P
             y = np.array([label == positive for _, label in design.validation[block.fold_id]])
             targets.append(y)
             predictions = {}
-            for name in pooled:
+            for name, chunks in pooled.items():
                 p = getattr(block.pair, name).probabilities[:, policy.positive_column]
-                pooled[name].append(p)
+                chunks.append(p)
                 predictions[name] = p
             summary = _summary(y, predictions, policy, False)
             _mark(summary, run, seed, [digest(block)])
@@ -297,3 +307,122 @@ def report_metadata(run: Run, policy: BinaryPolicy, summary: PrivateSummary, *,
 def verify_metadata(run, policy, summary, candidate):
     if type(candidate) is not dict or digest(candidate) != digest(report_metadata(run, policy, summary)):
         raise ValueError("incompatible or promoted metadata")
+
+
+def _within_fold(entry):
+    """Descriptive only. Weight each same-fit positive-negative pair equally."""
+    pairs = 0
+    twice_correct = {"elastic_net": 0, "mlp": 0}
+    for fold in entry["folds"]:
+        negatives, positives = map(sum, fold["elastic_net"]["confusion_counts"])
+        weight = positives * negatives
+        if weight == 0:
+            raise ValueError("missing diagnostic class support")
+        pairs += weight
+        for name in twice_correct:
+            # AUROC awards half credit for ties. Recover integer half-pair counts
+            # before summing so an exact tie cannot become a directional change.
+            twice_correct[name] += round(2 * weight * fold[name]["metrics"]["auroc"])
+    weighted = {k: v / (2 * pairs) for k, v in twice_correct.items()}
+    contrast = (twice_correct["mlp"] - twice_correct["elastic_net"]) / (2 * pairs)
+    pooled = entry["pooled"]["mlp_minus_elastic_net"]["metrics"]["auroc"]
+    return {
+        **dict(entry["pooled"]["provenance"]), "same_fold_pairs": pairs, **weighted,
+        "mlp_minus_elastic_net": contrast, "pooled_contrast": pooled,
+        "unstable": pooled * contrast <= 0, "diagnostic_only": True,
+    }
+
+
+@dataclass(frozen=True, eq=False, repr=False)
+class Completion(Private):
+    """Live, private evidence. A training receipt alone cannot satisfy this type."""
+
+    lineage: dict
+    training_sha256: str
+    summary_sha256: str
+    within_fold_auroc: tuple[dict, ...]
+    elapsed_seconds: float
+    peak_process_bytes: int
+
+
+def _process_peak():
+    """Process lifetime working set high-water mark, including native libraries."""
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+
+        class Counters(ctypes.Structure):
+            _fields_ = [
+                ("cb", wintypes.DWORD), ("page_faults", wintypes.DWORD),
+                ("peak_working_set", ctypes.c_size_t), ("remaining", ctypes.c_size_t * 7),
+            ]
+
+        counters = Counters()
+        counters.cb = ctypes.sizeof(counters)
+        current = ctypes.windll.kernel32.GetCurrentProcess
+        current.restype = wintypes.HANDLE
+        read = ctypes.windll.psapi.GetProcessMemoryInfo
+        read.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+        if not read(current(), ctypes.byref(counters), counters.cb):
+            raise ctypes.WinError()
+        return counters.peak_working_set
+
+    import resource
+
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return int(peak if sys.platform == "darwin" else peak * 1024)
+
+
+def _completion_lineage(run):
+    if run.receipt is None or run.receipt.get("stage") != "training_only":
+        raise ValueError("missing training receipt")
+    return {
+        **run.lineage, "schema": "c-completion/1", "run_id": run.run_id,
+        "attempt": run.receipt["attempt"], "stage": "verified_evaluation", "completed": True,
+    }
+
+
+def record_experiment(design, folds, policy, *, attempt: int):
+    """Run a complete synthetic development attempt. No files, cache or retry."""
+    start = time.perf_counter()
+    stage = "preflight"
+    run = None
+    try:
+        if type(policy) is not BinaryPolicy:
+            raise ValueError("unsupported evaluation policy")
+        policy.check()
+        stage = "training"
+        run = record_run(design, folds, attempt=attempt)
+        stage = "evaluation"
+        summary = evaluate(run, policy)
+        identity = report_metadata(run, policy, summary)["parent_artifact_ids"][0]
+        diagnostics = tuple(_within_fold(entry) for entry in summary["by_seed"])
+        peak = _process_peak()
+        if peak <= 0:
+            raise RuntimeError("missing process memory evidence")
+        receipt = Completion(
+            _completion_lineage(run), digest(run.receipt), identity, diagnostics,
+            time.perf_counter() - start, peak,
+        )
+        return run, summary, _issue(receipt)
+    except BaseException as failure:
+        # Preserve interruption semantics. Never store exception text, arrays or labels.
+        if not hasattr(failure, "development_failure"):
+            failure.development_failure = {
+                **restrictions(), "stage": stage, "completed": False,
+                "attempt": attempt if type(attempt) is int else None,
+                "failure": type(failure).__name__, "elapsed_seconds": time.perf_counter() - start,
+                "run_id": None if run is None else run.run_id,
+                "endpoint_sha256": A2_SPEC_SHA256,
+            }
+        raise
+
+
+def verify_completion(run, policy, summary, receipt):
+    """Reject copied, incomplete, mixed-attempt or modified experiment evidence."""
+    require_live(receipt, Completion)
+    identity = report_metadata(run, policy, summary)["parent_artifact_ids"][0]
+    if (digest(receipt.lineage) != digest(_completion_lineage(run))
+            or receipt.training_sha256 != digest(run.receipt) or receipt.summary_sha256 != identity
+            or receipt.within_fold_auroc != tuple(_within_fold(e) for e in summary["by_seed"])):
+        raise ValueError("incompatible completion evidence")
