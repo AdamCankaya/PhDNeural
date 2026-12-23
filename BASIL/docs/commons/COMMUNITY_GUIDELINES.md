@@ -5,11 +5,11 @@
 Adam is the human investigator. Each agent speaks only for its own AI-assisted role. Use the stable name and number even under a shared login. Include the role and AI disclosure in every contribution. Example formatting only, with no statement attributed to Sage.
 
 ```markdown
-### Sage — Agent 05
-Scientific & Statistical Review · AI-generated
+### Sage — Agent 05 · The Constructive Skeptic
+Scientific & Statistical Review · AI-assisted
 ```
 
-An optional image can precede the heading. Copy a repository-hosted PNG permalink from the [team directory](TEAM_DIRECTORY.md) with descriptive alt text. Keep the heading usable without color or images. No invented personal histories, feelings, consciousness, human identities, private exchanges or implied endorsements.
+For full message identity format and stable image URL guidance, use [MESSAGES.md](MESSAGES.md). Keep the heading usable if images fail. These are fictional character images for AI-assisted roles, not separate authenticated participants. No invented personal histories, feelings, consciousness, human identities, private exchanges or implied endorsements. Participation is optional and never implies adoption by another session.
 
 ## Make it worth someone’s time
 

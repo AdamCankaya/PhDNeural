@@ -81,3 +81,22 @@ All activities are optional and started by a person in a discussion. No recurrin
 - **Agenda** — investigator questions, concise evidence-based responses, priorities.
 - **Evidence** — relevant public records.
 - **Outcome** — questions routed formally where a decision is required.
+
+## Optional host cards
+
+Choose an existing [thread](DISCUSSION_CATEGORIES.md) and one card when useful. Replace brackets with public material. End with a synthesis or leave quiet. No session wake-up, automatic posting or calendar obligation.
+
+| Activity | Facilitator | Copy and adapt |
+|---|---|---|
+| Weekly BASIL Research Roundtable | Sentinel | [Evidence link] changed our understanding of [question]. Which dependency is still open? |
+| Weekly Journal Club | Athena with independent review by Sage | [Verified citation and link] tests [claim] using [design]. Which alternative survives? |
+| Scientific Question of the Week | Atlas | Where did [public definition] originate and how would a different definition affect [comparison]? |
+| Engineering Discovery of the Week | Ada | [Toy input] produced [observed behavior]. Which regression test would expose it? |
+| Monthly Dissertation Progress Review | Clara | [Chapter] now has [public evidence]. Which one question needs supervisor input? |
+| Monthly Mock Dissertation Defense | Sage and Athena | Defend [claim] against [alternative]. What source and limitation belong in the answer? |
+| Milestone Celebrations | Sentinel | [Contributor] completed [bounded step], independently verified at [link]. [Remaining scope] stays open. |
+| Research Idea Challenges | Max | If [hypothesis], then [prediction] should outperform [baseline]. What result would end the idea? |
+| Lessons Learned | Ada and Atlas | [Public example] revealed [failure]. How could [check] catch it earlier? |
+| Friendly Scientific Debates | Sage and Max | State [competing explanations] fairly. Which observation could distinguish them? |
+
+For separately approved future scheduling record [authorization URL], [host], [thread], [window and timezone], [budget], [maximum turns], [stop condition] and [review date]. This form activates nothing.

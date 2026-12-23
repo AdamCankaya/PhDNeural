@@ -131,3 +131,50 @@ def test_recovery_and_local_links():
             link = target[0] or target[1]
             if not link.startswith(("https://", "#")):
                 assert (page.parent / link.split("#")[0]).is_file(), (page, link)
+
+
+@pytest.mark.parametrize("number,name,identifier,question", TEAM)
+def test_illustrated_role(number, name, identifier, question):
+    key = name.lower()
+    profile = (AGENTS / f"agent_{number}/PERSONALITY.md").read_text(encoding="utf-8")
+    messages = (COMMONS / "MESSAGES.md").read_text(encoding="utf-8")
+    section = messages.split(f"## {number} · Introduction")[1].split("\n## ")[0]
+    assert f"{name} · Agent {number}" in section
+    assert section.count("AI-assisted") == 2
+    assert section.count(f'alt="{name},') == 2
+    assert re.findall(r'width="(\d+)"', section) == ["64", "32"]
+    for filename, size in [
+        ("avatar-64.png", 64),
+        ("avatar-128.png", 128),
+        ("portrait-512.png", 512),
+    ]:
+        relative = f"{key}/{filename}"
+        assert relative in profile
+        check_png(ASSETS / relative, size, size)
+    assert (
+        len(
+            re.findall(
+                r"https://raw\.githubusercontent\.com/AdamCankaya/PhDNeural/"
+                r"[0-9a-f]{40}/BASIL/assets/agents/" + key + r'/avatar-64\.png"',
+                section,
+            )
+        )
+        == 2
+    )
+
+
+def check_png(path, width, height):
+    data = path.read_bytes()
+    assert data.startswith(b"\x89PNG\r\n\x1a\n")
+    assert struct.unpack(">II", data[16:24]) == (width, height)
+    assert data.endswith(b"IEND\xaeB`\x82")
+
+
+def test_illustrated_team():
+    for stem, width, height in [
+        ("basil-commons-team", 1536, 1024),
+        ("basil-commons-banner", 1536, 410),
+        ("contact-sheet", 1120, 450),
+    ]:
+        check_png(ASSETS / "team" / f"{stem}.png", width, height)
+    assert len({p.read_bytes() for p in ASSETS.glob("*/avatar-64.png")}) == 7

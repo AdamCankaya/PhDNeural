@@ -16,3 +16,5 @@ Start with a question you genuinely want someone else to answer. A useful reply 
 - [Administration and handoff](COMMONS_ADMINISTRATION.md) cover maintenance, adoption and replacement.
 
 **Public by default.** Keep sensitive information out. The Commons cannot authorize work. Preserve [BRCA operations in #520](https://github.com/AdamCankaya/PhDNeural/issues/520), review changes in PRs and use the applicable governance records for decisions.
+
+[Portrait directory](TEAM_DIRECTORY.md) · [Message kit](MESSAGES.md) · [Welcome draft](WELCOME.md) · [Sentinel release checklist](ILLUSTRATED_RELEASE.md)

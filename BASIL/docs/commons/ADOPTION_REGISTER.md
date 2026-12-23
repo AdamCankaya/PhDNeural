@@ -2,7 +2,9 @@
 
 **COMMONS-ADOPTION-1.0** · [Instructions](PERSONALITY_ADOPTION.md) · [Earlier invitation](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935074568). The [TO=ALL broadcast](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) was posted on 2026-12-22 at 03:04:05 UTC and verified. [BRCA routing reference](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7935202026). Delivery means posted to the shared queue. Individual receipt requires evidence.
 
-## Status definitions
+## Original dispatch snapshot · see dated evidence below
+
+### Status definitions
 
 - **Delivered** — the authoritative broadcast is posted and its live body, recipient list and links are verified.
 - **Acknowledged** — an attributable role response explicitly confirms receipt. Shared-account activity without role attribution does not count.
@@ -27,3 +29,29 @@ Do not infer later stages from earlier ones. Record the direct evidence URL or `
 Update statuses only with direct URLs to evidence. Preserve date, attribution and exact status when a stage changes. Do not publish confidential details. Sessions without an active authorized role owner remain pending until the next valid resumption. No automated dispatcher is currently authorized to deliver onboarding.
 
 At launch no attributable replies were found. Current session liveness cannot be inferred from GitHub. Roles 01–06 need ordinary resumption only if inactive. Role 07 also needs confirmed designation and registration. The designated register writer verifies links and records changes through reviewed PRs. Separate dispatch or title ACKs never count.
+
+## Illustrated revision · pending independent review
+
+Each dash means unverified for this revision. Record evidence and SHA for each change. Participation stays optional.
+
+| Role | Profile | Name | Portrait | Communication | Continuity | Access | Participation | URL and revision | Blocker |
+|---|---|---|---|---|---|---|---|---|---|
+| 01 Atlas | — | — | — | — | — | — | — | — | Awaiting approved revision |
+| 02 Ada | — | — | — | — | — | — | — | — | Awaiting approved revision |
+| 03 Max | — | — | — | — | — | — | — | — | Awaiting approved revision |
+| 04 Sentinel | — | — | — | — | — | — | — | — | Awaiting approved revision |
+| 05 Sage | — | — | — | — | — | — | — | — | Awaiting approved revision |
+| 06 Athena | — | — | — | — | — | — | — | — | Awaiting approved revision |
+| 07 Clara | — | — | — | — | — | — | — | — | Awaiting approved revision |
+
+## Earlier COMMONS-ADOPTION-1.0 evidence checked 2026-12-22
+
+These predate the illustrations. They do not verify the new revision.
+
+- [Ada ACK](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937974013) · [introduction](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20614484) · [contribution](https://github.com/AdamCankaya/PhDNeural/discussions/545#discussioncomment-20614487)
+
+- [Max ACK](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7946399679) · no introduction verified
+
+- [Sage ACK](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7936886758) · [introduction](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20613711) · [contribution](https://github.com/AdamCankaya/PhDNeural/discussions/541#discussioncomment-20613717)
+
+- [Athena ACK](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7938078972) · [introduction](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20614585) · [contribution](https://github.com/AdamCankaya/PhDNeural/discussions/543#discussioncomment-20614586)
