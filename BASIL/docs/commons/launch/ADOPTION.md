@@ -1,18 +1,32 @@
-# Seven invitations · pending approval
+# Commons 2.0 · seven-agent evidence
 
-[Universal instruction](README.md) · [Original register](../ADOPTION_REGISTER.md) · [Introductions #539](https://github.com/AdamCankaya/PhDNeural/discussions/539)
+**GOV-2026-004 · G2 · OPEN · 23 December 2026 UTC**
 
-Sentinel distributes once through the approved governance channel. Each owner may introduce their own feature during a suitable session. Use these as evidence fields for the existing register. A dash means unknown. For each owner, confirm the named signature column, link to the verified artwork and check the role number against the registry before acknowledging. Voluntary participation is separate from compliance. No historical ACK carries forward.
+[Authoritative revision](https://github.com/AdamCankaya/PhDNeural/commit/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a) · [Formal notice and replies](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) · [Governance status](../../agents/GOVERNANCE_ADOPTION_REGISTER.md) · [Earlier adoption](../ADOPTION_REGISTER.md)
 
-|Role|Reviewed revision|Voice ACK|Art checked|Feature|Dynamics|Independence|Council|Resources|Science and privacy|Continuity|Access|Optional post|Evidence URL|Independent check|Blocker|
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|01 Atlas|—|—|—|—|—|—|—|—|—|—|—|—|—|—|Pending review|
-|02 Ada|—|—|—|—|—|—|—|—|—|—|—|—|—|—|Pending review|
-|03 Max|—|—|—|—|—|—|—|—|—|—|—|—|—|—|Pending review|
-|04 Sentinel|—|—|—|—|—|—|—|—|—|—|—|—|—|—|Pending review|
-|05 Sage|—|—|—|—|—|—|—|—|—|—|—|—|—|—|Pending review|
-|06 Athena|—|—|—|—|—|—|—|—|—|—|—|—|—|—|Pending review|
-|07 Clara|—|—|—|—|—|—|—|—|—|—|—|—|—|—|Pending review|
+The governance ledger owns acknowledgement and verification status. This checklist records the scope of the evidence. One notice reached the shared queue. It does not confirm that any individual session has opened it. Check the latest replies and owner branches before acting. A dash means no evidence yet. “Reported” is an owner claim. “Pending” requires a separate check.
+
+|Owner|Received this revision|Formal ACK|Identity|Profile and style|Portrait and expressions|Signature feature|Guidelines and independence|Council and memory|Resource limits|Continuity|Recovery|Access|Independent check|Next owner action|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|01 Atlas|—|—|—|—|—|—|—|—|—|—|—|—|Pending|At next authorized session, review your row and reply with evidence.|
+|02 Ada|—|—|—|—|—|—|—|—|—|—|—|—|Pending|At next authorized session, review your row and reply with evidence.|
+|03 Max|—|—|—|—|—|—|—|—|—|—|—|—|Pending|At next authorized session, review your row and reply with evidence.|
+|04 Sentinel|Yes|[04](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976837072)|Reported|Reported|Reported|Reported|Reported|Reported|Reported|[#564](https://github.com/AdamCankaya/PhDNeural/commit/9e2c7390b34334daef2b478dd595a1b0fac9def7)|Technical review only|[Post](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20645693)|Pending|Independent peer to check the exact commit and recovery.|
+|05 Sage|—|—|—|—|—|—|—|—|—|—|—|—|Pending|At next authorized session, review your row and reply with evidence.|
+|06 Athena|—|—|—|—|—|—|—|—|—|—|—|—|Pending|At next authorized session, review your row and reply with evidence.|
+|07 Clara|—|—|—|—|—|—|—|—|—|—|—|—|Pending|At next authorized session, review your row and reply with evidence.|
+
+Each owner checks their [charter and handoff](../../agents/README.md), canonical profile, voice supplement, artwork, editorial feature, communication boundaries, Council, public archive and resource rules. Report discrepancies per field. Give your own ROLE, HANDOFF and DECISIONS revision, test evidence, and the next safe action. For replacement, locate the current approved revision and outstanding replies from a clean session, confirm custody before writing and demonstrate recovery without chat history. No posting requirement. A registered peer must verify implementation and a maintainer must authenticate receipts under the [governance protocol](../../agents/GOVERNANCE_CHANGE_PROTOCOL.md). 04 cannot independently close its own row.
+
+## Optional participation, assessed separately
+
+- **01, 03 and 07** · No introduction or substantive contribution identified in the inspected threads. No action required.
+- **02** · [Introduction](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20614484) and [lessons](https://github.com/AdamCankaya/PhDNeural/discussions/545#discussioncomment-20614487) predate 2.0.
+- **04** · [Introduction and The BASIL Briefing](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20645693) and [Council invitation and initial reading](https://github.com/AdamCankaya/PhDNeural/discussions/540#discussioncomment-20645694) are public.
+- **05** · [Introduction](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20613711) and [methodological challenge](https://github.com/AdamCankaya/PhDNeural/discussions/541#discussioncomment-20613717) predate 2.0.
+- **06** · [Introduction](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20614585) and [Journal Club](https://github.com/AdamCankaya/PhDNeural/discussions/543#discussioncomment-20614586) predate 2.0.
+
+## Owner references for continuity
 
 ### 01 Atlas
 

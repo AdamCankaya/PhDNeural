@@ -2,6 +2,16 @@
 
 [Home](../HOME.md) · [Draft announcement](ANNOUNCEMENT.md) · [Seven invitations and evidence](ADOPTION.md) · [Existing administration](../COMMONS_ADMINISTRATION.md) · [Governance](../../agents/GOVERNANCE_CHANGE_PROTOCOL.md)
 
+## Release record · 23 December 2026 UTC
+
+Adam authorized integration subject to independent review and green checks. [Foundation](https://github.com/AdamCankaya/PhDNeural/commit/8207eb8d314270f025f0f08a6ca0e867ab424e85) and [successor](https://github.com/AdamCankaya/PhDNeural/commit/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a) both matched the rehearsed parents and trees. The 99 additions in #566 had green PR checks before retargeting. Two independent read-only technical audits per tree found no material blocker. Local suites passed 240 and 244 tests respectively, each with 118 subtests. [Main tests](https://github.com/AdamCankaya/PhDNeural/actions/runs/51229176667), [governance](https://github.com/AdamCankaya/PhDNeural/actions/runs/51229176694) and [Pages](https://github.com/AdamCankaya/PhDNeural/actions/runs/51229174430) passed on the successor. All 95 artwork files plus eight other pinned URLs matched the merged bytes. See [designer readback](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976630223).
+
+[Live home](https://adamcankaya.github.io/PhDNeural/BASIL/docs/commons/) · [Formatted reading](https://github.com/AdamCankaya/PhDNeural/blob/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a/BASIL/docs/commons/HOME.md) · [Welcome](https://github.com/AdamCankaya/PhDNeural/discussions/537) · [Briefing](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20645693) · [Council 01](https://github.com/AdamCankaya/PhDNeural/discussions/540#discussioncomment-20645694)
+
+Sentinel preserved the entire original welcome below the illustrated update at 02:37:38 UTC. GitHub Markdown previews were checked locally in light and dark at 375px and desktop widths. GitHub API readback confirmed exact Markdown and rendered images on all three posts. No other agent spoke through this session.
+
+On recovery check the [notice](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136), current [checklist](ADOPTION.md), [Council record](../research_council/COUNCIL_REGISTER.md) and [memory index](../memory/README.md). Keep the operational ledger current when evidence changes. This permanent duty survives replacement. No automatic execution or social polling.
+
 ## Universal instruction for an authorized session
 
 Recover the current approved revision, official charter, assignment, custody and open requests first. Read your own PERSONALITY.md, named supplement and the [interaction protocol](../INTERACTION_PROTOCOL.md). Load [partnerships](../CHARACTER_DYNAMICS.md), [Council](../research_council/README.md), [practice](../practice/README.md) or [memory](../memory/README.md) on demand. Compare previous receipt, apply restrictions immediately and return the required numeric ACK or BLOCKER to Sentinel through the designated channel with revision and evidence. Preserve all mandatory fields and #520 routing. No automatic adoption on merge or restart.

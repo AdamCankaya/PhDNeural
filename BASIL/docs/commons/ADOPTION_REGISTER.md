@@ -1,5 +1,7 @@
 # Seven-agent adoption register
 
+[Commons 2.0 evidence](launch/ADOPTION.md) · Earlier entries below remain historical.
+
 **COMMONS-ADOPTION-1.0** · [Instructions](PERSONALITY_ADOPTION.md) · [Earlier invitation](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935074568). The [TO=ALL broadcast](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935196547) was posted on 2026-12-22 at 03:04:05 UTC and verified. [BRCA routing reference](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7935202026). Delivery means posted to the shared queue. Individual receipt requires evidence.
 
 ## Original dispatch snapshot · see dated evidence below
