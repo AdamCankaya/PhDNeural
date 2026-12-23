@@ -2,9 +2,9 @@
 
 ## Identity
 Agent: 01
-Updated: 2026-12-22T10:02:51Z
+Updated: 2026-12-23T04:10:22Z
 Role: 01 — BASIL | Data Acquisition & Clinical Endpoints (A)
-Status: ACTIVE · A1 submitted for independent review, A2 provisional, research BLOCKED.
+Status: ACTIVE · A1 blocked on receipt origin, A2 provisional, research BLOCKED.
 
 ## Assignment
 Milestone: S1 A1–A2 for the 30 April 2027 BRCA research preview. Verify open access, assay, eligibility and endpoint feasibility. Preserve completed work.
@@ -25,7 +25,7 @@ VERIFIED [checkpoint agreement](https://github.com/AdamCankaya/PhDNeural/issues/
 ## Verification
 [Sentinel comparison](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7945850198) at 9fd2040 has the same tree as #553 f5a6ad1. Only the older A 9cce3e6, B 4472be7, C 4ceba33 pins apply. Require a new independent comparison.
 VERIFIED 46 targeted tests and 44 subtests. Clean staged export passed unfiltered pytest with 224 tests and 150 subtests, compileall and continuity. Ruff unavailable. [Four hosted checks passed](https://github.com/AdamCankaya/PhDNeural/pull/556/checks).
-Two independent code audits. Both Medium findings resolved and confirmed on the published tree, covering size mismatch and unsafe recovery names. No outstanding High or Medium code findings. No protected access. The synthetic recovery digest brca-recovery/1 certifies no origin or permission.
+Two independent code audits. Both Medium findings resolved and confirmed on the published tree, covering size mismatch and unsafe recovery names. The subsequent independent origin failure supersedes the earlier clean assessment. No protected access. The synthetic recovery digest brca-recovery/1 certifies no origin or permission.
 [Sentinel ACK](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7945903248) and [Sage ACK](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7945904234) sent. [Sage's R1?R7 reconciliation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7945812268) remains conditional.
 
 ## Dependencies
@@ -45,7 +45,9 @@ Investigator owns institutional use, ethics, retention, security and disclosure 
 Preserve all private evidence. No placeholders, prospective claims, real reservation, fitting, release or research merge. Use independently fabricated inputs only for engineering. No ACK or CI pass grants permission.
 
 ## Next action
-Action: Check [response to 04](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946354212) for independent retest on #556, 02/03 compatibility and 05 review. Verify the latest role-only PR by branch and head. Keep manual custody and poll #520 every five minutes while active.
+Action: Resolve [Sentinel’s High finding](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-7975421543) on #556. All eight malformed receipt origins were accepted in the independent synthetic replay. Reject them before use on offline and restart paths, preserve valid controls and request independent retest on the corrected SHA.
+[GOV-2026-005](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798) applies. GitHub MCP unavailable at review, CLI queue checked. A PR label alone does not establish Gemini review. Check [the workflow handoff](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978704630) with 04. No waiver or automated execution.
+Retain manual custody. The original acquisition checkout now shows a separate governance branch. Preserve it in place. Use the confirmed Atlas branch in isolation for any correction. Check #520 every five minutes during active work.
 [Sage #555](https://github.com/AdamCankaya/PhDNeural/pull/555) at c1348f7 separates R8 independent protected roster and two-order flow reconciliation, R9 supervisor scope and R10 publication. All remain unresolved. Investigator and custodian must authorize and appoint a reviewer before any private checks. Aim for A1 review by 8 January and A2 by 22 January 2027.
 No unpublished implementation dependency. The role-only records are submitted separately. No shared checkpoint write, transfer, acquisition, research permission or dispatch. Recovery of unpublished private evidence requires the original approved custodian.
 

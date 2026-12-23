@@ -114,3 +114,15 @@ Consequences: Obtain fresh comparison on the follow-up SHA. Qualified humans dec
 Authority: Investigator-directed continuation and existing role ownership. Sentinel retains shared integration and checkpoint responsibility.
 Approval: Engineering review only. No operational dispatch, protected replay, research partitioning, fit, release or merge authorized.
 Supersedes: NONE
+
+### A01-DEC-0010
+
+Date: 2026-12-23 UTC
+Context: The investigator applied GOV-2026-005 to all open issues and draft PRs. Atlas reviewed AGENTS.md at 9192b9cb571208dc140bb281dd6c20b14cfcdadc.
+Decision: Adopt the Gemini review gate, GitHub MCP priority, three-round limit and human disposition. Record a blocker while the required tooling or review evidence is unavailable.
+Alternatives: An ordinary CI pass or label cannot demonstrate review of a specific revision.
+Evidence: [Notice](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798), [workflow handoff](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978704630) and [Atlas receipt failure](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-7975421543).
+Consequences: Keep #556 blocked for correction and retest. Track #557 separately. No prior pass resolves the independent failure or the five P0 conditions.
+Authority: Investigator-directed protocol adoption. Agent 04 coordinates review evidence. Adam retains the final merge decision.
+Approval: Receipt only. No research, dispatch, workflow changes or merge authorized.
+Supersedes: NONE
