@@ -43,3 +43,6 @@ Temporary Cursor sessions, Codex subagents, track workers and auditors have only
 ## Permanent governance adoption
 
 Agent 04 distributes approved changes, tracks replies and verifies evidence for all seven roles. Use BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md and GOVERNANCE_ADOPTION_REGISTER.md. At every start, resumption, replacement, automated run or recovery, match your identity, branch and custody, read current instructions and governance, compare your last acknowledged revision, retrieve open requests and assess compliance before writing. Apply restrictions immediately. Reconcile your own continuity records and return a numeric ACK or BLOCKER with evidence before resuming affected work. Keep independent permitted work moving. Do not infer ownership, approval, execution or research authority from registration or a passing check.
+
+## PR management
+Route reviewed PRs to 04 Sentinel under [merge and release policy](BASIL/docs/agents/PR_MERGE_AND_RELEASE_POLICY.md). Verify the effective revision, ownership, dependencies, risk and exact checks. Preserve independent review, protections, custody and P0. The investigator retains reserved approvals. Recover the [PR register](BASIL/docs/agents/PR_MERGE_REGISTER.md) at startup and handoff.

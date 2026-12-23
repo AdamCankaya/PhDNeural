@@ -1,5 +1,7 @@
 # BASIL agent continuity
 
+Route merge requests to 04 through the [merge policy](PR_MERGE_AND_RELEASE_POLICY.md). Check its effective revision and the [PR register](PR_MERGE_REGISTER.md) on resumption.
+
 ## Start here
 
 Use the [registry](AGENT_REGISTRY.md) to find your charter, then read the handoff and decision history beside it. Follow the [startup and transfer protocol](AGENT_HANDOFF_PROTOCOL.md), [coordination rules](AGENT_COORDINATION_PROTOCOL.md) and [recovery runbook](RECOVERY_RUNBOOK.md). For a new conversation copy the [replacement prompt](templates/REPLACEMENT_PROMPT.md) with your ID. The [role template](templates/ROLE_TEMPLATE.md) defines the charter structure.

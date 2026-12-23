@@ -1,5 +1,7 @@
 # Governance change protocol
 
+Consult the [merge policy](PR_MERGE_AND_RELEASE_POLICY.md) before integration. Merge risk and governance impact are separate classifications. The investigator must approve the exact revision of permanent governance changes. Register snapshots alone do not trigger adoption.
+
 ## Authority and scope
 
 Agent 04 maintains this process and the adoption evidence. The investigator remains the source of project approval. A proposal, draft, merge status, comment, automated test or agent acknowledgement does not silently approve a governance change. Record an explicit investigator directive separately when it takes effect before its documentation PR lands, with scope and effective date.

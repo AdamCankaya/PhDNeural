@@ -1,5 +1,7 @@
 # Investigator guide
 
+Send reserved merge decisions to 04 with the exact PR, full head SHA and scope. [Sentinel manages routine merges](PR_MERGE_AND_RELEASE_POLICY.md) within standing delegation. Check the [register](PR_MERGE_REGISTER.md) for dependencies and evidence. A merge never conveys release authority.
+
 Use this guide to route questions to the permanent role responsible for the work. The investigator retains project leadership and scientific decisions, subject to supervisory, clinical and institutional authority. Contact Agent 04 for engineering progress and Agent 07 for research readiness and approval requirements.
 
 Agent 07 is registered for governance coordination. Send an approved change once to Agent 04 for distribution, tracking and independent verification. Use the [organization and registry](ORGANIZATIONAL_STRUCTURE.md), [authority matrix](RESPONSIBILITY_MATRIX.md) and [communication routes](COMMUNICATION_MATRIX.md) to identify dependencies.

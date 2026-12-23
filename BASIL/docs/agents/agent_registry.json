@@ -82,7 +82,7 @@
         "Engineering",
         "Research Governance"
       ],
-      "summary": "Coordinate Stream A, CI, Actions, dispatch controls, shared governance, recovery and technical dependencies. Maintain P0, isolation and authorization checks, independently verify integration and assess release readiness.",
+      "summary": "Coordinate Stream A, CI, Actions, dispatch controls, shared governance, recovery and technical dependencies. Maintain P0, isolation and authorization checks, independently verify integration and assess release readiness. Manage authorized PR merges under the investigator’s risk policy. Release authority stays with the investigator.",
       "exclusive_paths": [
         "BASIL/docs/agents/agent_04",
         "BASIL/docs/agents/README.md",
@@ -98,6 +98,8 @@
         "BASIL/docs/agents/WORKSTREAMS.md",
         "BASIL/docs/agents/INVESTIGATOR_GUIDE.md",
         "BASIL/docs/agents/DISPATCH_AND_RECOVERY.md",
+        "BASIL/docs/agents/PR_MERGE_AND_RELEASE_POLICY.md",
+        "BASIL/docs/agents/PR_MERGE_REGISTER.md",
         "BASIL/docs/agents/DISPATCH_ADOPTION.md"
       ],
       "dependencies": [

@@ -1,5 +1,7 @@
 # BASIL permanent agent registry
 
+04 Sentinel manages reviewed merges under the [investigator’s delegation](PR_MERGE_AND_RELEASE_POLICY.md). Each role retains implementation custody. The investigator reserves high-risk decisions and release authority.
+
 ## Roles
 
 IDs survive changes of operator, machine, phase and branch. The links open each role's complete charter including its file boundaries, acceptance criteria, exclusions and escalation duties. HANDOFF.md and DECISIONS.md live beside each charter. Listed assignments are a bootstrap snapshot, never a write lease.
@@ -58,6 +60,8 @@ The [structured registry](agent_registry.json) gives the exact titles and identi
 | 04 | BASIL/docs/agents/WORKSTREAMS.md |
 | 04 | BASIL/docs/agents/INVESTIGATOR_GUIDE.md |
 | 04 | BASIL/docs/agents/DISPATCH_AND_RECOVERY.md |
+| 04 | BASIL/docs/agents/PR_MERGE_AND_RELEASE_POLICY.md |
+| 04 | BASIL/docs/agents/PR_MERGE_REGISTER.md |
 | 04 | BASIL/docs/agents/DISPATCH_ADOPTION.md |
 | 05 | BASIL/docs/agents/agent_05 |
 | 05 | BASIL/docs/scientific_review |

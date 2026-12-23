@@ -1,5 +1,7 @@
 # Session handoff protocol
 
+Include PR revision, review scope, blockers and recovery point at handoff. Agent 04 also checkpoints the [merge register](PR_MERGE_REGISTER.md) and reconciles pending merges, reviews and investigator decisions under the [merge policy](PR_MERGE_AND_RELEASE_POLICY.md).
+
 ## Startup
 
 1. Declare the role ID, logical workspace, assignment and intended write scope. If unknown, stay read-only. Read AGENTS.md, applicable Cursor rules, [registry](AGENT_REGISTRY.md), [coordination](AGENT_COORDINATION_PROTOCOL.md), [recovery](RECOVERY_RUNBOOK.md), the role's ROLE.md, HANDOFF.md and DECISIONS.md, and [project checkpoint](../../../docs/GOAL_STATE.md).

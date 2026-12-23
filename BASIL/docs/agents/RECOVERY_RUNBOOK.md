@@ -1,5 +1,7 @@
 # Agent recovery runbook
 
+On replacement recover [PR management](PR_MERGE_AND_RELEASE_POLICY.md) and the [register](PR_MERGE_REGISTER.md). After custody confirmation 04 checks every live PR, target, approval and CI result. Resolve uncertain merge outcomes from GitHub and Git before any retry. Keep all branches and worktrees.
+
 ## Recovery
 
 Start with durable evidence. Read the role record, handoff, decision log, shared protocols and docs/GOAL_STATE.md. Inspect the actual Git worktree, branch, status, revisions, remotes and relevant PR and issue updates. Preserve uncommitted work. Record discrepancies and evidence before changing files.
