@@ -126,3 +126,15 @@ Consequences: Keep #556 blocked for correction and retest. Track #557 separately
 Authority: Investigator-directed protocol adoption. Agent 04 coordinates review evidence. Adam retains the final merge decision.
 Approval: Receipt only. No research, dispatch, workflow changes or merge authorized.
 Supersedes: NONE
+
+### A01-DEC-0011
+
+Date: 2026-12-23 UTC
+Context: Independent replay accepted eight invalid origins at abb0900. Review and repair remained within the synthetic Atlas boundary.
+Decision: Patch STAR verification to 1.0.1. Check canonical origin and listing evidence before reading cached bytes. Refuse orphaned and substituted artifacts. Preserve the strict software comparison.
+Alternatives: A self-reported origin or a fresh receipt generated from cached bytes cannot establish an acquisition history.
+Evidence: [Fix](https://github.com/AdamCankaya/PhDNeural/commit/9aa79615fac5a21e0a1edcc88379a4e1fab69ccf), [review request](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-7979165613), [handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7979175263).
+Consequences: Existing evidence remains immutable. A changed assay software digest blocks silent replay. Require separately authorized verification, independent repinning and a Gemini verdict before disposition.
+Authority: Agent 01 engineering only. Agent 04 verifies independently. Human authorities retain all decisions.
+Approval: Pending. No release, research authorization, workflow change or merge.
+Supersedes: NONE
