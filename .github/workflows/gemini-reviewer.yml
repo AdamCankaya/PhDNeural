@@ -64,7 +64,7 @@ jobs:
           echo "round=$((rounds + 1))" >> "$GITHUB_OUTPUT"
 
       # Keep PR-controlled CLI settings, hooks and environment files out of the workspace.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
@@ -106,7 +106,7 @@ jobs:
               '.state == "open" and .head.sha == $head and .head.repo.full_name == $repo' >/dev/null
           case "$2" in
             comment)
-              [[ $# == 5 && $4 == --body && -n $5 ]]
+              [[ $# == 5 && $4 == --body && $5 == '### Summary'$'\n'* ]]
               verdict=$(grep '^VERDICT:' <<<"$5")
               [[ $verdict == 'VERDICT: APPROVE' || $verdict == 'VERDICT: REQUEST_CHANGES' ]]
               [[ $(tail -n 1 <<<"$5") == "$verdict" ]]
@@ -164,16 +164,24 @@ jobs:
             The workflow verifies the head and adds the review identifier automatically.
             Post the full Markdown review once using gh pr comment ${{ env.PR }} --body
             with a safely single-quoted multiline literal, no substitutions or shell expansion.
-            End with exactly one verdict line. Then execute only the corresponding command:
+            Start the body with "### Summary" on its own line. Include the scope reviewed,
+            findings or an explicit statement of no findings, and exactly one final verdict.
+            Then execute only the corresponding command:
             VERDICT: APPROVE
             gh pr edit ${{ env.PR }} --add-label review:approved --remove-label review:changes-requested
             VERDICT: REQUEST_CHANGES
             gh pr edit ${{ env.PR }} --add-label review:changes-requested --remove-label review:approved
-            Do not remove the trigger label. Report publication errors and stop.
+            Do not remove the trigger label. Whether or not the tools succeed, always return
+            the same full Markdown review as your final response, starting with ### Summary
+            and ending with the exact verdict line. Never wrap it in a code block.
+            If you cannot inspect the diff or rubric, report the error without a verdict.
 
-      - name: Verify the posted verdict, reviewed SHA and labels
+      - name: Reconcile and verify the posted verdict, reviewed SHA and labels
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REAL_GH: ${{ steps.guard.outputs.gh }}
+          REVIEW_HEAD: ${{ steps.target.outputs.head }}
+          REVIEW_BODY: ${{ steps.gemini.outputs.summary }}
           HEAD_SHA: ${{ steps.target.outputs.head }}
           ROUND: ${{ steps.target.outputs.round }}
         shell: bash
@@ -181,21 +189,44 @@ jobs:
           set -euo pipefail
           export PATH="${PATH#"$RUNNER_TEMP/review-bin:"}"
           marker="## BASIL adversarial review $HEAD_SHA (run $GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT)"
-          verdict=$(gh api --paginate --slurp "repos/$GH_REPO/issues/$PR/comments?per_page=100" |
-            jq -er --arg marker "$marker" '
-              [ .[][] | select(.user.login == "github-actions[bot]") | .body | gsub("\r"; "") |
-                select(startswith($marker + "\n")) ] |
-              select(length == 1) | .[0] | rtrimstr("\n") | split("\n") |
-              select(map(select(startswith("VERDICT:"))) | length == 1) | last')
+          comments() {
+            "$REAL_GH" api --paginate --slurp "repos/$GH_REPO/issues/$PR/comments?per_page=100" |
+              jq -ec --arg marker "$marker" '
+                [ .[][] | select(.user.login == "github-actions[bot]") | .body | gsub("\r"; "") |
+                  select(startswith($marker + "\n")) ]'
+          }
+          posted=$(comments)
+          # A successful CLI exit alone does not establish that it published anything.
+          # Pass the model response as data to the same guard, never as a shell program.
+          guard="$RUNNER_TEMP/review-bin/gh"
+          if [[ "$posted" == '[]' ]]; then
+            body=$(printf '%s' "$REVIEW_BODY" | tr -d '\r')
+            if [[ "$body" != '### Summary'$'\n'* || "${#body}" -lt 70 ]]; then
+              echo "::error::Gemini did not publish or return a complete Markdown review."
+              exit 1
+            fi
+            "$guard" pr comment "$PR" --body "$body"
+            posted=$(comments)
+          fi
+          verdict=$(jq -er 'select(length == 1) | .[0] | rtrimstr("\n") | split("\n") |
+            select(map(select(startswith("VERDICT:"))) | length == 1) | last' <<<"$posted")
+          case "$verdict" in
+            'VERDICT: APPROVE') wanted=review:approved; opposite=review:changes-requested ;;
+            'VERDICT: REQUEST_CHANGES') wanted=review:changes-requested; opposite=review:approved ;;
+            *) echo "::error::Invalid Gemini verdict."; exit 1 ;;
+          esac
+          if [[ "$(cat "$RUNNER_TEMP/review-verdict")" != "$verdict" ]]; then exit 1; fi
+          if ! "$REAL_GH" api "repos/$GH_REPO/pulls/$PR" |
+            jq -e --arg w "$wanted" --arg o "$opposite" \
+              'any(.labels[]; .name == $w) and all(.labels[]; .name != $o)' >/dev/null; then
+            "$guard" pr edit "$PR" --add-label "$wanted" --remove-label "$opposite"
+          fi
           pr=$(gh api "repos/$GH_REPO/pulls/$PR")
           [[ $(jq -r '.head.sha' <<<"$pr") == "$HEAD_SHA" ]]
           labels=$(jq -r '[.labels[].name | select(. == "review:approved" or . == "review:changes-requested")] | join(",")' <<<"$pr")
-          case "$verdict" in
-            'VERDICT: APPROVE') [[ "$labels" == review:approved ]] ;;
-            'VERDICT: REQUEST_CHANGES')
-              [[ "$labels" == review:changes-requested ]]
-              if (( ROUND == 3 )); then gh pr edit "$PR" --add-label needs-human-decision; fi
-              echo "::error::Gemini requested changes on $HEAD_SHA."
-              exit 1 ;;
-            *) echo "::error::Missing or invalid Gemini verdict."; exit 1 ;;
-          esac
+          [[ "$labels" == "$wanted" ]]
+          if [[ "$wanted" == review:changes-requested ]]; then
+            if (( ROUND == 3 )); then gh pr edit "$PR" --add-label needs-human-decision; fi
+            echo "::error::Gemini requested changes on $HEAD_SHA."
+            exit 1
+          fi
