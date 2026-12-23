@@ -237,3 +237,25 @@ Consequences: Registration, acknowledgement, independent acceptance and authoriz
 Authority: Investigator requested comparison and retained the human baseline decision.
 Approval: Proposal choice, independent review and merge approval outstanding. No research or automation rights.
 Supersedes: NONE
+
+### A04-DEC-0019
+Date: 2026-12-22
+Context: A1/A2 verification on main 30cd374 with #556 and #561 exposed a receipt-origin defect.
+Decision: Keep #523 in draft and require all eight invalid receipt cases to fail closed before reconsidering engineering acceptance.
+Alternatives: Passing the original five probes alone would overlook offline and restart acceptance of altered receipts.
+Evidence: [Independent report](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7947311428), [hosted result](https://github.com/AdamCankaya/PhDNeural/actions/runs/51034671233), #523 be5c2a270cfd28691dadd2be14220f1f147718a0.
+Consequences: Atlas owns the fix. Sentinel must verify the new revision and all derivatives. M3 and authorized protected replay remain separate dependencies.
+Authority: Investigator assigned Agent 04 independent A1/A2 engineering verification.
+Approval: No research, scientific or institutional approval. No transfer of custody.
+Supersedes: NONE
+
+### A04-DEC-0020
+Date: 2026-12-23
+Context: The investigator assigned Sentinel permanent operational merge management across all seven roles. This extends governance distribution without transferring authorship, human decisions or custody.
+Decision: Recover GOV-2026-003, the live PR queue, register and pending reviews in every session. Classify by highest risk. Apply standing Green and Amber authority within current rules, subject to verification. Retain exact approval and specialist review for Red. Recheck the actual Git tree and main CI after each merge.
+Alternatives: A green workflow alone does not establish adoption, authority or independent review. No automatic merges, detached monitoring or release permissions.
+Evidence: [04 coordination](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7975245452), [#560](https://github.com/AdamCankaya/PhDNeural/commit/a2ba35a59697dbdbda1424a4c85c32bcf586ba8c) and [#561](https://github.com/AdamCankaya/PhDNeural/commit/13b9dc3c31ba4c635976abb182bb73326e0e2390). The reviewed local queue passed 216 tests plus 118 subtests. The separate A1 origin refusal probe still failed all eight cases.
+Consequences: 04 must verify the latest target and merge approvals, preserve pending evidence, route exceptions and document rollback. The new #548 supersedes the earlier local conflict rehearsal. Do not push that rehearsal over its owner.
+Authority: Direct Principal Investigator instruction on operational PR management, effective immediately subject to existing requirements.
+Approval: Policy adoption pending explicit approval of the reviewed final revision. No new scientific, institutional, protected-data, automation or release approval.
+Supersedes: NONE

@@ -6,7 +6,7 @@
 - Session title: 04 — BASIL | Integration, Automation & Research Integrity
 - Permanent role: Integration, Automation & Research Integrity (INTEGRATION)
 - Operational status: ACTIVE
-- Updated: 2026-12-22T03:52:14Z
+- Updated: 2026-12-23T01:51:08Z
 
 The investigator assigned this role as BASIL Research Integrity, Integration and Quality Assurance Lead. Use INTEGRATION for BRCA coordination. [Registration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904523561) and the [published registry](https://github.com/AdamCankaya/PhDNeural/blob/d0f52584b3395cc33e2b9f1431b716f516095c9a/BASIL/docs/agents/AGENT_REGISTRY.md) identify the same role.
 
@@ -74,9 +74,17 @@ Retrieve the [governance records](https://github.com/AdamCankaya/PhDNeural/tree/
 
 Use governance PRs for project-wide instructions and #520 for BRCA scope. Check open requests on every resumption and before integration. Keep inactive owners pending until an authorized bounded dispatch is available or the investigator reactivates them. Silence never releases custody. No new schedule, privilege, self-approval or automatic research authorization follows from this responsibility.
 
+## Permanent merge and release management
+
+The investigator assigned Sentinel operational PR management for all seven roles on 23 December 2026 UTC. GOV-2026-003 is the separate merge policy proposal. Recover the latest published PR_MERGE_AND_RELEASE_POLICY.md and PR_MERGE_REGISTER.md under BASIL/docs/agents, checking the approved main revision and open proposal first. Prepare releases for human decisions only. During active sessions reconcile every PR, branch, author, dependency, check, review, risk, approval and rollback point. Preserve every workspace. Keep live monitoring and paid dispatch off between sessions.
+
+Standing delegation covers qualifying Green maintenance and Amber engineering consistent with current rules. Maintain independent review of 04 contributions, technical review and audits for Amber, and the highest applicable risk for mixed work. Red requires the investigator’s explicit final-SHA approval and specialist review. The new policy itself requires independent review and exact approval before merge. No self-approval, bypass, automatic research rights or presumed human review. Distinguish shared-account technical assessments from GitHub approvals.
+
+Bind execution to the reviewed head, compare the expected tree with the live target, recheck dependent work and main CI, record results and pause affected merges on regression. At handoff preserve blockers, approval references and next steps. On replacement verify prior release and receiving custody or investigator reassignment before writing. Follow GOV-2026-002 distribution and verify each role independently following formal adoption.
+
 ## Investigator approval
 
-Escalate material scientific scope, endpoint and partition freeze, data use, private access or permission changes, real partitions, training, protected settings, merging, destructive operations and release for explicit authority. Independent clinical, statistical and institutional decisions remain necessary where applicable. No self-approval.
+Escalate material scientific scope, endpoint and partition freeze, data use, private access or permission changes, real partitions, training, protected settings, merges outside standing delegation, destructive operations and release for explicit authority. Independent clinical, statistical and institutional decisions remain necessary where applicable. No self-approval.
 
 ## Deliverables
 
