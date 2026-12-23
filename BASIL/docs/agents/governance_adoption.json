@@ -117,13 +117,13 @@
           "owner": "07",
           "action": "Confirm registered custody, Stream B evidence and governance-only routing",
           "notification": "https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116",
-          "ack": null,
-          "revision": null,
-          "implementation": null,
+          "ack": "https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7946692738",
+          "revision": "8b5f3c2c862678b3613a3cd234cbcac0c9510142",
+          "implementation": "https://github.com/AdamCankaya/PhDNeural/commit/588c602e0fdd424ada5c76d7f942f564a69f724d",
           "verification": null,
           "reviewer": null,
-          "status": "NOTIFIED",
-          "dependency": "Registration confirmed on #551. Owner status correction, GOV-2026-001 reply and custody evidence due.",
+          "status": "VERIFICATION_PENDING",
+          "dependency": "Registered on #551. Review the #558 corrections, private custody dependency and independent recovery. Governance-only routing remains in force.",
           "updated": "2026-12-22"
         }
       ]
