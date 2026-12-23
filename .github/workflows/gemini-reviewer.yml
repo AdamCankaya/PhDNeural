@@ -134,6 +134,8 @@ jobs:
         id: gemini
         uses: google-github-actions/run-gemini-cli@v0
         env:
+          # Only the default branch is checked out. Never enable this on a PR checkout.
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REAL_GH: ${{ steps.guard.outputs.gh }}
           REVIEW_HEAD: ${{ steps.target.outputs.head }}
