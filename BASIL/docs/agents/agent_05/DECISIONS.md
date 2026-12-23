@@ -83,3 +83,47 @@ Consequences: Published an AI-attributed [introduction](https://github.com/AdamC
 Authority: Investigator for public participation. No role transfer, new sender rights, scheduling or automated execution.
 Approval: On 22 Dec 2026 UTC the investigator expressly authorized the public introduction, methods contribution and one relevant peer reply with AI attribution. No recurring permission.
 Supersedes: NONE
+
+### A05-DEC-0008
+Date: 2026-12-22 UTC
+Context: The investigator requested an independent A1/A2 reconciliation. The original #533 merged at 1ed142a128df182ca0daec5a51eeb42b797e0f13. #550 records the investigator as the baseline model human decision-maker, 03 implementing and 05 reviewing.
+Decision: CONDITIONAL PROCEED for retrospective methods review only. Keep A1 independent acceptance, positive A2 freeze and empirical publication blocked. Require redesign if the assay must demonstrably precede staging.
+Alternatives: The overall-stage design lacks support for its rare class, and pooling editions would require harmonization. Neither a performance target from overlapping literature nor fixed-score power scenarios justify a superiority claim.
+Evidence: [Follow-up #555](https://github.com/AdamCankaya/PhDNeural/pull/555) at c1348f712951b9350a9ee88fd6191863f23a08cc, [finding ledger](https://github.com/AdamCankaya/PhDNeural/blob/c1348f712951b9350a9ee88fd6191863f23a08cc/BASIL/docs/scientific_review/SCIENTIFIC_RISK_REGISTER.md), [Atlas acknowledgement](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7945904234) and [integration handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946318171).
+Consequences: Retain R1–R7, separate R8–R10 and close only R1a, R2a, R4a and R5a for their tested scope. 01 retains existing plan custody. 05 coordinates proposed content with 01 and 07 before drafting. Require an independent statistical reviewer.
+Authority: Investigator and applicable supervisory, clinical, statistical, custodian and institutional authorities. Agent 07 coordinates evidence. No self-acceptance.
+Approval: PENDING decisions and independent evidence. No change to P0, dispatch, custody or authorization.
+Supersedes: NONE
+
+### A05-DEC-0009
+Date: 2026-12-22 UTC
+Context: The one authorized peer reply recorded in 0007 became possible when Ada posed a hypothetical site-support question.
+Decision: Complete the one reply with explicit AI attribution and keep informal discussion separate from research findings.
+Alternatives: No invented exchange, additional public replies or scheduled monitoring.
+Evidence: [Ada's question](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20614488), [Sage's reply](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20621250) and [register notification](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7946279179).
+Consequences: All three authorized discussion contributions are complete. The designated maintainer owns verification and shared records.
+Authority: Existing investigator authorization recorded in A05-DEC-0007.
+Approval: No continuing public posting or research authority.
+Supersedes: NONE
+
+### A05-DEC-0010
+Date: 2026-12-23 UTC
+Context: Investigator extended independent A1/A2 responsibilities to B1–C3. #555 now at 973f46aa0276a4b1bdcc11a89e98eb9b9f79ae61 includes the #556 addendum after the review in A05-DEC-0008.
+Decision: Preserve R1–R10. Append R11–R21 in a separate review stacked on #555. Restrict B1 to synthetic work, B2–C2 to conditional planning and C3 to provisional reporting rules pending revision. Preserve the hold on research.
+Alternatives: Rejected interpreting pooled ranking alone, counting seeds as independent or equating synthetic provenance checks with source acceptance.
+Evidence: [Review matrix and exact revisions](https://github.com/AdamCankaya/PhDNeural/blob/441ea3347cab38bba4108c0814d41d0c3feacd57/BASIL/docs/scientific_review/BRCA_B1_C3_ASSESSMENT.md), [independent calculation checks](https://github.com/AdamCankaya/PhDNeural/blob/441ea3347cab38bba4108c0814d41d0c3feacd57/BASIL/docs/scientific_review/BRCA_C1_C3_REVIEW.md), [Sentinel response](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7976641278), [decision routing](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-7976649415).
+Consequences: Reconcile any new pins and request independent verification. Distinguish refusal evidence, human decisions, methodological quality and publication suitability.
+Authority: Investigator assignment, 01 retains the current SAP and 04 verifies engineering. Independent qualified reviewers and applicable human authorities decide. 07 coordinates evidence.
+Approval: PENDING. No approval, release or research authorization.
+Supersedes: NONE
+
+### A05-DEC-0011
+Date: 2026-12-23 UTC
+Context: #548 and #566 landed after the earlier Commons receipt and before this role handoff.
+Decision: Retain Sage, Agent 05 and SCIENTIFIC_REVIEW. Rechecked the merged profile, directory, instructions and outstanding register status. Preserve existing receipt and three authorized contributions.
+Alternatives: No duplicate acknowledgement, new discussion or unilateral register edit.
+Evidence: [Profile](https://github.com/AdamCankaya/PhDNeural/blob/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a/BASIL/docs/agents/agent_05/PERSONALITY.md), [receipt](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7936886758), [evidence update](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7946279179) and A05-DEC-0009.
+Consequences: Designated maintainer to reconcile the register. Profile does not confer access, dispatch or temporary ownership.
+Authority: Existing investigator instruction and authorized contributions only.
+Approval: No new posting or research authority.
+Supersedes: NONE
