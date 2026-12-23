@@ -1,7 +1,5 @@
 # Governance change protocol
 
-Consult the [merge policy](PR_MERGE_AND_RELEASE_POLICY.md) before integration. Merge risk and governance impact are separate classifications. The investigator must approve the exact revision of permanent governance changes. Register snapshots alone do not trigger adoption.
-
 ## Authority and scope
 
 Agent 04 maintains this process and the adoption evidence. The investigator remains the source of project approval. A proposal, draft, merge status, comment, automated test or agent acknowledgement does not silently approve a governance change. Record an explicit investigator directive separately when it takes effect before its documentation PR lands, with scope and effective date.
@@ -20,6 +18,10 @@ The authoritative revision is the reviewed, merged revision on the approved targ
 | G3 Critical | Patient privacy, P0 isolation, institutional constraints, authorization, scientific validity or emergency restriction | Communicate immediately to every affected role. Apply the restriction at once. Suspend affected activity if compliance is uncertain and escalate to the investigator. Continue unrelated authorized work. |
 
 A G3 safety restriction applies while the complete record is assembled. That does not adopt unrelated parts of a draft.
+
+## Merge management
+
+Consult the [merge policy](PR_MERGE_AND_RELEASE_POLICY.md) before integration. Merge risk and governance impact are separate classifications. The investigator must approve the exact revision of permanent governance changes. Register snapshots alone do not trigger adoption.
 
 ## Change lifecycle
 

@@ -15,12 +15,12 @@ def fixture(root: Path) -> None:
     source = Path(__file__).resolve().parents[1] / "docs" / "agents"
     for name in (*GOVERNANCE, "agent_registry.json"):
         _write(base / name, (source / name).read_text(encoding="utf-8"))
-    for name in ("RESEARCH_INTEGRITY.md", "ROADMAP.md"):
-        _write(base.parent / "plans" / name, "fixture")
-    _write(base / "GOVERNANCE_ADOPTION_REGISTER.md", "Fabricated adoption register")
     _write(root / "AGENTS.md", "Fabricated repository instructions")
     for filename in ("GOVERNANCE_CHANGELOG.md", "GOVERNANCE_CHANGE_PROTOCOL.md"):
         _write(base / filename, "Fabricated governance reference")
+    for name in ("RESEARCH_INTEGRITY.md", "ROADMAP.md"):
+        _write(base.parent / "plans" / name, "fixture")
+    _write(base / "GOVERNANCE_ADOPTION_REGISTER.md", "Fabricated adoption register")
     shared = {
         "README.md": ("Start here", "Verification"),
         "AGENT_REGISTRY.md": ("Roles", "Exclusive ownership"),

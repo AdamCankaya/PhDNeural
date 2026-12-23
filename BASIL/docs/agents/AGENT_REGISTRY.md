@@ -1,7 +1,5 @@
 # BASIL permanent agent registry
 
-04 Sentinel manages reviewed merges under the [investigator’s delegation](PR_MERGE_AND_RELEASE_POLICY.md). Each role retains implementation custody. The investigator reserves high-risk decisions and release authority.
-
 ## Roles
 
 IDs survive changes of operator, machine, phase and branch. The links open each role's complete charter including its file boundaries, acceptance criteria, exclusions and escalation duties. HANDOFF.md and DECISIONS.md live beside each charter. Listed assignments are a bootstrap snapshot, never a write lease.
@@ -15,6 +13,10 @@ IDs survive changes of operator, machine, phase and branch. The links open each 
 | [05 · SCIENTIFIC_REVIEW](agent_05/ROLE.md) Scientific & Statistical Review | independent review · `review/brca-scientific-statistical` | [Assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928374049) and [independence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928550367) | Independently assess endpoints, methods, statistical power and precision, bias, confounding and dissertation defensibility. Report assumptions and uncertainty to the investigator. |
 | [06 · SCHOLARSHIP](agent_06/ROLE.md) Literature Review & Dissertation Development | scholarship · `docs/basil-literature-dissertation` | [Assignment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928433947) and [independence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928512378) | Discover and verify literature, assess positioning and novelty, manage bibliography, and develop dissertation and Paper 1 drafts. Trace claims to checked sources, implementation revisions and independent review. |
 | [07 · RESEARCH_GOVERNANCE](agent_07/ROLE.md) Research Governance & Scientific Approvals | [docs/continuity-agent-07](https://github.com/AdamCankaya/PhDNeural/pull/551) | Registered by investigator on 22 December 2026 UTC | Coordinate Stream B evidence. No #520 sender right or human approval authority. |
+
+## Merge management
+
+04 Sentinel manages reviewed merges under the [investigator’s delegation](PR_MERGE_AND_RELEASE_POLICY.md). Each role retains implementation custody. The investigator reserves high-risk decisions and release authority.
 
 ## Dispatch eligibility
 

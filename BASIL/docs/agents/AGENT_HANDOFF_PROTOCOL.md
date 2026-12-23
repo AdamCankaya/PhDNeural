@@ -1,7 +1,5 @@
 # Session handoff protocol
 
-Include PR revision, review scope, blockers and recovery point at handoff. Agent 04 also checkpoints the [merge register](PR_MERGE_REGISTER.md) and reconciles pending merges, reviews and investigator decisions under the [merge policy](PR_MERGE_AND_RELEASE_POLICY.md).
-
 ## Startup
 
 1. Declare the role ID, logical workspace, assignment and intended write scope. If unknown, stay read-only. Read AGENTS.md, applicable Cursor rules, [registry](AGENT_REGISTRY.md), [coordination](AGENT_COORDINATION_PROTOCOL.md), [recovery](RECOVERY_RUNBOOK.md), the role's ROLE.md, HANDOFF.md and DECISIONS.md, and [project checkpoint](../../../docs/GOAL_STATE.md).
@@ -14,6 +12,10 @@ Include PR revision, review scope, blockers and recovery point at handoff. Agent
 Follow [dispatch adoption](DISPATCH_ADOPTION.md). Retain existing local custody. Link the version-specific ACK or blocker and record the previous writer, verified branch and SHA, active jobs, unpublished work status and next step for every workspace. Keep logical workspace names public and private details local. An ACK is independent of release. A replacement requires preserved evidence, explicit relinquishment and receiving confirmation or investigator-led recovery.
 
 After approval only, verify a signed claim before any write. Renew the same session before continuing. Before release, stop affected writers, verify published recovery for each workspace, account for excluded files, update the handoff and append material decisions. Check the server receipt before transferring. No credentials, signing material or private state in handoffs.
+
+## Merge management
+
+Include PR revision, review scope, blockers and recovery point at handoff. Agent 04 also checkpoints the [merge register](PR_MERGE_REGISTER.md) and reconciles pending merges, reviews and investigator decisions under the [merge policy](PR_MERGE_AND_RELEASE_POLICY.md).
 
 ## Checkpoints
 
