@@ -7,7 +7,8 @@ from pathlib import Path
 def main():
     folder = Path(__file__).resolve().parents[2] / "tests"
     suite = unittest.TestSuite()
-    for name in ("test_dispatch_policy", "test_dispatch_patch", "test_agent_dispatch"):
+    for name in ("test_dispatch_policy", "test_dispatch_patch", "test_agent_dispatch",
+                 "test_dispatch_governance", "test_dispatch_admission", "test_dispatch_schema"):
         tests = unittest.defaultTestLoader.discover(str(folder), name + ".py")
         if tests.countTestCases() < 5:
             raise SystemExit("missing mandatory dispatch tests")

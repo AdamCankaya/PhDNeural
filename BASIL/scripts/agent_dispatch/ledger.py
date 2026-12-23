@@ -111,9 +111,10 @@ class Ledger:
         state["generation"] += 1
         self.store.write(state, rev)
 
-    def local(self, role, actor, session, operation):
+    def local(self, role, actor, session, operation, *, require_enabled=False):
         # Actor/role binding is checked in the restricted workflow, never in issue text.
         s, rev = self.read()
+        require(not require_enabled or not s["disabled"])
         require(re.fullmatch("0[1-7]", role) and actor and session)
         owner = s["owners"].get(role)
         if operation == "claim":

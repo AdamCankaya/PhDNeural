@@ -1,5 +1,6 @@
 {
   "maximum_phase": 0,
+  "governance_receipts": false,
   "evidence": {},
   "principals": {},
   "writers": []

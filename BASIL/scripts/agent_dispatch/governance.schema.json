@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AdamCankaya/PhDNeural/blob/main/BASIL/scripts/agent_dispatch/governance.schema.json",
+  "title": "BASIL governance delivery or receipt request",
+  "oneOf": [
+    {
+      "title": "Governance delivery",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "kind", "role", "governance_id", "revision", "source_pr", "notice"],
+      "properties": {
+        "version": {"const": "1.0"},
+        "kind": {"const": "governance-delivery"},
+        "role": {"type": "string", "enum": ["01", "02", "03", "05", "06", "07"]},
+        "governance_id": {"type": "string", "pattern": "^GOV-[0-9]{4}-[0-9]{3}$"},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "source_pr": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807},
+        "notice": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807}
+      }
+    },
+    {
+      "title": "Governance receipt",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "kind", "role", "governance_id", "revision", "source_pr", "notice", "session", "reply"],
+      "properties": {
+        "version": {"const": "1.0"},
+        "kind": {"const": "governance-receipt"},
+        "role": {"type": "string", "enum": ["01", "02", "03", "04", "05", "06", "07"]},
+        "governance_id": {"type": "string", "pattern": "^GOV-[0-9]{4}-[0-9]{3}$"},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "source_pr": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807},
+        "notice": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807},
+        "session": {"type": "string", "format": "uuid", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"},
+        "reply": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807}
+      }
+    }
+  ]
+}

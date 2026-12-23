@@ -1,6 +1,6 @@
 # BASIL agent dispatch v1.0
 
-**Disabled. Synthetic engineering only. No live model, token installation, security change or research approval.** Agent 04 maintains this extension to the [coordination protocol](../AGENT_COORDINATION_PROTOCOL.md) and [recovery runbook](../RECOVERY_RUNBOOK.md). See [deployment and incident response](OPERATIONS.md) and [evidence](EVIDENCE.md).
+**Disabled. Synthetic engineering only. No live model, token installation, security change or research approval.** Agent 04 maintains this extension to the [coordination protocol](../AGENT_COORDINATION_PROTOCOL.md) and [recovery runbook](../RECOVERY_RUNBOOK.md). See [deployment and incident response](OPERATIONS.md) and [evidence](EVIDENCE.md). See the [disabled governance acknowledgement pilot](PILOT.md) for the separate notice and signed receipt procedure.
 
 A dispatch starts a new GitHub-hosted execution of a permanent role. It has no IDE session, local files, chat history, patient data, model checkpoints or test-set access. Durable role records, the reviewed source revision and a private ledger supply continuity. A missing record or uncertain owner stops work. The initial implementation permits narrow decisions and deterministic patches. It cannot resolve a general Python conflict or modify a research implementation.
 

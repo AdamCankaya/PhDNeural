@@ -19,6 +19,9 @@ def approval(phase):
     require(POLICY.resolve() == POLICY)
     data = parse(POLICY.read_text(encoding="utf8"))
     require(type(data["maximum_phase"]) is int and 3 <= phase <= data["maximum_phase"] <= 5)
+    require(type(data.get("governance_receipts", False)) is bool)
+    if data.get("governance_receipts"):
+        require(phase == data["maximum_phase"] == 3 and data["writers"] == [])
     for n in range(1, phase):
         require(re.fullmatch(r"https://github\.com/AdamCankaya/PhDNeural/(actions/runs|pull)/[1-9]\d*",
                              data["evidence"][str(n)]))

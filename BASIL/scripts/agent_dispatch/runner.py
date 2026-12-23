@@ -10,6 +10,7 @@ import urllib.error
 import urllib.request
 import uuid
 
+from . import governance
 from .authority import approval, authenticate
 from .core import check_output, context, parse, resume
 from .ledger import DEFAULTS, GitHubStore, Ledger, NoRedirect, require
@@ -110,6 +111,9 @@ def admit(ledger, sha, run):
             all(re.fullmatch("[1-9][0-9]*", a) and r in ROLES for a, r in principals.items()))
     require(git("rev-parse", "HEAD") == sha and not git("status", "--porcelain"))
     require(send("/git/ref/heads/main")["object"]["sha"] == sha)
+    receipts_only = policy.get("governance_receipts") is True
+    if receipts_only:
+        require(op in {"request", "claim", "renew", "release"})
     if op == "reconcile":
         require(actor in principals and set(body) == {"id"})
         previous = ledger.read()[0]["requests"][body["id"]]
@@ -121,11 +125,23 @@ def admit(ledger, sha, run):
         return
     if op not in ("resume", "retry"):
         body = authenticate(op, actor, sha, body, policy)
+    if op == "request" and receipts_only:
+        require(type(body) is dict and "kind" in body)
+    if op == "request" and "kind" in body:
+        # Deliberately terminate in the read-only admission job without emitting
+        # rid or packet. No model, public comment, publication or continuation.
+        require(policy.get("governance_receipts") is True)
+        receipt = governance.process(ROOT, body, actor, principals, sha, registry(), ledger, run, send)
+        print("Governance evidence recorded:", receipt["status"])
+        return
     if op in ("claim", "renew", "release"):
+        if receipts_only:
+            require("session" in body and uuid.UUID(body["session"]).version == 4)
+            governance.check_owner(registry(), principals[actor])
         if op == "release":
-            require(body.pop("custody") == "all-workspaces-stopped-and-published")
+            require(body.pop("custody", None) == "all-workspaces-stopped-and-published")
         require(set(body) == {"session"} and str(uuid.UUID(body["session"])) == body["session"])
-        ledger.local(principals[actor], actor, body["session"], op)
+        ledger.local(principals[actor], actor, body["session"], op, require_enabled=receipts_only)
         print("OWNERSHIP_RELEASED" if op == "release" else "Local ownership transition recorded.")
         return
     q, auth = identify(op, body, actor, principals, ledger.read()[0])
@@ -243,6 +259,8 @@ def chain(ledger, rid, run):
 
 def main(stage):
     sha = trusted(ENV)
+    if stage != "admit":
+        require(not approval(int(ENV["PHASE"])).get("governance_receipts"))
     run = ENV["GITHUB_RUN_ID"]
     require(run.isdecimal())
     if stage == "verify":
