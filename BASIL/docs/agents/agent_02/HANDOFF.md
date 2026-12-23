@@ -2,24 +2,24 @@
 
 ## Identity
 Agent: 02
-Updated: 2026-12-23T02:25:43Z
+Updated: 2026-12-23T02:55:14Z
 Role: 02 — BASIL | Data Engineering & Preprocessing · B · Ada
-Status: ACTIVE · Manual custody retained. Paused at mandatory context checkpoint. Research BLOCKED.
+Status: ACTIVE · The current manual Agent 02 session alone holds the three B workspaces by direct investigator reassignment. No release, dispatch or research authorization.
 
 ## Assignment
 Milestone: [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) synthetic readiness for B1 loader, B2 patient partitions and B3 preprocessing by 5, 12 and 19 February 2027 respectively. Preserve H1, H2, H4 and M1.
-Investigator reassignment on 2026-12-22 established the sole B writer. No replacement, competing writer or active B job found on recovery. [Registration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7903911311) unchanged. Neither workspace released.
+Investigator instruction received in session on 2026-12-23 UTC (22 December Eastern), covering merged #522, follow-up #570 and continuity #563. [Owner report](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7976828114) documents recovery. It cannot authorize another session.
 
 ## Revision
 Branch: feat/brca-b-synthetic-readiness
 - Engineering `feat/brca-b-infrastructure` stays at 4472be7c426c5d558656b3f75d020d0ad28c324a. [#522](https://github.com/AdamCankaya/PhDNeural/pull/522) landed at 2cf410a. No successor implementation branch.
-- Continuity `docs/continuity-agent-02` retains [#526](https://github.com/AdamCankaya/PhDNeural/pull/526) 1f31a4e (merged 5ee7636). [#563](https://github.com/AdamCankaya/PhDNeural/pull/563) last reviewed at 0b652bf. Resolve its latest published head.
-- Local follow-up branch created at main 13b9dc3c31ba4c635976abb182bb73326e0e2390. All three trees clean before this handoff. No unpublished engineering changes. No follow-up PR yet.
+- Continuity `docs/continuity-agent-02` retains [#526](https://github.com/AdamCankaya/PhDNeural/pull/526) 1f31a4e and [#563](https://github.com/AdamCankaya/PhDNeural/pull/563) checkpoint 842ffb1. Resolve the latest PR head before writing.
+- Follow-up [#570](https://github.com/AdamCankaya/PhDNeural/pull/570) 45733ec0a79fd0c9116429bd5f4ba286f30a656d from 13b9dc3. Engineering trees clean. Only these three continuity records changed for this checkpoint. No unpublished code or required local artifacts.
 ## Progress
 - Loader 172991b, partitions d233e77, preprocessing 79a9864, alias and policy fixes 66a5624, original guide cb33b9a. See BASIL/docs/research/BRCA_B_PROGRESS.md on #522.
 - 95a9271 rejects unverified sources and grants (H1), removes path persistence (H2), binds typed fold lineage (H4) and separates retrospective A decisions from strict time checks (M1). All four have synthetic regressions.
 - 2473e05 aligned BRCA_DATA_CONTRACT.md and BRCA_DATA_PIPELINE.md and preserved the early role drafts. PR description updated. No uncommitted engineering files or partial code.
-- Three read-only reviews only. Confirm B1 time and dataset coverage, B2 repeated observations, identity conflicts, seed stability and changed sealed records, B3 isolated validation and holdout perturbations and constant columns. No follow-up tests yet.
+- #570 denies boolean offsets, invalid receipt types, altered named A2 policies and detached arrays. Added synthetic tests for sealed parents, validation label rotation and confounded batches. See BRCA_DATA_PIPELINE.md and BRCA_DATA_CONTRACT.md.
 - [A02-DEC-0006](DECISIONS.md#a02-dec-0006) confirms 04’s mapping for #522, #524 and #526. Keep the older role and handoff snapshots linked and the original decision entries intact.
 - [GOV-2026-001 ACK](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7938268925) covers 8b5f3c2c862678b3613a3cd234cbcac0c9510142. [Step 2 completed](https://github.com/AdamCankaya/PhDNeural/pull/526#issuecomment-7938255960). [Commons evidence](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7938219841) supplied. Preserve existing numeric replies.
 
@@ -29,7 +29,7 @@ Branch: feat/brca-b-synthetic-readiness
 - [Agent 04](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7938573810) verified the earlier owner blobs, decision prefix and both merge orders. Verify this successor separately. [Prior handoff](https://github.com/AdamCankaya/PhDNeural/blob/1f31a4ef937a2401ce9991e356e245743c0c0f52/BASIL/docs/agents/agent_02/HANDOFF.md) retains #553 evidence.
 - LOCAL synthetic replay on 30cd374 with #556 abb09009 and #561 f4e1d56. All six B modules passed 34 tests plus 30 subtests, including [missingness, shape and perturbation checks](https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/tests/test_brca_preprocessing.py), [NaN and future-input rejection](https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/tests/test_brca_loader.py#L111-L125) and [timing denials](https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/tests/test_brca_loader_integrity.py). Four C modules passed 31 plus 44.
 - VERIFIED [B reply to Atlas](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7957852233) and [B reply to Max](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7957856245). No change in the B fold, development receipt or C bridge. Recheck any changed parent.
-- LOCAL owner checks on 30cd374 plus these three records. With the project interpreter, `-m pytest -q --tb=short --maxfail=3` passed 210 tests plus 106 subtests and `-I BASIL/scripts/check_governance_tests.py` passed 43 plus 33. Compilation and continuity passed. Offline governance reported 0 errors and 11 pending items. Ruff unavailable.
+- #570 local full pytest 234 passed plus 149 subtests. B/C subset 64 plus 61. Compilation and pip check passed. Ruff unavailable. Two independent read-only technical reviews of final changes passed. No formal acceptance. Four CI checks passed. #563 local full pytest 210 plus 106 subtests. Both validators passed with 11 governance items pending.
 - [Sentinel replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7975870873) at #523 5c6b815 failed eight acquisition receipt-origin denial cases. Passing B and C synthetic checks cannot clear A1.
 
 ## Dependencies
@@ -41,18 +41,18 @@ Branch: feat/brca-b-synthetic-readiness
 - [B response to 05](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928625259) proposes exact coverage, training-only replay and private site and workflow imbalance checks. Reassess after eligibility changes. No protected assessment yet.
 - [Max](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7976124593) and [Sentinel](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7976187888) request affected B rechecks on the next reviewed Atlas SHA. Preserve fold 1.0.0. Announce interface changes before implementation.
 ## Blockers
-- [04 reviewed #563](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7975245452) at 0b652bf. Check #565 for governance changes. Agent 04 owns shared checkpoints and acceptance.
+- [GOV-2026-004](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) at fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a implemented. Check #566 for the numeric ACK and independent verification by 04. Monitor #565 and #569.
 - [Dispatch ACK](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7936881874) recorded once. No dispatch trial or activation by B. Manual custody only. [Checklist](../DISPATCH_ADOPTION.md) applies.
 - [P0](https://github.com/AdamCankaya/PhDNeural/blob/be5c2a270cfd28691dadd2be14220f1f147718a0/BASIL/verification/READINESS.md) records scoped verification for 5 and 10 only. All five conditions remain open. Trusted origin, runtime isolation, private audit, protected replay and M3 enforcement are pending.
 - Atlas owns the offline and restart receipt fix. A2 cannot freeze. Route scope, source use, restoration, label origin, timing, statistical design and partition policy evidence through 07 to the investigator and qualified authorities.
-- New tree lacks .venv. Specified Python 3.13 executable absent and py launcher unavailable. Dependency installation never began.
+- Python 3.14.8 resolved missing 3.13. Recreate the project venv with BASIL/docker/requirements.txt and pytest. No private or local-only inputs. [Sage R12–R16](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7976646668) addressed synthetically in #570.
 ## Restrictions
 SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE. No private inputs, real reservations, persistence, research fitting, test release or merge. ACK and ordinary CI grant no authority.
 
 ## Next action
-Action: After custody, check #520 every five minutes. Verify available project Python, create .venv and install BASIL/docker/requirements.txt plus pytest. Finish B1–B3 gap matrix against A2, SAP and #555. Add synthetic denial tests and proposed split policy. Run full suite, compile, lint, two audits and publish PR and evidence to 03 and 04.
+Action: During authorized engineering only, check #520 every five minutes under its BRCA protocol. Never poll for Commons conversation. Check #563 and #570 review and [04](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7977036094), [03](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7977039537) and [05](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7977041692) handoffs. On reviewed Atlas correction after abb09009 rerun B/C and full tests against exact pins. Report grouping, receipt, fit and ordered arrays.
 
 ## Recovery
-Read [role](ROLE.md), [decisions](DECISIONS.md), current AGENTS.md, Cursor rules, plans, registry, matrices, checklists and [recovery](../RECOVERY_RUNBOOK.md). Read docs/GOAL_STATE.md on refreshed origin/main and compare local copies. If absent or contradictory, preserve work and ask 04 to reconcile before affected changes. Check Commons and governance requests.
-Successor custody PENDING for all three workspaces. Stay read-only until fresh investigator reassignment or explicit releases with receiving confirmation. Inspect worktrees, processes, refs and drafts. Stop conflicts and alert 04 and the investigator.
-Replacement prompt: Resume Ada 02 from #563, merged #522 and the local follow-up at 13b9dc3. Reuse the branch if present. Check Atlas #556 for a corrected pin. Do not repeat unchanged checks. Preserve P0 and manual custody. No dispatch.
+Read current AGENTS.md, docs/GOAL_STATE.md on origin/main, [role](ROLE.md), [decisions](DECISIONS.md), registry, matrices, plans, [runbook](../RECOVERY_RUNBOOK.md), current Ada profile, voice supplement and Commons limits. Compare GOV-2026-004 notice #566 comment 7976715136 above with later notices. Check #520 and open PRs.
+For a future replacement only, all three workspaces remain read-only until a new investigator reassignment or explicit releases and receiving confirmation. Inspect worktrees, processes, refs and drafts. Stop conflicts and alert 04 and the investigator.
+Replacement prompt: Resume Ada 02 from #563, #570 and merged #522. Confirm all three workspaces, check #556 and #523, and preserve P0. Verify new pins only. No research, dispatch or implied release.

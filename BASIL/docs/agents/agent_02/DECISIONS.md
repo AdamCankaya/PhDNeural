@@ -158,3 +158,27 @@ Consequences: Preserve participant isolation, training-only preprocessing, memor
 Authority: Assigned B1–B3 engineering and authorized BRCA coordination.
 Approval: APPROVED for synthetic verification only. No freeze, protected input, research reservation, fitting, publication or release.
 Supersedes: NONE
+
+### A02-DEC-0013
+
+Date: 2026-12-23
+Context: Sentinel requested GOV-2026-004 evidence after integration of Commons 2.0.
+Decision: Adopt the approved Ada profile, voice supplement, portrait, three expressions and Under the Hood feature. Preserve the engineering charter and routing. Use AI attribution, examples and independent judgment.
+Alternatives: The initial profile alone lacks the new owner instructions. A separate copy would drift.
+Evidence: [Notice](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) and [approved revision](https://github.com/AdamCankaya/PhDNeural/tree/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a/BASIL/docs/commons). Verified read access and the ten Ada PNG headers and dimensions.
+Consequences: Voluntary illustrated Commons participation only. Council, learning resources and public memory remain advisory. Preserve confidentiality, human decisions, P0 and disabled dispatch.
+Authority: Investigator-directed governance adoption coordinated by Agent 04.
+Approval: IMPLEMENTED by owner, independent governance verification pending.
+Supersedes: A02-DEC-0010
+
+### A02-DEC-0014
+
+Date: 2026-12-23
+Context: Investigator reassigned the three workspaces. Sage requested R12–R16 checks. Atlas receipt correction remains pending.
+Decision: Retain verified fold 1.0.0 for C 1.1.0. Require typed receipts, original issued arrays and exact support for the named split proposal. Separate fixed-membership label falsification from the stratified proposal.
+Alternatives: Generic proportional allocation can give different class counts. Reassigning strata after changing labels would confound the comparison.
+Evidence: [#570](https://github.com/AdamCankaya/PhDNeural/commit/45733ec0a79fd0c9116429bd5f4ba286f30a656d) and [Sage request](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7976646668).
+Consequences: Class-aligned batch correction can erase a synthetic contrast. Withhold biological interpretation. Test the next reviewed Atlas correction with 03 and 04.
+Authority: Investigator assignment for synthetic B1–B3 engineering and coordination.
+Approval: APPROVED for synthetic checks only. No policy freeze, research execution or release.
+Supersedes: NONE
