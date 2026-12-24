@@ -38,7 +38,7 @@ Assess whether tests exercise the changed behavior and meaningful failure cases.
 
 ## Findings and verdict
 
-Report only actionable findings. For each, state severity as **CRITICAL**, **HIGH**, or **MEDIUM**, cite exact path and line number, describe the defect and its consequence, and give a concrete correction or test needed. Order findings by severity. Do not include unsupported allegations or formatting suggestions.
+Report only actionable findings. For every finding, include severity as **CRITICAL**, **HIGH**, or **MEDIUM**, the exact repository-relative file path and line number, the defect and its consequence, and a concrete correction or test. Order findings by severity. Do not include unsupported allegations or formatting suggestions. If there are no findings, state that clearly.
 
 End with exactly one of these final lines:
 
