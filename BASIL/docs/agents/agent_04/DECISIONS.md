@@ -307,3 +307,16 @@ Authority: Investigator A1 directive. No change of custody.
 Approval: Synthetic work and preparation only. No institutional clearance, protected operation, merge, release or dispatch.
 Scope: A1 coordination and recovery. Recheck the head, current AGENTS.md and review workflow at resumption.
 Supersedes: NONE
+
+### A04-DEC-0025
+
+Date: 2026-12-24
+Context: Adam directed separate reporting for A1 engineering, formal scientific and governance acceptance, and research execution.
+Decision: Keep engineering IN PROGRESS pending final handoff, approved integration and main verification. Formal acceptance PENDING EVIDENCE. Execution and separate release BLOCKED.
+Alternatives: A pre-merge pass cannot prove final main. A2 freeze and later execution decisions need not hold synthetic A1 work.
+Evidence: [Hosted evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8021033261) on 548702d9ae6621ff1f87b627de47211b06585ef2. [Atlas](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8049692872), [Sage](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8049693548) and [Clara](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8049693940) follow-ups posted. No ACK inferred.
+Consequences: Recheck revisions after dependency changes and require actual post-merge verification. Apply the interim limits in A04-DEC-0024. Keep #492 and #520 open.
+Authority: Investigator reporting directive. No change to the official milestone or custody.
+Approval: Scoped preparation and publication only. No promotion, merge, patient access or release.
+Scope: 04 integration, evidence coordination and recovery.
+Supersedes: NONE
