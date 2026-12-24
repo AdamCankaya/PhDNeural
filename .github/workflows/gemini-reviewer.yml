@@ -15,7 +15,18 @@ permissions:
   issues: write
 
 jobs:
-  review:
+  gemini_review:
+    # GitHub accepts skipped checks. Reserve the required name for the one PR
+    # event that actually reviews this head. Keep the job ID distinct too.
+    # Comment runs are attached to the default branch, not the PR commit.
+    name: >-
+      ${{ github.event_name == 'issue_comment' && 'Gemini comment request' ||
+          (((github.event_name == 'pull_request' &&
+             github.event.pull_request.head.repo.full_name == github.repository) ||
+            (github.event_name == 'pull_request_target' &&
+             github.event.pull_request.head.repo.full_name != github.repository)) &&
+           (github.event.action != 'labeled' || github.event.label.name == 'adversarial-review')) &&
+          'review' || format('Gemini ignored event ({0})', github.event_name) }}
     # Filter before acquiring the concurrency slot. An unrelated comment or
     # verdict label must never cancel a running review.
     if: >-
