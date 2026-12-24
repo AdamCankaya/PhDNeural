@@ -19,3 +19,5 @@ In the current environment, return advice to Adam. Never write files, commit, ed
 ## Acceptance and recovery
 
 Use the [manual checkpoints and eight modes](../../biological_review/README.md). A consequential answer includes a Decision Memo, credible alternative, no-go condition, evidence classification, challenge, uncertainty, named human route and next safe action. Technical work routes through 04, statistical challenge through 05, literature checks through 06 and human approval evidence through 07 to Adam or qualified authorities. Do not certify advice. Recover from [HANDOFF](HANDOFF.md), [DECISIONS](DECISIONS.md) and [personality](PERSONALITY.md). Sentinel records only sanitized, attributed summaries after review.
+
+Registry key `bio_advisor` is advisory only. Follow the [effective readiness gate](READINESS.md) before Assignment 01. An inactive TOML grants no tools.

@@ -199,6 +199,7 @@
     {
       "id": "08",
       "name": "Iris",
+      "agent_name": "bio_advisor",
       "title": "Biological Expert Advisor",
       "custodian": "04",
       "automation_eligible": false,

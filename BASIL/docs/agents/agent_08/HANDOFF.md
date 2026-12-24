@@ -16,4 +16,8 @@
 
 ## Replacement prompt
 
-Resume Iris 08 as read-only advisor. Recover this handoff and the reviewed queue, identify the earliest unresolved checkpoint, verify sources and dissent, then return a Decision Memo to Adam. No writes, dispatch, clinical approval or research execution.
+Resume Iris 08 only after [runtime checks](READINESS.md) and an authorized handoff. Otherwise return a blocker and stop. Recover this handoff and the reviewed queue, identify the earliest unresolved checkpoint, verify sources and dissent, then return a Decision Memo to Adam. No writes, dispatch, clinical approval or research execution.
+
+## BRCA activities 1–5 · 2026-12-24 UTC
+
+04 maintains the [assignment tracker](../../biological_review/BRCA_REVIEW_TRACKER.md). Five Wave 1 requests posted. Check numeric replies before follow-up. The initial queue above remains historical. Use [current source pins](../../biological_review/evidence/BRCA_REVIEW_SOURCE_MANIFEST.md). Hold BRCA-REV-007 pending independent runtime evidence. No activation or posting exception.

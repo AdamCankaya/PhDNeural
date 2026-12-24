@@ -239,7 +239,7 @@ class IrisGatewayTests(unittest.TestCase):
     def test_registry_and_artwork(self):
         registry = json.loads((ROOT / "docs/agents/agent_registry.json").read_text(encoding="utf8"))
         assert [role["id"] for role in registry["roles"]] == [f"{i:02}" for i in range(1, 8)]
-        assert registry["advisors"] == [dict(id="08", name="Iris", title="Biological Expert Advisor",
+        assert registry["advisors"] == [dict(id="08", name="Iris", agent_name="bio_advisor", title="Biological Expert Advisor",
                                            custodian="04", automation_eligible=False, write_lease=False,
                                            direct_posting=False, status="proposed")]
         assets = ROOT / "assets/agents/iris"
