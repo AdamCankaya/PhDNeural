@@ -294,3 +294,16 @@ Authority: Adam requested draft Iris documentation and disabled dispatch commiss
 Approval: No credentials, paid or live execution, merge, role transfer or research approval.
 Scope: Preserve technical audit evidence independently of formal GitHub review. Do not infer receipt for an inactive role.
 Supersedes: NONE
+
+### A04-DEC-0024
+
+Date: 2026-12-24
+Context: Adam assigned A1 coordination to 04. He designated himself interim reviewer subject to independence and authority, granted temporary approval within his PI scope and plans committee reassessment later in 2027.
+Decision: Keep independent synthetic evidence, scientific recommendation, protected source acceptance and institutional authority separate. Preserve prior failure and private evidence. No signed verification inferred.
+Alternatives: Waiting for the committee would delay authorized engineering. Substituting a local pass for required review or protected reconciliation would omit material controls.
+Evidence: [Atlas request](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8020193369), [Sage request](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8020194024), [Clara request](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8020194778), [old job](https://github.com/AdamCankaya/PhDNeural/actions/runs/51233494723/job/158252337387). Acceptance-04 local rehearsal ac95bd1f89117c9f60f77c2274fcb14b9edc42e8 on 5c68cb9 with #556 9aa79615fac5a21e0a1edcc88379a4e1fab69ccf passed 235 tests and 532 subtests combined, 339 and 486 standalone. Two read-only audits found no High or Medium issues.
+Consequences: Check actual ACKs, current main and owner revisions. Only after reviewed Atlas correction verify both successive parent links, update formal pins, rerun and verify hosted controls. Preserve #520 and #492. Use #558 for 07 continuity only.
+Authority: Investigator A1 directive. No change of custody.
+Approval: Synthetic work and preparation only. No institutional clearance, protected operation, merge, release or dispatch.
+Scope: A1 coordination and recovery. Recheck the head, current AGENTS.md and review workflow at resumption.
+Supersedes: NONE

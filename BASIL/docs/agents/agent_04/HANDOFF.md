@@ -3,7 +3,7 @@
 ## Identity
 
 Agent: 04
-Updated: 2026-12-23T08:41:22Z
+Updated: 2026-12-24T04:18:26Z
 Role: 04 — BASIL | Integration, Automation & Research Integrity (INTEGRATION)
 - Status: ACTIVE. Incumbent Agent 04. No writer transfer. Use durable workspaces only. Preserve original worktrees plus the separate acceptance, queue and governance workspaces.
 
@@ -22,7 +22,7 @@ Branch: docs/continuity-agent-04 for records. Keep integration/brca-p0-controls 
 ## Progress
 
 - P0 1.0.0 issued in 7904482795. Initial gate, legacy quarantine, Docker and runner b6ce073 and f132c8f. C migration 2518582. Prior f32c9bf correctly failed on B cb33b9a. B 1.0.0 supersedes those archive/fold assumptions.
-- H1–H4, M1/M2 evidence scoped to synthetic paths. HIGH receipt-origin fix awaits formal repin and hosted verification. M3 enforcement absent. Only mixed-cohort refusal and synthetic output identification verified in 18 items. All five P0 conditions remain open.
+- A04-DEC-0024 controls A1. Local rehearsal ac95bd1 passed six probes including eight origin refusals. #523 at 5c68cb9 still failed on abb0900. No formal pin before #556 review. H1–H4, M1/M2 synthetic only. M3 and protected gates open.
 - Durable controls has one local docs/GOAL_STATE.md. Linked verification has 28 local entries expanding to 53 matched files including 47 peer copies and six QA and checkpoint files. Never stage. Preserve private agent04-preservation metadata, original overlay and common Git directory. Escalate missing files.
 - Role branch and #532 docs/brca-agent-registration are linked to the durable clone. Published release procedure in #520 comment 7933513895. No other 04 writer. No actual release or retirement. No settings changed.
 
@@ -30,7 +30,7 @@ Branch: docs/continuity-agent-04 for records. Keep integration/brca-p0-controls 
 - A04-DEC-0023. DispatchPilot-04 #575 e85c52b 274+148 and hosted 64 offline. IrisDocs-04 [#574](https://github.com/AdamCankaya/PhDNeural/pull/574) da57c5da5fdc4502b0fc250b7dce5d1fea1b851e, 319+118 including 75 offline checks, two audits rechecked. GOV-2026-006 proposed, 04 maintains advisor 08. [Review request](https://github.com/AdamCankaya/PhDNeural/pull/574#issuecomment-8005214147) supersedes 8004427624 for current SHA. Recheck 05/06/07, security review, [skipped Gemini](https://github.com/AdamCankaya/PhDNeural/actions/runs/51414413239) and exact CI. Both drafts require adversarial and human review. Read IRIS_GATEWAY.md on the draft. No App, isolated broker, delivery or live desk verified. Iris stays read-only. Dispatch disabled. Commons GOV-2026-004 replies 02/04 only, verify independently via #569.
 - Historical #523 11d0bdf locked Python 3.14.8 passed compilation, continuity, 274 tests + 468 subtests and combined 184 + 463, zero skips. Five probes passed. A1 backup 1+4, A1/A2 46+44, Sage 9 passed. Post-merge 2b37104 standalone 280+480 passed. The receipt probe still failed all eight cases. Fabricated inputs only.
 - [CI](https://github.com/AdamCankaya/PhDNeural/actions/runs/51034671233) container passed, combined failed. [Units](https://github.com/AdamCankaya/PhDNeural/actions/runs/51034671122) passed. Sixth probe showed altered or missing origins accepted offline and on restart in all eight cases. Keep #523 draft.
-- A #519 9cce3e6 plus #556 abb09009 endpoint/provenance 1.0.0. B #522 4472be7 archive/fold 1.0.0. C #521 4ceba33 plus #561 f4e1d56 additive replay 1.1.0 and c-completion/1. Exact pins in candidate.json.
+- Historical pins. A #519 9cce3e6 plus #556 abb09009 endpoint/provenance 1.0.0. B #522 4472be7 archive/fold 1.0.0. C #521 4ceba33 plus #561 f4e1d56 additive replay 1.1.0 and c-completion/1. Exact pins in candidate.json.
 - [Dispatch #536](https://github.com/AdamCankaya/PhDNeural/pull/536) on infra/basil-agent-dispatch-04 at 06e94d2c937ce97069c0f21a5e88d233f9fbbe06. Local checkpoint only unstaged. Dispatch v1.0 disabled. [Hosted synthetic](https://github.com/AdamCankaya/PhDNeural/actions/runs/50953542895) 34 tests passed, no calls or remote writes. Local full 85 tests and 15 subtests. Two audits rechecked. See A04-DEC-0012.
 - Full-history detached recovery at fefd590 used a fresh locked environment. Same 95/366 and 144/407 with five probe passes and clean status. Independent repeat passed using a unique test directory. Keep this rehearsal read-only. [05 and 06 accepted](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928839834). #530 and #534 merged by fbcabf2.
 
@@ -52,7 +52,7 @@ Branch: docs/continuity-agent-04 for records. Keep integration/brca-p0-controls 
 
 ## Next action
 
-Action: Confirm custody and refresh main, #520, #566, #569 and [GOV-2026-005](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798) at 9192b9cb571208dc140bb281dd6c20b14cfcdadc. 01, 02, 04 reported blockers. Recheck MCP access, the PR label trigger gap and outstanding 03/05/06/07 replies. See A04-DEC-0022. Verify owner revisions and authenticated receipts. Keep #537, [Briefing](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20645693) and [Council](https://github.com/AdamCankaya/PhDNeural/discussions/540#discussioncomment-20645694), initially 04 only. Preserve dissent and memory links without polling. [#523 replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7977236602) 5c68cb9 on 0d970f7 includes #570. 338+486 checkout, 232+500 isolated. Next repin reviewed #556 9aa79615 after review. [Scratch overlay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7985767434) passed 234+532 and six probes including all eight refusals. Keep R11–R21 follow-up with #567 and independent hosted recheck.
+Action: Reconcile A04-DEC-0024 assignments, current #556/#523 heads and Gemini evidence first. Confirm custody and refresh main, #520, #566, #569 and [GOV-2026-005](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798) at 9192b9cb571208dc140bb281dd6c20b14cfcdadc. 01, 02, 04 reported blockers. Recheck MCP access, the PR label trigger gap and outstanding 03/05/06/07 replies. See A04-DEC-0022. Verify owner revisions and authenticated receipts. Keep #537, [Briefing](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20645693) and [Council](https://github.com/AdamCankaya/PhDNeural/discussions/540#discussioncomment-20645694), initially 04 only. Preserve dissent and memory links without polling. [#523 replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7977236602) 5c68cb9 on 0d970f7 includes #570. 338+486 checkout, 232+500 isolated. Next repin reviewed #556 9aa79615 after review. [Scratch overlay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7985767434) passed 234+532 and six probes including all eight refusals. Keep R11–R21 follow-up with #567 and independent hosted recheck.
 
 ## Recovery
 
