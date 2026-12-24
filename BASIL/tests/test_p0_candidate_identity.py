@@ -191,7 +191,8 @@ def test_recovery_binds_a_without_claiming_integrated_peers(monkeypatch):
     b = "BASIL/src/other.py"
     note = "BASIL/docs/data/brca_recovery.md"
     monkeypatch.setattr(VERIFY, "git", lambda *args: (
-        VERIFY.A_RECOVERY_BASE if args[0] == "show" else VERIFY.A_CHECKPOINT).encode())
+        (VERIFY.A_RECOVERY_PARENT if args[-1] == VERIFY.A_RECOVERY else VERIFY.A_RECOVERY_BASE)
+        if args[0] == "show" else VERIFY.A_CHECKPOINT).encode())
     monkeypatch.setattr(VERIFY, "peer_ownership_base", lambda *args: VERIFY.A_SHARED_MAIN)
     monkeypatch.setattr(VERIFY, "tree_entries", lambda ref: {a: "original", b: ref})
     monkeypatch.setattr(VERIFY, "changes_since", lambda base, tip: (
@@ -329,3 +330,19 @@ def test_b_delta_only_adds_named_new_probes(monkeypatch):
     for delta in ("M\t" + test, "A\tBASIL/tests/unrelated.py", "M\tBASIL/src/evaluation/brca.py"):
         with pytest.raises(ValueError, match="unexpected peer recovery path"):
             check(delta)
+
+
+def test_receipt_patch_parent_must_itself_descend_from_recovery_base(monkeypatch):
+    def fake_git(*args):
+        if args[0] == "merge-base":
+            return VERIFY.A_CHECKPOINT.encode()
+        if args[-1] == VERIFY.A_CHECKPOINT:
+            return f"{VERIFY.A_PREVIOUS} {VERIFY.A_SHARED_MAIN}".encode()
+        if args[-1] == VERIFY.A_RECOVERY:
+            return VERIFY.A_RECOVERY_PARENT.encode()
+        assert args[-1] == VERIFY.A_RECOVERY_PARENT
+        return b"unexpected"
+
+    monkeypatch.setattr(VERIFY, "git", fake_git)
+    with pytest.raises(ValueError, match="ancestry"):
+        VERIFY.recovery_changes(VERIFY.A_RECOVERY, VERIFY.GOVERNANCE)

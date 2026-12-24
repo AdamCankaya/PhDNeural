@@ -1,6 +1,12 @@
 # A1 and A2 engineering disposition
 
-**Current disposition.** The [0d970f7 replay](INTEGRATED_REPLAY.md) includes the #570 synthetic B successor on main fbc09cf. The 8/8 A1 refusal defect persists. No new A2 or downstream scientific approval. See [all eight engineering targets](READINESS.md).
+**24 December 2026 UTC · A1 ENGINEERING BLOCKED.** [Corrected local verification](INTEGRATED_REPLAY.md) passed all eight denials. The published failure used the old pin. Require current review and formal integrated hosted proof. The [authoritative tracker](READINESS.md) records assignments and ten dispositions. Adam's temporary PI approval and interim nomination are [recorded](A1_REVIEW_PACKET.md). Independent source verification and institutional clearance remain open. No patient-derived operations, empirical claims or release.
+
+**Dependency order.** Keep #558 and #564 continuity-only. Review #555 independently in parallel. Coordinate #556 and #570 before the final #523 replay. If either lands, re-evaluate ancestry and file identity against main before the next integration step. Never treat a slash-command verdict as a required head check. Keep drafts and merge decisions with Adam.
+
+## Historical assessment before the correction
+
+**Prior disposition.** The [0d970f7 replay](INTEGRATED_REPLAY.md) includes the #570 synthetic B successor on main fbc09cf. The 8/8 A1 refusal defect persists. No new A2 or downstream scientific approval. See [all eight engineering targets](READINESS.md).
 
 **23 December 2026 UTC.** The [retest](INTEGRATED_REPLAY.md) after #561 confirmed synthetic model compatibility. A1 remains blocked by eight failed origin refusals and missing authorized independent protected evidence. A2 engineering supports only retrospective methods assessment. #555 remains a recommendation. No endpoint or partition policy freeze, research operation or release follows. The 30 April 2027 preview target remains at risk.
 

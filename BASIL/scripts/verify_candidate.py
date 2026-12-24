@@ -57,7 +57,7 @@ REVIEWED_REVISIONS = {
     "base": "04c56753d59aca772ce1c71de789efb01d35f948",
     "governance": "c29347ed81eded09c958b183931fb6f0495f5772",
     "tracks": {
-        "A": "abb09009d72a1e7a171857365fd17c45d2f7d3a9",
+        "A": "9aa79615fac5a21e0a1edcc88379a4e1fab69ccf",
         "B": "45733ec0a79fd0c9116429bd5f4ba286f30a656d",
         "C": "f4e1d569a6756f944e326c7b441f17be4c56b50b",
     },
@@ -175,9 +175,10 @@ def peer_ownership_base(track, revision, baseline):
 
 
 # The A recovery branch starts from main *after* B and C landed. Inheriting
-# their files does not grant A ownership. Only the two immutable A diffs count.
+# their files does not grant A ownership. Check the correction parent as well as the complete recovery delta.
 A_RECOVERY_BASE = "1ed142a128df182ca0daec5a51eeb42b797e0f13"
-A_RECOVERY = "abb09009d72a1e7a171857365fd17c45d2f7d3a9"
+A_RECOVERY_PARENT = "abb09009d72a1e7a171857365fd17c45d2f7d3a9"
+A_RECOVERY = "9aa79615fac5a21e0a1edcc88379a4e1fab69ccf"
 
 
 B_CHECKPOINT = "4472be7c426c5d558656b3f75d020d0ad28c324a"
@@ -212,6 +213,10 @@ def recovery_changes(revision, baseline, track="A"):
         raise ValueError("unreviewed recovery revision")
     parents = git("show", "-s", "--format=%P", revision).decode().split()
     ancestor = git("merge-base", checkpoint, parent).decode().strip()
+    if track == "A":
+        if parents != [A_RECOVERY_PARENT]:
+            raise ValueError("unexpected A correction ancestry")
+        parents = git("show", "-s", "--format=%P", A_RECOVERY_PARENT).decode().split()
     if parents != [parent] or ancestor != checkpoint:
         raise ValueError("unexpected recovery ancestry")
     original = dict(parse_delta(changes_since(start, checkpoint)))
@@ -265,7 +270,7 @@ def verify_revisions(spec):
     if any(spec[key] != expected for key, expected in REVIEWED_REVISIONS.items()):
         raise ValueError("unreviewed source revision")
     # Only these two exact, unmerged pins may overlay their landed parents.
-    # recovery_changes separately checks the sole parent, checkpoint and delta.
+    # recovery_changes separately checks exact parent chains, checkpoints and deltas.
     overlays = {("A", A_RECOVERY): A_RECOVERY_BASE, ("B", B_PROBE): B_PROBE_BASE}
     required = {key: spec[key] for key in ("main", "controls", "base", "governance")}
     for track, pin in spec["tracks"].items():

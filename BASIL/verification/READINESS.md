@@ -1,8 +1,39 @@
-# BASIL research readiness · 23 December 2026 UTC
+# BASIL research readiness · 24 December 2026 UTC
 
-## Reassessment · 23 December 2026 UTC
+## A1 coordination · 24 December 2026 UTC
 
-The [current replay](INTEGRATED_REPLAY.md) at 0d970f7 overlays #556 and #570 on the verified Commons main. The 18 dispositions and five conditions below remain in force. The narrow B and C engineering checks do not establish protected-environment safety. The A1 first-use failure is open.
+Sentinel owns this register. Only [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) carries formal BRCA handoffs for the six permitted identifiers. Clara uses her governance PR. The requests below were read back from GitHub. No receipt by a session, new ACK, transfer, external approval or automatic activation follows from publication. Keep [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) open. Recheck replies, changes and current-head review evidence on resumption.
+
+| Owner and request | PR, branch and candidate at assignment | ACK and execution evidence | Dependency and exact next action |
+|---|---|---|---|
+| [A1-01 Atlas](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8020193369) | [#556](https://github.com/AdamCankaya/PhDNeural/pull/556) feat/brca-atlas-recovery `9aa79615fac5a21e0a1edcc88379a4e1fab69ccf` | ACK pending. [Prior handoff](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-7979165613) reports 226 + 182, compilation and two audits. | Return current tests, controls, eight refusals, hashes, review URL and private replay inventory. Separate original and corrected evidence. |
+| A1-04 Sentinel | [#523](https://github.com/AdamCankaya/PhDNeural/pull/523) integration/brca-p0-controls `5c68cb93884562edbfec418246432da726cb24e1` | Assignment accepted by 04. [Rehearsal](INTEGRATED_REPLAY.md) passed locally. Hosted successor pending. | Recheck owner review, exact pin, dependent heads, integrated suite, independent audits and hosted evidence. |
+| [A1-05 Sage](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8020194024) | [#555](https://github.com/AdamCankaya/PhDNeural/pull/555) review/brca-scientific-statistical `973f46aa0276a4b1bdcc11a89e98eb9b9f79ae61` | ACK pending. R8 identifies the independent source gap. | Reconcile evidence and return six independent dispositions. Distinguish reported counts from replay, A1 from A2 and later gates. |
+| [A1-07 Clara](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8020194778) | [#558](https://github.com/AdamCankaya/PhDNeural/pull/558) docs/continuity-agent-07 `fc287e9f45364797e5acd21e28418f0832a438f9` | ACK pending. Prior continuity work does not resolve the PI's new nomination. | Return the authority and conflicts assessment to 04. Keep #558 continuity-only. Complete [one packet](A1_REVIEW_PACKET.md) privately with the custodian. |
+
+The [pre-correction register](https://github.com/AdamCankaya/PhDNeural/blob/5c68cb93884562edbfec418246432da726cb24e1/BASIL/verification/READINESS.md) preserves all prior statuses. Gemini issued exact-head APPROVE with no findings for [Atlas](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-8020416310), [Sage](https://github.com/AdamCankaya/PhDNeural/pull/555#issuecomment-8020410540) and [Clara](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8020414403). Check each required PR-head job separately. [04 continuity](https://github.com/AdamCankaya/PhDNeural/commit/e4033642fea3e36f8ec7e0d0e9857a0e23ec8a7f) records the assignment.
+
+### A1 decision record
+
+| Requirement | Status | Evidence and remaining condition |
+|---|---|---|
+| Inventory implementation | PASSED | [Atlas implementation][a1patch] and synthetic audit tests. This is software scope only. |
+| Receipt-origin correction | PASSED | [Corrected rehearsal](INTEGRATED_REPLAY.md) for 9aa7961 only. No protected replay. |
+| Gemini review | PENDING EVIDENCE | Require exact-head APPROVE, review:approved, successful review check and no outstanding changes or serious findings for every applicable PR. |
+| Formal combined synthetic verification | BLOCKED | [Old job](https://github.com/AdamCankaya/PhDNeural/actions/runs/51233494723/job/158252337387) failed. Require a passing hosted run after the reviewed correction is pinned. |
+| Independent source verification | BLOCKED | [Recovery controls][recoverypatch] require separate authority, a qualified independent verifier, private source and signed reconciliation. |
+| Scientific A1 acceptance | PENDING EVIDENCE | Await Sage's current recommendation and resolution of R8. No A2 freeze is implied or needed for synthetic tests. |
+| Temporary investigator approval | PASSED | [Direction recorded](A1_REVIEW_PACKET.md) within PI authority only. Interim designation does not demonstrate independence. |
+| Institutional and data-use clearance | PENDING EVIDENCE | [Authority worksheet](A1_REVIEW_PACKET.md) requires documented determination, including any justified non-applicability. No inferred exemption. |
+| Research execution | BLOCKED | [All five conditions](#p0-acceptance-checklist) remain necessary. No real-data work, partitions or unsealing. |
+| Release | BLOCKED | No independent release-eligibility or disclosure decision. Synthetic results are excluded. |
+
+[a1patch]: https://github.com/AdamCankaya/PhDNeural/blob/9aa79615fac5a21e0a1edcc88379a4e1fab69ccf/BASIL/docs/data/brca_A1_acceptance.md
+[recoverypatch]: https://github.com/AdamCankaya/PhDNeural/blob/9aa79615fac5a21e0a1edcc88379a4e1fab69ccf/BASIL/docs/data/brca_recovery.md
+
+## Engineering record
+
+Current technical evidence is in the [independent retest](INTEGRATED_REPLAY.md). The older failure below is retained for traceability. Only the two scoped synthetic controls (5 and 10) passed their specified engineering scope. All protected operations remain denied.
 
 **Research training, real-patient partitions and release are BLOCKED.** The 30 April 2027 research preview is at risk. The date is unchanged. [A1/A2 assessment and decisions](CLOSURE.md) · [Reproduction guide](README.md) · [#520 amendment](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) · [#492](https://github.com/AdamCankaya/PhDNeural/issues/492)
 
@@ -14,8 +45,8 @@ All dates are 2027 targets from the [preview plan](../docs/plans/RESEARCH_PREVIE
 
 | Target | Owner and source | Implementation and independent synthetic evidence | Open decision and exact next action |
 |---|---|---|---|
-| A1 · 8 Jan | Atlas · abb09009 | Inventory and join checks implemented. Eight altered origins still passed or were rewritten. | Atlas must reject them at first use, then 04 retests. Confirm institutional permissions and assign a protected reviewer before any private replay. |
-| A2 · 22 Jan | Atlas · abb09009 | Digest and retrospective timing checks passed. Endpoint provisional. | Investigator and qualified clinical reviewer must settle index, outcome, timing and eligibility before freeze. |
+| A1 · 8 Jan | Atlas · 9aa7961 | Inventory implemented. Corrected local trial passed both paths. | Require reviewed integration and hosted checks, authority and independent private reconciliation. |
+| A2 · 22 Jan | Atlas · 9aa7961 | Digest and retrospective timing checks passed. Endpoint provisional. | Investigator and qualified clinical reviewer must settle index, outcome, timing and eligibility before freeze. |
 | B1 · 5 Feb | Ada · 45733ec | Fabricated loader ordering, exclusions and lineage passed. | Resolve A1 trust, verify source and timestamp policy, then recheck corrected A with B. |
 | B2 · 12 Feb | Ada · 45733ec | Deterministic grouped folds and synthetic reserve denials passed. | Approve population and split policy. Provide independent roster custody and enforced holdout denials. No reservation. |
 | B3 · 19 Feb | Ada · 45733ec | Training-only fit, ordering and parent checks passed. | Verify protected identity separation and per-fold artifacts on an authorized protocol. |
@@ -29,7 +60,7 @@ Every row below uses the [integrated run and scope](INTEGRATED_REPLAY.md). Do no
 
 | Owner | Reviewed commit | Interface |
 |---|---|---|
-| A · Agent 1 · #556 | [abb09009d72a1e7a171857365fd17c45d2f7d3a9](https://github.com/AdamCankaya/PhDNeural/commit/abb09009d72a1e7a171857365fd17c45d2f7d3a9) | Endpoint, provenance and fixture parent 1.0.0, provisional |
+| A · Agent 1 · #556 · receipt check 1.0.1 | [9aa79615fac5a21e0a1edcc88379a4e1fab69ccf](https://github.com/AdamCankaya/PhDNeural/commit/9aa79615fac5a21e0a1edcc88379a4e1fab69ccf) | Endpoint, provenance and fixture parent 1.0.0, provisional |
 | B · Agent 2 · #570 | [45733ec0a79fd0c9116429bd5f4ba286f30a656d](https://github.com/AdamCankaya/PhDNeural/commit/45733ec0a79fd0c9116429bd5f4ba286f30a656d) | verified_fold 1.0.0, synthetic overlay on the landed #522 implementation |
 | C · Agent 3 · #561 extension 1.1.0 | [f4e1d569a6756f944e326c7b441f17be4c56b50b](https://github.com/AdamCankaya/PhDNeural/commit/f4e1d569a6756f944e326c7b441f17be4c56b50b) | Verified fold and evaluation 1.0.0. |
 | I · Agent 4 | [0d970f730af444fc989c148631152beefc3237f3](https://github.com/AdamCankaya/PhDNeural/commit/0d970f730af444fc989c148631152beefc3237f3) | basil-integration/2, C replay 1.1.0, c-completion/1. See [pins](candidate.json). |
@@ -56,11 +87,11 @@ Two independent read-only reviewers examined the initial shared boundary. Furthe
 
 ## Findings register
 
-[Atlas receipt defect](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946505603) · **HIGH · BLOCKED**. Eight altered origins failed the independent refusal criterion at the assay cache boundary. H1 denotes the loader and gate denials only. Parent and copy checks do not replace first-use validation. Atlas must publish the correction and 04 must independently rerun [the mandatory challenge](receipt_origin.py) against its exact revision. No protected replay or observed cohort contamination is asserted.
+[Atlas receipt defect](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946505603) · **HIGH · corrected locally, formal closure BLOCKED**. Eight altered origins failed the independent refusal criterion at the assay cache boundary. H1 denotes the loader and gate denials only. Parent and copy checks do not replace first-use validation. Atlas must publish the correction and 04 must independently rerun [the mandatory challenge](receipt_origin.py) against its exact revision. No protected replay or observed cohort contamination is asserted.
 
 | ID and severity | Owner and milestone | Independent disposition and required action |
 |---|---|---|
-| H1 · High | B, A and I · A1/B1/B2 | **BLOCKED** for A1 first-use origin (8/8 failed). Verified only for the following downstream denial checks. [Loader][bl] and [splitter][bs] rejected redesignation and fabricated grants independently. No affirmative trust service is installed. |
+| H1 · High | B, A and I · A1/B1/B2 | **BLOCKED** pending hosted proof. The old pin failed 8/8. The [trial](INTEGRATED_REPLAY.md) denied 8/8. Verified only for the following downstream denial checks. [Loader][bl] and [splitter][bs] rejected redesignation and fabricated grants independently. No affirmative trust service is installed. |
 | H2 · High | B and I · B2/B3 | **VERIFIED** for the memory-only [archive][ba]. The former cross-root write failed with no files created. Host access control is a separate unresolved dependency. |
 | H3 · High | I · shared launchers/D1 | **VERIFIED** for [legacy quarantine](../tests/test_p0_legacy.py) and the hosted synthetic service. Default and explicit input routes fail closed. Reassess before re-enabling any workflow. |
 | H4 · High | A, B, C and I · B1–C3 | **VERIFIED** for pinned synthetic replay. [Projection][bp], [typed payload][bt] and [C bridge][cb] carry and verify ancestry and warnings. Recheck before allowing any persistence or real inputs. |
@@ -72,11 +103,11 @@ Two independent read-only reviewers examined the initial shared boundary. Furthe
 
 | P0 condition | Independently verified on this revision | Decision and remaining evidence |
 |---|---|---|
-| 1. Lifecycle isolation | H2 memory-only rejection, H3 quarantine and hosted synthetic mount tests | IN PROGRESS. Prove bidirectional host identities, permissions and mount isolation across all storage classes. |
-| 2. Fail-closed provenance | Synthetic H1 and H4 refusals passed downstream. Missing and contradictory origins were accepted by the earlier acquisition boundary. | BLOCKED. Atlas must correct the receipt check, then establish independently verified source custody and lineage. |
-| 3. Zero contamination | Cohort and outcome substitutions were refused. A synthetic origin in an acquisition receipt escaped first-use rejection. | BLOCKED. Prove first-use denial and end-to-end exclusion from all protected derivatives and reports. |
-| 4. Mandatory rejection tests | Five original probes passed. The sixth independently exposes the acquisition gap. | BLOCKED. All denials must pass and four trusted required contexts must be enforced. |
-| 5. Research authorization and release | The complete forged chain was denied even with well-formed evidence references. Every gate reported DENIED. | BLOCKED. Trust service, protected audit retention, endpoint and split freezes, external approvals and independent acceptance remain absent. |
+| 1. Lifecycle isolation | 04 + infrastructure. Local fabricated cross-use denials and earlier hosted synthetic mounts passed. | BLOCKED. Custodian must demonstrate bidirectional host isolation including temporary files, identities, ACLs, keys, caches and restore. |
+| 2. Fail-closed provenance | Atlas + 04. Local patch 1.0.1 denied eight receipt changes and downstream swaps. | BLOCKED. Exact hosted run and independent historical source, label, derivative and software reconciliation required. |
+| 3. Zero contamination | A/B/C + 04. Local replay rejected first-use changes, mixed cohorts, false labels and promotion. | BLOCKED. Custodian and independent reviewer must verify protected caches, artifacts, reporting and export exclusion. |
+| 4. Mandatory rejection tests | 04. Six local probes passed including controls. Earlier hosted combined check failed. | BLOCKED. Require all tests, no silent skips, current hosted isolation and demonstrated required enforcement by repository owner. |
+| 5. Research authorization and release | 04 + PI and qualified authorities. Local forged chain denied. | BLOCKED. Trusted authorization, independent assurance, private audit, frozen endpoint and splits, exact run and separate disclosure decisions absent. |
 
 ## P0 acceptance checklist
 
@@ -86,24 +117,24 @@ Implementation and independent evidence are separate. **VERIFIED** applies only 
 
 | # | Owner | Control | Status | Regression and independent evidence | Rationale and next action |
 |---|---|---|---|---|---|
-| 1 | A | Authoritative data provenance contract | IMPLEMENTED — VERIFICATION PENDING | [A verifier][av] and [parent probes](companion.py) rejected six declaration and six parent changes. | The public contract is pinned. An independent protected replay must bind the actual source. |
-| 2 | A | Acquisition and source integrity verification | BLOCKED | [Inventory and audit tests][aa], fabricated backup and fresh restore passed. [Independent probe](receipt_origin.py) showed that all eight invalid origins were accepted or rewritten offline and on restart. | Reject contradictory or missing origins, repeat all attacks, then independently authenticate retained acquisition evidence and protected restore with approved custody. |
-| 3 | A | Clinical label provenance enforcement | IN PROGRESS | [Alignment](alignment.py) rejected unknown, missing and target-derived inputs. [Parent checks](companion.py) rejected label substitution. | Clinical reviewer must adjudicate variants and review exclusions. No fallback or clinical freeze. |
-| 4 | B | Dataset and record-level isolation | IMPLEMENTED — VERIFICATION PENDING | [Boundaries](boundaries.py) rejected uniform relabeling, altered measurements, forged origin, approvals and missing or false source checksums. | B 1.0.0 validates the memory-only recipe and denies research. A protected acquisition-to-loader path still requires separate assurance. |
-| 5 | B | Mixed-origin cohort rejection | VERIFIED | [Boundaries](boundaries.py) independently rejected one wrong clinical or assay flag in each direction, uniform relabeling and label or measurement origin substitutions. | Accepted for both directions of the current closed loader. Research input is unconditionally disabled. Reopen before enabling any patient loader. |
-| 6 | B | Separate preprocessing and cache controls | IMPLEMENTED — VERIFICATION PENDING | [Alignment](alignment.py) and [parent probes](companion.py) rejected substituted derivatives, stale receipts, unrelated recipes and durable cache access. | B memory-only checks passed. Independently verify protected cache and preprocessing storage before enabling persistence. |
-| 7 | B | Patient partition and leakage validation | IN PROGRESS | [Alignment](alignment.py) verified disjoint artificial holdout, grouped replay, shuffled joins, four folds and validation-only perturbation. [Boundaries](boundaries.py) refused invented approvals. | A real partition needs approved eligibility, policy freeze and private overlap evidence. No real assignment was made. |
-| 8 | C | Model and checkpoint provenance enforcement | IMPLEMENTED — VERIFICATION PENDING | [Bridge][cb] and [replay](replay.py) rejected swapped fitted state, payload and receipt. [C tests][ct] denied reloading. | Memory-only H4 passed against B 1.0.0. No research checkpoint intake is approved or verified. |
-| 9 | C | Prediction and evaluation isolation | IMPLEMENTED — VERIFICATION PENDING | [Replay](replay.py) checked fold and prediction parents, participants, class order, both models, cross-run substitution and pooled metrics. | C 1.0.0 passed on B 1.0.0. No protected research evaluation or report path has been accepted. |
-| 10 | C | Synthetic output identification | VERIFIED | [C tests][ct] and [independent replay](replay.py) verified warnings, development-only origin and ineligibility in receipts, metrics and restricted metadata. Altered metadata and release attempts failed. | Accepted for C 1.0.0 outputs in this candidate only. Reopen on interface change. D1/D2 release protection is separate. |
+| 1 | A | Authoritative data provenance contract | PENDING EVIDENCE | [A verifier][av] and [parent probes](companion.py) rejected six declaration and six parent changes. | The public contract is pinned. An independent protected replay must bind the actual source. |
+| 2 | A | Acquisition and source integrity verification | BLOCKED | [Atlas tests][a1patch] and [independent trial](INTEGRATED_REPLAY.md) passed on fabricated inputs including 8/8 refusals after the old pin failed. | Recheck hosted pin and authenticate acquisition, full lineage and backup under authorized independent custody. |
+| 3 | A | Clinical label provenance enforcement | PENDING EVIDENCE | [Alignment](alignment.py) rejected unknown, missing and target-derived inputs. [Parent checks](companion.py) rejected label substitution. | Clinical reviewer must adjudicate variants and review exclusions. No fallback or clinical freeze. |
+| 4 | B | Dataset and record-level isolation | PENDING EVIDENCE | [Boundaries](boundaries.py) rejected uniform relabeling, altered measurements, forged origin, approvals and missing or false source checksums. | B 1.0.0 validates the memory-only recipe and denies research. A protected acquisition-to-loader path still requires separate assurance. |
+| 5 | B | Mixed-origin cohort rejection | PASSED | [Boundaries](boundaries.py) independently rejected one wrong clinical or assay flag in each direction, uniform relabeling and label or measurement origin substitutions. | Accepted for both directions of the current closed loader. Research input is unconditionally disabled. Reopen before enabling any patient loader. |
+| 6 | B | Separate preprocessing and cache controls | PENDING EVIDENCE | [Alignment](alignment.py) and [parent probes](companion.py) rejected substituted derivatives, stale receipts, unrelated recipes and durable cache access. | B memory-only checks passed. Independently verify protected cache and preprocessing storage before enabling persistence. |
+| 7 | B | Patient partition and leakage validation | BLOCKED | [Alignment](alignment.py) verified disjoint artificial holdout, grouped replay, shuffled joins, four folds and validation-only perturbation. [Boundaries](boundaries.py) refused invented approvals. | A real partition needs approved eligibility, policy freeze and private overlap evidence. No real assignment was made. |
+| 8 | C | Model and checkpoint provenance enforcement | PENDING EVIDENCE | [Bridge][cb] and [replay](replay.py) rejected swapped fitted state, payload and receipt. [C tests][ct] denied reloading. | Memory-only H4 passed against B 1.0.0. No research checkpoint intake is approved or verified. |
+| 9 | C | Prediction and evaluation isolation | PENDING EVIDENCE | [Replay](replay.py) checked fold and prediction parents, participants, class order, both models, cross-run substitution and pooled metrics. | C 1.0.0 passed on B 1.0.0. No protected research evaluation or report path has been accepted. |
+| 10 | C | Synthetic output identification | PASSED | [C tests][ct] and [independent replay](replay.py) verified warnings, development-only origin and ineligibility in receipts, metrics and restricted metadata. Altered metadata and release attempts failed. | Accepted for C 1.0.0 outputs in this candidate only. Reopen on interface change. D1/D2 release protection is separate. |
 | 11 | I | Storage and permission isolation | BLOCKED | [Storage tests](../tests/test_p0_storage.py) rejected bad identities, roots, symlinks and traversal. [B denials](boundaries.py) prevented simulated foreign writes. | An authorized infrastructure owner must verify separate identities, storage ACLs, temporary space and both access directions. |
-| 12 | I | Docker environment isolation | IN PROGRESS | [Hosted isolation][docker] exercised a clean smoke image and argument, environment, foreign mount, UID and substituted root denials. | Synthetic service passed. A separate protected environment with audited mounts and credentials remains unavailable. |
-| 13 | I | Automated contamination rejection CI | IN PROGRESS | [Workflow](../../.github/workflows/basil-p0.yml), [guard tests](../tests/test_p0_interop.py) and [new probe](receipt_origin.py). [Current run](INTEGRATED_REPLAY.md) supersedes earlier green runs. | Resolve the A1 denial failure. Require all four checks on main and independently demonstrate rejection of a failing PR. |
-| 14 | I | Research authorization gate | IN PROGRESS | [All 19 checks](../tests/test_p0_final_gate.py) denied fabricated authority. [Gate tests](../tests/test_p0_gate.py) rejected forged approvals, evidence gaps and substituted derivatives. | The denial path is enforced. Independent trust service, approved evidence and protected deployment do not exist in this candidate. |
-| 15 | I | Research report and publication protection | IN PROGRESS | [Legacy tests](../tests/test_p0_legacy.py) and [interop tests](../tests/test_p0_interop.py) denied demo routing and forged reports. | H3 quarantine passed. D1/D2 need governed research-only aggregate import and independent export review. |
-| 16 | I | End-to-end research integrity audit | IN PROGRESS | [Gate](../src/integrity/gate.py) emits a sanitized machine-readable denial. [Replay](replay.py) verifies synthetic ancestry. | A private immutable per-run audit and evidence retention service still need infrastructure and independent review. |
-| 17 | I + reviewer | Independent verification completed | BLOCKED | Five original probes passed. The additional receipt test failed. Two read-only reviews checked Integration controls and follow-up fixes. | Independent protected source and infrastructure verification and E1 reproduction are still outstanding. |
-| 18 | I + A/B/C | All five mandatory conditions satisfied | BLOCKED | See the [current replay](INTEGRATED_REPLAY.md) for the unresolved negative case. Scientific, institutional and protected execution decisions remain separate. | No P0 sign-off, real partitions, training, scientific reporting or release. All conditions must pass together. |
+| 12 | I | Docker environment isolation | PENDING EVIDENCE | [Hosted isolation][docker] exercised a clean smoke image and argument, environment, foreign mount, UID and substituted root denials. | Synthetic service passed. A separate protected environment with audited mounts and credentials remains unavailable. |
+| 13 | I | Automated contamination rejection CI | BLOCKED | [Mandatory workflow](../../.github/workflows/basil-p0.yml) caught the previous failure. Six local probes now pass on the trial only. | Verify the corrected pin on hosted runners. Require all four checks on main and independently demonstrate rejection of a failing PR. |
+| 14 | I | Research authorization gate | BLOCKED | [All 19 checks](../tests/test_p0_final_gate.py) denied fabricated authority. [Gate tests](../tests/test_p0_gate.py) rejected forged approvals, evidence gaps and substituted derivatives. | The denial path is enforced. Independent trust service, approved evidence and protected deployment do not exist in this candidate. |
+| 15 | I | Research report and publication protection | BLOCKED | [Legacy tests](../tests/test_p0_legacy.py) and [interop tests](../tests/test_p0_interop.py) denied demo routing and forged reports. | H3 quarantine passed. D1/D2 need governed research-only aggregate import and independent export review. |
+| 16 | I | End-to-end research integrity audit | BLOCKED | [Gate](../src/integrity/gate.py) emits a sanitized machine-readable denial. [Replay](replay.py) verifies synthetic ancestry. | A private immutable per-run audit and evidence retention service still need infrastructure and independent review. |
+| 17 | I + reviewer | Independent verification completed | BLOCKED | [Trial](INTEGRATED_REPLAY.md) passed six probes and two read-only technical audits. Historical failure retained. | Independent protected source and infrastructure verification and E1 reproduction are still outstanding. |
+| 18 | I + A/B/C | All five mandatory conditions satisfied | BLOCKED | All five conditions assessed above. No collective acceptance. | No P0 sign-off, real partitions, training, scientific reporting or release. All conditions must pass together. |
 
 ## Preview decisions
 
@@ -123,9 +154,9 @@ Implementation and independent evidence are separate. **VERIFIED** applies only 
 None of the five lifecycle conditions is fully discharged by the software replay. Host segregation, trusted protected provenance and research-side zero contamination require independent evidence. Synthetic Actions coverage passed, with repository enforcement absent at inspection. The gate correctly denies all research while scientific, institutional, infrastructure and independent evidence are missing.
 
 [ci]: https://github.com/AdamCankaya/PhDNeural/actions/runs/50948942966
-[av]: https://github.com/AdamCankaya/PhDNeural/blob/abb09009d72a1e7a171857365fd17c45d2f7d3a9/BASIL/src/data/adapters/brca/fixture_parent.py#L26
-[aa]: https://github.com/AdamCankaya/PhDNeural/blob/abb09009d72a1e7a171857365fd17c45d2f7d3a9/BASIL/tests/test_brca_research_audit.py
-[at]: https://github.com/AdamCankaya/PhDNeural/blob/abb09009d72a1e7a171857365fd17c45d2f7d3a9/BASIL/experiments/brca/SOURCE_BINDING.md
+[av]: https://github.com/AdamCankaya/PhDNeural/blob/9aa79615fac5a21e0a1edcc88379a4e1fab69ccf/BASIL/src/data/adapters/brca/fixture_parent.py#L26
+[aa]: https://github.com/AdamCankaya/PhDNeural/blob/9aa79615fac5a21e0a1edcc88379a4e1fab69ccf/BASIL/tests/test_brca_research_audit.py
+[at]: https://github.com/AdamCankaya/PhDNeural/blob/9aa79615fac5a21e0a1edcc88379a4e1fab69ccf/BASIL/experiments/brca/SOURCE_BINDING.md
 [bl]: https://github.com/AdamCankaya/PhDNeural/blob/45733ec0a79fd0c9116429bd5f4ba286f30a656d/BASIL/src/data/adapters/brca/research_loader.py#L113
 [bs]: https://github.com/AdamCankaya/PhDNeural/blob/45733ec0a79fd0c9116429bd5f4ba286f30a656d/BASIL/src/data/splitting/brca.py#L222
 [ba]: https://github.com/AdamCankaya/PhDNeural/blob/45733ec0a79fd0c9116429bd5f4ba286f30a656d/BASIL/src/data/splitting/private_archive.py#L66

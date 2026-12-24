@@ -2,7 +2,7 @@
 
 ## Current overlay and additional denial
 
-Consult [the integrated replay](INTEGRATED_REPLAY.md) before using historical totals below. #556 and #561 are exact successor commits on main after peer integration. The runner verifies each parent and earlier checkpoint, the original owner paths and inherited blob identities. Only the exact original peer files can be replaced by their respective reviewed overlay. Already merged successors must match every pinned file. The A endpoint card accompanies its schema. C replay 1.1.0 adds completion evidence and within-fold diagnostics while retaining the 1.0.0 summary. The independent receipt probe is mandatory. Any accepted or rewritten falsification blocks the combined run even if all pytest cases pass.
+Consult [the integrated replay](INTEGRATED_REPLAY.md) before using historical totals below. #556 and #570 supply exact A and B overlays. The C successor #561 is already in the integration baseline. Check both A links (9aa7961 to abb0900 to 1ed142a). The runner verifies each parent and earlier checkpoint, the original owner paths and inherited blob identities. Only the exact original peer files can be replaced by their respective reviewed overlay. Already merged successors must match every pinned file. The A endpoint card accompanies its schema. C replay 1.1.0 adds completion evidence and within-fold diagnostics while retaining the 1.0.0 summary. The independent receipt probe is mandatory. Any accepted or rewritten falsification blocks the combined run even if all pytest cases pass.
 
 [Current readiness](READINESS.md) · [A1/A2 decisions](CLOSURE.md) · [Agent 4 continuity branch](https://github.com/AdamCankaya/PhDNeural/tree/docs/continuity-agent-04/BASIL/docs/agents/agent_04)
 
