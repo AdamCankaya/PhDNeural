@@ -1,5 +1,7 @@
 # Scientific risk and closure register
 
+**24 December 2026 UTC · [A1-05 independent determination](A1_INDEPENDENT_DETERMINATION.md)** supersedes earlier engineering status only. All eight R11 synthetic origin refusals and both valid controls passed on #523 at 548702d with Atlas 9aa7961. The old failure is historical. R8 and R11 remain blocked for source acceptance. #570 addresses specific R13, R15 and R16 synthetic checks. Preserve all study holds, prior findings and closure conditions.
+
 22 December 2026 · [Reviewed revisions](README.md) · [Decision owners](SUPERVISOR_DECISION_PACKAGE.md) · [Formal assessment](A2_INDEPENDENT_RECOMMENDATION.md)
 
 IDs R1–R7 retain their [original scope](https://github.com/AdamCankaya/PhDNeural/blob/ef15c02cb1c5f2fcbfe2d7853cfc98017ee2e006/BASIL/docs/scientific_review/SCIENTIFIC_RISK_REGISTER.md). R8–R10 separate acquisition, dissertation and publication decisions previously embedded in broader risks. Critical means stop the affected acceptance or execution. High limits the validity of the named claim. A resolved check closes only its stated question at the reviewed pin. No human sign-off is implied.

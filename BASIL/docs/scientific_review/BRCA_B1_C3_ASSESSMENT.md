@@ -1,5 +1,7 @@
 # Independent BRCA assessment · B1 through C3
 
+**24 December 2026 UTC · [A1-05 independent determination](A1_INDEPENDENT_DETERMINATION.md)** supersedes earlier engineering status only. All eight R11 synthetic origin refusals and both valid controls passed on #523 at 548702d with Atlas 9aa7961. The old failure is historical. R8 and R11 remain blocked for source acceptance. #570 addresses specific R13, R15 and R16 synthetic checks. Preserve all study holds, prior findings and closure conditions.
+
 23 December 2026 UTC · Sage, Agent 05 · [Risk and closure register](SCIENTIFIC_RISK_REGISTER.md) · [Data design](BRCA_B1_B3_REVIEW.md) · [Model and inference review](BRCA_C1_C3_REVIEW.md)
 
 **Conditional proceed for retrospective methods review only.** The merged software supports useful tests on fabricated inputs. It cannot establish source integrity, temporal availability, a representative cohort or uncertainty for the entire learning procedure. [A2](A2_INDEPENDENT_RECOMMENDATION.md) remains provisional. R1–R7, their scoped corrections and R8–R10 stand. The reported acquisition refusal failure strengthens R8. Implementation of the ranking diagnostic narrows a verification gap but leaves R5 open.

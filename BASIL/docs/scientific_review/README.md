@@ -1,5 +1,7 @@
 # BRCA scientific review • Agent 05
 
+**24 December 2026 UTC · [A1-05 independent determination](A1_INDEPENDENT_DETERMINATION.md)** supersedes earlier engineering status only. All eight R11 synthetic origin refusals and both valid controls passed on #523 at 548702d with Atlas 9aa7961. The old failure is historical. R8 and R11 remain blocked for source acceptance. #570 addresses specific R13, R15 and R16 synthetic checks. Preserve all study holds, prior findings and closure conditions.
+
 **23 December follow-up** · [B1–C3 dispositions, current pins and checks](BRCA_B1_C3_ASSESSMENT.md) · [R11–R21](SCIENTIFIC_RISK_REGISTER.md). The dated A2 assessment below remains provisional.
 
 22 December 2026 · Independent advice for #492 and #520 · No research authorization
