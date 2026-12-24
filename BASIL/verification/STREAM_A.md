@@ -1,6 +1,6 @@
 # Stream A engineering completion
 
-22 December 2026 UTC · [A1/A2 disposition](CLOSURE.md) · [Actual candidate, run evidence and limitations](INTEGRATED_REPLAY.md) · [Separate 18-item register](READINESS.md)
+24 December 2026 UTC · [Three-state milestone reporting](READINESS.md) · [Verified replay](INTEGRATED_REPLAY.md) · No change to formal acceptance or release gates.
 
 | Item | Owner | Status | Dependency | Implementation and PR | Verification | Blocker and exact next action |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -8,11 +8,11 @@
 | A-2 | 03 and 04 | VERIFIED | Preserve C policy and role history | #521 4ceba33 merged at 18c9bb6 after #528. | Replayed folded predictions, class order, shared digest and unmodified synthetic scope. | Closed for pinned path. The #561 extension f4e1d56 passed independent completion and within-fold diagnostics. Recheck a changed C tip. |
 | A-3 | 04 | IMPLEMENTED — VERIFICATION PENDING | #523 and #525 separate | #525 447c1e7 merged at 6d33445. #553 ancestry verified on #523 9fd2040. Reconciled with main 30cd374 at ad4760a. | No continuity or checkpoint delta in the integration merge. See [replay](INTEGRATED_REPLAY.md). | Verify updated remote SHA, independent review and all required denials before merging #523. |
 | A-4 | 04 and independent custodian | IMPLEMENTED — VERIFICATION PENDING | Durable clean recovery | [Rehearsals](RECOVERY.md), original workspaces preserved. | Fresh isolated checkout and new locked environment. Synthetic restore is distinct from workspace recovery. | Independent replacement must reproduce from published objects and verify custody of retained local-only material before retirement. |
-| A-5 | Investigator and repository administrator | BLOCKED | Explicit administration authority | [Proposed four checks and rollback](CI_ENFORCEMENT.md) | Required status checks absent and no applicable main rules. | First land trusted passing producers. Authorize additive rules separately and prove a failing control cannot merge. |
-| A-6 | 04 with A/B/C | BLOCKED | Latest exact [pins](candidate.json) and independent recheck | #556 abb09009, #570 45733ec, #561 f4e1d56 and #523 0d970f7. | [Receipt defect](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946505603) reproduced. Historical greens do not close it. | Atlas to fix first-use origin. Repin exact SHA, verify positive and negative cases, full replay, CI and review. |
-| A-7 | 04 and investigator | IN PROGRESS | Peer review, merge authority and unchanged heads | Main fbc09cf includes #548 and #566 plus #519, #522, #521, #533, #554, #560 and #561. | Reviewed live heads, parents, roles and CI. #553 is already in the Integration history. | Follow the sequence below. Recheck live heads and test the integrated tree after each change. |
+| A-5 | 04 + administrator | BLOCKED | Separate administrative decision | [Current rules](CI_ENFORCEMENT.md) | Gemini review enforced. Four P0 contexts outstanding. | Require authorized additive rules and independent blocking proof. |
+| A-6 | 04 with A/B/C | VERIFIED | [Exact candidate](candidate.json) only | 548702d with 9aa7961, 45733ec and f4e1d56 | [Hosted replay](INTEGRATED_REPLAY.md) passed all six probes and isolation. | Reassess affected changes. Final main verification belongs to A-7. |
+| A-7 | 04 + PI | IN PROGRESS | Owner evidence and express approval | [Live sequence](READINESS.md#review-snapshot-and-integration-order) | Main 7c0466b, clean individual rehearsals. | Confirm scope and authorization, recheck dependencies on landing and validate actual main. |
 
-## Current review sequence · 23 December 2026 UTC
+## Historical review sequence · 23 December 2026 UTC
 
 1. [#548](https://github.com/AdamCankaya/PhDNeural/pull/548) and [#566](https://github.com/AdamCankaya/PhDNeural/pull/566) landed with verified parents, trees and post-merge checks. [Adoption](https://github.com/AdamCankaya/PhDNeural/pull/569) and [04 continuity](https://github.com/AdamCankaya/PhDNeural/pull/564) await independent review. Check the current acknowledgement ledger and preserve #565 and #559. Recheck live governance heads before merging.
 2. Atlas must fix #556 first-use origin. Preserve #570’s compatible synthetic work in parallel. Recheck the exact reviewed fix against #570 and #561 before accepting #523. A-6 stays blocked. Do not promote #523 while the mandatory rejection fails.

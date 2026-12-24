@@ -1,6 +1,10 @@
 # Agent 04 durable recovery and release
 
-## Active verification · 23 December 2026 UTC
+## A1 handoff · 24 December 2026 UTC
+
+Recover [548702d and exact jobs](INTEGRATED_REPLAY.md) and compare [live PRs and three states](READINESS.md) before acting. Preserve earlier failing 5c68cb9, original source evidence and all private records. Check [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) after 8049693548 and [#558](https://github.com/AdamCankaya/PhDNeural/pull/558) after 8049693940 for genuine responses. Verify custody and all head changes, then require authorized promotion, merge and real main checks. Stop on changed pins, missing tests or conflicting evidence. No protected restore or dispatch.
+
+## Historical verification · 23 December 2026 UTC
 
 Recover [0d970f7](https://github.com/AdamCankaya/PhDNeural/commit/0d970f730af444fc989c148631152beefc3237f3) and the exact [manifest](candidate.json) from #523 with complete Git history including #556 and #570. Verify both main and controls are ancestors. Use the locked environment below and run the [current commands](INTEGRATED_REPLAY.md). The A1 denial failure is expected evidence of an unresolved defect, never a passing gate. Preserve separate controls, overlay, continuity and Commons review workspaces. Use [#566](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) for Commons recovery, never as a research approval.
 

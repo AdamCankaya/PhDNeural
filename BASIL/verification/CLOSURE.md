@@ -1,8 +1,8 @@
 # A1 and A2 engineering disposition
 
-**24 December 2026 UTC · A1 ENGINEERING BLOCKED.** [Corrected local verification](INTEGRATED_REPLAY.md) passed all eight denials. The published failure used the old pin. Require current review and formal integrated hosted proof. The [authoritative tracker](READINESS.md) records assignments and ten dispositions. Adam's temporary PI approval and interim nomination are [recorded](A1_REVIEW_PACKET.md). Independent source verification and institutional clearance remain open. No patient-derived operations, empirical claims or release.
+**24 December 2026 UTC · 8 January target at risk.** [Canonical A1 reporting](READINESS.md) separates engineering IN PROGRESS, scientific and governance acceptance PENDING EVIDENCE, and research execution BLOCKED. Release is independently blocked. The [exact synthetic candidate](INTEGRATED_REPLAY.md) passed. Await Atlas handoff and approved final-main verification. The existing milestone definition remains in force.
 
-**Dependency order.** Keep #558 and #564 continuity-only. Review #555 independently in parallel. Coordinate #556 and #570 before the final #523 replay. If either lands, re-evaluate ancestry and file identity against main before the next integration step. Never treat a slash-command verdict as a required head check. Keep drafts and merge decisions with Adam.
+**Order.** [Review snapshot and dependencies](READINESS.md#review-snapshot-and-integration-order). [Private decision materials](A1_REVIEW_PACKET.md). Keep #492 and #520 open. Continue synthetic A2, B1–B3 and C1–C3 work independently. Prior assessments below retain their original dates and scope.
 
 ## Historical assessment before the correction
 

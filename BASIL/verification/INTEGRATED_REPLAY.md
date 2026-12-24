@@ -1,8 +1,12 @@
 # Current A1/A2 integrated verification
 
-## Candidate submitted for hosted verification
+## Hosted verification · 24 December 2026 UTC
 
-[Manifest](candidate.json) now pins the [reviewed Atlas correction](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-8020416310). Runner and pin tests match the local rehearsal below. The parent baseline remains fbc09cf. Latest main at verification, [7c0466b](https://github.com/AdamCankaya/PhDNeural/commit/7c0466b85024526f84eb38ba2ebbc383ad1de287), still has the identical BASIL tree. Its new reviewer policy applies. Recheck the live PR for hosted results and required reviews. Do not substitute the local trial for those checks.
+[Recorded disposition](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8021033261) for [548702d](https://github.com/AdamCankaya/PhDNeural/commit/548702d9ae6621ff1f87b627de47211b06585ef2). [Push](https://github.com/AdamCankaya/PhDNeural/actions/runs/51509535418/job/159187383381) and [PR rehearsal](https://github.com/AdamCankaya/PhDNeural/actions/runs/51509543758/job/159187407511) each rebuilt 151 files and passed 235 tests, 532 subtests, no skips and six probes. Both valid controls passed. Missing, empty, synthetic and unknown origins failed closed offline and on restart (8/8) without repair. [Push isolation](https://github.com/AdamCankaya/PhDNeural/actions/runs/51509535418/job/159187383006) and [PR isolation](https://github.com/AdamCankaya/PhDNeural/actions/runs/51509543758/job/159187407150) passed. The Windows project suite passed 339 tests and 486 subtests. Two technical audits left no High/Medium implementation findings in that scope.
+
+The PR test merge `d4f19761073bc0254d02fabd5461f448cc750762` joined 7c0466b and 548702d. A fresh merge-tree comparison reproduced `37efb2bc69b7add528c27882bf4280902c82c65e`. Main and manifest baseline fbc09cf share BASIL tree `f06ab537b3a9c4d17de7b4c05e1cd32aca84d2ed`. The historical failed job below is superseded for this candidate. After landing verify actual main, immutable source pins and contracts, test scope, contamination probes, both control paths and Docker isolation again. Do not repin for reporting-only changes.
+
+[Manifest](candidate.json) now pins the [reviewed Atlas correction](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-8020416310). Runner and pin tests match the local rehearsal below. The parent baseline remains fbc09cf. Latest main at verification, [7c0466b](https://github.com/AdamCankaya/PhDNeural/commit/7c0466b85024526f84eb38ba2ebbc383ad1de287), still has the identical BASIL tree. Its new reviewer policy applies. Recheck successor PR heads for hosted results and required reviews. Do not substitute the local trial for those checks.
 
 ## A1 independent retest · 24 December 2026 UTC
 

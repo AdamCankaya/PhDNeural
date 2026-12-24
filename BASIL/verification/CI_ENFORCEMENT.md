@@ -1,5 +1,11 @@
 # Main branch check enforcement · proposed change
 
+## Live enforcement · 24 December 2026 UTC
+
+The [main rules query](https://api.github.com/repos/AdamCankaya/PhDNeural/rules/branches/main) returned required GitHub Actions context `review` (integration 15368). The classic protection query showed administrator enforcement and zero required approving reviews. Human approval and independent technical review still apply. None of the four P0 contexts below was returned as required. [Hosted correction](INTEGRATED_REPLAY.md) passed. M3 remains open pending separate administrator authorization and independent blocking proof. Preserve the existing review rule and all other protections. No configuration changed.
+
+## Historical status
+
 **23 December 2026 UTC.** Main had no required status contexts and no active branch rule returned in the rules query. Admin enforcement was enabled. No setting changed. The mandatory replay now requires B readiness and both cross-component boundary modules plus exact source pins. The A1 refusal defect still blocks this run. See [current evidence](INTEGRATED_REPLAY.md). Recheck successful combined and container jobs and independent enforcement before closing M3.
 
 ## Live protection check · 23 December 2026 UTC
