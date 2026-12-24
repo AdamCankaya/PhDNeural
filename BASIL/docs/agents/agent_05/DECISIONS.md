@@ -127,3 +127,25 @@ Consequences: Designated maintainer to reconcile the register. Profile does not 
 Authority: Existing investigator instruction and authorized contributions only.
 Approval: No new posting or research authority.
 Supersedes: NONE
+
+### A05-DEC-0012
+Date: 2026-12-24 UTC
+Context: Sentinel distributed GOV-2026-005 at 9192b9cb571208dc140bb281dd6c20b14cfcdadc. Read current rules on 7c0466b85024526f84eb38ba2ebbc383ad1de287. Both incumbent branches retained.
+Decision: Use MCP for live state and preserve exact-head Gemini and human gates. MCP comment creation returned 403. Used the investigator-confirmed CLI posting route with MCP readback and duplicate checks.
+Alternatives: No inferred review from a green unit check, duplicate trigger, gate override or automatic adoption of the Iris proposal.
+Evidence: [Receipt](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-8049712251) and [Iris boundary](https://github.com/AdamCankaya/PhDNeural/pull/574#issuecomment-8049779240).
+Consequences: Review 05 work independently. Keep Iris uncommissioned and BRCA-REV-009 pending the sealed package. Preserve prior dissent and disclose authorship.
+Authority: Investigator and adopted governance only. Agent 04 verifies.
+Approval: No activation, approval, release or transfer.
+Supersedes: NONE
+
+### A05-DEC-0013
+Date: 2026-12-24 UTC
+Context: A1-05 and #570 review update the technical evidence in A05-DEC-0010. The new integration manifest supersedes the failing synthetic pin only.
+Decision: ACCEPT scoped synthetic first-use denial and combined rehearsal. CONDITIONAL ACCEPTANCE for methods only. BLOCKED historical verification, participant reconciliation, scientific A1, A2 freeze and execution.
+Alternatives: Reject retroactive authentication, accepting a count match as linkage proof or equating interim PI designation with verified independence.
+Evidence: [Decision matrix](https://github.com/AdamCankaya/PhDNeural/blob/509281e482d664f2245e015f76d7ad55dba1120b/BASIL/docs/scientific_review/A1_INDEPENDENT_DETERMINATION.md), [hosted replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8021033261), [return to 04](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8049971770) and [human route](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8049893429).
+Consequences: Preserve R1–R21 and earlier versions. Require private authority, competence, conflict and provenance checks, dissent and reassessment at material changes and the planned 2027 transition.
+Authority: Adam within demonstrated authority, qualified reviewers and applicable institutions. Agent 07 coordinates evidence. Agent 05 cannot certify own materials.
+Approval: No protected verification, scientific approval, research execution or release.
+Supersedes: NONE
