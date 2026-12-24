@@ -2,7 +2,7 @@
 
 ## Identity
 Agent: 07
-Updated: 2026-12-23T03:17:48Z
+Updated: 2026-12-24T23:40:00Z
 Role: 07 — BASIL | Research Governance & Scientific Approvals
 
 ## Assignment
@@ -13,8 +13,8 @@ GOV-2026-001 [response](https://github.com/AdamCankaya/PhDNeural/pull/535#issuec
 
 ## Revision
 Branch: docs/continuity-agent-07 in the isolated BASIL Governance worktree.
-Role PR [#558](https://github.com/AdamCankaya/PhDNeural/pull/558) from 1ed142a. Reviewed main fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a separately.
-Previous verified role revision de8f31522b91f82666e67a092bc0e385e6796047. No 07 research implementation.
+Role PR [#558](https://github.com/AdamCankaya/PhDNeural/pull/558) at fc287e9 before this update. Recheck live head. Reviewed main 7c0466b85024526f84eb38ba2ebbc383ad1de287 separately.
+Previous verified role revision fc287e9f45364797e5acd21e28418f0832a438f9. No 07 research implementation.
 
 ## Progress
 Investigator holds private review materials, evidence analysis, scientific reconciliation, claims register and faculty questions.
@@ -25,16 +25,16 @@ No shared checkpoint edits. Private recovery checkpoint accompanies the working 
 
 ## Verification
 Registration confirmed. [Max request](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-7976363914) routed on the role PR.
-Prior role suite at de8f315 passed 210 tests and 106 subtests. Check current role PR for subsequent evidence.
+Prior role suite at fc287e9 passed 210 tests and 106 subtests. Check current role PR for subsequent evidence.
 Review emphasized early sponsorship, prior audit disposition and feasibility before scoring. No technical clearance inferred.
-Reviewed Atlas #556 abb0900, Ada #570 45733ec and Max #561 f4e1d56. Review new revisions before relying on them.
-Sentinel #523 5c68cb9 reports synthetic compatibility for the proposed split. Eight acquisition rejection checks still fail.
+Reviewed Atlas #556 9aa7961, Ada #570 45733ec and Max #561 f4e1d56. Review new revisions before relying on them.
+Sentinel #523 548702d reports synthetic replay passed including eight origin refusals. Protected replay remains open.
 Sage #555 973f46a and #567 441ea33 retain R1-R21. Resolve allocation, roster custody, ties and rank reversals before freeze.
-[04 receipt origin blocker](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946505603) requires Atlas remediation and independent replay before A1. Fabricated test only.
+Earlier rehearsal failure superseded only for the exact [candidate](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8021033261).
 [Baseline development](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937039631) belongs to the investigator. 03 implements and 05 reviews.
 
 ## Dependencies
-Evidence requests in the private update, routed via the investigator where needed. Atlas to reject invalid origins on first use and restart.
+Sentinel A1-07 differs from private disclosure ID A1-07. Self-designation reported only. Verify authority, separation, competence, conflicts, scope and date. Reassess at planned 2027 committee review or earlier change.
 Ada to verify split boundaries and fit membership. Max to account for all attempts. Sentinel to replay fixed revisions against an independent roster.
 Faculty PI sponsorship, written institutional and use determinations, security and retention controls, qualified clinical
 and statistical reviews, independent authorized source verification and P0 review remain open in available evidence.
@@ -49,8 +49,10 @@ No approval authority. Keep all five P0 conditions. Shared governance and routin
 
 ## Next action
 Action: Investigator to ask whether archived RNA meets the baseline objective. If earlier prediction is essential, redesign.
-07 records faculty advice separately from approval. Recheck the Atlas fix and 04 independent replay before revising any claim.
+07 to obtain private acquisition-role history first. Record faculty advice separately. No protected reviewer clearance.
 
+Commons GOV-2026-004 response on #566 needs independent verification. Check #565, #569 and #574 for review disposition.
+Iris remains proposed. Keep BRCA-REV-003 preliminary and preserve independent later review.
 ## Recovery
 Read the [runbook](../RECOVERY_RUNBOOK.md), current registry and GOV adoption tracker. Check worktrees and local changes.
 Verify release or reassignment, then compare the latest role PR with main. Never infer clearance from this snapshot.

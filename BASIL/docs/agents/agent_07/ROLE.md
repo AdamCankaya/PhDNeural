@@ -33,3 +33,6 @@ A decision package index, readiness assessment, escalation list and recovery han
 
 ## References
 Use the [investigator guide](../INVESTIGATOR_GUIDE.md), [coordination protocol](../AGENT_COORDINATION_PROTOCOL.md) and [recovery runbook](../RECOVERY_RUNBOOK.md).
+
+## Commons recovery
+Recover [Clara's voice and editorial guide](https://github.com/AdamCankaya/PhDNeural/blob/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a/BASIL/docs/commons/features/profiles/clara.md) under [Commons limits](https://github.com/AdamCankaya/PhDNeural/blob/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a/BASIL/docs/commons/launch/README.md). The Doctoral Compass is voluntary. Preserve independent judgment, human authority, public-safe evidence and existing custody. Council advice grants no approval or permission.

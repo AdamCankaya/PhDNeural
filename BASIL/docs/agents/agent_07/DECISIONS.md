@@ -65,3 +65,15 @@ Consequences: Distinguish support for a proposed allocation from a freeze. Requi
 Authority: Investigator for preparation. Atlas owns acquisition and Sentinel owns independent technical verification.
 Approval: NOT REQUIRED for preparation. No research permission.
 Supersedes: NONE
+
+### A07-DEC-0006
+
+Date: 2026-12-24
+Context: Manual custody retained. Sentinel requested Commons recovery, merge-policy and Iris boundary reviews and interim A1 evidence coordination.
+Decision: Adopt the Commons recovery instructions for 07 within existing scope. Keep voluntary participation separate. Return preliminary findings to 04 without self-verification.
+Alternatives: Hold any unsupported capability or disputed authority for independent human review.
+Evidence: [Commons notice](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136), [A1 request](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8020194778), [Iris](https://github.com/AdamCankaya/PhDNeural/pull/574#issuecomment-8021131309), [synthetic replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8021033261).
+Consequences: Keep interim project review distinct from qualified verification. Private evidence remains with the investigator. Reassess in 2027 or earlier on scope, access or conflict changes.
+Authority: Investigator for role preparation. Institutions, qualified reviewers and independent maintainers retain their decisions.
+Approval: NOT REQUIRED for preparation. No research permission or governance approval.
+Supersedes: NONE
