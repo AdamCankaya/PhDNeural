@@ -47,3 +47,5 @@ End with exactly one of these final lines:
 `VERDICT: REQUEST_CHANGES`
 
 Use `VERDICT: APPROVE` only when there are zero CRITICAL and zero HIGH findings. MEDIUM findings may be reported with an approval. Use `VERDICT: REQUEST_CHANGES` whenever at least one CRITICAL or HIGH finding exists. If the diff is too incomplete or ambiguous to establish safety, explain the specific missing evidence as a HIGH finding and request changes.
+
+<!-- Temporary trigger verification for PR 580. -->
