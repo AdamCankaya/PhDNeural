@@ -149,3 +149,14 @@ Consequences: Preserve R1–R21 and earlier versions. Require private authority,
 Authority: Adam within demonstrated authority, qualified reviewers and applicable institutions. Agent 07 coordinates evidence. Agent 05 cannot certify own materials.
 Approval: No protected verification, scientific approval, research execution or release.
 Supersedes: NONE
+
+### A05-DEC-0014
+Date: 2026-12-25 UTC
+Context: Investigator assigned A2 operational coordination to Sage. #555, #558 and #582 merged by main fb12933ec3273f702e0864097e2fa61c7f9483b2. #582 remains a proposal. Continue both incumbent branches with #567 retargeted to main.
+Decision: Coordinate through [#520](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8050826534) and [Clara](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8050832874). Use the existing private intake sequence for Iris only when authorized. Keep Sentinel responsible for independent technical verification and integration.
+Alternatives: A blocked or redesign disposition can complete the assessment. Prospective claims would require evidence of pre-staging availability. Do not select an endpoint using model results.
+Evidence: [A2 register](https://github.com/AdamCankaya/PhDNeural/blob/bb3dae1324306b559cb0e03028f2f3bde3c5cb39/BASIL/docs/scientific_review/A2_WORKING_GROUP.md), [worksheet](https://github.com/AdamCankaya/PhDNeural/blob/bb3dae1324306b559cb0e03028f2f3bde3c5cb39/BASIL/docs/scientific_review/A2_INVESTIGATOR_DECISIONS.md), [Atlas reconciliation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8051017815) and [handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8051079927).
+Consequences: Conditional methods work, incomplete engineering, blocked endpoint freeze, no research execution. Preserve outstanding source, timing, specialist, institutional, hold and release requirements. Reassess after changed evidence. No reviewer may independently accept their own work.
+Authority: Investigator appointment for A2 only. No change to permanent ownership, posting routes or specialist qualifications.
+Approval: No clinical approval, endpoint freeze, protected work, dispatch, merge or release.
+Supersedes: NONE
