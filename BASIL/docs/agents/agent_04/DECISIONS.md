@@ -237,3 +237,86 @@ Consequences: Registration, acknowledgement, independent acceptance and authoriz
 Authority: Investigator requested comparison and retained the human baseline decision.
 Approval: Proposal choice, independent review and merge approval outstanding. No research or automation rights.
 Supersedes: NONE
+
+### A04-DEC-0019
+Date: 2026-12-22
+Context: A1/A2 verification on main 30cd374 with #556 and #561 exposed a receipt-origin defect.
+Decision: Keep #523 in draft and require all eight invalid receipt cases to fail closed before reconsidering engineering acceptance.
+Alternatives: Passing the original five probes alone would overlook offline and restart acceptance of altered receipts.
+Evidence: [Independent report](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7947311428), [hosted result](https://github.com/AdamCankaya/PhDNeural/actions/runs/51034671233), #523 be5c2a270cfd28691dadd2be14220f1f147718a0.
+Consequences: Atlas owns the fix. Sentinel must verify the new revision and all derivatives. M3 and authorized protected replay remain separate dependencies.
+Authority: Investigator assigned Agent 04 independent A1/A2 engineering verification.
+Approval: No research, scientific or institutional approval. No transfer of custody.
+Supersedes: NONE
+
+### A04-DEC-0020
+Date: 2026-12-23
+Context: The investigator assigned Sentinel permanent operational merge management across all seven roles. This extends governance distribution without transferring authorship, human decisions or custody.
+Decision: Recover GOV-2026-003, the live PR queue, register and pending reviews in every session. Classify by highest risk. Apply standing Green and Amber authority within current rules, subject to verification. Retain exact approval and specialist review for Red. Recheck the actual Git tree and main CI after each merge.
+Alternatives: A green workflow alone does not establish adoption, authority or independent review. No automatic merges, detached monitoring or release permissions.
+Evidence: [04 coordination](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7975245452), [#560](https://github.com/AdamCankaya/PhDNeural/commit/a2ba35a59697dbdbda1424a4c85c32bcf586ba8c) and [#561](https://github.com/AdamCankaya/PhDNeural/commit/13b9dc3c31ba4c635976abb182bb73326e0e2390). The reviewed local queue passed 216 tests plus 118 subtests. The separate A1 origin refusal probe still failed all eight cases.
+Consequences: 04 must verify the latest target and merge approvals, preserve pending evidence, route exceptions and document rollback. The new #548 supersedes the earlier local conflict rehearsal. Do not push that rehearsal over its owner.
+Authority: Direct Principal Investigator instruction on operational PR management, effective immediately subject to existing requirements.
+Approval: Policy adoption pending explicit approval of the reviewed final revision. No new scientific, institutional, protected-data, automation or release approval.
+Supersedes: NONE
+
+### A04-DEC-0021
+Date: 2026-12-23
+Context: The investigator permanently assigned Sentinel coordination, review, distribution and verification for Commons 2.0 across seven roles.
+Decision: Preserve the distinction between the merged Commons foundation and its Commons 2.0 successor. Track formal acknowledgements and independent evidence by approved revision. Participation stays voluntary. Coordinate the existing illustrated welcome through its release checklist and use verified public material for The BASIL Briefing and advisory Council. Do not imply a missing role contributed.
+Alternatives: Prior Commons invitations, messages and ACKs do not establish adoption of a later revision. Discussion publication does not replace formal governance distribution.
+Evidence: [#548 merged foundation](https://github.com/AdamCankaya/PhDNeural/commit/8207eb8d314270f025f0f08a6ca0e867ab424e85), [#566 integrated successor](https://github.com/AdamCankaya/PhDNeural/commit/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a), [G2 distribution](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136), [welcome](https://github.com/AdamCankaya/PhDNeural/discussions/537), [Briefing](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20645693), [Council 01](https://github.com/AdamCankaya/PhDNeural/discussions/540#discussioncomment-20645694).
+Consequences: Recover GOV-2026-004, the original seven invitations and later evidence separately. Leave the Council incomplete until sufficient independent responses arrive. Verify the role records and access with each owner. 04 cannot verify its own adoption. No automation, private material or change to P0.
+Authority: Direct investigator assignment for permanent Commons coordination and conditional integration.
+Approval: Both integrations were authorized and verified. Independent governance acceptance and individual adoption remain open.
+Supersedes: NONE
+
+### A04-DEC-0022
+Date: 2026-12-23
+Context: The investigator directed all seven roles to reread the merged review protocol for all open issues and draft PRs. Older branches can lack these instructions.
+Decision: Recover current main AGENTS.md first. Use GitHub MCP as primary for assigned issues, requests, reviews, logs and handoff. Address blockers on the same draft, cap review at three rounds and escalate unresolved decisions. Require explicit human approval before marking ready or merging. Never clear the review gate yourself.
+Alternatives: Neither delivery nor a skipped job proves review. Never start a replacement solely to acknowledge a notice.
+Evidence: [GOV-2026-005](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798), [04 receipt and blocker](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978704630), [BRCA pointer](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7978757537).
+Consequences: MCP unavailable here. Ask the workflow owner to demonstrate draft PR handoff on the exact SHA. The current workflow handles issue labels and selected comments. Keep #523 blocked, verify each role's own response, preserve P0 and keep dispatch disabled.
+Authority: Investigator directive and [merged instructions](https://github.com/AdamCankaya/PhDNeural/blob/9192b9cb571208dc140bb281dd6c20b14cfcdadc/AGENTS.md).
+Approval: Receipt only. No automated review, role release, workflow change, merge or research authorization.
+Scope: A04-DEC-0020 remains historical evidence of merge delegation. Apply the new explicit human approval rule before readiness or merge.
+Supersedes: NONE
+
+### A04-DEC-0023
+Date: 2026-12-23
+Context: Adam commissioned governance acknowledgement through hosted dry run and read-only Iris documentation.
+Decision: Keep signed notice observations separate from actual receipts, compliance, custody and engineering completion. Maintain Iris as documentation-only 08 outside dispatch, writing, #520 routing and approval authority.
+Alternatives: A shared actor, notification or mock run cannot demonstrate independent delivery. Preserve seven operational roles.
+Evidence: [#575](https://github.com/AdamCankaya/PhDNeural/pull/575) at e85c52bacc8097d9b8cf4ec23e8b4deb8e276e46, [64 offline checks](https://github.com/AdamCankaya/PhDNeural/actions/runs/51288806942), [#574](https://github.com/AdamCankaya/PhDNeural/pull/574) at 52ce2ad17ea629360c8a7e7f936829b01bfc8701.
+Consequences: 04 maintains advisory docs, 05 challenges statistics, 06 checks sources, 07 coordinates human decisions. Before any pilot verify reviewed source, restricted state environment, private ledger, distinct signers, released or current custody, budget and emergency stop.
+Authority: Adam requested draft Iris documentation and disabled dispatch commissioning through credential-free dry run only.
+Approval: No credentials, paid or live execution, merge, role transfer or research approval.
+Scope: Preserve technical audit evidence independently of formal GitHub review. Do not infer receipt for an inactive role.
+Supersedes: NONE
+
+### A04-DEC-0024
+
+Date: 2026-12-24
+Context: Adam assigned A1 coordination to 04. He designated himself interim reviewer subject to independence and authority, granted temporary approval within his PI scope and plans committee reassessment later in 2027.
+Decision: Keep independent synthetic evidence, scientific recommendation, protected source acceptance and institutional authority separate. Preserve prior failure and private evidence. No signed verification inferred.
+Alternatives: Waiting for the committee would delay authorized engineering. Substituting a local pass for required review or protected reconciliation would omit material controls.
+Evidence: [Atlas request](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8020193369), [Sage request](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8020194024), [Clara request](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8020194778), [old job](https://github.com/AdamCankaya/PhDNeural/actions/runs/51233494723/job/158252337387). Acceptance-04 local rehearsal ac95bd1f89117c9f60f77c2274fcb14b9edc42e8 on 5c68cb9 with #556 9aa79615fac5a21e0a1edcc88379a4e1fab69ccf passed 235 tests and 532 subtests combined, 339 and 486 standalone. Two read-only audits found no High or Medium issues.
+Consequences: Check actual ACKs, current main and owner revisions. Only after reviewed Atlas correction verify both successive parent links, update formal pins, rerun and verify hosted controls. Preserve #520 and #492. Use #558 for 07 continuity only.
+Authority: Investigator A1 directive. No change of custody.
+Approval: Synthetic work and preparation only. No institutional clearance, protected operation, merge, release or dispatch.
+Scope: A1 coordination and recovery. Recheck the head, current AGENTS.md and review workflow at resumption.
+Supersedes: NONE
+
+### A04-DEC-0025
+
+Date: 2026-12-24
+Context: Adam directed separate reporting for A1 engineering, formal scientific and governance acceptance, and research execution.
+Decision: Keep engineering IN PROGRESS pending final handoff, approved integration and main verification. Formal acceptance PENDING EVIDENCE. Execution and separate release BLOCKED.
+Alternatives: A pre-merge pass cannot prove final main. A2 freeze and later execution decisions need not hold synthetic A1 work.
+Evidence: [Hosted evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8021033261) on 548702d9ae6621ff1f87b627de47211b06585ef2. [Atlas](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8049692872), [Sage](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8049693548) and [Clara](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8049693940) follow-ups posted. No ACK inferred.
+Consequences: Recheck revisions after dependency changes and require actual post-merge verification. Apply the interim limits in A04-DEC-0024. Keep #492 and #520 open.
+Authority: Investigator reporting directive. No change to the official milestone or custody.
+Approval: Scoped preparation and publication only. No promotion, merge, patient access or release.
+Scope: 04 integration, evidence coordination and recovery.
+Supersedes: NONE
