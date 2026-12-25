@@ -17,7 +17,7 @@ The planning base 7c0466b preceded #582 (3ea2aa7 merged as bb44a68). Main subseq
 | 7 Adoption | BLOCKED | 04 until transfer, then 07 | Adoption.csv. Require role evidence and separate review |
 | 8 Optimization | PENDING APPROVAL | Adam | T05 after comparison in companion Measures.md. Confirm permanent receipt before retirement |
 
-Implementation statuses describe local instruments only. No effective expansion of duties. The practice draft is independently reviewable and confers no authority. Serialize final amendments on the latest shared base after reconciling concurrent governance PRs.
+Phase 1 closes the dated snapshot only. Refresh PR heads, receipts, permissions and custody at every approval and before cutover. The #520 update 8050826534 records Sage?s separate A2 scientific coordination appointment for #492. Preserve that queue and Atlas?s engineering custody. This appointment does not adopt the proposed model. Implementation statuses describe prepared proposal instruments only. No effective expansion of duties. The practice draft is independently reviewable and confers no authority. Serialize final amendments on the latest shared base after reconciling concurrent governance PRs.
 
 ## D1–D4 and D7. Role-specific change notices
 
