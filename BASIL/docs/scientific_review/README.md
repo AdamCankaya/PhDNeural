@@ -1,6 +1,6 @@
 # BRCA scientific review • Agent 05
 
-21 December 2026 · Independent advice for #492 and #520 · No research authorization
+22 December 2026 · Independent advice for #492 and #520 · No research authorization
 
 **[Conditional proceed](A2_INDEPENDENT_RECOMMENDATION.md)** for review of an archival benchmark. Start with the [supervisor decisions and defense questions](SUPERVISOR_DECISION_PACKAGE.md). The [risk register](SCIENTIFIC_RISK_REGISTER.md) assigns each material concern, decision and closure test.
 
@@ -10,7 +10,46 @@
 | What can the comparison estimate? | [Statistical review](BRCA_STATISTICAL_REVIEW.md) and [sample size and power](BRCA_SAMPLE_SIZE_AND_POWER.md) |
 | Would a different design be preferable? | [Alternatives](BRCA_ALTERNATIVE_DESIGNS.md) and [sensitivity plan](BRCA_SENSITIVITY_ANALYSIS.md) |
 
-## Review record
+## Current review baseline · 22 December 2026
+
+Read the [formal disposition](A2_INDEPENDENT_RECOMMENDATION.md) with the [finding ledger](SCIENTIFIC_RISK_REGISTER.md). This is a review of the following published inputs. Later heads require comparison. No patient files, research partitions, fitted scores or protected tests were used.
+
+| Revision reviewed | Scope and result |
+|---|---|
+| [main 343353cc5b05ff863a1d08fd231ad34f8b66a076](https://github.com/AdamCankaya/PhDNeural/blob/343353cc5b05ff863a1d08fd231ad34f8b66a076/BASIL/docs/plans/RESEARCH_PREVIEW_2027-04-30.md#L43-L55) | [Master plan](https://github.com/AdamCankaya/PhDNeural/blob/343353cc5b05ff863a1d08fd231ad34f8b66a076/BASIL/phd_basil_master_plan.md#L35-L48), [roadmap](https://github.com/AdamCankaya/PhDNeural/blob/343353cc5b05ff863a1d08fd231ad34f8b66a076/BASIL/docs/plans/ROADMAP.md#L13-L15), [integrity](https://github.com/AdamCankaya/PhDNeural/blob/343353cc5b05ff863a1d08fd231ad34f8b66a076/BASIL/docs/plans/RESEARCH_INTEGRITY.md), [completion](https://github.com/AdamCankaya/PhDNeural/blob/343353cc5b05ff863a1d08fd231ad34f8b66a076/BASIL/docs/plans/COMPLETION_CRITERIA.md) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492). Baseline availability remains a substantive question. |
+| [Atlas #519 9cce3e6dd25daee856235e51484beb0041553807](https://github.com/AdamCankaya/PhDNeural/blob/9cce3e6dd25daee856235e51484beb0041553807/BASIL/experiments/brca/A2_SCIENTIFIC_REVIEW.md) | Compared the [A1 report](https://github.com/AdamCankaya/PhDNeural/blob/9cce3e6dd25daee856235e51484beb0041553807/BASIL/docs/data/brca_A1_acceptance.md), [source binding](https://github.com/AdamCankaya/PhDNeural/blob/9cce3e6dd25daee856235e51484beb0041553807/BASIL/experiments/brca/SOURCE_BINDING.md), [card](https://github.com/AdamCankaya/PhDNeural/blob/9cce3e6dd25daee856235e51484beb0041553807/BASIL/experiments/brca/endpoint.md), schema, [feasibility](https://github.com/AdamCankaya/PhDNeural/blob/9cce3e6dd25daee856235e51484beb0041553807/BASIL/experiments/brca/feasibility.md), precision and [analysis plan](https://github.com/AdamCankaya/PhDNeural/blob/9cce3e6dd25daee856235e51484beb0041553807/BASIL/experiments/brca/STATISTICAL_ANALYSIS_PLAN.md). Seven reviewed documents match c64326d. Only the checkpoint differs from both parents. |
+| [Ada #522 4472be7c426c5d558656b3f75d020d0ad28c324a](https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/docs/research/BRCA_DATA_CONTRACT.md#L50-L63) | Reviewed [pipeline](https://github.com/AdamCankaya/PhDNeural/blob/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/docs/research/BRCA_DATA_PIPELINE.md) and retrospective projection. Nullable timing and independence constraints are testable on synthetic examples. Research intake remains disabled. |
+| [Max #521 4ceba33d43ea62dffefa6e5de96f33f7e5ad4478](https://github.com/AdamCankaya/PhDNeural/blob/4ceba33d43ea62dffefa6e5de96f33f7e5ad4478/BASIL/docs/research/BRCA_MODEL_CONTRACT.md) | Fixed paired comparators, prediction grid, resampling, limits. Compared with 83e1271. No changes in model source or research contract. |
+| [Sentinel #523 75a63251e831e84f08b4130f0f48c20cb9cf6e01](https://github.com/AdamCankaya/PhDNeural/blob/75a63251e831e84f08b4130f0f48c20cb9cf6e01/BASIL/verification/READINESS.md#L50-L85) | [Closure assessment](https://github.com/AdamCankaya/PhDNeural/blob/75a63251e831e84f08b4130f0f48c20cb9cf6e01/BASIL/verification/CLOSURE.md) and [Stream A](https://github.com/AdamCankaya/PhDNeural/blob/75a63251e831e84f08b4130f0f48c20cb9cf6e01/BASIL/verification/STREAM_A.md). Synthetic bundle references A c64326d, B 4472be7, C 4ceba33 and runner fefd5907093a20b4f857d9d73907d7b5573d6457. No claim of fresh combined replay at the newer A head. |
+| [Sage #533 input ef15c02cb1c5f2fcbfe2d7853cfc98017ee2e006](https://github.com/AdamCankaya/PhDNeural/blob/ef15c02cb1c5f2fcbfe2d7853cfc98017ee2e006/BASIL/docs/scientific_review/SCIENTIFIC_RISK_REGISTER.md) | Original R1–R7 identities retained. See the [change review](SCIENTIFIC_RISK_REGISTER.md#verified-corrections-and-their-limits). |
+| [Athena #534 ba1b4f92140c4b6a7a592c9243c669f288bfd71c](https://github.com/AdamCankaya/PhDNeural/blob/ba1b4f92140c4b6a7a592c9243c669f288bfd71c/BASIL/docs/scholarship/TCGA_COHORT_OVERLAP_REVIEW.md) | [Novelty analysis](https://github.com/AdamCankaya/PhDNeural/blob/ba1b4f92140c4b6a7a592c9243c669f288bfd71c/BASIL/docs/scholarship/NOVELTY_ASSESSMENT.md), [Paper 1 proposal](https://github.com/AdamCankaya/PhDNeural/blob/ba1b4f92140c4b6a7a592c9243c669f288bfd71c/BASIL/docs/scholarship/paper_1/MANUSCRIPT_PROPOSAL.md). Related ascertainment and TCGA overlap limit the independence of prior work. |
+
+### Integration check
+
+During this review [main reached 1ed142a128df182ca0daec5a51eeb42b797e0f13](https://github.com/AdamCankaya/PhDNeural/commit/1ed142a128df182ca0daec5a51eeb42b797e0f13). #519, #522, #521 and the original #533 had merged. Compared their changed research source, contract, study documentation and review paths at the listed pins with the landed tree. The scoped content matched, as did #534 scholarship and the applicable plans. #523 remains a separately reviewed proposal at the pin above. A merge records integration only. This assessment follows #533 on the same scientific review branch.
+
+### Follow-up review of #556 and the integration branch
+
+**No change to the A1 or A2 scientific dependencies.** [Atlas #556 at abb09009d72a1e7a171857365fd17c45d2f7d3a9](https://github.com/AdamCankaya/PhDNeural/blob/abb09009d72a1e7a171857365fd17c45d2f7d3a9/BASIL/experiments/brca/A2_SCIENTIFIC_REVIEW.md#L64-L84) explicitly routes unmarked treatment, scope, reserve imprecision, conditional uncertainty and conflicting estimates to the appropriate reviewers. This is useful clarification. No reviewer decision, new subject evidence or change of estimand is supplied. [Recovery work](https://github.com/AdamCankaya/PhDNeural/blob/abb09009d72a1e7a171857365fd17c45d2f7d3a9/BASIL/docs/data/brca_A1_acceptance.md#L30-L35) strengthens synthetic checks. It cannot demonstrate protected recovery or close R8.
+
+Compared 13 file pairs byte for byte against #519. The endpoint card, both schemas, worksheet, SAP, feasibility report, source binding and synthetic fixture matched, as did the endpoint, feasibility, assay, snapshot and provenance modules. The auxiliary inventory changed. Its engineering acceptance belongs to 04. In an isolated copy of the public modules, aggregate documents and synthetic example only, [the #556 endpoint suite](https://github.com/AdamCankaya/PhDNeural/blob/abb09009d72a1e7a171857365fd17c45d2f7d3a9/BASIL/tests/test_brca_endpoint.py) passed 11 tests and 26 subtests, including same-day/missing times, multiple primaries and deterministic selection. Its all-code test reads expectations from the schema. For independence, I separately reran the explicit literals and four worksheet checks in [verify_atlas.py](verify_atlas.py) on the matching #556 inputs. They passed. This does not recover a missing treatment prefix or establish the selected specimen's clinical suitability.
+
+At the review checkpoint the #523 PR reference still resolved to 75a63251e831e84f08b4130f0f48c20cb9cf6e01. The **branch** resolved to [9fd2040465e3c1c31518598e6fc8f66265ac13d1](https://github.com/AdamCankaya/PhDNeural/blob/9fd2040465e3c1c31518598e6fc8f66265ac13d1/BASIL/verification/candidate.json), including [#553 at f5a6ad15f7246f2eb2cb1acfead452dccac866d3](https://github.com/AdamCankaya/PhDNeural/blob/f5a6ad15f7246f2eb2cb1acfead452dccac866d3/BASIL/verification/A_CHECKPOINT_REVIEW.md). This candidate names A 9cce3e6, B 4472be7 and C 4ceba33. Its [readiness record](https://github.com/AdamCankaya/PhDNeural/blob/9fd2040465e3c1c31518598e6fc8f66265ac13d1/BASIL/verification/READINESS.md) retains the same checklist status counts. Neither pin establishes a combined replay for #556. Require 04 to reconcile the actual candidate identity before relying on its evidence. R1–R7 and R8–R10 retain their dispositions. No new formal decision or change of analysis plan follows.
+
+### Independent checks
+
+From the repository root, use the project environment. The last command requires the two published Atlas Git objects identified in the script. Both are ancestors of the integrated tree. If absent, fetch the reviewed revisions first. It materializes only the fixed public label helper and its two schema documents in a temporary folder. The other comparisons read public documentation blobs. It has no dataset input.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3 BASIL/docs/scientific_review/test_calculations.py
+.\.venv\Scripts\python.exe -B BASIL/docs/scientific_review/verify_atlas.py
+```
+
+[Checks against Atlas](verify_atlas.py) exercised all 16 admitted labels, 17 invalid code or edition cases, extra feature and training flag guards and four aggregate worksheets. [Planning tests](test_calculations.py) check the two-sided normal approximation independently by numerical inversion, singular inputs, ties, scale shifts, class support and illustrative dependence. These results establish arithmetic and software behavior for the checked examples. They cannot verify source truth, statistical power in this population or fitness for clinical use.
+
+<details>
+<summary>Earlier input revisions and evidence history</summary>
+
 
 The references below distinguish reported aggregates, design proposals and independently checked arithmetic. No private records, study partitions, fitted predictions or clinical approvals were examined. Roles A/B/C are agents 01/02/03. Paper 1 tracks A–D refer to models.
 
@@ -19,6 +58,8 @@ The references below distinguish reported aggregates, design proposals and indep
 - B · #522 [4472be7c426c5d558656b3f75d020d0ad28c324a](https://github.com/AdamCankaya/PhDNeural/tree/4472be7c426c5d558656b3f75d020d0ad28c324a/BASIL/docs/research). BRCA_DATA_CONTRACT.md and BRCA_DATA_PIPELINE.md.
 - C · #521 [83e1271b6612c42460089a7cac431f11b32e23b5](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/research/BRCA_MODEL_CONTRACT.md). Checked paired grid and resampling logic in brca_oof.py and brca.py. [C confirms](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928532499) the older B recipe pins are historical.
 - Integration · #523 [539773b681fcfe9439c101adc00f4665fa33af0a](https://github.com/AdamCankaya/PhDNeural/blob/539773b681fcfe9439c101adc00f4665fa33af0a/BASIL/verification/READINESS.md) and [closure](https://github.com/AdamCankaya/PhDNeural/blob/539773b681fcfe9439c101adc00f4665fa33af0a/BASIL/verification/CLOSURE.md) cover A c64326d, B 4472be7, C 83e1271 and [runner 18e43ae278ac0f1718d422d31ff136fe49eaefb8](https://github.com/AdamCankaya/PhDNeural/blob/539773b681fcfe9439c101adc00f4665fa33af0a/BASIL/verification/candidate.json). Only checklist items 5 and 10 were verified within synthetic scope. Earlier 4f454191a263b717797964543dfc2b4d10432e6a used A e1a445f and runner eca7a36c47a7b9da32f419050a39d05977999bd0. Earlier 5c432ce3f4a710894e3f3649265894d0955a097f used B 2473e054fe5067b3bccec4c575180265d25e476d. Recheck all 18 items at the intended revision.
+
+</details>
 
 ## Reproduce the planning evidence
 
