@@ -1,0 +1,9 @@
+change_id,revision,agent_id,role,delivered,acknowledged,implemented,independently_verified,blocked,not_applicable,evidence,owner
+PENDING-G2,PENDING,01,Atlas,Pending,Pending,Pending,Pending,No evidence yet,None recorded,,04 until cutover then 07
+PENDING-G2,PENDING,02,Ada,Pending,Pending,Pending,Pending,No evidence yet,None recorded,,04 until cutover then 07
+PENDING-G2,PENDING,03,Max,Pending,Pending,Pending,Pending,No evidence yet,None recorded,,04 until cutover then 07
+PENDING-G2,PENDING,04,Sentinel,Pending,Pending,Pending,Pending,Handover evidence pending,None recorded,,04 until cutover then 07
+PENDING-G2,PENDING,05,Sage,Pending,Pending,Pending,Pending,No evidence yet,None recorded,,04 until cutover then 07
+PENDING-G2,PENDING,06,Athena,Pending,Pending,Pending,Pending,No evidence yet,None recorded,,04 until cutover then 07
+PENDING-G2,PENDING,07,Clara,Pending,Pending,Pending,Pending,Receiving acknowledgement pending,None recorded,,04 until cutover then 07
+PENDING-G2,PENDING,08,Iris,Pending through approved route,Pending,Pending,Pending,Live acknowledgement route not established,Operational write execution patient data credentials and live posting are outside scope,,04 until cutover then 07
