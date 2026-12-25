@@ -4,7 +4,9 @@
 
 This framework is ready for adoption. It asserts no historical measurements. Clara is the proposed recurring coordinator after governance transfer becomes effective. She compiles role-submitted observations and reports missing data. Sentinel supplies integration/release measures, Atlas/Ada/Max supply domain dependency and duplicate-work observations, Sage reviews methodological comparability, Athena reports useful Commons outcomes, and the investigator resolves interpretation or scope disputes. Clara cannot independently verify her own governance implementation. A non-producing reviewer checks the consolidated report.
 
-Use four weeks of passive baseline and four comparable weeks of pilot where practical. Begin collecting only after the applicable process is authorized and effective. Do not defer unrelated implementation while collecting. State dates, comparable milestones, denominator and sample size. If either window is unavailable or sparse, report that limitation and extend observation. GitHub timestamps do not prove session availability. No autonomous polling or local scheduling is introduced.
+The bounded synthetic exercise in Pilot.md can proceed before the governance transfer once the participants confirm custody and the appointed independent reviewer confirms eligibility. Run only in the approved isolated scope. The architect records the desk exercise separately. No fabricated cases enter the operational comparison.
+
+For the operational comparison use four weeks of passive baseline and four comparable weeks of pilot where practical. Record permitted baseline observations under existing controls. Start the four-week intervention window only after the relevant change takes effect. Do not defer unrelated implementation while collecting. State dates, comparable milestones, denominator and sample size. If either window is unavailable or sparse, report that limitation and extend observation. GitHub timestamps do not prove session availability. No autonomous polling or local scheduling is introduced.
 
 ## Measures
 
