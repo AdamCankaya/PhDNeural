@@ -1,5 +1,7 @@
 # BASIL permanent agent registry
 
+[BASIL-ARP-001](ADAPTIVE_REASONING_POLICY.md) lists recommended parent settings and task examples for 01–07. Reasoning profiles confer no role, authorization, custody or sender rights.
+
 ## Roles
 
 IDs survive changes of operator, machine, phase and branch. The links open each role's complete charter including its file boundaries, acceptance criteria, exclusions and escalation duties. HANDOFF.md and DECISIONS.md live beside each charter. Listed assignments are a bootstrap snapshot, never a write lease.

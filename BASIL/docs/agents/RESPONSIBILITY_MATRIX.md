@@ -1,5 +1,7 @@
 # Responsibility and authority matrix
 
+Use the [adaptive reasoning role matrix](ADAPTIVE_REASONING_POLICY.md) for task effort. Preserve the assignments, independent review and human decisions below at every level.
+
 Responsible identifies the role doing the work. Coordinator organizes dependencies. Independent reviewer must not accept their own implementation. Human decision identifies the accountable person or authority. Stream identifiers refer to operational workstreams documented in [WORKSTREAMS.md](WORKSTREAMS.md).
 
 | Activity | Responsible | Coordinator | Supporting agents | Independent reviewer | Human decision-maker | Stream | Required evidence | Approval restrictions |

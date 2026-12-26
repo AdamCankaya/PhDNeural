@@ -10,6 +10,8 @@ Write access transfers only after the previous writer explicitly relinquishes it
 
 Never automatically reset, clean, force-push, delete worktrees or discard changes. Mark interrupted checks incomplete and rerun them. Recovery records must contain no confidential research information.
 
+Recover the approved [adaptive reasoning policy](ADAPTIVE_REASONING_POLICY.md) from version control. Recheck client capabilities and outstanding reviews, retain unresolved higher risk and [fall back safely](reasoning/ADOPTION.md) if evidence is missing.
+
 ## Interrupted or duplicate dispatch
 
 1. Leave local owners and uncommitted work intact. Inventory processes, worktrees, Git state and unrecovered changes per workspace. Never assume a silent IDE or expired lease grants a replacement permission to write.

@@ -1,5 +1,7 @@
 # Governance change protocol
 
+[BASIL-ARP-001](ADAPTIVE_REASONING_POLICY.md) follows this approval process. Track each affected role separately using the [adoption guide](reasoning/ADOPTION.md). A classification or runtime setting cannot approve a change.
+
 ## Authority and scope
 
 Agent 04 maintains this process and the adoption evidence. The investigator remains the source of project approval. A proposal, draft, merge status, comment, automated test or agent acknowledgement does not silently approve a governance change. Record an explicit investigator directive separately when it takes effect before its documentation PR lands, with scope and effective date.
