@@ -13,3 +13,7 @@ The [Codex subagent documentation](https://developers.openai.com/codex/subagents
 5. Reconcile Athena’s resource and Clara’s permission findings. Resolve material gaps before 007. Manual assignment only after checks. Keep missing unrelated briefings visible. Return advice privately to Adam and Sentinel. Loss of isolation, changed source, model, tools or permissions requires affected checks again. Suspend session access on failure. Keep all P0 gates closed.
 
 No operational research, patient access, partition, training, sealed evaluation, publication or post. This scientific review needs no Commons write exception.
+
+## Restricted Commons commissioning
+
+[Witness checklist](../IRIS_COMMISSIONING.md) remains BLOCKED. No effective credentials, tools, posting or live session are granted by this revision.

@@ -4,7 +4,7 @@
 
 ## What the draft actually enforces
 
-The [offline core](../../scripts/iris_gateway/gateway.py) has no listener, installation client, credentials, workflow or production switch. Tests inject a fake broker. The model never imports this module. The constructor, accepted server-side TLS socket, installation observations, grant, ledger and document catalog belong inside trusted services. Passing a name or a dictionary from the model would defeat authentication. Do not expose a Python interpreter or broker object over RPC.
+The [offline core](../../scripts/iris_gateway/gateway.py) has no listener, installation client, credentials, workflow or production switch. Synthetic tests use a fake broker or a fabricated transport. The staged broker adapter below has no active signer or service. The model never imports this module. The constructor, accepted server-side TLS socket, installation observations, grant, ledger and document catalog belong inside trusted services. Passing a name or a dictionary from the model would defeat authentication. Do not expose a Python interpreter or broker object over RPC.
 
 | Surface | Now | Only after commissioning |
 | --- | --- | --- |
@@ -52,3 +52,7 @@ The [ledger](../../scripts/iris_gateway/ledger.py) starts suspended on new stora
 - [ ] Owner verifies App, installation, broker, workload authentication and sandbox denial evidence.
 - [ ] Confirm the exact actor, avatar, category, verified desk and real consultation. Rehearse live suspension under supervision.
 - [ ] Distribute the approved revision and reconcile actual replies, recovery and evidence for all eight identities.
+
+## Staged adapters
+
+[Commissioning evidence](IRIS_COMMISSIONING.md) records independent review holds and runtime tests. The [proxy](../../scripts/iris_gateway/proxy.py) processes one peer frame. The [broker](../../scripts/iris_gateway/broker.py) requires an external signer, independently verified inventory and admission service. Neither component is deployed. Use only within the separately trusted boundary and never pass their interfaces to the advisor. GitHub issues [hour-long tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app). Enforce shorter grants and immediate per-call revocation. On uncertain token disposition cut egress and suspend the installation.

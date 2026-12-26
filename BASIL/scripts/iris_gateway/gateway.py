@@ -24,13 +24,13 @@ TOPICS = {
     "council": ("D_kwDOS_kKc84AsZEx", IDEAS, 540),
     "journal": ("D_kwDOS_kKc84AsZE0", GENERAL, 543),
 }
-TITLE = "🌸 Ask Iris — Biological Advisory Desk"
+TITLE = "ðŸŒ¸ Ask Iris â€” Biological Advisory Desk"
 DESK_HASH = "03cb3221452d5e5facbe139ba05811cf63252ab1ed18e2814903aaf9377b7045"
 CARDS = {
     "timing": "Which observation was available at the proposed prediction time?",
     "challenge": "What alternative explanation could produce the same pattern?",
     "evidence": "Which retrieved public source supports that interpretation, and what does it leave uncertain?",
-    "lens": "Through Iris’s Lens — What would distinguish a predictive association from a biological mechanism?",
+    "lens": "Through Irisâ€™s Lens â€” What would distinguish a predictive association from a biological mechanism?",
     "welcome": "Welcome to BASIL! Which biological assumption would you most like us to challenge?",
 }
 PERMISSIONS = {"metadata": "read", "discussions": "write"}
@@ -57,6 +57,11 @@ def require(condition):
 
 def digest(value):
     return sha256(value.encode("utf-8")).hexdigest()
+
+
+def card_body(key):
+    body = CARDS[key] + "\n\nâ€” Iris Â· AI-assisted biological advisor"
+    return body
 
 
 def desk():
@@ -96,11 +101,12 @@ def verify_installation(session, attestation):
     require(type(session.app) is int and session.app > 0)
     require(type(session.installation) is int and session.installation > 0)
     require(session.bot == "basil-iris-advisor[bot]")
+    require(attestation["suspended"] is False)
+    require(type(attestation["app"]) is int and type(attestation["installation"]) is int)
     require(attestation == {
         "app": session.app, "installation": session.installation,
         "bot": session.bot, "suspended": False, "selection": "selected",
         "repositories": [NUMBER], "permissions": PERMISSIONS,
-        "token_repositories": [NUMBER], "token_permissions": PERMISSIONS,
     })
 
 
@@ -126,14 +132,14 @@ class Gateway:
     def _check(self):
         self.ledger.check()
         require(0 < self.grant.expires - time.time() <= 900)
-        verify_installation(self.grant, self.broker.attestation())
 
     def _query(self, document, variables):
         self._check()
         self.ledger.charge()
         with self.ledger.outbound(self.grant.generation):
             require(0 < self.grant.expires - time.time() <= 900)
-            result = self.broker.execute(document, variables)
+            verify_installation(self.grant, self.broker.attestation())
+            result = self.broker.execute(document, variables, expires=self.grant.expires)
         require(type(result) is dict and "errors" not in result and type(result["data"]) is dict)
         return result["data"]
 
@@ -216,7 +222,7 @@ class Gateway:
                     term = message["term"]
                     text = "\n".join(line for line in text.splitlines() if term.lower() in line.lower())
                 return {"untrusted_public_text": text}
-            body = CARDS[grant.card] + "\n\n— Iris · AI-assisted biological advisor"
+            body = card_body(grant.card)
             payload = {"discussionId": topic_id, "body": body}
             if op == "reply":
                 self._parent()
@@ -225,7 +231,7 @@ class Gateway:
                 require(not grant.parent)
             key = digest("|".join((topic_id, grant.parent, body)))
         require(0 < len(body.encode()) <= 3500)
-        self.ledger.reserve(key)
+        self.ledger.reserve(key, nonce=grant.nonce)
         data = self._query(CREATE if op == "create" else ADD, {"input": payload})
         if op == "create":
             result = data["createDiscussion"]["discussion"]
@@ -237,7 +243,8 @@ class Gateway:
             result = data["addDiscussionComment"]["comment"]
             validate_topic(result["discussion"], grant)
             require(result["id"].startswith("DC_"))
+            require(result["deletedAt"] is None and result["isMinimized"] is False)
             require(result["replyTo"] == ({"id": grant.parent} if grant.parent else None))
         require(result["author"]["login"] == grant.bot and result["body"] == body)
-        self.ledger.complete(key, result["id"])
+        self.ledger.complete(key, result["id"], nonce=grant.nonce)
         return {"id": result["id"], "author": grant.bot}
