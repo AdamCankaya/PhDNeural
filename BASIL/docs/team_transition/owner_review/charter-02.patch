@@ -1,0 +1,11 @@
+diff --git a/BASIL/docs/agents/agent_02/ROLE.md b/BASIL/docs/agents/agent_02/ROLE.md
+--- a/BASIL/docs/agents/agent_02/ROLE.md
++++ b/BASIL/docs/agents/agent_02/ROLE.md
+@@ -50,3 +50,7 @@
+
+ ## References
+ [Master plan](../../../phd_basil_master_plan.md), [roadmap](../../plans/ROADMAP.md), [preview](../../plans/RESEARCH_PREVIEW_2027-04-30.md), [registry](../AGENT_REGISTRY.md), [decisions](DECISIONS.md) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492). Preserve the [#524 bootstrap](https://github.com/AdamCankaya/PhDNeural/pull/524). Follow [GOV-2026-001](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) and the [seven-role registry, matrices and recovery rules](https://github.com/AdamCankaya/PhDNeural/tree/8b5f3c2c862678b3613a3cd234cbcac0c9510142/BASIL/docs/agents).
++
++## Proposed operating model duties — pending G2 adoption
++
++Until a governance revision explicitly names its effective UTC time, current charter and custody govern. After that gate, lead routine model engineering, neural architectures, model interfaces, NAS implementation, configuration, engineering dependencies and model-level verification. Coordinate directly with Max on evaluation interfaces and affected owners on material changes. Preserve existing B ownership and scientific/evaluation boundaries. Do not authorize research or independently accept work requiring an eligible non-producer. Keep 04 responsible for combined integration and verification.

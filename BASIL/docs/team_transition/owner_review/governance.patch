@@ -1,0 +1,254 @@
+diff --git a/AGENTS.md b/AGENTS.md
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -42,7 +42,7 @@
+
+ ## Permanent governance adoption
+
+-Agent 04 distributes approved changes, tracks replies and verifies evidence for all seven roles. Use BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md and GOVERNANCE_ADOPTION_REGISTER.md. At every start, resumption, replacement, automated run or recovery, match your identity, branch and custody, read current instructions and governance, compare your last acknowledged revision, retrieve open requests and assess compliance before writing. Apply restrictions immediately. Reconcile your own continuity records and return a numeric ACK or BLOCKER with evidence before resuming affected work. Keep independent permitted work moving. Do not infer ownership, approval, execution or research authority from registration or a passing check.
++The sole adoption coordinator is Agent 04 until the independently verified G2 handover takes effect at the approved revision and UTC time, then Agent 07. The coordinator distributes approved changes, tracks responses and implementation, and arranges independent verification for seven operational roles and a separate restricted 08 advisory record. Agent 04 retains technical integration and shared edit sequencing. Nobody certifies their own work. Use BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md and GOVERNANCE_ADOPTION_REGISTER.md. At every start, resumption, replacement, automated run or recovery, match your identity, branch and custody, read current instructions and governance, compare your last acknowledged revision, retrieve open requests and assess compliance before writing. Apply restrictions immediately. Reconcile your own continuity records and return a numeric ACK or BLOCKER with evidence before resuming affected work. Keep independent permitted work moving. Do not infer ownership, approval, execution or research authority from registration or a passing check.
+
+ ## Adversarial Review Gate
+
+diff --git a/BASIL/docs/agents/AGENT_COORDINATION_PROTOCOL.md b/BASIL/docs/agents/AGENT_COORDINATION_PROTOCOL.md
+--- a/BASIL/docs/agents/AGENT_COORDINATION_PROTOCOL.md
++++ b/BASIL/docs/agents/AGENT_COORDINATION_PROTOCOL.md
+@@ -2,7 +2,7 @@
+
+ ## Ownership
+
+-Each registered owner maintains its charter, current handoff and append-only decisions via [role branches](AGENT_HANDOFF_PROTOCOL.md). Agent 04 serializes shared updates. Before shared edits agree on one writer, paths, base, duration and release evidence in a reviewed PR or approved coordination channel. Check concurrent PRs and prior relinquishment. Stop on overlapping claims. Do not edit peer files, shared CI or access controls without the responsible owner's coordination. Obtain independent review of Integration's own controls.
++Each registered owner maintains its charter, current handoff and append-only decisions via [role branches](AGENT_HANDOFF_PROTOCOL.md). Before the effective G2 cutover, Agent 04 serializes shared updates and remains the governance adoption owner. After cutover, Agent 07 coordinates governance distribution and adoption; the authorized shared-file editor integrates approved amendments. Before shared edits agree on one writer, paths, base, duration and release evidence in a reviewed PR or approved coordination channel. Check concurrent PRs and prior relinquishment. Stop on overlapping claims. Do not edit peer files, shared CI or access controls without the responsible owner's coordination. Agent 04 retains technical integration. A qualified non-producer independently reviews controls authored by 04.
+
+ Use the investigator and scoped PRs for role registration, dissertation work, disputed ownership or changes outside the preview. At each new phase record the replacement coordination channel and its authority before retiring the old one. Retain historical references.
+
+@@ -72,4 +72,11 @@
+
+ RESEARCH_GOVERNANCE (07) uses governance PRs. Registration alone does not add a seventh sender or recipient to the BRCA issue protocol.
+
+-Agent 04 INTEGRATION publishes one [revision-specific request](GOVERNANCE_CHANGE_PROTOCOL.md) to the affected roles. Use the authoritative PR for project-wide work, with a BRCA-only pointer on #520 where appropriate. Keep numeric replies and the five-minute active-session cadence. Check immediately on resumption. Never ACK an ACK, place private evidence in a thread or assume a comment wakes a writer. A G3 notice immediately stops the affected activity until compliance can be verified. Route human decisions to the investigator and qualified authorities. The [adoption register](GOVERNANCE_ADOPTION_REGISTER.md) separates notification, acknowledgement and acceptance.
++The sole adoption coordinator (04 until effective G2 transfer, 07 afterwards) publishes one [revision-specific request](GOVERNANCE_CHANGE_PROTOCOL.md) to the affected roles. Use the authoritative PR for project-wide work, with a BRCA-only pointer on #520 where appropriate. Keep numeric replies and the five-minute active-session cadence. Check immediately on resumption. Never ACK an ACK, place private evidence in a thread or assume a comment wakes a writer. A G3 notice immediately stops the affected activity until compliance can be verified. Route human decisions to the investigator and qualified authorities. The [adoption register](GOVERNANCE_ADOPTION_REGISTER.md) separates notification, acknowledgement and acceptance.
++
++
++## Direct specialist routes and governance administration
++
++Within current authorized channels, route routine acquisition and provenance questions to 01, model engineering to 02, evaluation to 03, methodology to 05, scholarship and Commons curation to 06, and integration conflicts to 04. Specialists coordinate directly on their interfaces and keep durable decisions in the owner-controlled PR or record. Clara (07) retains existing investigator decision and institutional evidence coordination. Routine adoption administration passes from 04 to 07 only at effective G2 cutover. Research authorization remains with Adam and applicable qualified authorities.
++
++Iris (08) remains a restricted biological advisor. Consult through the currently approved investigator-mediated route. This protocol creates no sender identity, repository write, patient-data access, credential, execution or dispatch permission. Preserve #520's six authorized sender identities and its existing scope. No direct Iris posting is implied.
+diff --git a/BASIL/docs/agents/AGENT_HANDOFF_PROTOCOL.md b/BASIL/docs/agents/AGENT_HANDOFF_PROTOCOL.md
+--- a/BASIL/docs/agents/AGENT_HANDOFF_PROTOCOL.md
++++ b/BASIL/docs/agents/AGENT_HANDOFF_PROTOCOL.md
+@@ -34,3 +34,17 @@
+ ## Mandatory governance comparison
+
+ Every incumbent, replacement, newly registered role and authorized automation follows the [change protocol](GOVERNANCE_CHANGE_PROTOCOL.md) before resuming. This includes recovery after context exhaustion, workstation replacement or interruption. Read the [register](GOVERNANCE_ADOPTION_REGISTER.md), compare the current authority with your last evidenced revision, retrieve replies and open requests, and check whether the task and custody still comply. Reconcile your own ROLE, HANDOFF and DECISIONS on the separate role branch. Preserve prior decision IDs. Reply once with the [acknowledgement template](templates/GOVERNANCE_ACK_TEMPLATE.md) or report a blocker before proceeding. Stop noncompliant activity, including any G3 risk.
++
++## Temporary group activation and handoff
++
++Use the existing assignment record. Retrieve exact and ALL requests, governance PR replies and unresolved blockers at session start. Link prior evidence and record only changed facts. Preserve every incumbent. No message activates an inactive session.
++
++| Record | Required fields |
++|---|---|
++| Activation | Group ID distinct from milestone, bounded purpose, authorized lead, participants, accountable deliverable owner, permitted files and exclusions |
++| Dependency | Assignment ID, source revision, predecessor, recipient, permitted channel, numeric reply, next review time, unresolved dissent and escalation route |
++| Assurance | Non-producing reviewer, qualifications and conflict check, exact head, criteria, disposition and evidence |
++| Interruption | Branch, last verified revision, unpublished work, outstanding requests, custody evidence, next safe action and rollback |
++| Closure | Result or suspension reason, unresolved owner, next review, recipient and evidence of receipt |
++
++On restart verify the exact revision, prior writer release and receiver acceptance or supervised reassignment before replacement writes. Recheck all gates after a head change. Closing a group neither releases a workspace nor grants research authority.
+diff --git a/BASIL/docs/agents/AGENT_REGISTRY.md b/BASIL/docs/agents/AGENT_REGISTRY.md
+--- a/BASIL/docs/agents/AGENT_REGISTRY.md
++++ b/BASIL/docs/agents/AGENT_REGISTRY.md
+@@ -35,7 +35,7 @@
+
+ ## Governance stewardship
+
+-The [structured registry](agent_registry.json) gives the exact titles and identifiers. The investigator confirmed 07 registration directly, recorded in the [#535 handoff](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116). Earlier pending bootstrap records are historical. The [07 owner PR](https://github.com/AdamCankaya/PhDNeural/pull/551) records the role. Correct its status and confirm private draft custody before resuming affected work. Agent 04 maintains [distribution, adoption and independent technical verification](GOVERNANCE_CHANGE_PROTOCOL.md) for the seven permanent roles and serializes shared edits. The following stewardship paths are separate from live leases and the scope of research approvals.
++The [structured registry](agent_registry.json) gives the exact titles and identifiers. The investigator confirmed 07 registration directly, recorded in the [#535 handoff](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116). Earlier pending bootstrap records are historical. The [07 owner PR](https://github.com/AdamCankaya/PhDNeural/pull/551) records the role. Correct its status and confirm private draft custody before resuming affected work. The sole adoption coordinator is Agent 04 until the independently verified G2 handover takes effect at the approved revision and UTC time, then Agent 07. The coordinator distributes approved changes, tracks responses and implementation, and arranges independent verification for seven operational roles and a separate restricted 08 advisory record. Agent 04 retains technical integration and shared edit sequencing. Nobody certifies their own work. See the [governance protocol](GOVERNANCE_CHANGE_PROTOCOL.md). The advisor has no execution identity or stewardship path. The following stewardship paths are separate from live leases and the scope of research approvals.
+
+ ## Exclusive ownership
+
+diff --git a/BASIL/docs/agents/COMMUNICATION_MATRIX.md b/BASIL/docs/agents/COMMUNICATION_MATRIX.md
+--- a/BASIL/docs/agents/COMMUNICATION_MATRIX.md
++++ b/BASIL/docs/agents/COMMUNICATION_MATRIX.md
+@@ -28,7 +28,7 @@
+
+ ## Distinct coordination responsibilities
+
+-Agent 04 coordinates Stream A and cross-agent integration, automation, verification and technical readiness. Agent 07 coordinates Stream B, research readiness, scientific decisions, institutional requirements and investigator action items. Each role retains its documented independence and authority limits.
++Agents 01, 02 and 03 lead their acquisition, model and evaluation engineering scopes. Agent 05 leads scientific methodology and recommendations. Agent 06 leads scholarship and Commons curation. Agent 04 retains cross-workstream technical integration, combined verification, P0 integration evidence, shared technical integration, merge coordination and release readiness. Agent 07 assumes governance distribution, adoption tracking, blockers, reporting and investigator decision coordination only after the documented G2 cutover. Until then Agent 04 remains the single administrative owner. Each role retains its documented independence and authority limits.
+
+ ## Communication relationship diagram
+
+@@ -41,7 +41,7 @@
+  S --- B["05 ↔ 06 ↔ 07 ↔ 05"]
+ ```
+
+-Text alternative: the communication matrix lists every unique pair among seven roles. Agent 04 coordinates technical integration with all roles. The stated pair purposes guide the other routes.
++Text alternative: the table lists routine pairings among seven operational roles. Existing technical integration remains with Agent 04. Governance administration changes to Agent 07 only at the effective G2 cutover. Iris (08) is a separately recorded restricted advisor, not an operational sender.
+
+ ## Routing and authority
+
+@@ -51,4 +51,11 @@
+
+ ## Distribution of approved changes
+
+-The investigator sends the decision once to 04. Agent 04 identifies affected roles, publishes one scoped request, collects numeric replies and links evidence in the [register](GOVERNANCE_ADOPTION_REGISTER.md). Affected roles return evidence or blockers to 04. Escalate unresolved conflicts to the investigator and require independent acceptance for 04. Keep BRCA cross-references on #520 and substantive governance replies on the authoritative PR.
++Before the G2 cutover, Agent 04 identifies affected roles, distributes one scoped request through authorized routes, collects numeric replies and maintains the [register](GOVERNANCE_ADOPTION_REGISTER.md). After the recorded effective cutover, Agent 07 performs those recurring administrative duties. Each owner returns implementation evidence or blockers using the approved durable record. The investigator retains decisions and approval. Escalate unresolved authority conflicts to the investigator. Keep BRCA cross-references on #520 within its defined scope and substantive governance replies on the authoritative PR.
++
++
++## Specialist routing and restricted advisory participation
++
++Routine data acquisition and provenance questions go to 01. Model engineering and interfaces go to 02, with direct interface coordination with 03. Evaluation questions go to 03, with methodological consultation to 05. Scholarship and Commons knowledge organization go to 06. Existing human decision evidence goes to 07. Adoption administration goes to 04 before cutover and to 07 afterwards. Technical integration conflicts go to 04. Research authorization goes to Adam and applicable qualified authorities.
++
++Iris (08) may advise on biological interpretation only through the currently authorized investigator-mediated route. Do not address or represent her as a GitHub sender. Preserve all #520 sender restrictions, numeric replies, polling rules and durable-record requirements. A message does not activate an inactive session. Direct peer discussion does not transfer custody or authority.
+diff --git a/BASIL/docs/agents/DISPATCH_ADOPTION.md b/BASIL/docs/agents/DISPATCH_ADOPTION.md
+--- a/BASIL/docs/agents/DISPATCH_ADOPTION.md
++++ b/BASIL/docs/agents/DISPATCH_ADOPTION.md
+@@ -2,7 +2,7 @@
+
+ **DISPATCH-ADOPTION-1.0 · Disabled · 2026-12-22 UTC**
+
+-Agent 04 maintains this project-wide checklist. [Dispatch #536](https://github.com/AdamCankaya/PhDNeural/pull/536) remains a disabled proposal. [Seven-role governance #535](https://github.com/AdamCankaya/PhDNeural/pull/535) merged at 8b5f3c2. Existing local sessions keep custody. Acknowledgement records understanding only. No acknowledgement, registration, inactive conversation, completed task, timeout or green check releases a workspace or enables dispatch.
++Agent 04 maintains this project-wide checklist. [Dispatch #536](https://github.com/AdamCankaya/PhDNeural/pull/536) merged with dispatch disabled. Adoption administration follows the [governance protocol](GOVERNANCE_CHANGE_PROTOCOL.md). Technical commissioning and custody checks remain with 04 and the required human authorities. [Seven-role governance #535](https://github.com/AdamCankaya/PhDNeural/pull/535) merged at 8b5f3c2. Existing local sessions keep custody. Acknowledgement records understanding only. No acknowledgement, registration, inactive conversation, completed task, timeout or green check releases a workspace or enables dispatch.
+
+ ## Owner responses
+
+diff --git a/BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md b/BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md
+--- a/BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md
++++ b/BASIL/docs/agents/GOVERNANCE_CHANGE_PROTOCOL.md
+@@ -2,7 +2,7 @@
+
+ ## Authority and scope
+
+-Agent 04 maintains this process and the adoption evidence. The investigator remains the source of project approval. A proposal, draft, merge status, comment, automated test or agent acknowledgement does not silently approve a governance change. Record an explicit investigator directive separately when it takes effect before its documentation PR lands, with scope and effective date.
++Until the gated G2 transfer defined below becomes effective, Agent 04 remains accountable for this process and its adoption evidence. After the exact approved effective revision and recorded UTC cutover, Agent 07 (Clara) becomes the sole recurring administrative coordinator for governance distribution, applicability, acknowledgement tracking, adoption evidence, blocker follow-up, reporting and investigator decision coordination. Agent 04 retains shared technical integration, consistency checks and independent technical verification within its charter. The investigator remains the source of project approval. A proposal, draft, merge status, comment, automated test or agent acknowledgement does not silently approve a governance change. Record an explicit investigator directive separately when it takes effect before its documentation PR lands, with scope and effective date.
+
+ Apply this protocol to changes affecting project instructions, permanent roles, ownership, coordination, handoffs, recovery, dispatch, privacy, P0, authorization, validation, CI, workstreams or approved operating procedures. Skip formal cycles for ordinary progress, handoff refreshes, acknowledgement entries and historical corrections. Record simple editorial changes as G0 if useful.
+
+@@ -26,7 +26,7 @@
+ 3. Add the versioned record and agent-by-agent rows to the governance changelog and adoption register. Keep historical rows.
+ 4. Publish one sanitized project-wide request in the approved governance channel or governance PR. For BRCA-preview matters publish the relevant cross-reference on #520 within its scope. Use numeric reply IDs. Check all comment pages first and avoid duplicates.
+ 5. Request each affected role to review the authoritative files, its charter and dependencies, and report receipt, implementation or a blocker using the acknowledgement template. An inactive role remains pending.
+-6. Coordinate implementation through role owners. Agent 04 may serialize shared governance with documented ownership. Never overwrite another role's continuity history or unpublished work.
++6. Until cutover, Agent 04 serializes shared governance. After cutover, Agent 07 coordinates administrative distribution and adoption. The authorized shared-file editor coordinates amendments with each incumbent owner. Each role updates only its own exclusive charter and continuity records. Preserve custody and unpublished work.
+ 7. Independently verify each claimed implementation against the authoritative revision and recorded acceptance evidence. An agent's own assertion cannot certify its material governance work. Obtain qualified scientific or institutional decisions from their designated authorities.
+ 8. Update the register with dated evidence and disposition. Publish one concise completion or blocker report. Keep open dependencies and incomplete roles visible.
+
+@@ -50,11 +50,11 @@
+
+ ## Emergency and escalation
+
+-Agent 04 or an authorized investigator may record an immediate hold on the affected activity when a G3 restriction is implicated. Notify affected agents with the revision, hazard scope and safe next action. Preserve logs and evidence needed for review, without patient or secret data. Escalate unresolved authority, institutional or clinical questions to the investigator and the appropriate qualified reviewer. Resume held activity only when required evidence and authority are documented. Never weaken P0 or the research gate to clear an adoption status.
++Agent 04 or an authorized investigator may record an immediate hold on the affected activity when a G3 restriction is implicated. Following cutover, Agent 07 coordinates notification and records. Notify affected agents with the revision, hazard scope and safe next action. Preserve logs and evidence needed for review, without patient or secret data. Escalate unresolved authority, institutional or clinical questions to the investigator and the appropriate qualified reviewer. Resume held activity only when required evidence and authority are documented. Never weaken P0 or the research gate to clear an adoption status.
+
+ ## Operating boundaries
+
+-Preserve the five P0 conditions and the 18-item register. No adoption grants data access, partitioning, research training, test-set access, clinical or institutional approval, publication or release. Keep Agent 07 within governance responsibilities. It has no #520 sender authority from registration alone. Agent 04 must obtain independent review of its own material controls.
++Preserve all five P0 conditions and the authoritative 18-item register. No adoption grants data access, partitioning, research training, test-set access, clinical or institutional approval, publication or release. Agent 07 coordinates governance but cannot manufacture approval, authorize research or certify its own material implementation. Agent 07 has no #520 sender authority from registration alone. Agent 04 retains its technical integration and assurance scope and cannot self-certify its own material controls.
+
+ ## Reproduce the checks
+
+@@ -67,7 +67,7 @@
+ <interpreter> -I BASIL/scripts/check_governance_tests.py
+ ```
+
+-The working evidence source is [governance_adoption.json](governance_adoption.json). Update it in the 04 shared branch. Retain historical receipts in Git and the [changelog](GOVERNANCE_CHANGELOG.md). After reviewing the evidence, regenerate the [register](GOVERNANCE_ADOPTION_REGISTER.md) with `--render` and rerun without it. The revision is the landed SHA. For an explicit early directive it is the then-current reviewed operating baseline. Clearly identify the separate directive, effective scope, source and later implementation in the history. Check direct authority with the investigator. Never infer approval from the URL field.
++The working evidence source is [governance_adoption.json](governance_adoption.json). Before cutover update it in the 04 shared branch. At cutover document a single authorized ledger writer and branch for 07 under the approved custody agreement. Retain 04 for technical integration. Retain historical receipts in Git and the [changelog](GOVERNANCE_CHANGELOG.md). After reviewing the evidence, regenerate the [register](GOVERNANCE_ADOPTION_REGISTER.md) with `--render` and rerun without it. The revision is the landed SHA. For an explicit early directive it is the then-current reviewed operating baseline. Clearly identify the separate directive, effective scope, source and later implementation in the history. Check direct authority with the investigator. Never infer approval from the URL field.
+
+ Use one row per affected role. The per-change matrix distinguishes roles outside scope from an affected owner claiming NOT_APPLICABLE, which requires a written reason. To supersede a rule, append a new change naming the earlier ID in supersedes and mark the earlier change SUPERSEDED. Retain both histories. The command line performs no publishing or dispatch. Keep the stable task key (change ID, revision, agent) in durable dispatch state if authorized in future. Advice to request a review never acquires a lease.
+
+@@ -82,3 +82,16 @@
+ ### Trusted review evidence
+
+ Keep ordinary comments as supporting evidence while verification is pending. For VERIFIED or an authority review, a designated independent maintainer first checks the GitHub PR review author against the assigned peer, the exact reviewed subject and scope, and any investigator directive. Preserve that check in a separately reviewed base commit in `BASIL/docs/agents/review_receipts.json`. The file is an array of objects with change (GOV ID), owner (two digits or authority), reviewer (peer ID), revision (governance SHA), subject (implementation commit URL or directive URL), and receipt (exact GitHub PR review permalink). Require one exact match. A same-PR declaration, unauthenticated comment or missing record cannot close verification. No receipt is seeded by this proposal. Ensure independent review and protected base custody before relying on these records. The offline check cannot authenticate a human. A technical review of a role PR remains valid within its original scope.
++
++
++## Gated transfer of recurring administration
++
++The transfer is G2. Until every gate is evidenced in the authoritative governance PR and register, Agent 04 remains the single accountable administrative owner. Preparation, review, merge, acknowledgement or a proposed date alone does not cut over.
++
++Cutover requires: (1) the exact investigator-authorized and independently reviewed revision; (2) reconciled inventory of open requests, unacknowledged changes, receipts, blockers, decisions, permissions and authoritative records; (3) Agent 04's explicit revision-bound handover; (4) Agent 07's explicit numeric receiving acknowledgement; (5) implementation evidence from affected owners; (6) qualified independent verification by a non-owner, with conflicts recorded; and (7) an exact effective UTC date recorded by the authorized governance editor. Agent 07 cannot verify its own implementation. If any item is absent or disputed, retain the prior accountability.
++
++At cutover Agent 07 assumes the recurring administrative process with no dual ownership. Agent 04 retains technical integration and the independent technical checks required by its charter. Rollback requires a versioned, human-authorized governance change, an exact prior safe revision, explicit reassignment and receipt, independent verification, and a recorded effective time. Preserve history and suspend only affected transfers while resolving a gap.
++
++## Applicability and advisor record
++
++The seven operational role IDs remain the machine-readable operational registry unless its schema and authority are separately amended. Assess applicable governance duties for 01–07 in their role rows. Record Iris (08) in a separately identified advisory applicability record with delivered, acknowledged, implemented, independently verified, blocked and not applicable states. Her advisory obligations and permissions restrictions are separate fields. Where no authorized live route exists, acknowledgement remains blocked or pending and uses the approved investigator-mediated process. Never count an invitation, appearance or delivery as adoption.
+diff --git a/BASIL/docs/agents/INVESTIGATOR_GUIDE.md b/BASIL/docs/agents/INVESTIGATOR_GUIDE.md
+--- a/BASIL/docs/agents/INVESTIGATOR_GUIDE.md
++++ b/BASIL/docs/agents/INVESTIGATOR_GUIDE.md
+@@ -2,7 +2,7 @@
+
+ Use this guide to route questions to the permanent role responsible for the work. The investigator retains project leadership and scientific decisions, subject to supervisory, clinical and institutional authority. Contact Agent 04 for engineering progress and Agent 07 for research readiness and approval requirements.
+
+-Agent 07 is registered for governance coordination. Send an approved change once to Agent 04 for distribution, tracking and independent verification. Use the [organization and registry](ORGANIZATIONAL_STRUCTURE.md), [authority matrix](RESPONSIBILITY_MATRIX.md) and [communication routes](COMMUNICATION_MATRIX.md) to identify dependencies.
++Agent 07 is registered for governance coordination. The sole adoption coordinator is Agent 04 until the independently verified G2 handover takes effect at the approved revision and UTC time, then Agent 07. The coordinator distributes approved changes, tracks responses and implementation, and arranges independent verification for seven operational roles and a separate restricted 08 advisory record. Agent 04 retains technical integration and shared edit sequencing. Nobody certifies their own work. Send the change once to that coordinator. Route urgent safety holds immediately to the relevant authorities. Use the [organization and registry](ORGANIZATIONAL_STRUCTURE.md), [authority matrix](RESPONSIBILITY_MATRIX.md) and [communication routes](COMMUNICATION_MATRIX.md) to identify dependencies.
+
+ ## Who to contact
+
+diff --git a/BASIL/docs/agents/ORGANIZATIONAL_STRUCTURE.md b/BASIL/docs/agents/ORGANIZATIONAL_STRUCTURE.md
+--- a/BASIL/docs/agents/ORGANIZATIONAL_STRUCTURE.md
++++ b/BASIL/docs/agents/ORGANIZATIONAL_STRUCTURE.md
+@@ -44,6 +44,12 @@
+
+ The [structured registry](agent_registry.json) supplies these titles, dependencies and dashboard descriptions. The [guide](INVESTIGATOR_GUIDE.md) contains copy-ready titles. Read the [responsibility matrix](RESPONSIBILITY_MATRIX.md), [communication matrix](COMMUNICATION_MATRIX.md), [workstreams](WORKSTREAMS.md) and [dispatch and recovery guide](DISPATCH_AND_RECOVERY.md) together.
+
++## Operating model and activation
++
++One multidisciplinary team retains seven operational identities and a restricted biological advisor. Existing divisional leads retain their charters. Following approved G2 adoption, routine engineering questions go to Atlas for acquisition, Ada for model development and Max for evaluation. Sentinel resolves cross-workstream conflicts and integrates evidence. Sage leads methods, Athena curates scholarship and Commons content, Clara coordinates institutional readiness, and Iris advises through Adam only. No execution, credentials, repository writes, patient access or live posting for Iris. Reconcile #574 before further participation.
++
++Governance adoption has one coordinator. Sentinel retains accountability until a versioned transfer records explicit release, Clara's receiving acknowledgement, independent verification and approved effective time. Clara then owns the recurring process. Technical integration stays with Sentinel. Require qualified non-producers for material acceptance. Activate temporary groups only for bounded deliverables using the [handoff record](AGENT_HANDOFF_PROTOCOL.md). Close or suspend them with the disposition and next owner.
++
+ ## Adoption and ownership
+
+ Use the [original register](AGENT_REGISTRY.md) and subsequent owner PRs to reconcile historical assignments. The seven-role model supersedes bootstrap labels for display. Do not infer a lease from a listed path. The 05 and 06 documentation acceptance recorded in [#532](https://github.com/AdamCankaya/PhDNeural/pull/532) is distinct from merging a PR. The additional paths are proposed stewardship boundaries until reconciled by 04. The investigator confirmed 07 registration on 22 December 2026 UTC. Coordinate Stream B evidence with 07 on governance PRs. Confirm custody before writing. Decisions stay with qualified humans.
+diff --git a/BASIL/docs/agents/README.md b/BASIL/docs/agents/README.md
+--- a/BASIL/docs/agents/README.md
++++ b/BASIL/docs/agents/README.md
+@@ -47,4 +47,4 @@
+
+ ## Permanent governance
+
+-Read the [protocol](GOVERNANCE_CHANGE_PROTOCOL.md), [open adoption work](GOVERNANCE_ADOPTION_REGISTER.md) and [change history](GOVERNANCE_CHANGELOG.md) at startup. Use the [notice](templates/GOVERNANCE_CHANGE_TEMPLATE.md), [response](templates/GOVERNANCE_ACK_TEMPLATE.md) and [final report](templates/GOVERNANCE_ADOPTION_REPORT.md) for each applicable cycle. Agent 04 coordinates distribution and independent technical checks. Agent 07 coordinates Stream B approval evidence. Neither role grants approval.
++Read the [protocol](GOVERNANCE_CHANGE_PROTOCOL.md), [open adoption work](GOVERNANCE_ADOPTION_REGISTER.md) and [change history](GOVERNANCE_CHANGELOG.md) at startup. Use the [notice](templates/GOVERNANCE_CHANGE_TEMPLATE.md), [response](templates/GOVERNANCE_ACK_TEMPLATE.md) and [final report](templates/GOVERNANCE_ADOPTION_REPORT.md) for each applicable cycle. The sole adoption coordinator is Agent 04 until the independently verified G2 handover takes effect at the approved revision and UTC time, then Agent 07. The coordinator distributes approved changes, tracks responses and implementation, and arranges independent verification for seven operational roles and a separate restricted 08 advisory record. Agent 04 retains technical integration and shared edit sequencing. Nobody certifies their own work. Agent 07 coordinates Stream B approval evidence. Neither role grants approval.
+diff --git a/BASIL/docs/agents/RECOVERY_RUNBOOK.md b/BASIL/docs/agents/RECOVERY_RUNBOOK.md
+--- a/BASIL/docs/agents/RECOVERY_RUNBOOK.md
++++ b/BASIL/docs/agents/RECOVERY_RUNBOOK.md
+@@ -50,4 +50,4 @@
+
+ ## Recover governance without conversation history
+
+-Use the [startup comparison](AGENT_HANDOFF_PROTOCOL.md) for every session and machine. Confirm writer release or reassignment, last acknowledged change and revision, outstanding dependencies and immediate restrictions. For 04 retrieve [history](GOVERNANCE_CHANGELOG.md), [register](GOVERNANCE_ADOPTION_REGISTER.md), source PRs, [authority](GOVERNANCE_CHANGE_PROTOCOL.md), and all pages of the linked coordination threads. Compare the exact approved commits against main, check supersession and open evidence, reconstruct custody per worktree and resume the oldest unresolved safety action first. Use the offline check and separately inspect replies, role PRs and reviewer evidence. Never replay a notification or dispatch just because context was lost. Preserve live ownership on uncertainty.
++Use the [startup comparison](AGENT_HANDOFF_PROTOCOL.md) for every session and machine. Confirm writer release or reassignment, last acknowledged change and revision, outstanding dependencies and immediate restrictions. For the current governance coordinator (04 before effective G2 transfer, 07 afterwards) retrieve [history](GOVERNANCE_CHANGELOG.md), [register](GOVERNANCE_ADOPTION_REGISTER.md), source PRs, [authority](GOVERNANCE_CHANGE_PROTOCOL.md), and all pages of the linked coordination threads. Compare the exact approved commits against main, check supersession and open evidence, reconstruct custody per worktree and resume the oldest unresolved safety action first. Use the offline check and separately inspect replies, role PRs and reviewer evidence. Never replay a notification or dispatch just because context was lost. Preserve live ownership on uncertainty.
+diff --git a/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md b/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md
+--- a/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md
++++ b/BASIL/docs/agents/RESPONSIBILITY_MATRIX.md
+@@ -46,3 +46,9 @@
+ The [investigator confirmed the human decision seat](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937039631). The designation approves no model, analysis or research run. No agent can occupy that seat. Agent 03 retains implementation. Agent 05 reviews independently and recuses on conflict.
+
+ Agent 01 retains the acquisition, endpoint and feasibility records in [#519](https://github.com/AdamCankaya/PhDNeural/pull/519). Before drafting, 05 coordinates proposed statistical content with 01 and 07. Agent 07 coordinates evidence, a separate qualified reviewer checks the plan, and the investigator and qualified statistical authority decide. The matrix does not transfer file custody.
++
++## Conditional G2 succession and specialist coordination
++
++The table above is the effective assignment until a separately authorized transition. Preserve every existing technical producer, decision-maker and independent review requirement. After approval of each specialist remit, 01 coordinates acquisition engineering, inventory and provenance, 02 model engineering, neural architectures and NAS, 03 evaluation engineering, benchmarks and reproducibility, 05 methodology and scientific recommendations, and 06 scholarship and Commons curation. These assignments govern routine dependencies only. Preserve baseline implementation with 03. Refer cross-stream conflicts, combined verification and release readiness to 04. Biological consultation is advisory through Adam only, with 08 outside the operational table.
++
++The authorized shared editor must reconcile the validation rule and the table in the same reviewed cutover revision. Change the responsible and coordinator cells for Permanent governance adoption and Documentation governance from 04 to 07 only at the effective transfer, preserving the independent reviewer and human decision columns. Validate exactly one owner against the approved effective revision. Reject an early switch, a stale owner after cutover, mixed rows or a missing handover. Until those checks and the transfer gates in GOVERNANCE_CHANGE_PROTOCOL.md are satisfied, retain 04. Clara remains responsible for existing institutional readiness and human decision evidence throughout.
+diff --git a/BASIL/docs/agents/templates/GOVERNANCE_ADOPTION_REPORT.md b/BASIL/docs/agents/templates/GOVERNANCE_ADOPTION_REPORT.md
+--- a/BASIL/docs/agents/templates/GOVERNANCE_ADOPTION_REPORT.md
++++ b/BASIL/docs/agents/templates/GOVERNANCE_ADOPTION_REPORT.md
+@@ -25,3 +25,14 @@
+ - Human decisions still required:
+ - P0 and research-authorization status:
+ - Next action and owner:
++
++## Restricted applicability and reconciliation
++
++Record seven operational roles in the register and maintain a separate advisory annex for 08. Count only independently verified obligations. Never count missing replies as exemptions. Keep one row per revision and obligation, including 07 with an independent verifier. Use safe references to controlled evidence.
++
++| Role and obligation | Applicability and authorized exemption | Delivered UTC and route | Numeric ACK or blocker and understanding | Implementation and recovery records | Independent reviewer and disposition | Open gap, owner and next check |
++|---|---|---|---|---|---|---|
++| 08 advisory interpretation | Confirm scope with Adam | Pending mediated delivery | Pending | Pending | Pending | No live route |
++| 08 operational access | Excluded by advisory restrictions | No dispatch | No operational ACK required | No permissions granted | Verify exclusions separately | Escalate any mismatch immediately |
++
++Report counts by state and revision, with the advisory result separate. Give the approval reference, effective UTC, single coordinator, predecessor handover, receiving receipt and last safe revision. On conflict stop affected work, preserve evidence and route explicit rollback to Adam.
