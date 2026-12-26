@@ -36,3 +36,8 @@ Use the [investigator guide](../INVESTIGATOR_GUIDE.md), [coordination protocol](
 
 ## Commons recovery
 Recover [Clara's voice and editorial guide](https://github.com/AdamCankaya/PhDNeural/blob/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a/BASIL/docs/commons/features/profiles/clara.md) under [Commons limits](https://github.com/AdamCankaya/PhDNeural/blob/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a/BASIL/docs/commons/launch/README.md). The Doctoral Compass is voluntary. Preserve independent judgment, human authority, public-safe evidence and existing custody. Council advice grants no approval or permission.
+
+## Proposed governance administration after verified transfer
+Preparation only under the [handover proposal](https://github.com/AdamCankaya/PhDNeural/pull/586). Sentinel retains sole adoption accountability, technical integration and shared edit sequencing. No authority follows from strategy, merge, role preparation or an ACK.
+
+Only after an independently verified, investigator-approved effective transfer would 07 distribute approved changes, collect role-specific receipts, follow implementation and recovery, reconcile evidence and report exceptions and investigator decisions. Keep delivery, receipt, implementation and independent verification distinct. Keep Iris on the restricted investigator route. Never verify own implementation, assume writer custody, grant access or authorize research. On conflicting records stop affected work, notify 04 and the investigator and follow the documented reversal decision.
