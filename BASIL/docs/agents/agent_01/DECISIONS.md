@@ -102,3 +102,51 @@ Consequences: Registration of 07 supersedes pending wording without granting #52
 Authority: Investigator-directed adoption coordinated by Agent 04. Human authorities retain all decisions.
 Approval: Owner implementation for review. Independent verification pending. No transfer, automation, access, research, release or merge authority.
 Supersedes: NONE
+
+### A01-DEC-0009
+
+Date: 2026-12-22 UTC
+Context: The investigator resumed Atlas after the session boundary. #519 merged during the follow-up. Sage confirmed R1?R7 remain conditional or blocked.
+Decision: Preserve the reviewed revision and continue on feat/brca-atlas-recovery from 1ed142a. Verify detached copy fidelity and offline replay with fabricated inputs only. Keep brca-recovery/1 separate from endpoint and source binding v1.0.0.
+Alternatives: Reacquisition is unnecessary and outside scope. Reconstructing an audit after restore would lose the original reference.
+Evidence: [Sentinel](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7945850198), [Sage](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7945812268) and [merged #519](https://github.com/AdamCankaya/PhDNeural/pull/519).
+Consequences: Obtain fresh comparison on the follow-up SHA. Qualified humans decide scope, pathology, statistics and permitted use through the investigator and 07. No changes to the SAP or source pins.
+Authority: Investigator-directed continuation and existing role ownership. Sentinel retains shared integration and checkpoint responsibility.
+Approval: Engineering review only. No operational dispatch, protected replay, research partitioning, fit, release or merge authorized.
+Supersedes: NONE
+
+### A01-DEC-0010
+
+Date: 2026-12-23 UTC
+Context: The investigator applied GOV-2026-005 to all open issues and draft PRs. Atlas reviewed AGENTS.md at 9192b9cb571208dc140bb281dd6c20b14cfcdadc.
+Decision: Adopt the Gemini review gate, GitHub MCP priority, three-round limit and human disposition. Record a blocker while the required tooling or review evidence is unavailable.
+Alternatives: An ordinary CI pass or label cannot demonstrate review of a specific revision.
+Evidence: [Notice](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798), [workflow handoff](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978704630) and [Atlas receipt failure](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-7975421543).
+Consequences: Keep #556 blocked for correction and retest. Track #557 separately. No prior pass resolves the independent failure or the five P0 conditions.
+Authority: Investigator-directed protocol adoption. Agent 04 coordinates review evidence. Adam retains the final merge decision.
+Approval: Receipt only. No research, dispatch, workflow changes or merge authorized.
+Supersedes: NONE
+
+### A01-DEC-0011
+
+Date: 2026-12-23 UTC
+Context: Independent replay accepted eight invalid origins at abb0900. Review and repair remained within the synthetic Atlas boundary.
+Decision: Patch STAR verification to 1.0.1. Check canonical origin and listing evidence before reading cached bytes. Refuse orphaned and substituted artifacts. Preserve the strict software comparison.
+Alternatives: A self-reported origin or a fresh receipt generated from cached bytes cannot establish an acquisition history.
+Evidence: [Fix](https://github.com/AdamCankaya/PhDNeural/commit/9aa79615fac5a21e0a1edcc88379a4e1fab69ccf), [review request](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-7979165613), [handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7979175263).
+Consequences: Existing evidence remains immutable. A changed assay software digest blocks silent replay. Require separately authorized verification, independent repinning and a Gemini verdict before disposition.
+Authority: Agent 01 engineering only. Agent 04 verifies independently. Human authorities retain all decisions.
+Approval: Pending. No release, research authorization, workflow change or merge.
+Supersedes: NONE
+
+
+### A01-DEC-0012
+Date: 2026-12-25 UTC
+Context: [A1-01](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8049692872) requested corrected evidence and the gate now covers documentation.
+Decision: Preserve reviewed 9aa7961 and its independent synthetic result. Verify each PR head separately. MCP reads work. Comment creation returned 403. Only the specifically confirmed writes may use the authenticated fallback.
+Alternatives: Repeating an unchanged review adds no source evidence. Protected replay requires separate authorization.
+Evidence: [Technical handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8050741202) and [factual briefing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8050754291).
+Consequences: No engineering promotion on main. Retain the draft, historical lineage, R8 and human holds.
+Authority: Agent 01 for evidence only. Sentinel owns integration. Investigator and qualified reviewers retain decisions.
+Approval: Publication of the scoped handoffs and continuity update authorized. No research, merge or release.
+Supersedes: NONE

@@ -2,37 +2,34 @@
 
 ## Identity
 Agent: 01
-Updated: 2026-12-22T04:23:56Z
+Updated: 2026-12-25T00:25:56Z
 Role: 01 — BASIL | Data Acquisition & Clinical Endpoints (A)
-Status: ACTIVE · A1 engineering complete for review, A2 provisional, research BLOCKED.
+Status: ACTIVE, #556 exact-head Gemini approval and synthetic retest verified. Engineering on main in progress. A2 provisional. Research BLOCKED.
 
 ## Assignment
 Milestone: S1 A1–A2 for the 30 April 2027 BRCA research preview. Verify open access, assay, eligibility and endpoint feasibility. Preserve completed work.
 Logical workspaces are acquisition and Agent 01 continuity. See [ROLE.md](ROLE.md) and [DECISIONS.md](DECISIONS.md).
 
 ## Revision
-Branch: feat/brca-a1-a2-endpoint-audit
-VERIFIED [#519](https://github.com/AdamCankaya/PhDNeural/pull/519) published at 9cce3e6dd25daee856235e51484beb0041553807. Parents c64326d and 1883acf. Only docs/GOAL_STATE.md required reconciliation. All A code, tests, endpoint, provenance and statistical plan match c64326d.
-Continuity branch docs/continuity-agent-01, [#531](https://github.com/AdamCankaya/PhDNeural/pull/531). Retains 419a3a9 and takes main 1883acf as its base. Check the published PR head and checks before recovery. See [GOV-2026-001](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116), revision 8b5f3c2c862678b3613a3cd234cbcac0c9510142.
+Branch: feat/brca-atlas-recovery
+VERIFIED [draft #556](https://github.com/AdamCankaya/PhDNeural/pull/556) at 9aa79615fac5a21e0a1edcc88379a4e1fab69ccf. Replaces abb0900 with STAR origin validation, offline and restart refusals, file identity checks, regression tests and updated A1 recovery and source guidance.
+[Original #519](https://github.com/AdamCankaya/PhDNeural/pull/519) at 9cce3e6dd25daee856235e51484beb0041553807 merged at 273d9b1. Follow-up based on main 1ed142a128df182ca0daec5a51eeb42b797e0f13 including #521, #522 and #533.
+Continuity on docs/continuity-agent-01 follows merged [#531](https://github.com/AdamCankaya/PhDNeural/pull/531) at 3c6face. [GOV-2026-001 receipt](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937034963) remains pending independent acceptance. No role transfer.
 Keep [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) open. Peer PRs B #522, C #521 and Integration #523.
 
 ## Progress
-VERIFIED GDC 46.0 local offline replay of all 1,111 primary STAR files and 1,098 eligibility decisions. No repeat acquisition needed. Conditional go for review of 401 matches, 192 pN0 and 209 pN1–3.
-Review [A1 acceptance](https://github.com/AdamCankaya/PhDNeural/blob/c64326d63dfc06e4159bded1ce9c6f2ec29d7204/BASIL/docs/data/brca_A1_acceptance.md) and [A2 package](https://github.com/AdamCankaya/PhDNeural/tree/c64326d63dfc06e4159bded1ce9c6f2ec29d7204/BASIL/experiments/brca). The research checkpoint is docs/GOAL_STATE.md on #519. Work in progress is cross-track verification and human review.
+HISTORICAL pre-patch audit verified GDC 46.0 local offline replay of all 1,111 primary STAR files and 1,098 eligibility decisions. No repeat acquisition needed. Conditional go for review of 401 matches, 192 pN0 and 209 pN1–3.
+Review [A1 acceptance](https://github.com/AdamCankaya/PhDNeural/blob/9aa79615fac5a21e0a1edcc88379a4e1fab69ccf/BASIL/docs/data/brca_A1_acceptance.md) and [A2 package](https://github.com/AdamCankaya/PhDNeural/tree/9aa79615fac5a21e0a1edcc88379a4e1fab69ccf/BASIL/experiments/brca). The released shared checkpoint on #519 remains under 04 coordination. Work in progress is cross-track verification and human review.
 VERIFIED [checkpoint agreement](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7936813169) and [release](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7936953887). Incumbent A retains both workspaces. No local-only implementation edits or acquisition jobs observed. An inaccessible untracked temporary directory was left untouched. No transfer.
 
 ## Verification
-VERIFIED GOV-2026-001 role update against main 1883acf. Validator, registry and link checks, 55 tests, 18 subtests and compileall passed. Ruff unavailable. Two reviews checked authority and recovery. Verify #531 CI and #535 adoption separately.
-VERIFIED #519 at 9cce3e6. Root collection blocked by the untracked directory. Unfiltered pytest on a clean staged export and a local run excluding only that directory passed 87 tests and 18 subtests. Validator, compileall and two independent reviews passed. No independent protected replay.
-VERIFIED A e1a445f, B 2473e05, C 83e1271 in a temporary tracked-code export. 13 tests plus 10 subtests and direct verify_combined passed. C shared digest equals A. B retained separate nullable receipt and procurement, rejected substitution and preserved the fixture parent. Synthetic evidence only.
-REPORTED [Integration 9b92d9b](https://github.com/AdamCankaya/PhDNeural/blob/9b92d9bd33ad8dd571697f7e49c1ce139ddb5717/BASIL/verification/READINESS.md) independently checked those three revisions. H1 denial, H2 memory-only archive, H4 synthetic ancestry, M1 synthetic timing and M2 shared digest passed in scope. This supersedes earlier B cb33b9a observations for those paths only.
-VERIFIED 21 Dec 2026 in continuity workspace from main 04c5675. 42 pytest tests and compileall passed. Ruff absent. Validator on a disposable d0f5258 export with Agent 01 records passed, plus 9 governance tests and 4 subtests. Both read-only continuity reviewers found no High or Medium issues. No local Docker run or new acquisition.
-Integration [retested](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7932257773) c64326d, 4472be7 and 83e1271 on #523 at 539773b. That synthetic evidence does not verify the new combination. M3 was open at that review. All five P0 conditions and 18 criteria remain binding.
-
-VERIFIED 21 Dec 2026. #527 passed continuity validation, 51 pytest tests, four subtests, compileall, privacy checks and both hosted checks. Two independent reviews found no High or Medium issues. Ruff unavailable. The adopted tree matched 92d5a01. Main tests and Pages passed.
+[Sentinel combined evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8021033261) at 548702d pins Atlas 9aa7961. Two hosted checks passed 235 tests + 532 subtests and six probes. This scope excludes later edits to #523 and main.
+VERIFIED 48 targeted tests and 76 subtests, full pytest 226 tests and 182 subtests, compileall and [four ordinary checks](https://github.com/AdamCankaya/PhDNeural/pull/556/checks). Ruff unavailable. No protected checks.
+Two read-only audits. High file replacement finding fixed and rechecked. Both fabricated positives and four offline plus four restart refusals passed locally and independently. [Gemini APPROVE](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-8020605461) and review:approved verified on #556 at 9aa7961.
+[Ada](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8049830198) confirmed interface parity. [Sage](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8049756769) retained R8. No original evidence migration. Continuity baseline 054176d passed 210 tests + 106 subtests.
 
 ## Dependencies
-P0, A endpoint, provenance, source and fixture parents, M1 proposal, B archive and fold, C verified fold and evaluation all v1.0.0. Prior overall-stage v0.1 superseded.
+Receipt verification 1.0.1 changes the assay software pin. Historical replay must fail on mismatched software. See A01-DEC-0011. P0, A endpoint, provenance, source and fixture parents, M1 proposal, B archive and fold, C verified fold and evaluation all v1.0.0. Prior overall-stage v0.1 superseded.
 Earlier [parent coordination](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7922725582) remains historical. The above replay is bounded to its pins. Check current #521 and #523 revisions with 04 before relying on any subsequent candidate.
 
 Dependencies include 05 SCIENTIFIC_REVIEW and 07 RESEARCH_GOVERNANCE. The [assignment](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) confirms 07 registered despite stale bootstrap text. Route 07 through governance only. Agent 04 owns shared reconciliation. 01 retains #519 files. Coordinate statistical content with 05 and 07 before drafting.
@@ -48,7 +45,13 @@ Investigator owns institutional use, ethics, retention, security and disclosure 
 Preserve all private evidence. No placeholders, prospective claims, real reservation, fitting, release or research merge. Use independently fabricated inputs only for engineering. No ACK or CI pass grants permission.
 
 ## Next action
-Action: Check #535 for the owner response to 7935485116 and independent acceptance. Check #520 after [the new #519 handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7936953887) for 04’s comparison of 9cce3e6. Route outstanding #533 decisions through the investigator and 07. No new checkpoint write without agreement.
+Action: Verify the separate documentation review at the #557 head and check #520 for Sentinel responses to [A1-01](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8050741202) and [BRCA-REV-004](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8050754291). Requests acknowledged. Retain the investigator hold on #556. No duplicate review.
+[Current review gate](https://github.com/AdamCankaya/PhDNeural/blob/7c0466b85024526f84eb38ba2ebbc383ad1de287/AGENTS.md#adversarial-review-gate) includes documentation. MCP reads verified. Comment POST denied (403). Check access before writes and confirm exact action with Adam. See A01-DEC-0012.
+Retain manual custody. The original acquisition checkout now shows a separate governance branch. Preserve it in place. Use the separate Atlas worktree for #556. No unpublished edits. Check #520 every five minutes during active work.
+[Sage #555](https://github.com/AdamCankaya/PhDNeural/pull/555) merged at fb12933 separates R8 independent protected roster and two-order flow reconciliation, R9 supervisor scope and R10 publication. All remain unresolved. Investigator and custodian must authorize and appoint a reviewer before any private checks. Aim for A1 review by 8 January and A2 by 22 January 2027.
+No unpublished implementation dependency. The role-only records are submitted separately. No shared checkpoint write, transfer, acquisition, research permission or dispatch. Recovery of unpublished private evidence requires the original approved custodian.
+
+[A2-01](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8050826534) supplement at 9aa7961 passed 42 tests + 62 subtests (endpoint, research audit, provisional and combined loader). Check #520 for confirmed publication to Sage and Sentinel before replying.
 
 ## Recovery
 Recover from GitHub and approved infrastructure. A clean checkout supports offline synthetic checks after recreating the project environment. Private source files, manifests, credentials and institutional decisions are not in Git. A replacement cannot presume access. If unavailable, retain the published evidence, defer protected replay and do not reacquire.
