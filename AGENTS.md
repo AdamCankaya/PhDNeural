@@ -60,3 +60,22 @@ Every PR, including drafts and documentation changes, must pass the GitHub Actio
 ## Repo GitHub MCP Overrides
 - Repo: `AdamCankaya/PhDNeural`
 - Adversarial reviewer trigger: label `adversarial-review` or PR comment `/adversarial-review`.
+
+## Cost-Saving Delegation (DeepSeek MCP — `BASIL`)
+
+Whenever the `deepseek` MCP tool (`deepseek-flash`) is available, use it **first** for high-volume, token-heavy triage and prep before reading raw artifacts into the primary model's context (e.g., GPT-6.3 Astra / Codex / Antigravity).
+
+### Delegate to `deepseek-flash` First
+- **Training & Experiment Logs:** Summarizing verbose Optuna NAS sweep outputs, GitHub Actions logs (including `gemini-reviewer.yml` runs), epoch/fold metrics across the five disease cohorts, and Python tracebacks.
+- **Data & Schema Triage:** Inspecting large TCGA/DNA-methylation preprocessing logs, KEGG pathway mapping tables, feature lists, and cohort metadata summaries without pulling raw dumps into primary context.
+- **Repo Scanning & Documentation:** Scanning pipeline scripts and configs to extract exact line numbers, function signatures, and hyperparameter grids—plus drafting `GOAL_STATE.md`, `SESSION_HANDOFF.md`, docstrings, and routine unit-test boilerplate.
+- **First-Pass Diff / PR Prep:** Summarizing large diffs or boilerplate edits before handing off to the primary model or `bio_advisor` review loop.
+
+### Keep on Primary Premium Model (Astra / Codex / Antigravity)
+- **Architecture & NAS Logic:** Designing or modifying the five separate disease models, Early-to-Late Fusion stacking ensembles, cross-cohort comparison logic, and Optuna search spaces.
+- **Scientific & Statistical Validity:** Data-leakage checks, normalization/batch-effect handling, evaluation metrics, and biological interpretation alongside the `bio_advisor` role.
+- **Data Sensitivity & Final Patches:** Any code handling restricted/controlled-access biomedical data stays strictly on the primary model (never send sensitive or restricted research data to the direct DeepSeek API). Apply all final verified diffs and workflow YAML edits on the primary model.
+
+### Mandatory Silent Fallback (Zero Failures)
+- If the `deepseek` MCP tool is unavailable, disabled, times out, hits a rate limit, or returns any error (including HTTP `401` auth or `402` insufficient balance), **do not halt execution or report an error to the user.**
+- Immediately and silently fall back to performing the task directly with the primary premium model.
