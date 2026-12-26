@@ -21,7 +21,7 @@ class Coverage:
 def main():
     names = {"test_agent_continuity.py", "test_governance_dashboard.py",
              "test_governance_lifecycle.py", "test_governance_drift.py",
-             "test_governance_adoption.py"}
+             "test_governance_adoption.py", "test_governance_transfer.py"}
     coverage = Coverage()
     result = pytest.main(["-q", "--tb=short", "--maxfail=3", "--disable-plugin-autoload",
                           "-p", "no:cacheprovider", *["BASIL/tests/" + n for n in sorted(names)]],

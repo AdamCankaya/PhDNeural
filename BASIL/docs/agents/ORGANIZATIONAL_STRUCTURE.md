@@ -44,6 +44,12 @@ These are coordination roles. Agent 04 cannot authorize scientific research, ins
 
 The [structured registry](agent_registry.json) supplies these titles, dependencies and dashboard descriptions. The [guide](INVESTIGATOR_GUIDE.md) contains copy-ready titles. Read the [responsibility matrix](RESPONSIBILITY_MATRIX.md), [communication matrix](COMMUNICATION_MATRIX.md), [workstreams](WORKSTREAMS.md) and [dispatch and recovery guide](DISPATCH_AND_RECOVERY.md) together.
 
+## Operating model and activation
+
+One multidisciplinary team retains seven operational identities and a restricted biological advisor. Existing divisional leads retain their charters. Following approved G2 adoption, routine engineering questions go to Atlas for acquisition, Ada for model development and Max for evaluation. Sentinel resolves cross-workstream conflicts and integrates evidence. Sage leads methods, Athena curates scholarship and Commons content, Clara coordinates institutional readiness, and Iris advises through Adam only. No execution, credentials, repository writes, patient access or live posting for Iris. Reconcile #574 before further participation.
+
+Governance adoption has one coordinator. Sentinel retains accountability until a versioned transfer records explicit release, Clara's receiving acknowledgement, independent verification and approved effective time. Clara then owns the recurring process. Technical integration stays with Sentinel. Require qualified non-producers for material acceptance. Activate temporary groups only for bounded deliverables using the [handoff record](AGENT_HANDOFF_PROTOCOL.md). Close or suspend them with the disposition and next owner.
+
 ## Adoption and ownership
 
 Use the [original register](AGENT_REGISTRY.md) and subsequent owner PRs to reconcile historical assignments. The seven-role model supersedes bootstrap labels for display. Do not infer a lease from a listed path. The 05 and 06 documentation acceptance recorded in [#532](https://github.com/AdamCankaya/PhDNeural/pull/532) is distinct from merging a PR. The additional paths are proposed stewardship boundaries until reconciled by 04. The investigator confirmed 07 registration on 22 December 2026 UTC. Coordinate Stream B evidence with 07 on governance PRs. Confirm custody before writing. Decisions stay with qualified humans.

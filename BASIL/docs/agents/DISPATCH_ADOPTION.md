@@ -2,7 +2,7 @@
 
 **DISPATCH-ADOPTION-1.0 · Disabled · 2026-12-22 UTC**
 
-Agent 04 maintains this project-wide checklist. [Dispatch #536](https://github.com/AdamCankaya/PhDNeural/pull/536) remains a disabled proposal. [Seven-role governance #535](https://github.com/AdamCankaya/PhDNeural/pull/535) merged at 8b5f3c2. Existing local sessions keep custody. Acknowledgement records understanding only. No acknowledgement, registration, inactive conversation, completed task, timeout or green check releases a workspace or enables dispatch.
+Agent 04 maintains this project-wide checklist. [Dispatch #536](https://github.com/AdamCankaya/PhDNeural/pull/536) merged with dispatch disabled. Adoption administration follows the [governance protocol](GOVERNANCE_CHANGE_PROTOCOL.md). Technical commissioning and custody checks remain with 04 and the required human authorities. [Seven-role governance #535](https://github.com/AdamCankaya/PhDNeural/pull/535) merged at 8b5f3c2. Existing local sessions keep custody. Acknowledgement records understanding only. No acknowledgement, registration, inactive conversation, completed task, timeout or green check releases a workspace or enables dispatch.
 
 ## Owner responses
 

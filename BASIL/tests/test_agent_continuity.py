@@ -54,6 +54,17 @@ def _write(path: Path, text: str) -> None:
 
 
 class ContinuityValidatorTests(unittest.TestCase):
+    def test_early_governance_reassignment_is_blocked_in_both_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fixture(root)
+            path = root / "BASIL/docs/agents/RESPONSIBILITY_MATRIX.md"
+            original = path.read_text(encoding="utf-8")
+            for activity in ("Permanent governance adoption", "Documentation governance"):
+                with self.subTest(activity=activity):
+                    _write(path, original.replace(f"| {activity} | 04 | 04 |", f"| {activity} | 07 | 07 |"))
+                    self.assertTrue(any(activity in error for error in validate(root)))
+
     def test_governance_document_drift(self):
         for name, old, new in (
             ("COMMUNICATION_MATRIX", "| 01 | 02 |", "| 01 | 99 |"),

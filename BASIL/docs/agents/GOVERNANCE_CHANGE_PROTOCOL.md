@@ -2,7 +2,7 @@
 
 ## Authority and scope
 
-Agent 04 maintains this process and the adoption evidence. The investigator remains the source of project approval. A proposal, draft, merge status, comment, automated test or agent acknowledgement does not silently approve a governance change. Record an explicit investigator directive separately when it takes effect before its documentation PR lands, with scope and effective date.
+Until the gated G2 transfer defined below becomes effective, Agent 04 remains accountable for this process and its adoption evidence. After the exact approved effective revision and recorded UTC cutover, Agent 07 (Clara) becomes the sole recurring administrative coordinator for governance distribution, applicability, acknowledgement tracking, adoption evidence, blocker follow-up, reporting and investigator decision coordination. Agent 04 retains shared technical integration, consistency checks and independent technical verification within its charter. The investigator remains the source of project approval. A proposal, draft, merge status, comment, automated test or agent acknowledgement does not silently approve a governance change. Record an explicit investigator directive separately when it takes effect before its documentation PR lands, with scope and effective date.
 
 Apply this protocol to changes affecting project instructions, permanent roles, ownership, coordination, handoffs, recovery, dispatch, privacy, P0, authorization, validation, CI, workstreams or approved operating procedures. Skip formal cycles for ordinary progress, handoff refreshes, acknowledgement entries and historical corrections. Record simple editorial changes as G0 if useful.
 
@@ -26,7 +26,7 @@ A G3 safety restriction applies while the complete record is assembled. That doe
 3. Add the versioned record and agent-by-agent rows to the governance changelog and adoption register. Keep historical rows.
 4. Publish one sanitized project-wide request in the approved governance channel or governance PR. For BRCA-preview matters publish the relevant cross-reference on #520 within its scope. Use numeric reply IDs. Check all comment pages first and avoid duplicates.
 5. Request each affected role to review the authoritative files, its charter and dependencies, and report receipt, implementation or a blocker using the acknowledgement template. An inactive role remains pending.
-6. Coordinate implementation through role owners. Agent 04 may serialize shared governance with documented ownership. Never overwrite another role's continuity history or unpublished work.
+6. Until cutover, Agent 04 serializes shared governance. After cutover, Agent 07 coordinates administrative distribution and adoption. The authorized shared-file editor coordinates amendments with each incumbent owner. Each role updates only its own exclusive charter and continuity records. Preserve custody and unpublished work.
 7. Independently verify each claimed implementation against the authoritative revision and recorded acceptance evidence. An agent's own assertion cannot certify its material governance work. Obtain qualified scientific or institutional decisions from their designated authorities.
 8. Update the register with dated evidence and disposition. Publish one concise completion or blocker report. Keep open dependencies and incomplete roles visible.
 
@@ -50,11 +50,11 @@ Every permanent or replacement role reads AGENTS.md, the registry, current gover
 
 ## Emergency and escalation
 
-Agent 04 or an authorized investigator may record an immediate hold on the affected activity when a G3 restriction is implicated. Notify affected agents with the revision, hazard scope and safe next action. Preserve logs and evidence needed for review, without patient or secret data. Escalate unresolved authority, institutional or clinical questions to the investigator and the appropriate qualified reviewer. Resume held activity only when required evidence and authority are documented. Never weaken P0 or the research gate to clear an adoption status.
+Agent 04 or an authorized investigator may record an immediate hold on the affected activity when a G3 restriction is implicated. Following cutover, Agent 07 coordinates notification and records. Notify affected agents with the revision, hazard scope and safe next action. Preserve logs and evidence needed for review, without patient or secret data. Escalate unresolved authority, institutional or clinical questions to the investigator and the appropriate qualified reviewer. Resume held activity only when required evidence and authority are documented. Never weaken P0 or the research gate to clear an adoption status.
 
 ## Operating boundaries
 
-Preserve the five P0 conditions and the 18-item register. No adoption grants data access, partitioning, research training, test-set access, clinical or institutional approval, publication or release. Keep Agent 07 within governance responsibilities. It has no #520 sender authority from registration alone. Agent 04 must obtain independent review of its own material controls.
+Preserve all five P0 conditions and the authoritative 18-item register. No adoption grants data access, partitioning, research training, test-set access, clinical or institutional approval, publication or release. Agent 07 coordinates governance but cannot manufacture approval, authorize research or certify its own material implementation. Agent 07 has no #520 sender authority from registration alone. Agent 04 retains its technical integration and assurance scope and cannot self-certify its own material controls.
 
 ## Reproduce the checks
 
@@ -67,7 +67,7 @@ Use the project interpreter from the checkout root with full Git history. On Win
 <interpreter> -I BASIL/scripts/check_governance_tests.py
 ```
 
-The working evidence source is [governance_adoption.json](governance_adoption.json). Update it in the 04 shared branch. Retain historical receipts in Git and the [changelog](GOVERNANCE_CHANGELOG.md). After reviewing the evidence, regenerate the [register](GOVERNANCE_ADOPTION_REGISTER.md) with `--render` and rerun without it. The revision is the landed SHA. For an explicit early directive it is the then-current reviewed operating baseline. Clearly identify the separate directive, effective scope, source and later implementation in the history. Check direct authority with the investigator. Never infer approval from the URL field.
+The working evidence source is [governance_adoption.json](governance_adoption.json). Before cutover update it in the 04 shared branch. At cutover document a single authorized ledger writer and branch for 07 under the approved custody agreement. Retain 04 for technical integration. Retain historical receipts in Git and the [changelog](GOVERNANCE_CHANGELOG.md). After reviewing the evidence, regenerate the [register](GOVERNANCE_ADOPTION_REGISTER.md) with `--render` and rerun without it. The revision is the landed SHA. For an explicit early directive it is the then-current reviewed operating baseline. Clearly identify the separate directive, effective scope, source and later implementation in the history. Check direct authority with the investigator. Never infer approval from the URL field.
 
 Use one row per affected role. The per-change matrix distinguishes roles outside scope from an affected owner claiming NOT_APPLICABLE, which requires a written reason. To supersede a rule, append a new change naming the earlier ID in supersedes and mark the earlier change SUPERSEDED. Retain both histories. The command line performs no publishing or dispatch. Keep the stable task key (change ID, revision, agent) in durable dispatch state if authorized in future. Advice to request a review never acquires a lease.
 
@@ -82,3 +82,45 @@ The ledger's approval URL is a reported reference only. An independent reviewer 
 ### Trusted review evidence
 
 Keep ordinary comments as supporting evidence while verification is pending. For VERIFIED or an authority review, a designated independent maintainer first checks the GitHub PR review author against the assigned peer, the exact reviewed subject and scope, and any investigator directive. Preserve that check in a separately reviewed base commit in `BASIL/docs/agents/review_receipts.json`. The file is an array of objects with change (GOV ID), owner (two digits or authority), reviewer (peer ID), revision (governance SHA), subject (implementation commit URL or directive URL), and receipt (exact GitHub PR review permalink). Require one exact match. A same-PR declaration, unauthenticated comment or missing record cannot close verification. No receipt is seeded by this proposal. Ensure independent review and protected base custody before relying on these records. The offline check cannot authenticate a human. A technical review of a role PR remains valid within its original scope.
+
+
+## Gated transfer of recurring administration
+
+The transfer is G2. Until every gate is evidenced in the authoritative governance PR and register, Agent 04 remains the single accountable administrative owner. Preparation, review, merge, acknowledgement or a proposed date alone does not cut over.
+
+Cutover requires: (1) the exact investigator-authorized and independently reviewed revision; (2) reconciled inventory of open requests, unacknowledged changes, receipts, blockers, decisions, permissions and authoritative records; (3) Agent 04's explicit revision-bound handover; (4) Agent 07's explicit numeric receiving acknowledgement; (5) implementation evidence from affected owners; (6) qualified independent verification by a non-owner, with conflicts recorded; and (7) an exact effective UTC date recorded by the authorized governance editor. Agent 07 cannot verify its own implementation. If any item is absent or disputed, retain the prior accountability.
+
+At cutover Agent 07 assumes the recurring administrative process with no dual ownership. Agent 04 retains technical integration and the independent technical checks required by its charter. Rollback requires a versioned, human-authorized governance change, an exact prior safe revision, explicit reassignment and receipt, independent verification, and a recorded effective time. Preserve history and suspend only affected transfers while resolving a gap.
+
+## Applicability and advisor record
+
+The seven operational role IDs remain the machine-readable operational registry unless its schema and authority are separately amended. Assess applicable governance duties for 01–07 in their role rows. Record Iris (08) in a separately identified advisory applicability record with delivered, acknowledged, implemented, independently verified, blocked and not applicable states. Her advisory obligations and permissions restrictions are separate fields. Where no authorized live route exists, acknowledgement remains blocked or pending and uses the approved investigator-mediated process. Never count an invitation, appearance or delivery as adoption.
+
+## Recording the change of coordinator
+
+**Current assignment on this candidate is 04.** The candidate deliberately has no active receipt or approved digest. No live ledger row or charter changes here. Activation is a separate, supervised decision. A comment, role title, proposed date or digest alone grants no authority.
+
+1. On the dedicated governance PR, 04 supplies a revision-bound inventory of all open requests, historical replies, evidence, decision queue, exceptions, approved channels, access limits, blockers and last safe revision. Identify the exact responsibilities released, excluded technical duties and unresolved obligations. 07 independently reconciles the list and gives an explicit numeric receiving response or lists discrepancies. Preserve prior responsibilities until all conditions pass.
+2. Have Adam designate a qualified, uninvolved verifying peer. Check actual identities, conflicts, authority, relevant commits and six distinct evidence references. Require trusted base review receipts under the existing procedure. The reviewer must be outside 04 and 07. Comments alone never replace formal PR review. Any missing evidence, unresolved conflict or stale scope holds the transfer. No credentials or private evidence in Git.
+3. Separate the coordinator G2 from later eight-agent adoption. Record the handover evidence on the reviewed base before closeout. In the cutover revision complete the G2 with both outgoing and incoming roles independently VERIFIED, supersede the prior assignment (initially GOV-2026-002), preserve historical records and regenerate the register. Use the independently reviewed governance subject SHA for the ledger revision. The effective UTC time is the authorized handover time and must have arrived. The change cannot take effect before the approved cutover lands.
+4. In that same reviewed change, set both responsible and coordinator cells in both governance rows, add the receipt described below and pin its SHA-256 in BASIL/scripts/governance_transfer.py. Set TRUSTED_REVIEW_BASE in that module to the independently reviewed ancestor commit containing the verified review_receipts.json entries. The governance subject must be an ancestor of that base. Both validators require the exact matching reviews. Compute the digest on UTF-8 file bytes with CRLF converted to LF. Require review of the digest and the exact final PR head. No environment override, fallback owner or clock-triggered dispatch exists.
+5. Run continuity, the governance test suite and the governance validator against the trusted full base commit. Review all pending obligations and new drift manually. Recheck the merged revision, owner charters, investigator instructions and custody before 07 acts. Route substantial governance replies to the authoritative PR. Keep 04 on technical oversight and shared integration. No new sender on #520.
+
+### Receipt schema
+
+The file BASIL/docs/agents/governance_transfer.json is one JSON object. Use these exact fields only.
+
+| Fields | Required meaning |
+|---|---|
+| change_id, revision | G2 ID and full lowercase 40-character approved subject SHA matching the ledger |
+| previous_owner, owner | Two-digit strings for the single outgoing and incoming owners. Only 04 to 07 or an explicit 07 to 04 reversal |
+| effective_utc | UTC timestamp in YYYY-MM-DDTHH:MM:SSZ format, with the same calendar date as the ledger |
+| release, receipt, approval | Distinct positive numeric GitHub comment IDs matching the outgoing and incoming ledger acknowledgements and investigator directive |
+| inventory, implementation, verification | Three more distinct positive numeric comment IDs indexing the reconciled inventory, implementation evidence and independent assessment. Inspect the linked evidence directly |
+| verifier, non_producer | Two-digit independent registered peer ID matching the authority review, plus JSON true. Eligibility and independence require human confirmation |
+
+The offline validator checks structure, chronology and recorded references. It cannot authenticate people or determine whether a message proves the stated facts. Do not put a draft receipt at the active path. Keep 08 in the restricted applicability annex. Do not close the separate adoption program on the strength of this transfer.
+
+### Rollback after cutover
+
+Suspend affected administration on a material discrepancy and escalate to Adam. Retain the last recorded owner until authorized reversal. Require a later G2 superseding the active change, 07 release, 04 receipt, fresh review and human approval, a later effective UTC, and updated ledger, receipt, digest and both rows together. Never delete a receipt, replay an old one or use a previous date to revert accountability. Keep recovery evidence in version history.

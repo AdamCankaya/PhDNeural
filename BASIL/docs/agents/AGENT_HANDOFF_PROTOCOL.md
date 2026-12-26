@@ -34,3 +34,17 @@ If a profile is missing on a historical branch, consult the approved governance 
 ## Mandatory governance comparison
 
 Every incumbent, replacement, newly registered role and authorized automation follows the [change protocol](GOVERNANCE_CHANGE_PROTOCOL.md) before resuming. This includes recovery after context exhaustion, workstation replacement or interruption. Read the [register](GOVERNANCE_ADOPTION_REGISTER.md), compare the current authority with your last evidenced revision, retrieve replies and open requests, and check whether the task and custody still comply. Reconcile your own ROLE, HANDOFF and DECISIONS on the separate role branch. Preserve prior decision IDs. Reply once with the [acknowledgement template](templates/GOVERNANCE_ACK_TEMPLATE.md) or report a blocker before proceeding. Stop noncompliant activity, including any G3 risk.
+
+## Temporary group activation and handoff
+
+Use the existing assignment record. Retrieve exact and ALL requests, governance PR replies and unresolved blockers at session start. Link prior evidence and record only changed facts. Preserve every incumbent. No message activates an inactive session.
+
+| Record | Required fields |
+|---|---|
+| Activation | Group ID distinct from milestone, bounded purpose, authorized lead, participants, accountable deliverable owner, permitted files and exclusions |
+| Dependency | Assignment ID, source revision, predecessor, recipient, permitted channel, numeric reply, next review time, unresolved dissent and escalation route |
+| Assurance | Non-producing reviewer, qualifications and conflict check, exact head, criteria, disposition and evidence |
+| Interruption | Branch, last verified revision, unpublished work, outstanding requests, custody evidence, next safe action and rollback |
+| Closure | Result or suspension reason, unresolved owner, next review, recipient and evidence of receipt |
+
+On restart verify the exact revision, prior writer release and receiver acceptance or supervised reassignment before replacement writes. Recheck all gates after a head change. Closing a group neither releases a workspace nor grants research authority.

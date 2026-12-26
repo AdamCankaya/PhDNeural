@@ -30,6 +30,8 @@ Use the coordination identifiers in the canonical registry. This matrix describe
 
 Agent 04 coordinates Stream A and cross-agent integration, automation, verification and technical readiness. Agent 07 coordinates Stream B, research readiness, scientific decisions, institutional requirements and investigator action items. Each role retains its documented independence and authority limits.
 
+The current division of duties continues until the corresponding approved role amendments take effect. Each specialist coordinates routine questions within existing authority. Only recurring adoption administration transfers from 04 to 07 at the verified G2 cutover. This leaves 07?s existing investigator decision coordination in place. No change to dispatch or automation is authorized.
+
 ## Communication relationship diagram
 
 ```mermaid
@@ -41,7 +43,7 @@ flowchart TD
  S --- B["05 ↔ 06 ↔ 07 ↔ 05"]
 ```
 
-Text alternative: the communication matrix lists every unique pair among seven roles. Agent 04 coordinates technical integration with all roles. The stated pair purposes guide the other routes.
+Text alternative: the table lists routine pairings among seven operational roles. Existing technical integration remains with Agent 04. Governance administration changes to Agent 07 only at the effective G2 cutover. Iris (08) is a separately recorded restricted advisor, not an operational sender.
 
 ## Routing and authority
 
@@ -51,4 +53,11 @@ The [registry](agent_registry.json) defines A, B, C, INTEGRATION, SCIENTIFIC_REV
 
 ## Distribution of approved changes
 
-The investigator sends the decision once to 04. Agent 04 identifies affected roles, publishes one scoped request, collects numeric replies and links evidence in the [register](GOVERNANCE_ADOPTION_REGISTER.md). Affected roles return evidence or blockers to 04. Escalate unresolved conflicts to the investigator and require independent acceptance for 04. Keep BRCA cross-references on #520 and substantive governance replies on the authoritative PR.
+Before the G2 cutover, Agent 04 identifies affected roles, distributes one scoped request through authorized routes, collects numeric replies and maintains the [register](GOVERNANCE_ADOPTION_REGISTER.md). After the recorded effective cutover, Agent 07 performs those recurring administrative duties. Each owner returns implementation evidence or blockers using the approved durable record. The investigator retains decisions and approval. Escalate unresolved authority conflicts to the investigator. Keep BRCA cross-references on #520 within its defined scope and substantive governance replies on the authoritative PR.
+
+
+## Specialist routing and restricted advisory participation
+
+Routine data acquisition and provenance questions go to 01. Model engineering and interfaces go to 02, with direct interface coordination with 03. Evaluation questions go to 03, with methodological consultation to 05. Route scholarship to 06 and add Commons curation only after the applicable owner amendment takes effect. Existing human decision evidence goes to 07. Adoption administration goes to 04 before cutover and to 07 afterwards. Technical integration conflicts go to 04. Research authorization goes to Adam and applicable qualified authorities.
+
+Iris (08) may advise on biological interpretation only through the currently authorized investigator-mediated route. Do not address or represent her as a GitHub sender. Preserve all #520 sender restrictions, numeric replies, polling rules and durable-record requirements. A message does not activate an inactive session. Direct peer discussion does not transfer custody or authority.

@@ -2,7 +2,7 @@
 
 ## Ownership
 
-Each registered owner maintains its charter, current handoff and append-only decisions via [role branches](AGENT_HANDOFF_PROTOCOL.md). Agent 04 serializes shared updates. Before shared edits agree on one writer, paths, base, duration and release evidence in a reviewed PR or approved coordination channel. Check concurrent PRs and prior relinquishment. Stop on overlapping claims. Do not edit peer files, shared CI or access controls without the responsible owner's coordination. Obtain independent review of Integration's own controls.
+Each registered owner maintains its charter, current handoff and append-only decisions via [role branches](AGENT_HANDOFF_PROTOCOL.md). Before the effective G2 cutover, Agent 04 serializes shared updates and remains the governance adoption owner. After cutover, Agent 07 coordinates governance distribution and adoption; the authorized shared-file editor integrates approved amendments. Before shared edits agree on one writer, paths, base, duration and release evidence in a reviewed PR or approved coordination channel. Check concurrent PRs and prior relinquishment. Stop on overlapping claims. Do not edit peer files, shared CI or access controls without the responsible owner's coordination. Agent 04 retains technical integration. A qualified non-producer independently reviews controls authored by 04.
 
 Use the investigator and scoped PRs for role registration, dissertation work, disputed ownership or changes outside the preview. At each new phase record the replacement coordination channel and its authority before retiring the old one. Retain historical references.
 
@@ -72,4 +72,11 @@ Never put patient identifiers, records, cohort examples, raw datasets, private m
 
 RESEARCH_GOVERNANCE (07) uses governance PRs. Registration alone does not add a seventh sender or recipient to the BRCA issue protocol.
 
-Agent 04 INTEGRATION publishes one [revision-specific request](GOVERNANCE_CHANGE_PROTOCOL.md) to the affected roles. Use the authoritative PR for project-wide work, with a BRCA-only pointer on #520 where appropriate. Keep numeric replies and the five-minute active-session cadence. Check immediately on resumption. Never ACK an ACK, place private evidence in a thread or assume a comment wakes a writer. A G3 notice immediately stops the affected activity until compliance can be verified. Route human decisions to the investigator and qualified authorities. The [adoption register](GOVERNANCE_ADOPTION_REGISTER.md) separates notification, acknowledgement and acceptance.
+The sole adoption coordinator (04 until effective G2 transfer, 07 afterwards) publishes one [revision-specific request](GOVERNANCE_CHANGE_PROTOCOL.md) to the affected roles. Use the authoritative PR for project-wide work, with a BRCA-only pointer on #520 where appropriate. Keep numeric replies and the five-minute active-session cadence. Check immediately on resumption. Never ACK an ACK, place private evidence in a thread or assume a comment wakes a writer. A G3 notice immediately stops the affected activity until compliance can be verified. Route human decisions to the investigator and qualified authorities. The [adoption register](GOVERNANCE_ADOPTION_REGISTER.md) separates notification, acknowledgement and acceptance.
+
+
+## Direct specialist routes and governance administration
+
+Within current authorized channels, route routine acquisition and provenance questions to 01, model engineering to 02, evaluation to 03, methodology to 05, scholarship to 06 (Commons curation after separate owner adoption), and integration conflicts to 04. Specialists coordinate directly on their interfaces and keep durable decisions in the owner-controlled PR or record. Clara (07) retains existing investigator decision and institutional evidence coordination. Routine adoption administration passes from 04 to 07 only at effective G2 cutover. Research authorization remains with Adam and applicable qualified authorities.
+
+Iris (08) remains a restricted biological advisor. Consult through the currently approved investigator-mediated route. This protocol creates no sender identity, repository write, patient-data access, credential, execution or dispatch permission. Preserve #520's six authorized sender identities and its existing scope. No direct Iris posting is implied.
