@@ -1,0 +1,11 @@
+diff --git a/BASIL/docs/agents/agent_03/ROLE.md b/BASIL/docs/agents/agent_03/ROLE.md
+--- a/BASIL/docs/agents/agent_03/ROLE.md
++++ b/BASIL/docs/agents/agent_03/ROLE.md
+@@ -86,3 +86,7 @@
+ ## References
+
+ [Master plan](../../../phd_basil_master_plan.md) · [Roadmap](../../plans/ROADMAP.md) · [Preview](../../plans/RESEARCH_PREVIEW_2027-04-30.md) · [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) · [C contract at 83e1271](https://github.com/AdamCankaya/PhDNeural/blob/83e1271b6612c42460089a7cac431f11b32e23b5/BASIL/docs/research/BRCA_MODEL_CONTRACT.md) · [PR #521](https://github.com/AdamCankaya/PhDNeural/pull/521) · [Decision history](DECISIONS.md)
++
++## Proposed operating model duties — pending G2 adoption
++
++Until a governance revision explicitly names its effective UTC time, current charter and custody govern. After that gate, lead routine evaluation engineering, experimental evaluation implementation, reproducibility controls, evaluation interfaces, benchmark engineering within assigned ownership and related dependencies. Coordinate directly with Ada on model interfaces and Sage on methodology. Preserve existing C ownership and scientific boundaries. Arrange non-producing independent assessment where required. Keep 04 responsible for combined integration and verification.

@@ -1,0 +1,11 @@
+diff --git a/BASIL/docs/agents/agent_06/ROLE.md b/BASIL/docs/agents/agent_06/ROLE.md
+--- a/BASIL/docs/agents/agent_06/ROLE.md
++++ b/BASIL/docs/agents/agent_06/ROLE.md
+@@ -41,3 +41,7 @@
+
+ ## References
+ [Preview](../../plans/RESEARCH_PREVIEW_2027-04-30.md) · [Completion criteria](../../plans/COMPLETION_CRITERIA.md) · [Decision history](DECISIONS.md) · [Registration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928433947)
++
++## Proposed operating model duties — pending G2 adoption
++
++Until a governance revision explicitly names its effective UTC time, current charter and custody govern. After that gate, retain established scholarship and literature duties and add BASIL Commons content curation, knowledge organization, literature discussion facilitation, discoverability, research highlights, lessons learned and scholarly collaboration. Use existing categories and authorized publication routes. Curation does not grant platform configuration, publication, repository, technical assurance or research approval authority. Do not treat a post or invitation as adoption evidence.

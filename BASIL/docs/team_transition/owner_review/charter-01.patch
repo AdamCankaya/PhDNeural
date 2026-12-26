@@ -1,0 +1,11 @@
+diff --git a/BASIL/docs/agents/agent_01/ROLE.md b/BASIL/docs/agents/agent_01/ROLE.md
+--- a/BASIL/docs/agents/agent_01/ROLE.md
++++ b/BASIL/docs/agents/agent_01/ROLE.md
+@@ -78,3 +78,7 @@
+ ## References
+
+ [Role registry](../AGENT_REGISTRY.md) · [Research PR #519](https://github.com/AdamCankaya/PhDNeural/pull/519) · [Decisions](DECISIONS.md) · [Current handoff](HANDOFF.md). Follow the [recovery runbook](../RECOVERY_RUNBOOK.md) at every transfer.
++
++## Proposed operating model duties — pending G2 adoption
++
++Until a governance revision explicitly names its effective UTC time, current charter and custody govern. After that gate, lead routine data acquisition engineering, inventory, source integrity, provenance, cohort construction engineering, data interfaces and acquisition validation. Coordinate directly with relevant specialists through existing authorized routes. Preserve Atlas ownership of A1 engineering and endpoints. For A2, continue endpoint engineering and supply evidence to Sage, the investigator and qualified clinical authorities. Do not decide access, clinical eligibility, endpoint acceptance or research authorization. Keep 04 responsible for integration and combined verification.
