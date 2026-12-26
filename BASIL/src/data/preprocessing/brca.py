@@ -323,10 +323,16 @@ def verify_payload(development: Development, receipt: str, fitted: Fitted,
                    payload: DevelopmentFold) -> Lineage:
     """Independent B replay entry point before handing verified inputs to C."""
     if (type(development) is not Development or type(fitted) is not Fitted
-            or type(payload) is not DevelopmentFold or receipt != development.receipt):
+            or type(payload) is not DevelopmentFold or type(receipt) is not str
+            or receipt != development.receipt):
         raise ValueError("unverified fold receipt or legacy inputs")
     evidence_for(payload)
     evidence_for(fitted)
+    # A byte-identical copy has the same digest, but lacks the issued array evidence.
+    arrays = (payload.X_train, payload.y_train, payload.X_valid, payload.y_valid)
+    parents = tuple(fingerprint(evidence_for(array)) for array in arrays)
+    if payload.lineage.parent_artifact_ids != (receipt, fingerprint(fitted), *parents):
+        raise ValueError("incompatible fold parents")
     train, _ = development.partition(payload.fold_id)
     fresh = fit(development, payload.fold_id, fitted.options,
                 train_participant_ids=tuple(row.case_id for row in train))

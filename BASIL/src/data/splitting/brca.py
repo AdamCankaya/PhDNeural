@@ -45,6 +45,13 @@ class SplitPolicy:
         for minimum in (self.min_train, self.min_test, self.min_valid, self.min_pooled):
             if type(minimum) is not int or minimum < 1:
                 raise ValueError("explicit positive class support required")
+        # Reserve the named A2 proposal for the exact rule emitted by propose_split.
+        if self.split_version == "a2-proposed-1" and (
+            not self.stratify or self.allocation != "ceil_per_class"
+            or self.test_fraction != 0.2 or self.folds not in (5, 4, 3, 2)
+            or (self.min_test, self.min_train, self.min_valid, self.min_pooled) != (1, 1, 20, 93)
+        ):
+            raise ValueError("incompatible provisional A2 split policy")
 
 
 def _groups(rows: tuple[Observation, ...], schema: Schema) -> dict[str, str]:
@@ -204,6 +211,8 @@ def open_development(directory: SyntheticArchive | Path, schema: Schema, policy:
     """Verify the live reservation and all rows. Never import a caller manifest."""
     if type(schema) is not Schema or schema.is_synthetic is not True or not schema.origin:
         raise ValueError("research or unverified replay disabled")
+    if type(receipt) is not str or type(policy) is not SplitPolicy:
+        raise ValueError("invalid receipt or split policy type")
     if _is_a(schema) and type(directory) is not SyntheticArchive:
         check_c_sandbox(directory)
         dev = reserve_once(_replay_a(), policy, directory)

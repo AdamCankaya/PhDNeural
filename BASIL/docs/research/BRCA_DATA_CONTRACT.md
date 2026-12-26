@@ -61,6 +61,12 @@ Use `retrospective.synthetic_decision(scenario)` for the four artificial scenari
 
 Retain nullable procedure and receipt offsets independently. Preserve the ordered treatment offsets including nulls. Compute flags for missing procurement, missing receipt, and absence of any dated treatment. Exclude invalid, negative, reversed and earlier-than-procedure treatment offsets. Equal days carry no intraday ordering. Missing treatment dates cannot establish absence of treatment. The assessment is a logical event. No retrospective input provides an assay timestamp, prospective prediction or permission to use an actual audit parent. An extra follow-up, date, identifier or target component in the projection fails exact comparison.
 
+## Replay compatibility with C 1.1.0
+
+C's synthetic extension continues to consume B-to-C/1.0.0. Keep all existing fields and their order. Pass the exact Python string receipt, typed split policy and issued payload. A NumPy scalar or array comparing equal to the receipt is invalid. Replay verifies the live evidence of each of the four arrays in feature and label order for train, then validation, and checks the ordered parent hashes against the receipt and fitted state. A detached array copy fails even when its bytes match. Rebuild the verified development projection and refit after process loss. No disk cache or serialized fold can restore trust.
+
+A change to the A endpoint version, label map, class order, feature allowlist, provenance companion or authorization state requires explicit review of the pin and negative tests with 01, 03 and 04. Provisional fixture compatibility grants no permission to load a cohort.
+
 ## Verification at each boundary
 
 - `b_provenance.Origin` binds the verified source identity, origin, snapshot, endpoint, ordered parent and source checksums, synthetic count, fallback status, purpose and permanent denials. `Lineage` binds origin to each split version, operation, row count and ordered parent fingerprints. The external A fixture digest and local B fingerprints have separate roles.
