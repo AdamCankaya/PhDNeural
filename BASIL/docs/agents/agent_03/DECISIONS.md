@@ -175,3 +175,27 @@ Consequences: Use the additive 1.1.0 replay extension for fabricated fixtures on
 Authority: Investigator assigned synthetic engineering to 03. Shared execution belongs to 04. Independent scientific review belongs to 05.
 Approval: PENDING for scientific adoption, qualified statistical review, human authorization and independent integration verification.
 Supersedes: NONE
+
+### A03-DEC-0015
+
+Date: 2026-12-26
+Context: Sentinel requested the original 006 briefing and corrected A/B replay. Sage requested A2-03. The investigator reassigned Max and authorized a separate continuity update.
+Decision: Preserve the SAP as a proposal. Report both pooled and pair-weighted within-fold estimates and distinguish two ties, one tie and reversal before any directional interpretation. Keep a failed attempt separate from a completed comparison.
+Alternatives: Choosing the favorable summary, counting repeated seeds as people or treating fixture support as research precision would change the question.
+Evidence: [Original](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081371794), [A2 evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081415252), [replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081415977).
+Consequences: Synthetic arithmetic and lineage checks only. No SAP, operating point, cohort, training policy or endpoint change.
+Authority: 03 supplies engineering evidence. 05 coordinates methodology, 04 integration and 07 human decisions.
+Approval: PENDING investigator and qualified review. All research restrictions remain.
+Supersedes: NONE
+
+### A03-DEC-0016
+
+Date: 2026-12-26
+Context: Proposed Iris interpretation boundary and incumbent charter review precede any governance transition.
+Decision: Keep existing C1–C3 ownership and the 04 coordination route. Request explicit baseline path reconciliation with 02 before any transfer. Keep prediction separate from mechanism.
+Alternatives: Applying an inert patch, interpreting a review as adoption or assuming gateway readiness would bypass the human gates.
+Evidence: [GOV-2026-006 review](https://github.com/AdamCankaya/PhDNeural/pull/574#issuecomment-8081322515), [charter-03 review](https://github.com/AdamCankaya/PhDNeural/pull/585#issuecomment-8081323009), [conditional transfer](https://github.com/AdamCankaya/PhDNeural/pull/586).
+Consequences: No authority, routing or pilot changes. Recheck any effective G2 revision and return a separate receipt.
+Authority: Incumbent owner review only. Sentinel retains accountability until a verified cutover.
+Approval: PENDING independent assessments, release, receipt and investigator decision.
+Supersedes: NONE

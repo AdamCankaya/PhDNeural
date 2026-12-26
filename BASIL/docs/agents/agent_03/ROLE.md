@@ -9,7 +9,7 @@
 - Divisions: Engineering with Agent 04 and Scientific Research with Agent 05
 - Governance: [GOV-2026-001](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) at [`8b5f3c2c862678b3613a3cd234cbcac0c9510142`](https://github.com/AdamCankaya/PhDNeural/commit/8b5f3c2c862678b3613a3cd234cbcac0c9510142)
 - Operational status: ACTIVE · [registered as C](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7903929352)
-- Updated: 2026-12-22T10:06:00Z
+- Updated: 2026-12-26T01:35:05Z
 
 ## Mission
 
@@ -18,6 +18,8 @@ Build reproducible baselines and neural models. Track training provenance, paire
 ## Phase
 
 The S1 BRCA preview remains provisional. [Stream A](https://github.com/AdamCankaya/PhDNeural/blob/8b5f3c2c862678b3613a3cd234cbcac0c9510142/BASIL/docs/agents/WORKSTREAMS.md) covers engineering and integration. Stream B covers scientific review and human authorization. Passing engineering checks leaves those decisions open. See [HANDOFF.md](HANDOFF.md) for the current evidence.
+
+The [charter proposal](https://github.com/AdamCankaya/PhDNeural/pull/585#issuecomment-8081323009) and [conditional handover](https://github.com/AdamCankaya/PhDNeural/pull/586) remain pending. Max retains existing C1–C3 baseline implementation and paired evaluation. Coordinate input evidence with Ada, methods with Sage and shared verification with Sentinel. Keep the current governance route until an approved change takes effect.
 
 ## Scope and exclusions
 

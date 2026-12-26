@@ -3,47 +3,48 @@
 ## Identity
 
 Agent: 03
-Updated: 2026-12-22T10:22:00Z
+Updated: 2026-12-26T01:35:05Z
 Role: 03 — BASIL | Machine Learning & Model Evaluation
-Status: ACTIVE. Investigator reassigned models and continuity after the previous writer stopped. [Max confirmed receipt](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946413880). Manual custody only.
+Status: ACTIVE. Max (C) received investigator reassignment after the previous execution stopped. Manual custody of C and its records continues. No delegation, automatic dispatch or release.
 
 ## Assignment
 
-Milestone: C1 fixed baselines (26 Feb), C2 synthetic replay (5 Mar), C3 paired evaluation (12 Mar 2027). Logical workspaces are models and Agent 03 continuity. See [role](ROLE.md) and [decisions](DECISIONS.md).
+Milestone: C1 fixed baselines, C2 synthetic replay, C3 paired evaluation. Owner responses submitted for A1, A2-03, BRCA-REV-006 and proposed governance. Preserve [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520).
 
 ## Revision
 
-Branch: feat/brca-c-synthetic-replay
-- VERIFIED main [30cd37443b58d1d5abb86eb2a3080ea2c175ad7b](https://github.com/AdamCankaya/PhDNeural/commit/30cd37443b58d1d5abb86eb2a3080ea2c175ad7b) includes #519 9cce3e6, #522 4472be7, #521 4ceba33, #533 ef15c02 and #528 07a8919. Previous worktrees clean at reassignment.
-- Separate records on docs/continuity-agent-03. Preserve [#521](https://github.com/AdamCankaya/PhDNeural/pull/521) and [#528](https://github.com/AdamCankaya/PhDNeural/pull/528) history. [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) stay open.
+Branch: docs/continuity-agent-03
+- [#562](https://github.com/AdamCankaya/PhDNeural/pull/562) updates only ROLE, HANDOFF and DECISIONS. Clean recovery base d5c1368a29ed999d422e11f18ebdd60747614aea. Resolve current head and checks on GitHub. No unpublished implementation or local-only inputs.
+- [#521](https://github.com/AdamCankaya/PhDNeural/pull/521) and [#561](https://github.com/AdamCankaya/PhDNeural/pull/561) merged. C source f4e1d569a6756f944e326c7b441f17be4c56b50b on historical feat/brca-c-synthetic-replay. No active engineering checkout required.
+- Verified integrated [main e5a2b2e6674594ec438fe1a4eb5808a471981aef](https://github.com/AdamCankaya/PhDNeural/commit/e5a2b2e6674594ec438fe1a4eb5808a471981aef) includes #556, #570 and #523. Shared interfaces 1.0.0, A receipt verifier 1.0.1, private C replay 1.1.0 and c-completion/1.
 
 ## Progress
 
-- Merged two models, paired predictions, evaluation and H4/M2 protections. [04 reconciled prior tips](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7938241100). [Follow-up #561](https://github.com/AdamCankaya/PhDNeural/pull/561) at [f4e1d569a6756f944e326c7b441f17be4c56b50b](https://github.com/AdamCankaya/PhDNeural/commit/f4e1d569a6756f944e326c7b441f17be4c56b50b) verifies both baseline outputs, uses B’s in-memory replay, separates training from completion and adds paired statistical checks. No unpublished code. No local-only input required. Only the three role records change on this documentation branch.
-- [GOV-2026-001](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937022248), [dispatch received](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7936749996), [COMMONS-ADOPTION-1.0](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7946399679). Discussion participation pending separate authorization.
+- [Original factual briefing](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081371794) delivered to 04 at 7c0466b. Preserve it before sealing. [SAP reconciliation](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081415252) [received by Sage](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081437633) with R19 and R20 still open, and [decision inputs](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8081427782) to Clara.
+- [C boundary evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081415977) returned to Sentinel, [Atlas](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081426731) and [Ada](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081427256). No changes to model code, approvals, protected sources or shared configuration.
+- [GOV-2026-001](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937022248) and [Commons](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7946399679) previously acknowledged. [Iris review](https://github.com/AdamCankaya/PhDNeural/pull/574#issuecomment-8081322515) and [charter review](https://github.com/AdamCankaya/PhDNeural/pull/585#issuecomment-8081323009) concern proposals only.
 
 ## Verification
 
-- VERIFIED recovery and prior merge identities. All four hosted checks on [#561](https://github.com/AdamCankaya/PhDNeural/pull/561/checks) passed. At #561, 31 targeted tests and 44 subtests, full 216 tests and 118 subtests, compilation and all touched-file lint passed. Broad Ruff found 282 issues outside the diff. Local 04 interop and replay at 9fd2040 passed against the exact C commit. [Environment and reproduction](https://github.com/AdamCankaya/PhDNeural/blob/f4e1d569a6756f944e326c7b441f17be4c56b50b/BASIL/docs/research/BRCA_MODEL_CONTRACT.md#synthetic-replay-extension-110).
-- Two read-only audits. One Medium on completion lineage. Reconstructed expected evidence from training and tested both mutation and inconsistent issuance. Reviewer confirmed no outstanding High or Medium. Independent 04 candidate review remains pending. [Earlier results](https://github.com/AdamCankaya/PhDNeural/blob/07a891960d058d46b668781f5c148412301fad9a/BASIL/docs/agents/agent_03/HANDOFF.md) cover previous revisions only.
+- Python 3.14.8. Synthetic subset at #523 bc31426 pins (A 9aa7961, B 45733ec, C f4e1d56) passed 84 tests and 135 subtests. Main e5a2b2e refused four roster changes before fitting and 20 hostile replay inputs. Verified 12 source hashes at 7c0466b against #574 b75aff4. Card, schema and SAP match the A/B/C and Sage baseline pins.
+- Continuity base d5c1368 passed compilation and 210 tests plus 106 subtests. Ruff unavailable. Focused records checks passed 43 tests plus 33 subtests. Two documentation reviews found no High or Medium issues. Clarified test pins. Prior #561 audit resolved completion lineage. See [PR checks](https://github.com/AdamCankaya/PhDNeural/pull/562/checks) for current review status.
 
 ## Dependencies
 
-- A and B 1.0.0 supply the provisional endpoint, fixture and verified development projection. [C handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946980002) retains 1.0.0 inputs with private replay extension 1.1.0. [Sage review request](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946989248). 04 owns shared runner, configuration, isolation, CI, checkpoint and [candidate replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946323339) on #523 and #553.
-- 05 independently reviews methods, 06 receives vetted limitations, 07 coordinates human decisions on governance PRs. No clinical or scientific approval by agents.
+04 owns combined verification and shared changes. 05 coordinates #567, 07 the private workbook. Qualified humans and Adam decide timing, label validity, eligibility, precision, estimand, calibration, seed policy, disclosure and approvals.
 
 ## Blockers
 
-- All five P0 conditions remain binding. A2, sample eligibility, policy freeze, protected evidence, qualified review and human authorization remain open. No automated dispatch. [Shared runner and configuration requested](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946413880).
+A1 engineering landing leaves source verification, R8, A2 freeze, all P0 conditions, execution and release separately gated. Pending G2 and #586 require independent evidence and explicit cutover. 04 retains accountability. No outstanding 03 receipt identified at last check.
 
 ## Restrictions
 
-**SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE**. No patient access, real partitions, test use, research fitting, checkpoint import, restricted disclosures, PR merge or release.
+**SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE**. No patient access, real reservation, test use, research fitting, dispatch, scientific authorization, merge or release.
 
 ## Next action
 
-Action: Read new #520 replies after 7946989248. Reconcile #561 and role PR heads, check for a revised Ada receipt or Sentinel runner and repeat the synthetic checks on any changed candidate. Obtain independent 04 replay and 05 interpretation review. Keep #492 open.
+Action: Check #562 head checks and new #520 messages after 8081437633. Keep reversal, one tie and two ties distinct. Withhold direction for all three. Reconcile only new evidence with 04 and 05. Recheck changed pins before reliance and await a formal notice before applying charter changes.
 
 ## Recovery
 
-Read AGENTS.md, both registries, matrices, [coordination](../AGENT_COORDINATION_PROTOCOL.md), [handoff](../AGENT_HANDOFF_PROTOCOL.md), [recovery](../RECOVERY_RUNBOOK.md), templates, checkpoint and all three role records. Reconcile #520, #535 and open PRs. Require explicit release with receiving acknowledgement or investigator reassignment. Check jobs, worktrees, status, staged names and HEAD. Preserve edits. No reset, clean, force-push or duplicate registration.
+Verify explicit reassignment or release and receiving custody first. Read current AGENTS.md, registries, protocols, matrices, recovery runbook, checkpoint and all three role records. Check worktrees, jobs, branches, HEAD, diffs and open requests. Preserve all edits and prior PRs. Never reset or duplicate registration. See [decision history](DECISIONS.md).
