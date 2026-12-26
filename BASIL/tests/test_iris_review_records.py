@@ -12,6 +12,8 @@ DOCS = ROOT / "BASIL/docs"
 IRIS = DOCS / "agents/agent_08"
 REVIEW = DOCS / "biological_review"
 PIN = "7c0466b85024526f84eb38ba2ebbc383ad1de287"
+CURRENT_PIN = "c92dc967857e264d7dc8bf249139167f2354ba6d"
+ORIGINAL_MANIFEST_SHA256 = "a3573219de373b8a0ff43fc7ce7e7a1cae430dfe9a28dbb4b67133dd7b17cf70"
 
 
 def read(path):
@@ -76,16 +78,29 @@ class ReviewEvidenceTests(unittest.TestCase):
         ], strict=True):
             self.assertIn(term, topic)
 
-    def test_source_manifest(self):
-        manifest = read(REVIEW / "evidence/BRCA_REVIEW_SOURCE_MANIFEST.md")
+    def manifest_rows(self, manifest, revision):
         rows = re.findall(r"^\| \[(BASIL/[^]]+)\]\(([^)]+)\) · ([a-f0-9]{40}) \| "
                           r"([a-f0-9]{64}) \|", manifest, re.M)
         self.assertEqual(len(rows), 12)
         self.assertEqual(len({r[0] for r in rows}), 12)
         for path, url, blob, digest in rows:
             with self.subTest(path=path):
-                self.assertEqual(url, f"https://github.com/AdamCankaya/PhDNeural/blob/{PIN}/{path}")
+                self.assertEqual(url, f"https://github.com/AdamCankaya/PhDNeural/blob/{revision}/{path}")
                 self.assertTrue(path.endswith(".md") and ".." not in path)
+        return {path: (blob, digest) for path, _, blob, digest in rows}
+
+    def test_source_manifest(self):
+        evidence = REVIEW / "evidence"
+        original = read(evidence / "BRCA_REVIEW_SOURCE_MANIFEST.md")
+        self.assertEqual(hashlib.sha256(original.encode("utf-8")).hexdigest(),
+                         ORIGINAL_MANIFEST_SHA256)
+        previous = self.manifest_rows(original, PIN)
+        current = self.manifest_rows(read(evidence / "BRCA_REVIEW_SOURCE_MANIFEST_V2.md"),
+                                     CURRENT_PIN)
+        self.assertEqual(previous.keys(), current.keys())
+        self.assertEqual(sum(previous[path] != current[path] for path in current), 7)
+        for path, (blob, digest) in current.items():
+            with self.subTest(path=path):
                 data = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
                 self.assertEqual(hashlib.sha256(data).hexdigest(), digest)
                 self.assertEqual(hashlib.sha1(b"blob %d\0" % len(data) + data,
