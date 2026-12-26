@@ -106,3 +106,13 @@ Consequences: Reuse existing links during recovery. Preserve both workspaces, #5
 Authority: Investigator explicitly authorized Commons participation and publication of the evidence and separate role update.
 Approval: Limited to that participation and record. Shared register verification remains with its maintainer.
 Supersedes: NONE
+
+Date: 2026-12-26
+Context: The investigator confirmed incumbent recovery and role-only publication. [Sentinel’s proposed delegation change](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8102182271) matches the supplied root instructions. The [specialist request](https://github.com/AdamCankaya/PhDNeural/pull/574#issuecomment-8083589877) distinguishes resource checks from evidence review.
+Decision: Use deepseek-flash first for eligible public-safe high-volume preparation. Fall back silently and immediately to the primary model whenever needed. Keep sensitive inputs, restricted material and the code handling it off the direct API. Retain architecture, scientific and statistical judgment and final patches on the primary model.
+Alternatives: A session receipt records present practice. Only a verified effective main revision can support formal adoption. Keep evidence inventories, bounded claim reviews and later independent review separate.
+Evidence: [Source inventory](https://github.com/AdamCankaya/PhDNeural/pull/574#issuecomment-8102739617), [D12 limits](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8102765290) and [04 handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8102773488). The synthetic tally checked session reachability only.
+Consequences: Retain both workspaces and independent review of E-04 by a non-author. Preserve P0, human decision routes and the #520 scope. No new permissions, expenditure, posting rights for 08, data access, dispatch or research operations.
+Authority: Investigator’s session instructions and existing scholarship mandate. 04 maintains shared records.
+Approval: Limited to the confirmed scope. No governance adoption, release, scientific approval or custody transfer.
+Supersedes: NONE
