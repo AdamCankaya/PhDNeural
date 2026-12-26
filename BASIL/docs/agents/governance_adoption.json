@@ -164,6 +164,133 @@
           "updated": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "GOV-2026-005",
+      "title": "Adversarial review and GitHub MCP for open issues and draft PRs",
+      "effective": "2026-12-23",
+      "authority": "Investigator directive",
+      "approval": "https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798",
+      "source_pr": 572,
+      "revision": "9192b9cb571208dc140bb281dd6c20b14cfcdadc",
+      "previous": "16710ccfb132e62b78a04159bf1e35b6d1b51d4a",
+      "version": "AGENTS.md at #572",
+      "impact": "G2",
+      "affected": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "requirements": "Re-read AGENTS.md. Use GitHub MCP first. Observe Gemini review for code, pipeline and modeling changes. Retain the same draft PR, three-round cap and human approval before readiness or merge.",
+      "ack_required": true,
+      "verification_required": "Require each role's revision-specific response, continuity and queue evidence, independent review and trusted receipts. Verify actual review of the proposed revision instead of inferring success from a label.",
+      "dependencies": "MCP access and a verified draft PR handoff. Keep affected work gated. No permission to edit workflows, bypass review, start dispatch or authorize research.",
+      "status": "OPEN",
+      "supersedes": [],
+      "agents": [
+        {
+          "id": "01",
+          "owner": "01",
+          "action": "Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798",
+          "ack": "https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978950098",
+          "revision": "9192b9cb571208dc140bb281dd6c20b14cfcdadc",
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "BLOCKED",
+          "dependency": "Atlas confirmed receipt and reported #557 at bf15b17. GitHub MCP, draft handoff and independent verification remain pending.",
+          "updated": "2026-12-23"
+        },
+        {
+          "id": "02",
+          "owner": "02",
+          "action": "Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798",
+          "ack": "https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978984272",
+          "revision": "9192b9cb571208dc140bb281dd6c20b14cfcdadc",
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "BLOCKED",
+          "dependency": "Ada confirmed receipt. #563 d6d4261 and draft #570 45733ec checked. MCP, Gemini verdict and independent verification pending.",
+          "updated": "2026-12-23"
+        },
+        {
+          "id": "03",
+          "owner": "03",
+          "action": "Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await owner reply and independent evidence. Notify on resumption without starting another writer.",
+          "updated": "2026-12-23"
+        },
+        {
+          "id": "04",
+          "owner": "04",
+          "action": "Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798",
+          "ack": "https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978704630",
+          "revision": "9192b9cb571208dc140bb281dd6c20b14cfcdadc",
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "BLOCKED",
+          "dependency": "Receipt confirmed. GitHub MCP unavailable here. Workflow owner must verify draft PR handoff. No skipped run counts as review.",
+          "updated": "2026-12-23"
+        },
+        {
+          "id": "05",
+          "owner": "05",
+          "action": "Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await owner reply and independent evidence. Notify on resumption without starting another writer.",
+          "updated": "2026-12-23"
+        },
+        {
+          "id": "06",
+          "owner": "06",
+          "action": "Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await owner reply and independent evidence. Notify on resumption without starting another writer.",
+          "updated": "2026-12-23"
+        },
+        {
+          "id": "07",
+          "owner": "07",
+          "action": "Review current AGENTS.md and your open issue and draft PR queue via GitHub MCP. Return a numeric ACK or BLOCKER with scope, review state and recovery evidence.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await owner reply and independent evidence. Notify on resumption without starting another writer.",
+          "updated": "2026-12-23"
+        }
+      ]
     }
   ]
 }
