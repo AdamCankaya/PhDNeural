@@ -1,6 +1,6 @@
 # A1 acceptance report · TCGA-BRCA
 
-**21 December 2026 · Engineering evidence assembled · Institutional use and independent acceptance pending**
+**23 December 2026 · A1 target 8 January 2027 · Engineering evidence submitted for review · Institutional use and independent acceptance pending**
 
 For [A1 and R1](../plans/RESEARCH_PREVIEW_2027-04-30.md) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492). [P0](https://github.com/AdamCankaya/PhDNeural/issues/520) remains open. The authorized task was acquisition and feasibility verification. Training, research partitioning and release remain disabled.
 
@@ -22,6 +22,18 @@ The [acquisition CLI](../../scripts/audit_brca_preview.py) orchestrates the [A1 
 | Snapshot reproducibility and H1 | Private schema brca-a1-a2/1 includes query metadata, program digests, downloads, cohort and lineage. [Parent check](../../scripts/verify_brca_source.py) requires full offline replay. | All 1,098 decisions and 401 links replayed locally. Fabricated matching archive and caller, altered checksums and invented approval fail. | A local checks complete. B enforce on consumption. Integration and independent reviewer verify protected source and authorization. |
 | H4, privacy and disclosure | [Fixture verifier](../../src/data/adapters/brca/fixture_parent.py) binds independent rows and warnings. The CLI restricts printed keys and suppresses small counts and linked totals. Research storage is Git-ignored. | Negative tests cover altered measurements, parent loss, promotion and unsafe summaries. [Integration checked the original fixture](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904715106). | B and C must propagate and recheck lineage. Integration must verify ACLs, isolation and export rejection. Disclosure reviewer must assess differencing. |
 
+## Recovery and independent verification
+
+The [original review revision](https://github.com/AdamCankaya/PhDNeural/commit/9cce3e6dd25daee856235e51484beb0041553807) merged through [#519](https://github.com/AdamCankaya/PhDNeural/pull/519). All real-data counts above are historical acquisition evidence. This follow-up used fabricated inputs exclusively. The [independent comparison](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7945850198) tied the earlier A revision to B 4472be7 and C 4ceba33 at 9fd2040, with the same Git tree as [#553](https://github.com/AdamCankaya/PhDNeural/pull/553). It does not cover this follow-up.
+
+| Evidence | Verified engineering scope | Still required |
+|---|---|---|
+| [General inventory](../../src/data/adapters/brca/inventory.py) and [tests](../../tests/test_brca_inventory.py) | Validate page offset/count and total, open records and relationships on receipt and restart, conflicting case identities, unsafe components, duplicate files and checksums. | Atlas maintains this auxiliary inventory. Its counts and self-checksummed checkpoint cannot establish the release, identity or eligibility of the research cohort. The pinned audit uses snapshot.py and assay.py. |
+| [Recovery rehearsal and independent procedure](brca_recovery.md) | A synthetic original, separate copy and fresh restore matched a detached tree digest. Offline replay rederived the parent. Changed, missing and additional files failed the copy check. | Custodian to establish independently protected original evidence, backup, encryption, ACL and retention controls. Sentinel to repeat synthetic checks at the submitted SHA and arrange a separately authorized restoration and replay. |
+| [Clinical and statistical review](../../experiments/brca/A2_SCIENTIFIC_REVIEW.md) | Recorded eligibility and label lineage remain provisional. The endpoint and downstream inputs are unchanged. The corrected assay software requires a new independent verification record. | Investigator and Clara coordinate the human decisions. Protected case-to-specimen reconciliation and technical confounding checks remain open. |
+
+The five [P0 conditions](https://github.com/AdamCankaya/PhDNeural/issues/520) remain open. Require lifecycle isolation, verified lineage at each boundary, zero contamination, mandatory denial tests and independent authorization and release controls. A match here confers no right to access data, form a partition, train or export.
+
 ## Other Spring sources · metadata only
 
 Reviewed on 21 December 2026 under the [inventory](cohort_inventory.md). Counts below are GEO sample entries, potentially repeated and unrelated to BRCA. The public GEO series text queries used `targ=self&form=text&view=brief` and counted `!Series_sample_id` entries. No sample-level downloads or eligibility decisions for these studies.
@@ -35,4 +47,6 @@ Reviewed on 21 December 2026 under the [inventory](cohort_inventory.md). Counts 
 
 ## Acceptance decision
 
-Accept the technical inventory for scientific review. No inference of independent P0 clearance follows from these local tests. Reproduce the original audit in an authorized, isolated environment using the register, compare all source and policy pins and document the private verification result. A revised release, evidence mismatch or policy change requires a separate reviewed snapshot or version. Preserve the original.
+**Blocked pending independent retest and authorized source review.** The earlier standalone checks missed a [High receipt-origin defect](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-7975421543). [Verification patch 1.0.1](../../experiments/brca/SOURCE_BINDING.md#star-receipt-verification-patch-101-23-december-2026-utc) requires rejection before reading cached assay bytes. The Atlas run of [Sentinel's unchanged probe](https://github.com/AdamCankaya/PhDNeural/blob/5c68cb93884562edbfec418246432da726cb24e1/BASIL/verification/receipt_origin.py) passed both valid controls and eight synthetic denials. Sentinel must rerun independently at the new SHA. Historical software evidence cannot be promoted to this revision.
+
+Reproduce the original audit in an authorized, isolated environment using the register, compare all source and policy pins and document the private verification result. A revised release, evidence mismatch or policy change requires a separate reviewed snapshot or version. Preserve the original.

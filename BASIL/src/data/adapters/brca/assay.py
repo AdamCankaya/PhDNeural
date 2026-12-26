@@ -4,8 +4,11 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import re
+import stat
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 from uuid import UUID
 
@@ -112,13 +115,52 @@ def verify(row, data):
         raise ValueError("Size or GDC checksum mismatch")
 
 
+def _identity(info):
+    if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+            or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+        raise ValueError("Linked or special acquisition evidence")
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns
+
+
+def _stable_bytes(path, limit, identity):
+    # Use no-follow where available. Verify the opened handle before reading on
+    # every platform, including Windows, then check the handle and path again.
+    def opener(name, flags):
+        return os.open(name, flags | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+
+    if identity[2] > limit:
+        raise ValueError("Oversized cached file")
+    with open(path, "rb", opener=opener) as stream:
+        if _identity(os.fstat(stream.fileno())) != identity:
+            raise ValueError("Acquisition evidence changed before read")
+        raw = stream.read(limit + 1)
+        if (len(raw) != identity[2] or _identity(os.fstat(stream.fileno())) != identity
+                or _identity(path.lstat()) != identity):
+            raise ValueError("Acquisition evidence changed during read")
+    return raw
+
+
 def read_file(path, row):
-    if path.stat().st_size != row["file_size"]:
-        raise ValueError("Unexpected cached file size")
-    with path.open("rb") as stream:
-        raw = stream.read(row["file_size"] + 1)
+    raw = _stable_bytes(path, row["file_size"], _identity(path.lstat()))
     verify(row, raw)
     return raw
+
+
+def _checked_receipt(raw: bytes, expected: dict) -> dict:
+    """Check the complete canonical record against listing evidence before TSV use."""
+    receipt = json.loads(raw)
+    if not isinstance(receipt, dict):
+        raise ValueError("File receipt mismatch")
+    when = receipt.get("retrieved_utc")
+    digest = receipt.get("sha256")
+    if (not isinstance(when, str) or not isinstance(digest, str)
+            or not re.fullmatch("[0-9a-f]{64}", digest)
+            or raw != encode(dict(expected, retrieved_utc=when, sha256=digest))):
+        raise ValueError("File receipt mismatch")
+    timestamp = datetime.fromisoformat(when)
+    if timestamp.tzinfo != timezone.utc or when != timestamp.isoformat():
+        raise ValueError("Invalid file receipt timestamp")
+    return receipt
 
 
 def acquire(root: Path, row, offline=False, get=retrieve):
@@ -127,23 +169,35 @@ def acquire(root: Path, row, offline=False, get=retrieve):
     url = API + "data/" + key
     path = root / "star" / (key + ".tsv")
     stamp = path.with_suffix(".receipt")
-    if not path.exists():
-        if offline or stamp.exists():
-            raise ValueError("Missing archived TSV")
-        data = get(url, row["file_size"])
-        verify(row, data)
-        archive(path, data)
-    else:
-        data = read_file(path, row)
-    evidence = dict(file_id=key, file_name=row["file_name"], version=row.get("version"),
+    # Source identity comes from the GDC adapter and checked listing, never the cache.
+    expected = dict(file_id=key, file_name=row["file_name"], version=row.get("version"),
                     data_release=row.get("data_release"), workflow=row["analysis"], url=url,
-                    md5=row["md5sum"], sha256=sha(data), size=len(data), status="verified")
-    if not stamp.exists():
-        if offline:
-            raise ValueError("Missing file receipt")
-        archive(stamp, encode(dict(evidence, retrieved_utc=now(), origin="GDC")))
-    receipt = json.loads(stamp.read_bytes())
-    if not receipt.get("retrieved_utc") or any(receipt[k] != v for k, v in evidence.items()):
+                    md5=row["md5sum"], size=row["file_size"], status="verified", origin="GDC")
+    if stamp.is_symlink() or path.is_symlink():
+        raise ValueError("Linked acquisition evidence")
+    if stamp.exists():
+        stamp_id = _identity(stamp.lstat())
+        encoded = _stable_bytes(stamp, 1_048_576, stamp_id)
+        receipt = _checked_receipt(encoded, expected)
+        if not path.is_file():
+            raise ValueError("Missing archived TSV")
+        file_id = _identity(path.lstat())
+        data = read_file(path, row)
+        if (receipt["sha256"] != sha(data) or _identity(path.lstat()) != file_id
+                or _stable_bytes(stamp, 1_048_576, stamp_id) != encoded):
+            raise ValueError("File receipt mismatch")
+        return receipt
+
+    # An orphan TSV has no verified origin. Never mint a receipt from cached bytes.
+    if offline or path.exists():
+        raise ValueError("Missing file receipt")
+    data = get(url, row["file_size"])
+    verify(row, data)
+    receipt = dict(expected, retrieved_utc=now(), sha256=sha(data))
+    encoded = encode(receipt)
+    archive(path, data)
+    archive(stamp, encoded)
+    if _stable_bytes(stamp, 1_048_576, _identity(stamp.lstat())) != encoded:
         raise ValueError("File receipt mismatch")
     return receipt
 

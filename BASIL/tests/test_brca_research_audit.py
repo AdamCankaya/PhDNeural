@@ -3,6 +3,7 @@ import copy
 import hashlib
 import io
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -15,7 +16,7 @@ BASIL = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASIL / "src"), str(BASIL / "scripts")]
 import audit_brca_preview as cli  # noqa: E402
 import verify_brca_source as boundary  # noqa: E402
-from data.adapters.brca import assay, provenance, snapshot  # noqa: E402
+from data.adapters.brca import assay, inventory, provenance, snapshot  # noqa: E402
 from data.adapters.brca.fixture_parent import fixture_parent, verify_fixture_parent  # noqa: E402
 from data.adapters.brca.endpoint import EXPERIMENT  # noqa: E402
 from data.adapters.brca.feasibility import (  # noqa: E402
@@ -147,6 +148,79 @@ class ResearchTests(unittest.TestCase):
                         dict(file_size=-1), dict(file_size=16_000_001), dict(file_size=True)]:
             with self.assertRaises(ValueError):
                 assay.acquire(self.root, dict(self.row, **changed), get=None)
+
+    def test_receipt_origin_is_strictly_bound_before_use_or_rewrite(self):
+        """Fabricated GDC listing and bytes. No replacement retrieval is permitted."""
+        data = synthetic_tsv()
+        original = assay.acquire(self.root, self.row, get=lambda *_: data)
+        stamp = next(self.root.rglob("*.receipt"))
+        path = next(self.root.rglob("*.tsv"))
+        stamped = stamp.read_bytes()
+        self.assertEqual(original["origin"], "GDC")
+        self.assertEqual(original["url"], snapshot.API + "data/" + self.row["file_id"])
+
+        def no_fetch(*args):
+            self.fail("Unexpected replacement download")
+
+        altered = {
+            "absent": {k: v for k, v in original.items() if k != "origin"},
+            "empty": dict(original, origin=""),
+            "synthetic": dict(original, origin="synthetic"),
+            "unknown": dict(original, origin="unverified"),
+            "null": dict(original, origin=None),
+            "malformed_time": dict(original, retrieved_utc="not-a-time"),
+            "naive_time": dict(original, retrieved_utc="2026-01-01T00:00:00"),
+            "other_source": dict(original, url="https://example.invalid/other"),
+            "wrong_workflow": dict(original, workflow={}),
+            "extra": dict(original, approved=True),
+            "wrong_type": dict(original, size=float(original["size"])),
+            "malformed": [],
+        }
+        for offline in (True, False):
+            with self.subTest(offline=offline, case="valid"):
+                self.assertEqual(assay.acquire(self.root, self.row, offline, no_fetch), original)
+            for name, forged in altered.items():
+                with self.subTest(offline=offline, case=name):
+                    raw = snapshot.encode(forged)
+                    stamp.write_bytes(raw)
+                    with (patch.object(assay, "read_file", side_effect=AssertionError("TSV used")),
+                          patch.object(assay, "archive", side_effect=AssertionError("rewrite")),
+                          self.assertRaises(ValueError)):
+                        assay.acquire(self.root, self.row, offline, no_fetch)
+                    self.assertEqual(stamp.read_bytes(), raw)
+                    self.assertEqual(path.read_bytes(), data)
+                    stamp.write_bytes(stamped)
+            with self.subTest(offline=offline, case="wrong_digest"):
+                stamp.write_bytes(snapshot.encode(dict(original, sha256="0" * 64)))
+                with self.assertRaisesRegex(ValueError, "receipt mismatch"):
+                    assay.acquire(self.root, self.row, offline, no_fetch)
+                stamp.write_bytes(stamped)
+            with self.subTest(offline=offline, case="orphan"):
+                stamp.unlink()
+                with self.assertRaisesRegex(ValueError, "Missing file receipt"):
+                    assay.acquire(self.root, self.row, offline, no_fetch)
+                self.assertFalse(stamp.exists())
+                self.assertEqual(path.read_bytes(), data)
+                stamp.write_bytes(stamped)
+
+    def test_replacement_between_validation_and_open_rejected(self):
+        data = synthetic_tsv()
+        assay.acquire(self.root, self.row, get=lambda *_: data)
+        for suffix in ("receipt", "tsv"):
+            with self.subTest(suffix=suffix):
+                target = next(self.root.rglob("*." + suffix))
+                replacement = target.with_suffix(".other")
+                replacement.write_bytes(target.read_bytes())
+                real_open = assay.os.open
+
+                def swap_then_open(name, flags):
+                    if Path(name) == target and replacement.exists():
+                        replacement.replace(target)
+                    return real_open(name, flags)
+
+                with (patch.object(assay.os, "open", side_effect=swap_then_open),
+                      self.assertRaisesRegex(ValueError, "changed before read")):
+                    assay.acquire(self.root, self.row, offline=True)
 
     def test_oversized_response_is_bounded(self):
         class Stream(io.BytesIO):
@@ -303,6 +377,49 @@ class ResearchTests(unittest.TestCase):
             self.dx["ajcc_pathologic_n"] = "N1mi"
             with self.assertRaises(ValueError):
                 cli.audit(self.root, "replay")
+
+    def test_synthetic_backup_restore_exact_inventory_and_offline_replay(self):
+        """A fabricated snapshot can be copied, restored and verified offline."""
+        data = synthetic_tsv()
+        axis_digest = snapshot.sha(b"\n".join(assay.gene_axis(data)))
+        assay.acquire(self.root, self.row, get=lambda *_: data)
+        (self.root / "metadata.json").write_bytes(b'{"release":"fixture"}')
+        project = {"pagination": {"total": 1}, "aggregations": {"data_category": {"buckets": []}}}
+        with (patch("socket.create_connection", side_effect=AssertionError("network")),
+              patch.object(cli, "metadata", return_value=([self.case], [self.row])),
+              patch.object(cli, "dictionaries", return_value={}),
+              patch.object(cli, "project_totals", return_value=(project, {})),
+              patch.object(cli, "PRIVATE", self.root.parent.parent),
+              patch.object(cli, "AXIS", axis_digest), self.simulated_source(axis_digest),
+              patch.object(snapshot, "retrieve", side_effect=AssertionError("network"))):
+            self.assertEqual(cli.audit(self.root, "acquire"), {})
+            # Seal the completed original, before either copy. Keep the pin outside both.
+            trusted = inventory.recovery_digest(self.root)
+            lineage = json.loads((self.root / "audit.json").read_bytes())["evidence"]["lineage"]
+            work = self.root.parent.parent
+            backup = work / "backup"
+            restored = work / "restore" / "research" / self.root.name
+            shutil.copytree(self.root, backup)
+            inventory.verify_recovery_copy(backup, trusted)
+            shutil.copytree(backup, restored)
+            inventory.verify_recovery_copy(restored, trusted)
+            with patch.object(cli, "PRIVATE", restored.parent.parent):
+                self.assertIsNone(boundary.verify_audit_parent(restored.name, lineage))
+            inventory.verify_recovery_copy(restored, trusted)
+            inventory.verify_recovery_copy(self.root, trusted)
+
+            # Never recreate missing evidence or use the restored copy as its own anchor.
+            for i, mutate in enumerate((
+                lambda p: (p / "metadata.json").write_bytes(b"altered"),
+                lambda p: (p / "extra").write_bytes(b"unexpected"),
+                lambda p: next((p / "star").glob("*.tsv")).unlink(),
+                lambda p: (p / "audit.json").unlink(),
+            )):
+                with self.subTest(damage=i):
+                    damaged = shutil.copytree(backup, work / f"damaged-{i}")
+                    mutate(damaged)
+                    with self.assertRaisesRegex(ValueError, "Missing recovery|inventory mismatch"):
+                        inventory.verify_recovery_copy(damaged, trusted)
 
     def simulated_source(self, axis_digest):
         # Test-only trust root for independently fabricated records, never a CLI option.
