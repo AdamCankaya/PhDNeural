@@ -11,6 +11,7 @@ from .authority import DOMAIN, REPO, approval, statement
 from .core import parse
 from .ledger import require
 from .policy import validate
+from .governance import check_payload, records
 
 
 def command(*args):
@@ -36,8 +37,14 @@ def main():
     if args.operation == "request":
         payload = parse(Path(args.input).read_text(encoding="utf8"))
         reg = parse(Path("BASIL/docs/agents/agent_registry.json").read_text(encoding="utf8"), 100000)
-        validate(payload, actor, principals, sha, reg)
-        require(payload["parent"] is None)
+        if "kind" in payload:
+            require(policy.get("governance_receipts") is True)
+            check_payload(payload, actor, principals, sha)
+            records(Path.cwd(), payload, reg)
+        else:
+            require(not policy.get("governance_receipts"))
+            validate(payload, actor, principals, sha, reg)
+            require(payload["parent"] is None)
     else:
         require(str(uuid.UUID(args.input)) == args.input)
         payload = {"session": args.input}
