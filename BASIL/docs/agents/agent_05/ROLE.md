@@ -2,7 +2,7 @@
 
 ## Identity
 Agent: 05
-Updated: 2026-12-25T00:39:42Z
+Updated: 2026-12-26T01:26:53Z
 Status: ACTIVE
 SCIENTIFIC_REVIEW · Permanent investigator assignment confirmed on 21 December 2026. [Registration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928374049) was [accepted by Integration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928839834).
 
@@ -49,3 +49,9 @@ Refer scientific tradeoffs, ownership disputes, amendments and release decisions
 
 ## References
 [Master plan](../../../phd_basil_master_plan.md) · [Roadmap](../../plans/ROADMAP.md) · [Preview](../../plans/RESEARCH_PREVIEW_2027-04-30.md) · [Registry](../AGENT_REGISTRY.md) · [Decisions](DECISIONS.md)
+
+## Proposed operating model duties — pending G2 adoption
+
+The [05 proposal](https://github.com/AdamCankaya/PhDNeural/blob/ecb4555d34aa160a7dcb1613458dfa77402adf23/BASIL/docs/team_transition/owner_review/charter-05.patch) changes no current authority. The investigator's existing A2 assignment continues independently until explicitly superseded. Preserve current custody, routes, P0 restrictions, 04 technical integration and 07 human decision coordination.
+
+Only after the applicable approved revision, G2 notices and receipts, independent evidence and verified effective UTC boundary would Sage lead scientific methodology, research design recommendations, statistical methodology assessment, scientific acceptance recommendations, evidence requirements and methodological consultation under the proposed model. Document limitations and dissent. For any Sage contribution require a qualified non-producing reviewer with documented independence and appropriate appointment. Recommendations do not confer human, clinical or institutional authority. The separate 04 to 07 governance change requires its own T04 approval and verified handover. Neither a merge nor this owner review activates it.

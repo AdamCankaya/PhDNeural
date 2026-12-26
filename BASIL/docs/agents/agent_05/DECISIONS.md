@@ -160,3 +160,25 @@ Consequences: Conditional methods work, incomplete engineering, blocked endpoint
 Authority: Investigator appointment for A2 only. No change to permanent ownership, posting routes or specialist qualifications.
 Approval: No clinical approval, endpoint freeze, protected work, dispatch, merge or release.
 Supersedes: NONE
+
+### A05-DEC-0015
+Date: 2026-12-25 UTC
+Context: [Adam’s request](https://github.com/AdamCankaya/PhDNeural/pull/567#issuecomment-8080710041) confirms A2 leadership. [Prior check gap resolved](https://github.com/AdamCankaya/PhDNeural/pull/567#issuecomment-8080657658) on bb3dae1324306b559cb0e03028f2f3bde3c5cb39. Sentinel confirmed six software fingerprints, eight fabricated denials and two controls in [8081151901](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081151901).
+Decision: Keep the published scientific package unchanged. Apply [scope correction](https://github.com/AdamCankaya/PhDNeural/pull/523#issuecomment-8080511436) to the historical engineering holds for Sentinel only. Preserve R8. Preserve A05-DEC-0014 as historical. Track outstanding evidence separately. At e5a2b2e6674594ec438fe1a4eb5808a471981aef the A/B/I merge parents match. Endpoint artifacts and helper, B data contract, C SAP and verification documents match their respective reviewed pins.
+Alternatives: If a pre-staging use case is essential, require verified prior assay availability or redesign. Do not reinterpret missing dates or an original count match as evidence.
+Evidence: [Atlas response](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8050988861), [delta request](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081218662), [Ada receipt](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081214128), [Max receipt](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081255610), [Clara receipt](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8081204985) and [workbook reconciliation](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8081233909).
+Consequences: Count overlapping PI review time once. [D05/D18](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081385003) remain conditional. Reported synthetic parity and the main checks cannot validate the full assay or support floors. Preserve 006 separately. [R19 and R20](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081437633) stay open. Independently reproduced the fabricated pooled and within-fold reversal and four arithmetic support cases. No inference of power or model superiority. Separate methodology, pathology, statistical, institutional and release decisions. No private workbook here.
+Authority: Adam’s scoped direction for 04 only. Other approvals remain separate.
+Approval: No scientific acceptance, research, partition, test access or release.
+Supersedes: NONE
+
+### A05-DEC-0016
+Date: 2026-12-25 UTC
+Context: Owner review of [#585 ecb4555](https://github.com/AdamCankaya/PhDNeural/pull/585#issuecomment-8081251768) merged in fcd4e1c782e6694056801c4573acf7acac045215 and proposed transition [#586](https://github.com/AdamCankaya/PhDNeural/pull/586) at 6a02403ffe2afdf5bc16e1c44ebc2c390b76af61.
+Decision: Record proposed 05 duties conditionally. Require revision-bound evidence, effective time and applicable G2 receipts. Keep the existing A2 appointment independent of broader governance.
+Alternatives: Decline immediate activation, transfer by timing alone or participation as an independent reviewer of Sage-produced material.
+Evidence: Byte-preserving git apply --check --whitespace=error of charter-05.patch succeeded on f3ba4a5dbb3d16671a17a10b9a79c4e6e6f29e19. Reconciled wording in ROLE.md. [T03 mandate](https://github.com/AdamCankaya/PhDNeural/pull/585#issuecomment-8080687988) belongs to the Architect.
+Consequences: 04 retains adoption accountability and integration. 07 retains human evidence coordination. No new posting permissions, automation, advisory session or reviewer appointment. Recheck the approved subject, release, receipt, separate T04 authorization and rollback evidence before any governance transition.
+Authority: Investigator-authorized owner review only.
+Approval: No formal adoption or independent transition audit.
+Supersedes: NONE
