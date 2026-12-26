@@ -134,7 +134,16 @@ class Ledger:
         t, limits = self.clock(), self.limits
         rid, role = q["request_id"], q["target"]
         jobs = s["requests"]
-        require(s["disabled"] is False and run)
+        # A GitHub run ID is the idempotency key for the whole ledger, not
+        # merely for one request. Reusing it would make active() and finish()
+        # ambiguous across otherwise distinct request records.
+        valid_run = (isinstance(run, str)
+                     and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", run)
+                     and not (run.isdecimal() and (run == "0" or run.startswith("0")))
+                     and run not in {".", ".."})
+        require(s["disabled"] is False and valid_run)
+        require(all(a.get("run") != run for j in jobs.values()
+                    for a in j.get("attempts", [])))
         require(s["owners"].get(role, {}).get("kind") == "released")
         active = [j for j in jobs.values() if j["status"] == "running"]
         require(len(active) < limits["concurrent"])
