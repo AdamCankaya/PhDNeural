@@ -1,16 +1,13 @@
-.git
-.gitignore
-**/__pycache__
-**/*.pyc
-**/.pytest_cache
-data/
-# Exclude docs from context, but keep smoke pins needed by Dockerfile COPY.
-docs/
-!docs/data/
-!docs/data/smoke_expected.json
-*.html
-.env
-bio-nas_github_sync.config.json
-basil_github_sync.config.json
-.bio-nas_*.json
-.basil_*.json
+# Allow only the input-free smoke runtime into the build context.
+**
+!docker/
+!docker/Dockerfile
+!docker/entrypoint.sh
+!scripts/
+!scripts/run_integrity.py
+!src/
+!src/integrity/
+!src/integrity/__init__.py
+!src/integrity/demo.py
+!src/integrity/storage.py
+!src/integrity/gate.py

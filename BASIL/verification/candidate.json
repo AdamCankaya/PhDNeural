@@ -1,0 +1,21 @@
+{
+  "schema": "basil-integration/2",
+  "main": "fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a",
+  "controls": "5c6b81519bf0f48afb8a463e8e0880eea12999f0",
+  "base": "04c56753d59aca772ce1c71de789efb01d35f948",
+  "tracks": {
+    "A": "9aa79615fac5a21e0a1edcc88379a4e1fab69ccf",
+    "B": "45733ec0a79fd0c9116429bd5f4ba286f30a656d",
+    "C": "f4e1d569a6756f944e326c7b441f17be4c56b50b"
+  },
+  "contracts": {
+    "endpoint": "1.0.0",
+    "provenance": "1.0.0",
+    "archive": "1.0.0",
+    "fold": "1.0.0",
+    "evaluation": "1.0.0",
+    "c_replay": "1.1.0",
+    "completion": "c-completion/1"
+  },
+  "governance": "c29347ed81eded09c958b183931fb6f0495f5772"
+}
