@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import governance_drift as drift
 import governance_lifecycle as lifecycle
+import governance_transfer as transfer
 from validate_agent_continuity import validate as continuity
 
 DOCS = Path("BASIL/docs/agents")
@@ -45,32 +46,38 @@ def receipt_errors(root, data, base):
     The live reviewer, identity and scope must be confirmed outside this offline tool.
     Never accept a name, link or a receipt submitted in the same candidate.
     """
-    required = []
-    for change in data["changes"]:
-        review = change.get("authority_review")
-        if review:
-            required.append((change["id"], "authority", review["reviewer"], change["revision"],
-                             change["approval"], review["receipt"]))
-        for row in change["agents"]:
-            if row["status"] == "VERIFIED":
-                required.append((change["id"], row["id"], row["reviewer"], change["revision"],
-                                 row["implementation"], row["verification"]))
+    required = transfer.required_reviews(data)
     if not required:
         return []
     path = (DOCS / "review_receipts.json").as_posix()
     if not git(root, "ls-tree", "--name-only", base, "--", path):
         return ["independent reviewer receipts absent from trusted base"]
     records = json.loads(git(root, "show", base + ":" + path), object_pairs_hook=unique)
-    if not isinstance(records, list):
-        return ["invalid independent review receipts"]
-    errors = []
-    for cid, owner, peer, revision, subject, url in required:
-        expected = dict(change=cid, owner=owner, reviewer=peer, revision=revision,
-                        subject=subject, receipt=url)
-        if (not isinstance(url, str) or "#pullrequestreview-" not in url
-                or records.count(expected) != 1):
-            errors.append(f"{cid} {owner} lacks an independently recorded reviewer receipt")
-    return errors
+    return transfer.match_reviews(required, records)
+
+
+def transfer_history_errors(root, data, base):
+    """Prevent silent deletion, reuse of a retired transfer or a fictional predecessor."""
+    path = DOCS / "governance_transfer.json"
+    known = git(root, "ls-tree", "--name-only", base, "--", path.as_posix())
+    if not (root / path).exists():
+        return ["governance transfer cannot be removed to restore a previous owner"] if known else []
+    candidate = read(root / path)
+    if not isinstance(candidate, dict):
+        return ["invalid governance transfer record"]
+    prior_id, prior_owner = "GOV-2026-002", "04"
+    if known:
+        prior = json.loads(git(root, "show", base + ":" + path.as_posix()), object_pairs_hook=unique)
+        if prior == candidate:
+            return []
+        prior_id, prior_owner = prior["change_id"], prior["owner"]
+        if candidate.get("effective_utc", "") <= prior["effective_utc"]:
+            return ["governance transfer must advance the effective time"]
+    change = next((c for c in data["changes"] if c["id"] == candidate.get("change_id")), None)
+    if (candidate.get("previous_owner") != prior_owner or not change
+            or prior_id not in change["supersedes"] or change["id"] == prior_id):
+        return ["governance transfer must supersede the effective assignment from the trusted base"]
+    return []
 
 
 def history_errors(root, data, base):
@@ -175,7 +182,11 @@ def evaluate(root, *, base=None, write=False):
                 # Accepted role evidence can still live on a pending role PR.
                 debts.append(row["id"] + ": accepted role evidence needs integration on this checkout")
     paths = []
-    errors.extend(receipt_errors(root, data, base or git(root, "rev-parse", "HEAD")))
+    trusted = base or git(root, "rev-parse", "HEAD")
+    if not lifecycle.SHA.fullmatch(trusted):
+        return ["comparison base must be a full Git commit"], [], []
+    errors.extend(receipt_errors(root, data, trusted))
+    errors.extend(transfer_history_errors(root, data, trusted))
     if not base and any(c["status"] == "COMPLETE" for c in data["changes"]):
         errors.extend(history_errors(root, data, git(root, "rev-parse", "HEAD")))
     if base:

@@ -2,7 +2,7 @@
 
 Use this guide to route questions to the permanent role responsible for the work. The investigator retains project leadership and scientific decisions, subject to supervisory, clinical and institutional authority. Contact Agent 04 for engineering progress and Agent 07 for research readiness and approval requirements.
 
-Agent 07 is registered for governance coordination. Send an approved change once to Agent 04 for distribution, tracking and independent verification. Use the [organization and registry](ORGANIZATIONAL_STRUCTURE.md), [authority matrix](RESPONSIBILITY_MATRIX.md) and [communication routes](COMMUNICATION_MATRIX.md) to identify dependencies.
+Agent 07 is registered for governance coordination. The sole adoption coordinator is Agent 04 until the independently verified G2 handover takes effect at the approved revision and UTC time, then Agent 07. The coordinator distributes approved changes, tracks responses and implementation, and arranges independent verification for seven operational roles and a separate restricted 08 advisory record. Agent 04 retains technical integration and shared edit sequencing. Nobody certifies their own work. Send the change once to that coordinator. Route urgent safety holds immediately to the relevant authorities. Use the [organization and registry](ORGANIZATIONAL_STRUCTURE.md), [authority matrix](RESPONSIBILITY_MATRIX.md) and [communication routes](COMMUNICATION_MATRIX.md) to identify dependencies.
 
 ## Who to contact
 

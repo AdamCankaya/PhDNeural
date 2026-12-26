@@ -6,9 +6,16 @@ import argparse
 import json
 import posixpath
 import re
+import sys
 from datetime import datetime
 from itertools import combinations
 from pathlib import Path
+
+if __package__:
+    from .governance_transfer import validate_transfer
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from governance_transfer import validate_transfer
 
 ROOT = Path(__file__).resolve().parents[2]
 ROLE_HEADINGS = ("Identity", "Mission", "Phase", "Scope and exclusions", "Ownership", "Policies", "Verification", "Dependencies", "Investigator approval", "Deliverables", "References")
@@ -122,9 +129,9 @@ def _registry(base, root, errors):
     if streams != [f"STREAM-{s}-{i:02}" for s, count in (("A", 7), ("B", 8)) for i in range(1, count+1)]:
         errors.append("invalid operational stream IDs")
     rows = _rows(docs["RESPONSIBILITY_MATRIX.md"])
-    if (len({r[0] for r in rows if r}) != 32 or len(rows) != 32
-            or not any(row[:3] == ["Permanent governance adoption", "04", "04"] for row in rows)):
+    if len({r[0] for r in rows if r}) != 32 or len(rows) != 32:
         errors.append("missing responsibility rows")
+    validate_transfer(base / "governance_transfer.json", rows, errors)
     for row in rows:
         if (len(row) != 9 or not all(row) or row[1] not in ids or row[2] not in ids
                 or re.search(r"\b0[1-7]\b", row[5])
