@@ -2,7 +2,7 @@
 
 The Council is an optional investigator-centred format for consequential research questions. It gathers independent perspectives and preserves uncertainty. It grants no scientific, institutional, ethical or research approval. Adam remains investigator and decision owner. Sentinel may coordinate only within authorized duties. Sage's review remains independent.
 
-## First proposed session
+## [First session · open](https://github.com/AdamCankaya/PhDNeural/discussions/540#discussioncomment-20645694)
 
 **Question:** What would make BASIL a genuinely original doctoral contribution?
 

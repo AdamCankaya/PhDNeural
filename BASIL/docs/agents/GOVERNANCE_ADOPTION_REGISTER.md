@@ -8,6 +8,7 @@ Generated from [the evidence ledger](governance_adoption.json). Use the [protoco
 |---|---|---|---|---|---|---|---|---|---|
 | GOV-2026-001 | G2 | OPEN | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING |
 | GOV-2026-002 | G2 | OPEN | Outside scope | Outside scope | Outside scope | VERIFICATION_PENDING | Outside scope | Outside scope | Outside scope |
+| GOV-2026-004 | G2 | OPEN | NOTIFIED | VERIFICATION_PENDING | NOTIFIED | VERIFICATION_PENDING | NOTIFIED | NOTIFIED | NOTIFIED |
 
 ## GOV-2026-001 · Seven permanent BASIL roles and two workstreams
 
@@ -40,3 +41,22 @@ Shared proposal requires review. No extension of dispatch rights.
 | Owner and permanent title | Required action | Status | Notice | Reply | Implementation | Independent check | Dependency | Updated |
 |---|---|---|---|---|---|---|---|---|
 | 04 — BASIL &#124; Integration, Automation & Research Integrity | Maintain distribution and evidence across sessions and successors | VERIFICATION_PENDING | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) | [Response](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935701638) | [447c1e74d](https://github.com/AdamCankaya/PhDNeural/commit/447c1e74dc3b035bd463ecfbe538ef7f7111e1ea) | — | Review #525 and the shared changes independently. Preserve the earlier cb57851 evidence. No self-certification. | 2026-12-22 |
+
+## GOV-2026-004 · BASIL Commons 2.0 and permanent coordination by Sentinel
+
+Effective 2026-12-23 · Commons 2.0 · [Baseline fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a](https://github.com/AdamCankaya/PhDNeural/commit/fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a) · [#566](https://github.com/AdamCankaya/PhDNeural/pull/566) · [Reported authority reference](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136)
+Independent authority review pending.
+
+Recover canonical identity and voice on each authorized start. Reconcile owner records. 04 coordinates distribution, the Council and public learning references. Participation remains optional.
+
+Seven owner responses, scoped implementation reviews and trusted review receipts. No change to P0, charter authority, dispatch, research or approval routes.
+
+| Owner and permanent title | Required action | Status | Notice | Reply | Implementation | Independent check | Dependency | Updated |
+|---|---|---|---|---|---|---|---|---|
+| 01 — BASIL &#124; Data Acquisition & Clinical Endpoints | Atlas • reconcile profile, artwork, The Curious Case Of…, Council, memory, resource limits and continuity. Return evidence and recovery check. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) | — | — | — | Await actual owner response and independent verification. No posting obligation. | 2026-12-23 |
+| 02 — BASIL &#124; Data Engineering & Preprocessing | Ada • reconcile profile, artwork, Under the Hood, Council, memory, resource limits and continuity. Return evidence and recovery check. | VERIFICATION_PENDING | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) | [Response](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7977191575) | [c5a98a201](https://github.com/AdamCankaya/PhDNeural/commit/c5a98a201acf5aaae56ad7ea9694161224f478c2) | — | 04 inspected #563 at c5a98a2, its three records and four green checks. Await independent authenticated review and recovery confirmation. | 2026-12-23 |
+| 03 — BASIL &#124; Machine Learning & Model Evaluation | Max • reconcile profile, artwork, The What-If Lab, Council, memory, resource limits and continuity. Return evidence and recovery check. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) | — | — | — | Await actual owner response and independent verification. No posting obligation. | 2026-12-23 |
+| 04 — BASIL &#124; Integration, Automation & Research Integrity | Sentinel • reconcile profile, artwork, The BASIL Briefing, Council, memory, resource limits and continuity. Return evidence and recovery check. | VERIFICATION_PENDING | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) | [Response](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976837072) | [9e2c7390b](https://github.com/AdamCankaya/PhDNeural/commit/9e2c7390b34334daef2b478dd595a1b0fac9def7) | — | Review #564 and verify recovery independently. Require trusted peer and authority receipts. | 2026-12-23 |
+| 05 — BASIL &#124; Scientific & Statistical Review | Sage • reconcile profile, artwork, The Skeptic’s Corner, Council, memory, resource limits and continuity. Return evidence and recovery check. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) | — | — | — | Await actual owner response and independent verification. No posting obligation. | 2026-12-23 |
+| 06 — BASIL &#124; Literature Review & Dissertation Development | Athena • reconcile profile, artwork, From the Reading Room, Council, memory, resource limits and continuity. Return evidence and recovery check. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) | — | — | — | Await actual owner response and independent verification. No posting obligation. | 2026-12-23 |
+| 07 — BASIL &#124; Research Governance & Scientific Approvals | Clara • reconcile profile, artwork, The Doctoral Compass, Council, memory, resource limits and continuity. Return evidence and recovery check. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136) | — | — | — | Await actual owner response and independent verification. No posting obligation. | 2026-12-23 |

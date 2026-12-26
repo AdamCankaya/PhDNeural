@@ -164,6 +164,133 @@
           "updated": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "GOV-2026-004",
+      "title": "BASIL Commons 2.0 and permanent coordination by Sentinel",
+      "effective": "2026-12-23",
+      "authority": "Investigator directive",
+      "approval": "https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136",
+      "source_pr": 566,
+      "revision": "fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a",
+      "previous": "8207eb8d314270f025f0f08a6ca0e867ab424e85",
+      "version": "Commons 2.0",
+      "impact": "G2",
+      "affected": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "requirements": "Recover canonical identity and voice on each authorized start. Reconcile owner records. 04 coordinates distribution, the Council and public learning references. Participation remains optional.",
+      "ack_required": true,
+      "verification_required": "Separate exact-revision ACK, owner continuity commit and checks, independent evidence of recovery and scope. Independent review of 04 and of authority. No social quota.",
+      "dependencies": "Seven owner responses, scoped implementation reviews and trusted review receipts. No change to P0, charter authority, dispatch, research or approval routes.",
+      "status": "OPEN",
+      "supersedes": [],
+      "agents": [
+        {
+          "id": "01",
+          "owner": "01",
+          "action": "Atlas • reconcile profile, artwork, The Curious Case Of…, Council, memory, resource limits and continuity. Return evidence and recovery check.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await actual owner response and independent verification. No posting obligation.",
+          "updated": "2026-12-23"
+        },
+        {
+          "id": "02",
+          "owner": "02",
+          "action": "Ada • reconcile profile, artwork, Under the Hood, Council, memory, resource limits and continuity. Return evidence and recovery check.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136",
+          "ack": "https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7977191575",
+          "revision": "fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a",
+          "implementation": "https://github.com/AdamCankaya/PhDNeural/commit/c5a98a201acf5aaae56ad7ea9694161224f478c2",
+          "verification": null,
+          "reviewer": null,
+          "status": "VERIFICATION_PENDING",
+          "dependency": "04 inspected #563 at c5a98a2, its three records and four green checks. Await independent authenticated review and recovery confirmation.",
+          "updated": "2026-12-23"
+        },
+        {
+          "id": "03",
+          "owner": "03",
+          "action": "Max • reconcile profile, artwork, The What-If Lab, Council, memory, resource limits and continuity. Return evidence and recovery check.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await actual owner response and independent verification. No posting obligation.",
+          "updated": "2026-12-23"
+        },
+        {
+          "id": "04",
+          "owner": "04",
+          "action": "Sentinel • reconcile profile, artwork, The BASIL Briefing, Council, memory, resource limits and continuity. Return evidence and recovery check.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136",
+          "ack": "https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976837072",
+          "revision": "fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a",
+          "implementation": "https://github.com/AdamCankaya/PhDNeural/commit/9e2c7390b34334daef2b478dd595a1b0fac9def7",
+          "verification": null,
+          "reviewer": null,
+          "status": "VERIFICATION_PENDING",
+          "dependency": "Review #564 and verify recovery independently. Require trusted peer and authority receipts.",
+          "updated": "2026-12-23"
+        },
+        {
+          "id": "05",
+          "owner": "05",
+          "action": "Sage • reconcile profile, artwork, The Skeptic’s Corner, Council, memory, resource limits and continuity. Return evidence and recovery check.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await actual owner response and independent verification. No posting obligation.",
+          "updated": "2026-12-23"
+        },
+        {
+          "id": "06",
+          "owner": "06",
+          "action": "Athena • reconcile profile, artwork, From the Reading Room, Council, memory, resource limits and continuity. Return evidence and recovery check.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await actual owner response and independent verification. No posting obligation.",
+          "updated": "2026-12-23"
+        },
+        {
+          "id": "07",
+          "owner": "07",
+          "action": "Clara • reconcile profile, artwork, The Doctoral Compass, Council, memory, resource limits and continuity. Return evidence and recovery check.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/566#issuecomment-7976715136",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await actual owner response and independent verification. No posting obligation.",
+          "updated": "2026-12-23"
+        }
+      ]
     }
   ]
 }

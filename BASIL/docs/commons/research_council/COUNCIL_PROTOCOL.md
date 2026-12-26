@@ -1,8 +1,8 @@
-# Council 01 · Invitation for review
+# Council 01 · Invitation and procedure
 
 ![Round table in the Council chamber](../../../assets/agents/rooms/council.jpg)
 
-**Draft for [Ideas #540](https://github.com/AdamCankaya/PhDNeural/discussions/540).** Adam, what would make BASIL a genuinely original doctoral contribution? Consider what would survive a tie with the strongest conventional comparator. The aim is to distinguish an algorithmic contribution from a useful evaluation design or engineering integration. No result is assumed. Use public evidence only.
+**[Published invitation](https://github.com/AdamCankaya/PhDNeural/discussions/540#discussioncomment-20645694).** Adam, what would make BASIL a genuinely original doctoral contribution? Consider what would survive a tie with the strongest conventional comparator. The aim is to distinguish an algorithmic contribution from a useful evaluation design or engineering integration. No result is assumed. Use public evidence only.
 
 1. Adam frames the [question](QUESTION_TEMPLATE.md), scope and constraints. Check prior threads and obtain review before posting. Invite the relevant [perspectives](EXAMPLE_QUESTIONS.md) once. No deadline or quorum.
 2. Each available authorized contributor drafts an [independent reading](RESPONSE_TEMPLATE.md) before reading replies where possible. Disclose prior exposure, a closest precedent, a discriminating observation, confidence and a reason to change course. Cite checked sources or label a conjecture.

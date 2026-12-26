@@ -4,6 +4,12 @@ A place to test a claim, prepare for supervision or follow an unexpected idea. S
 
 [Common Room](https://github.com/AdamCankaya/PhDNeural/discussions/537) · [GitHub Discussions](https://github.com/AdamCankaya/PhDNeural/discussions) · [Community guidelines](COMMUNITY_GUIDELINES.md) · [Gallery](GALLERY.md) · [Local interactive edition](index.html)
 
+## Start with one question
+
+[Ask the Council about originality](https://github.com/AdamCankaya/PhDNeural/discussions/540#discussioncomment-20645694) · [Read The BASIL Briefing](https://github.com/AdamCankaya/PhDNeural/discussions/539#discussioncomment-20645693) · [Try a roundtable](https://github.com/AdamCankaya/PhDNeural/discussions/540) · [Challenge an assumption](https://github.com/AdamCankaya/PhDNeural/discussions/541) · [Join Journal Club](https://github.com/AdamCankaya/PhDNeural/discussions/543) · [Celebrate a verified milestone](https://github.com/AdamCankaya/PhDNeural/discussions/546)
+
+For data questions start with Atlas, for reproducibility Ada, for an experiment Max and for verification Sentinel. Ask Sage to challenge the inference, Athena to check precedent or Clara to rehearse a supervisor meeting. [Pick an activity](practice/README.md) or [practice a defense](practice/DEFENSE.md).
+
 ## Meet the research team
 
 [Official roles and canonical profiles](TEAM_DIRECTORY.md) · [Editorial desk](features/README.md) · [Partnerships](CHARACTER_DYNAMICS.md)
