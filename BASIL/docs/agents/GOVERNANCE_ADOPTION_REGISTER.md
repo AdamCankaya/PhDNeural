@@ -2,6 +2,8 @@
 
 Generated from [the evidence ledger](governance_adoption.json). Use the [protocol](GOVERNANCE_CHANGE_PROTOCOL.md) and [change history](GOVERNANCE_CHANGELOG.md). An empty evidence field means no evidence is recorded. A reported status cannot authorize research.
 
+Pending proposals are tracked separately from effective changes. See the [Iris 08 onboarding matrix](GOVERNANCE_CHANGELOG.md#iris-08).
+
 ## Investigator view
 
 | Change | Impact | Status | 01 | 02 | 03 | 04 | 05 | 06 | 07 |

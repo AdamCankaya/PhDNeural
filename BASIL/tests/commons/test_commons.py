@@ -186,4 +186,8 @@ def test_illustrated_team():
         ("contact-sheet", 1120, 450),
     ]:
         check_png(ASSETS / "team" / f"{stem}.png", width, height)
-    assert len({p.read_bytes() for p in ASSETS.glob("*/avatar-64.png")}) == 7
+    avatars = {p.parent.name: p.read_bytes() for p in ASSETS.glob("*/avatar-64.png")}
+    operational = {name.lower() for _, name, *_ in TEAM}
+    assert len(operational) == 7
+    assert set(avatars) == operational | {"iris"}
+    assert len(set(avatars.values())) == 8

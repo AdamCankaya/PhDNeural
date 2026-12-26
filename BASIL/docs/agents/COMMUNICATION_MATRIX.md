@@ -52,3 +52,17 @@ The [registry](agent_registry.json) defines A, B, C, INTEGRATION, SCIENTIFIC_REV
 ## Distribution of approved changes
 
 The investigator sends the decision once to 04. Agent 04 identifies affected roles, publishes one scoped request, collects numeric replies and links evidence in the [register](GOVERNANCE_ADOPTION_REGISTER.md). Affected roles return evidence or blockers to 04. Escalate unresolved conflicts to the investigator and require independent acceptance for 04. Keep BRCA cross-references on #520 and substantive governance replies on the authoritative PR.
+
+## Advisory route proposed for 08
+
+Only after [commissioning](IRIS_GATEWAY.md) can Iris converse directly on approved public Commons threads during authorized sessions. Today the gateway stays off. No issue, PR or #520 messaging by 08. These exchanges never assign work. An authorized operational sender carries formal BRCA outcomes through the existing #520 protocol.
+
+- **Atlas 01** — Cohort interpretation, public dataset context and assumptions
+- **Ada 02** — Biological meaning of preprocessing choices
+- **Max 03** — Plausibility, interpretation and prediction versus mechanism
+- **Sentinel 04** — Integration, engineering requests, gateway incidents and boundaries
+- **Sage 05** — Biological importance versus statistical significance and uncertainty
+- **Athena 06** — Retrieved literature, evidence quality and competing explanations
+- **Clara 07** — Ethics and human decision evidence for Adam or qualified authorities
+
+No disclosure of restricted data in either direction.

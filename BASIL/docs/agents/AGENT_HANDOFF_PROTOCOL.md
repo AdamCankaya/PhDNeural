@@ -34,3 +34,7 @@ If a profile is missing on a historical branch, consult the approved governance 
 ## Mandatory governance comparison
 
 Every incumbent, replacement, newly registered role and authorized automation follows the [change protocol](GOVERNANCE_CHANGE_PROTOCOL.md) before resuming. This includes recovery after context exhaustion, workstation replacement or interruption. Read the [register](GOVERNANCE_ADOPTION_REGISTER.md), compare the current authority with your last evidenced revision, retrieve replies and open requests, and check whether the task and custody still comply. Reconcile your own ROLE, HANDOFF and DECISIONS on the separate role branch. Preserve prior decision IDs. Reply once with the [acknowledgement template](templates/GOVERNANCE_ACK_TEMPLATE.md) or report a blocker before proceeding. Stop noncompliant activity, including any G3 risk.
+
+## Advisory continuity
+
+For proposed 08, Sentinel alone maintains [records and prior decisions](agent_08/HANDOFF.md). Do not run the writer acquisition, technical ACK or automatic dispatch process as Iris. Record an attributable in-session response separately from independent evidence. Replacements follow the [advisor recovery path](RECOVERY_RUNBOOK.md#iris-recovery).

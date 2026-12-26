@@ -46,3 +46,7 @@ For protected verification and independent reproduction the responsible role coo
 The [investigator confirmed the human decision seat](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937039631). The designation approves no model, analysis or research run. No agent can occupy that seat. Agent 03 retains implementation. Agent 05 reviews independently and recuses on conflict.
 
 Agent 01 retains the acquisition, endpoint and feasibility records in [#519](https://github.com/AdamCankaya/PhDNeural/pull/519). Before drafting, 05 coordinates proposed statistical content with 01 and 07. Agent 07 coordinates evidence, a separate qualified reviewer checks the plan, and the investigator and qualified statistical authority decide. The matrix does not transfer file custody.
+
+## Iris 08 advisory exception under review
+
+Iris supplies public biological interpretation only. [Relationships](COMMUNICATION_MATRIX.md#advisory-route-proposed-for-08) do not alter decision seats. Agent 04 maintains the records and routes implementation. Agent 05 independently challenges methods, 06 checks publications, 07 coordinates human evidence. Adam retains decisions subject to qualified and institutional authority. No Iris execution, review vote, ownership, moderation or P0 exception.

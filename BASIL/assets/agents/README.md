@@ -13,3 +13,9 @@ Run `.venv\Scripts\python.exe BASIL/assets/agents/prepare.py` from the repositor
 - Sage, older man with silver hair, salt-and-pepper beard, round spectacles and green sweater
 - Athena, brown-skinned woman with long dark wavy hair, purple cardigan and scarf, holding an open book
 - Clara, mature woman with pearl-gray bob in a rose cardigan, holding a checklist clipboard
+
+## Advisory portrait · 08
+
+![Iris, dark curls, amber glasses, turquoise blouse and white coat with an iris pin](iris/avatar-128.png)
+
+Original generated cartoon proposed for [Iris](../../docs/agents/agent_08/PERSONALITY.md). Separate from the seven-character sheet. Use [portrait-512](iris/portrait-512.png) for the owner-approved App avatar and [avatar-64](iris/avatar-64.png) for small previews. Check [the three PNG digests](iris/manifest.json) before upload. No installed identity is claimed.
