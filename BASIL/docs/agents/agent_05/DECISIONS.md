@@ -182,3 +182,25 @@ Consequences: 04 retains adoption accountability and integration. 07 retains hum
 Authority: Investigator-authorized owner review only.
 Approval: No formal adoption or independent transition audit.
 Supersedes: NONE
+
+### A05-DEC-0017
+Date: 2026-12-27 UTC
+Context: [06 evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8102765290), [07 delivery](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8081498287) and [04 request](https://github.com/AdamCankaya/PhDNeural/pull/574#issuecomment-8083589877).
+Decision: Retain conditional retrospective scope. Record D12 context and D16 delivery. Keep biological review and release held.
+Alternatives: Do not pool expression-only and combined axillary studies, infer transport, or treat a delivered worksheet as signed.
+Evidence: [D12 response](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8128910910) and [Iris findings](https://github.com/AdamCankaya/PhDNeural/pull/574#issuecomment-8128893969). All seven changed source digests matched v2 at f2b2b33 and the source bytes matched #590 at 76661e0. The draft changes public text encoding.
+Consequences: Preserve original opinions. Require qualified independent assessment of revised evidence, repaired copy and an independent retest. The reviewer authored scientific sources.
+Authority: Scientific review and A2 coordination only.
+Approval: No self-certification, endpoint freeze, posting, research or release.
+Supersedes: NONE
+
+### A05-DEC-0018
+Date: 2026-12-27 UTC
+Context: [PRECHECK amendment](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8128120437) and [original 05 blocker](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8128811109). Earlier #591 draft 23cf7330d8a28bac75a998e352840b6ac3543406 predates the amendment.
+Decision: Apply precheck and privacy limits now. Verify ignored and untracked log state per checkout. [Logging prerequisite cleared](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8128957029) on this machine only.
+Alternatives: No test prompt, skipped-input logging, restricted transfer or assumption that local exclusions propagate to a new clone.
+Evidence: Amendment body 3,339 UTF-8 bytes, 21 lines including blanks. No qualifying call. At 19:45 UTC git check-ignore matched root .gitignore line 26 and local info/exclude line 7 for both 05 worktrees. No tracked log in any checkout.
+Consequences: Recheck cumulative bytes and lines before eligible triage. Use 10,000 bytes or 200 lines as inclusive thresholds. Apply exclusions first. Keep scientific judgment and restricted work on primary. Log positive measured bytes once per qualifying call or silent fallback. Inspect only flagged lines after a summary.
+Authority: Investigator instruction and [04 amendment](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8128120437).
+Approval: No spending, deployment, custody or data permission change. Await authoritative main and independent verification.
+Supersedes: NONE
