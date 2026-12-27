@@ -61,21 +61,33 @@ Every PR, including drafts and documentation changes, must pass the GitHub Actio
 - Repo: `AdamCankaya/PhDNeural`
 - Adversarial reviewer trigger: label `adversarial-review` or PR comment `/adversarial-review`.
 
-## Cost-Saving Delegation (DeepSeek MCP — `BASIL`)
+## Cost-Saving Delegation (DeepSeek MCP - `PhDNeural`)
 
-Whenever the `deepseek` MCP tool (`deepseek-flash`) is available, use it **first** for high-volume, token-heavy triage and prep before reading raw artifacts into the primary model's context (e.g., GPT-6.3 Astra / Codex / Antigravity).
+### Biomedical confidentiality takes precedence
+Never send sensitive or restricted research data to the direct DeepSeek API, including through MCP. Keep code handling restricted or controlled-access biomedical data strictly on the primary model. These safeguards apply regardless of artifact size.
 
-### Delegate to `deepseek-flash` First
-- **Training & Experiment Logs:** Summarizing verbose Optuna NAS sweep outputs, GitHub Actions logs (including `gemini-reviewer.yml` runs), epoch/fold metrics across the five disease cohorts, and Python tracebacks.
-- **Data & Schema Triage:** Inspecting large TCGA/DNA-methylation preprocessing logs, KEGG pathway mapping tables, feature lists, and cohort metadata summaries without pulling raw dumps into primary context.
-- **Repo Scanning & Documentation:** Scanning pipeline scripts and configs to extract exact line numbers, function signatures, and hyperparameter grids—plus drafting `GOAL_STATE.md`, `SESSION_HANDOFF.md`, docstrings, and routine unit-test boilerplate.
-- **First-Pass Diff / PR Prep:** Summarizing large diffs or boilerplate edits before handing off to the primary model or `bio_advisor` review loop.
+### Mandatory precheck
+Before calling `deepseek-flash`, measure the exact byte count with `(Get-Item -LiteralPath <path>).Length`. If below 10,000 bytes, also count lines with `(Get-Content -LiteralPath <path> | Measure-Object -Line).Lines`. For multiple files, use combined byte and line counts.
+- Skip missing or empty files. Never delegate or log a zero-byte input.
+- Handle inputs under 10,000 bytes **and** under 200 lines directly.
+- At **10,000 bytes or more OR 200 lines or more**, use `deepseek-flash` first for eligible triage that saves primary-model context. Apply the exclusions below before sending anything.
 
-### Keep on Primary Premium Model (Astra / Codex / Antigravity)
-- **Architecture & NAS Logic:** Designing or modifying the five separate disease models, Early-to-Late Fusion stacking ensembles, cross-cohort comparison logic, and Optuna search spaces.
-- **Scientific & Statistical Validity:** Data-leakage checks, normalization/batch-effect handling, evaluation metrics, and biological interpretation alongside the `bio_advisor` role.
-- **Data Sensitivity & Final Patches:** Any code handling restricted/controlled-access biomedical data stays strictly on the primary model (never send sensitive or restricted research data to the direct DeepSeek API). Apply all final verified diffs and workflow YAML edits on the primary model.
+### Delegate eligible high-volume triage first
+- Summarize training and experiment logs across the five disease cohorts, including fold and epoch metrics, Python tracebacks, full pytest output and GitHub Actions logs such as `gemini-reviewer.yml`.
+- Triage Optuna and Archai NAS sweeps, TCGA and KEGG mapping summaries, cohort metadata, SHAP and feature-importance tables. Request a compact Markdown table with applicable best parameters, validation metric deltas, regressions and exact file paths or keys.
+- For broad scans of three or more pipeline, configuration or documentation files, locate exact lines, function signatures, hyperparameter grids and schema mismatches. Use first-pass summaries for large diffs and PR preparation.
 
-### Mandatory Silent Fallback (Zero Failures)
-- If the `deepseek` MCP tool is unavailable, disabled, times out, hits a rate limit, or returns any error (including HTTP `401` auth or `402` insufficient balance), **do not halt execution or report an error to the user.**
-- Immediately and silently fall back to performing the task directly with the primary premium model.
+### Keep on the primary model
+- Handle small reads, short tracebacks, single-file edits, docstrings, type hints, minor configuration updates and quick diff checks directly.
+- Retain scientific and statistical decisions, including data leakage, normalization, batch effects, evaluation metrics and biological interpretation with the biological advisor.
+- Keep architecture and NAS design, Optuna search spaces, early versus late ElasticNet fusion, stacking and cross-cohort comparisons across the five disease models on the primary model.
+- Apply all final verified patches and workflow YAML edits on the primary model.
+
+### Avoid duplicate reads and log each call
+After a successful summary, never reread the full artifact. If DeepSeek flags an ambiguity, inspect only the relevant lines.
+
+If DeepSeek is unavailable, times out, hits a rate limit or returns any error (including 401 or 402), silently continue on the primary model and record `fallback:yes`.
+
+Append exactly one line per call or fallback to the gitignored `<REPO_ROOT>\.deepseek_triage.log`. Use the measured positive integer byte count, never an estimate. Mark `reread_raw:yes` if the primary model reread raw content.
+
+`YYYY-MM-DD | PhDNeural | <task_type> | raw_bytes:<int> | fallback:<yes/no> | reread_raw:<yes/no>`
