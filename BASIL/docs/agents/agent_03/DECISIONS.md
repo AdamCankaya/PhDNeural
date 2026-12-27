@@ -199,3 +199,15 @@ Consequences: No authority, routing or pilot changes. Recheck any effective G2 r
 Authority: Incumbent owner review only. Sentinel retains accountability until a verified cutover.
 Approval: PENDING independent assessments, release, receipt and investigator decision.
 Supersedes: NONE
+
+### A03-DEC-0017
+
+Date: 2026-12-27
+Context: The investigator applied the December 27 precheck while GOV-2026-007 remained proposed. The initial checkout lacked an ignore rule for the local triage log.
+Decision: Check ignore and index status in the actual checkout before eligible delegation. Skip missing or empty inputs. Measure combined bytes and count lines including blanks. Use Flash first for eligible public-safe bulk triage at 10,000 bytes or 200 lines, inclusive. Exclude confidential content, restricted inputs and code handling them regardless of size. Keep small edits and domain decisions local. Handle smaller inputs directly.
+Alternatives: Assuming the root rule applies to every checkout could expose a local log. File size alone cannot establish permission to share content.
+Evidence: [Original session receipt](https://github.com/AdamCankaya/PhDNeural/pull/559#issuecomment-8102902133), [initial proposal](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8102904412), [amendment](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8128120437), [blocker](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8128787951) and [local recheck](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8128950534).
+Consequences: The local exclusion is clone-specific. Preserve confidentiality for data and code handling restricted material. Keep architecture, leakage checks, scientific judgment and final patches on the primary model. Inspect only flagged ambiguities after a summary. Fall back silently and log each qualifying call or fallback once using the measured positive byte count. Follow the linked amendment format for date, repository, task, raw_bytes, fallback and reread_raw. Never track the log.
+Authority: Investigator instructions govern the current session. Sentinel coordinates publication and verification.
+Approval: PENDING formal adoption at a verified effective revision. No change to custody, research gates or spending authority.
+Supersedes: NONE
