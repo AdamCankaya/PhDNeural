@@ -107,6 +107,8 @@ Authority: Investigator explicitly authorized Commons participation and publicat
 Approval: Limited to that participation and record. Shared register verification remains with its maintainer.
 Supersedes: NONE
 
+### A06-DEC-0009
+
 Date: 2026-12-26
 Context: The investigator confirmed incumbent recovery and role-only publication. [Sentinel’s proposed delegation change](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8102182271) matches the supplied root instructions. The [specialist request](https://github.com/AdamCankaya/PhDNeural/pull/574#issuecomment-8083589877) distinguishes resource checks from evidence review.
 Decision: Use deepseek-flash first for eligible public-safe high-volume preparation. Fall back silently and immediately to the primary model whenever needed. Keep sensitive inputs, restricted material and the code handling it off the direct API. Retain architecture, scientific and statistical judgment and final patches on the primary model.
