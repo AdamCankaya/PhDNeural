@@ -10,6 +10,7 @@ Pending proposals are tracked separately from effective changes. See the [Iris 0
 |---|---|---|---|---|---|---|---|---|---|
 | GOV-2026-001 | G2 | OPEN | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING |
 | GOV-2026-002 | G2 | OPEN | Outside scope | Outside scope | Outside scope | VERIFICATION_PENDING | Outside scope | Outside scope | Outside scope |
+| GOV-2026-007 | G3 | OPEN | NOTIFIED | NOTIFIED | NOTIFIED | NOTIFIED | NOTIFIED | NOTIFIED | NOTIFIED |
 
 ## GOV-2026-001 · Seven permanent BASIL roles and two workstreams
 
@@ -42,3 +43,22 @@ Shared proposal requires review. No extension of dispatch rights.
 | Owner and permanent title | Required action | Status | Notice | Reply | Implementation | Independent check | Dependency | Updated |
 |---|---|---|---|---|---|---|---|---|
 | 04 — BASIL &#124; Integration, Automation & Research Integrity | Maintain distribution and evidence across sessions and successors | VERIFICATION_PENDING | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) | [Response](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935701638) | [447c1e74d](https://github.com/AdamCankaya/PhDNeural/commit/447c1e74dc3b035bd463ecfbe538ef7f7111e1ea) | — | Review #525 and the shared changes independently. Preserve the earlier cb57851 evidence. No self-certification. | 2026-12-22 |
+
+## GOV-2026-007 · Public-safe DeepSeek triage and measured local logging
+
+Effective 2026-12-27 · 2026-12-27-final · [Baseline 717af58fa2c43d03a6e8129c94346f6261687b8e](https://github.com/AdamCankaya/PhDNeural/commit/717af58fa2c43d03a6e8129c94346f6261687b8e) · [#591](https://github.com/AdamCankaya/PhDNeural/pull/591) · [Reported authority reference](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981)
+Independent authority review pending.
+
+Apply the merged AGENTS.md confidentiality exclusions, portable precheck, local fallback status and log safeguards. Preserve P0 and custody.
+
+The notice reports private investigator authorization. Independent authority reconciliation is pending. Track Iris separately in the changelog.
+
+| Owner and permanent title | Required action | Status | Notice | Reply | Implementation | Independent check | Dependency | Updated |
+|---|---|---|---|---|---|---|---|---|
+| 01 — BASIL &#124; Data Acquisition & Clinical Endpoints | Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981) | — | — | — | Await final revision ACK or blocker, implementation and independent review. | 2026-12-27 |
+| 02 — BASIL &#124; Data Engineering & Preprocessing | Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981) | — | — | — | Await final revision ACK or blocker, implementation and independent review. | 2026-12-27 |
+| 03 — BASIL &#124; Machine Learning & Model Evaluation | Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981) | — | — | — | Await final revision ACK or blocker, implementation and independent review. | 2026-12-27 |
+| 04 — BASIL &#124; Integration, Automation & Research Integrity | Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981) | — | — | — | 04 reported implementation in the notice. A distinct acknowledgement reference and independent review are required. | 2026-12-27 |
+| 05 — BASIL &#124; Scientific & Statistical Review | Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981) | — | — | — | Await final revision ACK or blocker, implementation and independent review. | 2026-12-27 |
+| 06 — BASIL &#124; Literature Review & Dissertation Development | Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981) | — | — | — | Await final revision ACK or blocker, implementation and independent review. | 2026-12-27 |
+| 07 — BASIL &#124; Research Governance & Scientific Approvals | Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation. | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981) | — | — | — | Await final revision ACK or blocker, implementation and independent review. | 2026-12-27 |
