@@ -23,3 +23,4 @@ Thumbs.db
 # Legacy private settings
 bio-nas_github_sync.config.json
 .bio-nas_phd-github-sync.json
+.deepseek_triage.log
