@@ -211,3 +211,27 @@ Consequences: The local exclusion is clone-specific. Preserve confidentiality fo
 Authority: Investigator instructions govern the current session. Sentinel coordinates publication and verification.
 Approval: PENDING formal adoption at a verified effective revision. No change to custody, research gates or spending authority.
 Supersedes: NONE
+
+### A03-DEC-0018
+
+Date: 2026-12-29
+Context: B rejected six equal-content substitutions that C accepted during independent reconstruction. Ada confirmed the discrepancy on #520.
+Decision: Enforce B's authoritative live verification first. Keep the independent C replay. Preserve the v1.0.0 input contract and version the synthetic fixed recipes and private diagnostic metadata.
+Alternatives: Comparing digests alone cannot establish issuance. Accepting any issued policy would weaken C's independent constraints.
+Evidence: [Ada's evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8174193219), [C implementation](https://github.com/AdamCankaya/PhDNeural/commit/4d5c2669ff91eef4761f534090111ca7a6929b5e), [interim handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8177326375).
+Consequences: Copied state, payload and four arrays fail before refit. Preserve conditional participant-level draws, joint support suppression and explicit tie and reversal diagnostics. Earlier run hashes are ineligible for reuse.
+Authority: Investigator-directed synthetic engineering. 02 owns payload issuance and 04 retains independent candidate reconciliation.
+Approval: PENDING independent integration, scientific review and human decisions. No research permission.
+Supersedes: NONE
+
+### A03-DEC-0019
+
+Date: 2026-12-29
+Context: The merged instructions replaced the December 27 proposal. The role continuity branch predates that revision.
+Decision: Apply the authoritative instructions at 717af58fa2c43d03a6e8129c94346f6261687b8e, including the portable precheck and permanent confidentiality exclusions.
+Alternatives: Depending on the local branch alone would miss the effective safeguards.
+Evidence: [Effective governance receipt](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8173944593).
+Consequences: Measure eligible public text using project Python including blank lines. Use the 10,000-byte or 200-line threshold. On failure continue silently on primary. Stop external attempts for the session on 401 or 402 and mark the corresponding suffix on the same local fallback record.
+Authority: Merged #591 and Sentinel's distribution.
+Approval: Adopted in this session. Independent governance verification remains with 04 and 05.
+Supersedes: A03-DEC-0017

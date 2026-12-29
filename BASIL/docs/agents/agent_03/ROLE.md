@@ -57,6 +57,12 @@ A replacement must be able to recover from published revisions. Record both bran
 
 ## Verification
 
+**C boundary.** Require B-to-C/1.0.0 live issuance for the fitted state, fold wrapper and all four arrays before C reconstructs the fixed training-only transformation. Preserve A's endpoint identity and B's ordered development case keys. Never select a replacement specimen, infer chronology or recover eligibility from model inputs. Treat a changed, copied, unsupported or incomplete parent as a hard failure.
+
+**Engineering evidence.** Maintain fixed versions of the CPU elastic net and MLP with fresh training state per fold and seed. Verify class and feature order and complete paired predictions before aggregation. Keep per-seed pooled comparisons separate from the same-fit diagnostic and conditional fixed-score intervals. No selection on outer results. The [model contract](https://github.com/AdamCankaya/PhDNeural/blob/4d5c2669ff91eef4761f534090111ca7a6929b5e/BASIL/docs/research/BRCA_MODEL_CONTRACT.md) records the provisional recipes, limitations and reproduction steps.
+
+Apply the [merged GOV-2026-007 rules](https://github.com/AdamCankaya/PhDNeural/blob/717af58fa2c43d03a6e8129c94346f6261687b8e/AGENTS.md#L64). Keep scientific reasoning, model decisions, metrics and restricted code or data local. Check ignored, untracked and writable logging in each checkout before eligible public triage. No DeepSeek probe calls. Run required local synthetic tests under the project interpreter. No dispatch or spending authorization.
+
 Use the project interpreter directly from the repository root. Run targeted tests, `.\.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3` and `.\.venv\Scripts\python.exe -m compileall -q BASIL/src BASIL/scripts BASIL/tests`. Run Ruff if installed. Require both positive combined replay and dependency denial in JUnit. Check all 18 P0 items with Agent 04. After multi-file changes obtain two read-only audits, resolve high and medium findings and rerun checks. Respect the three-writer limit and compaction rules. Review staged paths, size, confidentiality and whitespace before publishing. Mark interrupted checks incomplete.
 
 ## Dependencies
