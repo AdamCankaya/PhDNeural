@@ -14,6 +14,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 QA = "BASIL/verification"
 EXPECTED = {
+    "p0_successor_pins", "p0_r12_chronology", "brca_a2_boundaries", "brca_loader_acceptance",
+    "brca_loader_policy", "brca_loader_specimen", "brca_splitting_acceptance",
     "brca_loader_readiness", "brca_preprocessing_readiness", "brca_splitting_readiness",
     "p0_ab_boundaries", "p0_bc_boundaries",
     "brca_endpoint", "brca_inventory", "brca_research_audit", "brca_loader",
@@ -53,19 +55,20 @@ CONTRACTS.update(c_replay="1.1.0", completion="c-completion/1")
 # The authorized assembly inputs are independent of the caller's manifest.
 SUCCESSOR_BASE = "717af58fa2c43d03a6e8129c94346f6261687b8e"
 A_INTERIM = "8e5eaaf08e2309382a770c6679c8d82f35be424c"
+B_INTERIM = "d2bfbd69131d0af70b4b50d2b992335d5497f425"
+B_SECOND = "bdf8a471039bd59116c85256e8f80052b7d0c398"
+C_INTERIM = "8215e13e96b886fb89fa713398c9fd1894c6ff27"
 SUCCESSORS = {
     "A": "91b32d907a7bd8d6cd1a81f7066266af57871867",
-    "B": "d2bfbd69131d0af70b4b50d2b992335d5497f425",
+    "B": "fe5153375735153256537a76686ff59d6fb51071",
+    "C": "4d5c2669ff91eef4761f534090111ca7a6929b5e",
 }
 REVIEWED_REVISIONS = {
     "main": "fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a",
     "controls": "5c6b81519bf0f48afb8a463e8e0880eea12999f0",
     "base": "04c56753d59aca772ce1c71de789efb01d35f948",
     "governance": "c29347ed81eded09c958b183931fb6f0495f5772",
-    "tracks": {
-        **SUCCESSORS,
-        "C": "f4e1d569a6756f944e326c7b441f17be4c56b50b",
-    },
+    "tracks": dict(SUCCESSORS),
 }
 CONTRACT_FILES = {"BASIL/experiments/brca/" + name for name in (
     "endpoint.md", "endpoint.schema.json", "endpoint.validation.schema.json", "precision_worksheet.json",
@@ -279,18 +282,31 @@ SUCCESSOR_PATHS = {
         "BASIL/experiments/brca/endpoint.md": "M",
         "BASIL/src/data/adapters/brca/endpoint.py": "M",
         "BASIL/tests/test_brca_a2_boundaries.py": "A",
-        "BASIL/tests/test_brca_research_audit.py": "M",
+        "BASIL/tests/test_brca_research_audit.py": "M"
     },
     "B": {
+        "BASIL/docs/research/BRCA_DATA_CONTRACT.md": "M",
         "BASIL/docs/research/BRCA_DATA_PIPELINE.md": "M",
         "BASIL/src/data/adapters/brca/b_provenance.py": "M",
         "BASIL/src/data/adapters/brca/provisional.py": "M",
         "BASIL/src/data/adapters/brca/research_loader.py": "M",
+        "BASIL/src/data/adapters/brca/retrospective.py": "M",
         "BASIL/src/data/splitting/brca.py": "M",
         "BASIL/tests/test_brca_loader_acceptance.py": "A",
+        "BASIL/tests/test_brca_loader_combined.py": "M",
         "BASIL/tests/test_brca_loader_policy.py": "A",
-        "BASIL/tests/test_brca_splitting_acceptance.py": "A",
+        "BASIL/tests/test_brca_loader_specimen.py": "A",
+        "BASIL/tests/test_brca_splitting_acceptance.py": "A"
     },
+    "C": {
+        "BASIL/docs/research/BRCA_MODEL_CONTRACT.md": "M",
+        "BASIL/src/evaluation/brca.py": "M",
+        "BASIL/src/models/brca_baselines.py": "M",
+        "BASIL/src/models/brca_bridge.py": "M",
+        "BASIL/tests/test_brca_baselines.py": "M",
+        "BASIL/tests/test_brca_evaluation.py": "M",
+        "BASIL/tests/test_brca_model_integration.py": "M"
+    }
 }
 
 
@@ -298,7 +314,7 @@ def successor_changes(track, revision, baseline):
     """Carry over only proven peer ownership, never the full shared main tree."""
     if track not in SUCCESSORS or revision != SUCCESSORS[track] or baseline != GOVERNANCE:
         raise ValueError("unreviewed successor")
-    previous = {"A": A_RECOVERY, "B": B_PROBE}[track]
+    previous = {"A": A_RECOVERY, "B": B_PROBE, "C": C_REPLAY}[track]
     for parent, tip in ((previous, SUCCESSOR_BASE), (SUCCESSOR_BASE, revision)):
         if git("merge-base", parent, tip).decode().strip() != parent:
             raise ValueError("unexpected successor ancestry")
@@ -326,7 +342,8 @@ def verify_revisions(spec):
     required = {key: spec[key] for key in ("main", "controls", "base", "governance")}
     for track, pin in spec["tracks"].items():
         if SUCCESSORS.get(track) == pin:
-            chain = [pin, A_INTERIM, SUCCESSOR_BASE] if track == "A" else [pin, SUCCESSOR_BASE]
+            interim = {"A": [A_INTERIM], "B": [B_SECOND, B_INTERIM], "C": [C_INTERIM]}
+            chain = [pin, *interim[track], SUCCESSOR_BASE]
             for child, parent in zip(chain[:-1], chain[1:], strict=True):
                 if git("show", "-s", "--format=%P", child).decode().split() != [parent]:
                     raise ValueError("unexpected successor parent")
@@ -421,6 +438,9 @@ def check_results(xml, modules):
     if not cases or any(c.find(tag) is not None for c in cases
                         for tag in ("skipped", "failure", "error")) or not modules <= actual:
         raise ValueError("skipped, failed or absent mandatory tests")
+    if not any(c.get("name") == "test_r12_complete_upstream_binding" and
+               "test_p0_r12_chronology" in c.get("classname", "").split(".") for c in cases):
+        raise ValueError("combined R12 evidence missing")
     if not any(c.get("name") == "test_synthetic_replay" and
                "test_brca_model_integration" in c.get("classname", "").split(".") for c in cases):
         raise ValueError("cross-track replay missing")
