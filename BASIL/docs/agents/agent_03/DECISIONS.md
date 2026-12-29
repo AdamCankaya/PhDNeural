@@ -235,3 +235,15 @@ Consequences: Measure eligible public text using project Python including blank 
 Authority: Merged #591 and Sentinel's distribution.
 Approval: Adopted in this session. Independent governance verification remains with 04 and 05.
 Supersedes: A03-DEC-0017
+
+### A03-DEC-0020
+
+Date: 2026-12-29
+Context: [Integration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8178234512) requested a separate R13 companion. [Atlas](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8195396268) confirmed support and the complete feature contract.
+Decision: Keep the original issuance locked. Assert B refuses a new seed for the existing source. C refuses borrowed receipts and foreign bundles even when B verified all their folds.
+Alternatives: Relabeling the generic source or accepting its imputed features would change the endpoint and bypass source review.
+Evidence: R13 tests and model contract at 7b8cb7a18d489ccb0acc238e5fee64c936d630a8. See [routing request](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8195353629).
+Consequences: Require separately verified synthetic source evidence, complete finite nonnegative TPM on a unique ordered versioned ENSG axis and a common development receipt per scenario. Recheck B issuance, reconstruction and paired populations at the agreed pins.
+Authority: Agent 03 owns model-side checks. 02 owns B issuance. 04 coordinates source ownership and independent replay.
+Approval: Pending positive interoperability, scientific review and human decisions. No protected execution or release.
+Supersedes: NONE
