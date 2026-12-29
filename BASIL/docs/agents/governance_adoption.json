@@ -164,6 +164,133 @@
           "updated": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "GOV-2026-007",
+      "title": "Public-safe DeepSeek triage and measured local logging",
+      "effective": "2026-12-27",
+      "authority": "Investigator directive",
+      "approval": "https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981",
+      "source_pr": 591,
+      "revision": "717af58fa2c43d03a6e8129c94346f6261687b8e",
+      "previous": "2026-12-27-PRECHECK",
+      "version": "2026-12-27-final",
+      "impact": "G3",
+      "affected": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "requirements": "Apply the merged AGENTS.md confidentiality exclusions, portable precheck, local fallback status and log safeguards. Preserve P0 and custody.",
+      "ack_required": true,
+      "verification_required": "Distinct final revision receipt, owner implementation and continuity evidence, independent verification including a separate reviewer for 04.",
+      "dependencies": "The notice reports private investigator authorization. Independent authority reconciliation is pending. Track Iris separately in the changelog.",
+      "status": "OPEN",
+      "supersedes": [],
+      "agents": [
+        {
+          "id": "01",
+          "owner": "01",
+          "action": "Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await final revision ACK or blocker, implementation and independent review.",
+          "updated": "2026-12-27"
+        },
+        {
+          "id": "02",
+          "owner": "02",
+          "action": "Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await final revision ACK or blocker, implementation and independent review.",
+          "updated": "2026-12-27"
+        },
+        {
+          "id": "03",
+          "owner": "03",
+          "action": "Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await final revision ACK or blocker, implementation and independent review.",
+          "updated": "2026-12-27"
+        },
+        {
+          "id": "04",
+          "owner": "04",
+          "action": "Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "04 reported implementation in the notice. A distinct acknowledgement reference and independent review are required.",
+          "updated": "2026-12-27"
+        },
+        {
+          "id": "05",
+          "owner": "05",
+          "action": "Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await final revision ACK or blocker, implementation and independent review.",
+          "updated": "2026-12-27"
+        },
+        {
+          "id": "06",
+          "owner": "06",
+          "action": "Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await final revision ACK or blocker, implementation and independent review.",
+          "updated": "2026-12-27"
+        },
+        {
+          "id": "07",
+          "owner": "07",
+          "action": "Reconcile the final instructions and role records. Verify privacy and local logging controls before eligible delegation.",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Await final revision ACK or blocker, implementation and independent review.",
+          "updated": "2026-12-27"
+        }
+      ]
     }
   ]
 }
