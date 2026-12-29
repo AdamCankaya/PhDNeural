@@ -2,16 +2,16 @@
 
 ## Identity
 Agent: 01
-Updated: 2026-12-29T04:08:17Z
+Updated: 2026-12-29T07:17:04Z
 Role: 01 — BASIL | Data Acquisition & Clinical Endpoints (A)
-Status: ACTIVE. #556 merged at 56fd696. A2 synthetic readiness review in progress. Formal acceptance pending. Research BLOCKED.
+Status: ACTIVE. Synthetic A2 evidence supplement published. Formal acceptance pending. Research BLOCKED.
 
 ## Assignment
 Milestone: S1 A1–A2 for the 30 April 2027 BRCA research preview. Verify open access, assay, eligibility and endpoint feasibility. Preserve completed work.
 Logical workspaces are acquisition and Agent 01 continuity. See [ROLE.md](ROLE.md) and [DECISIONS.md](DECISIONS.md).
-
+VERIFIED [supplement #597](https://github.com/AdamCankaya/PhDNeural/pull/597) at b51f11a2bfd24189a6103e3bd94c997886d50b3b. Clean at push. Keep approved [#594](https://github.com/AdamCankaya/PhDNeural/pull/594) at 91b32d907a7bd8d6cd1a81f7066266af57871867 unchanged.
 ## Revision
-Branch: feat/atlas-a2-readiness
+Branch: feat/atlas-a2-evidence
 VERIFIED [merged #556](https://github.com/AdamCankaya/PhDNeural/pull/556) at 9aa79615fac5a21e0a1edcc88379a4e1fab69ccf. Replaces abb0900 with STAR origin validation, offline and restart refusals, file identity checks, regression tests and updated A1 recovery and source guidance.
 [Original #519](https://github.com/AdamCankaya/PhDNeural/pull/519) at 9cce3e6dd25daee856235e51484beb0041553807 merged at 273d9b1. Follow-up based on main 1ed142a128df182ca0daec5a51eeb42b797e0f13 including #521, #522 and #533.
 Continuity on docs/continuity-agent-01 follows merged [#531](https://github.com/AdamCankaya/PhDNeural/pull/531) at 3c6face. [GOV-2026-001 receipt](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937034963) remains pending independent acceptance. No role transfer.
@@ -45,11 +45,11 @@ Investigator owns institutional use, ethics, retention, security and disclosure 
 Preserve all private evidence. No placeholders, prospective claims, real reservation, fitting, release or research merge. Use independently fabricated inputs only for engineering. No ACK or CI pass grants permission.
 
 ## Next action
-Action: Check [Sentinel handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8174025562) and [draft #594](https://github.com/AdamCankaya/PhDNeural/pull/594). P0 rejected endpoint.md against the older candidate. Require independent integration of [the sprint head](https://github.com/AdamCankaya/PhDNeural/commit/8e5eaaf08e2309382a770c6679c8d82f35be424c), CI, exact verdict and #520 responses before relying on it. See BASIL/experiments/brca/A2_READINESS.md and A2_FLOW.md on the sprint branch. No production projection or research allocation.
+Action: Check #520 and #597 for Sentinel independent pin reconciliation and synthetic replay. Use A2_VERIFICATION.md. Confirm Ada and Max named-policy coverage and Sage R19/R20 disposition. No research execution.
 [GOV-2026-007](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981) effective at 717af58. Shared root differs. Sprint checkout matches. Keep continuity checkout local-only for triage because it lacks the log exclusion. Use MCP for reads and confirm GitHub writes.
 Retain incumbent custody. Previous #556 checkout absent. Existing branch preserved. Use the isolated sprint worktree. No protected access or release. Check #520 every five minutes during active work.
 [Sage #555](https://github.com/AdamCankaya/PhDNeural/pull/555) merged at fb12933 separates R8 independent protected roster and two-order flow reconciliation, R9 supervisor scope and R10 publication. All remain unresolved. Investigator and custodian must authorize and appoint a reviewer before any private checks. Aim for A1 review by 8 January and A2 by 22 January 2027.
-[Final governance receipt](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8173879187) posted. Initial full run 411 tests + 708 subtests. Both audits found no High or Medium issues. After two minor fixes, 17 tests + 51 subtests passed. Consult the sprint PR for the final full run. Hosted sprint tests passed. Continuity branch 210 tests and 106 subtests passed. Preserve both branches and verify the current gates. No new authority.
+[Final governance receipt](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8173879187) posted. Supplement 434 tests + 731 subtests and compile passed. Two audits, Medium fixed with archived test pin. R12 and 500 synthetic R13 comparisons passed on B fe51533. No formal acceptance.
 
 [Sage received A2-01](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8051017815). [Sentinel received A1-01](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081151901). Recheck software identity when endpoint.py changes. Historical source counts pending independent confirmation.
 

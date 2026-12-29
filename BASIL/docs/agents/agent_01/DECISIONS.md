@@ -162,3 +162,14 @@ Consequences: A revised software hash requires independent integration. No chang
 Authority: Atlas owns upstream evidence. Ada owns loader and partition changes. Sentinel verifies integration.
 Approval: No endpoint freeze, research operation, dispatch or release.
 Supersedes: NONE
+
+### A01-DEC-0014
+Date: 2026-12-29 UTC
+Context: Independent synthetic R12/R13 evidence and R19/R20 statistical review requested after #594 stabilized.
+Decision: Keep #594 unchanged. Pin all three input revisions, including the test commit. Recommend both summaries by seed with pooled primary, descriptive same-fit sensitivity and joint bootstrap support.
+Alternatives: An unpinned test or a single-record parent cannot reproduce full candidate ancestry. Marginal counts alone cannot establish joint support.
+Evidence: #597 b51f11a2bfd24189a6103e3bd94c997886d50b3b, tests 4caa326, A 91b32d9 and B fe51533. See A2_VERIFICATION.md and STATISTICAL_ANALYSIS_PLAN.md draft 1.1.0.
+Consequences: Request independent combined replay, named-policy B/C testing and qualified review. R8/R11 source verification remains separate.
+Authority: Atlas owns the synthetic evidence and proposed estimands. Sentinel owns pin reconciliation. Qualified reviewers and investigator decide.
+Approval: Pending. No research use, freeze, reservation, training, dispatch or release.
+Supersedes: NONE
