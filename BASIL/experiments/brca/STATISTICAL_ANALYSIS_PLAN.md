@@ -1,6 +1,8 @@
 # Statistical analysis plan · TCGA-BRCA baseline comparison
 
-**Draft 1.0.0 · 21 December 2026 · Review before partitioning**
+**Draft 1.1.0 · 29 December 2026 · Review before partitioning**
+
+Amends draft 1.0.0 (21 December) for [R12/R13](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8177084077) and [R19/R20](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8177059236). The proposed endpoint remains v1.0.0. [Synthetic verification and decision record](A2_VERIFICATION.md). No analysis, reservation or release is authorized.
 [Scientific review](A2_SCIENTIFIC_REVIEW.md) · [Endpoint v1.0.0](endpoint.schema.json) · [Precision worksheet](precision_worksheet.json) · [Evidence](feasibility.md)
 
 ## Objective and population
@@ -57,6 +59,28 @@ For fold k let Pₖ and Nₖ be its positive and negative counts. The proposed b
 Before fitting, decide whether to add a descriptive sensitivity analysis. For each model and seed, divide the sum of Pₖ × Nₖ × AUROCₖ by the sum of Pₖ × Nₖ across all planned folds. This weights each within-fold positive–negative pair equally. Use identical folds and half credit for ties. Report the paired MLP minus elastic net contrast alongside the pooled contrast and flag any change of sign or tie. Never select an estimand by its result. Retain all support and failure rules. No sealed test data, superiority inference or interval for this diagnostic is proposed. Fixed-score intervals cannot measure refitting or split uncertainty.
 
 Each fold still uses its own fitted model. The diagnostic summarizes rankings within those fits. It cannot establish unbiased performance for one model fitted on all development data or resolve variation from refitting or repartitioning.
+
+### R19 · Proposed reporting and abstention rule
+
+Recommendation for the pending decision above: prespecify both summaries. Keep P primary and W descriptive. For each fixed seed, let P be pooled MLP AUROC minus pooled elastic net AUROC, and W the difference between the corresponding within-fold pair-weighted AUROCs. Use the same participants and folds for both models. Report both model values, P, W, P − W, total positive × negative pairs, each fold's pair count and their sum. P includes cross-fit pairs. With equally divided classes, 1/K of pooled pairs come from the same fold, so 80% compare different fits at K = 5. This fraction does not estimate bias.
+
+For each summary compare the two integers 2 × wins + tied pairs on common support before division or rounding. With missing required support withhold the comparison. Distinguish these cases:
+
+| P and W | Interpretation |
+|---|---|
+| Both zero | Neither contrast separates the models. No evidence of equivalence or chance performance follows. |
+| Only P zero | Primary tie. W cannot break it. |
+| Only W zero | Pooled direction lacks within-fit support. Withhold preference. |
+| Opposite signs | Direction depends on the comparison. Report inconclusive. |
+| Same nonzero sign | Describe direction and magnitude gap only. |
+
+Always show every fixed seed. Do not vote, switch estimands, select settings or declare an overall winner from these results. Suppress any directional preference across conflicting seeds. No confirmatory family, multiplicity correction or superiority claim is proposed. A confirmatory aim requires a separate reviewed plan before outcomes.
+
+### R20 · Joint bootstrap accounting
+
+For each seed, metric and model record the defined draw set and counts, undefined reasons and interval status. For the paired difference intersect those two sets by draw index, subtract on each common draw and then compute percentiles. Record both marginal counts, joint valid and undefined totals, reason counts with overlaps identified, bounds or an explicit suppression reason. Never refill or zero-impute a draw. An incomplete required prediction invalidates the planned comparison before resampling.
+
+Synthetic check on draws 1–2,000: if elastic net is undefined on 1–51 and MLP on 51–101, both have 1,949 defined draws, but only 1,899 coincide. Suppress the contrast interval. Moving MLP failures to 50–100 yields 1,900 common draws, passing only the proposed count gate. Neither case establishes coverage, precision or power. No interval is proposed for W or P − W.
 
 ### Other planned checks
 
