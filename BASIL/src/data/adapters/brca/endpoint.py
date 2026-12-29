@@ -42,16 +42,26 @@ def validate_example(example):
             or example["class_labels"] != SPEC["class_labels"]):
         raise ValueError("Incompatible example")
     names = example["feature_names"]
-    if not names or len(set(names)) != len(names):
+    if (not isinstance(names, list) or not names or not isinstance(example["examples"], list)
+            or any(not isinstance(name, str) or not name.strip() for name in names)
+            or len(set(names)) != len(names)):
         raise ValueError("Invalid feature names")
+    participants = set()
     observed = set()
     for row in example["examples"]:
+        if not isinstance(row, dict):
+            raise ValueError("Invalid synthetic row")
+        participant = row.get("participant")
+        if (not isinstance(participant, str) or not participant
+                or participant != participant.strip() or participant.casefold() in participants):
+            raise ValueError("Missing or duplicate synthetic participant")
+        participants.add(participant.casefold())
         feature_fields(k for k in row if k not in {"participant", "edition", "ajcc_pathologic_n", "label"})
         if row["label"] != nodal_label(row["ajcc_pathologic_n"], row["edition"]):
             raise ValueError("Label mismatch")
         values = row["tpm_unstranded"]
-        if len(values) != len(names) or any(type(x) not in (int, float) or not math.isfinite(x)
-                                            or x < 0 for x in values):
+        if (not isinstance(values, list) or len(values) != len(names)
+                or any(type(x) not in (int, float) or not math.isfinite(x) or x < 0 for x in values)):
             raise ValueError("Invalid synthetic expression")
         observed.add(row["label"])
     if observed != set(SPEC["class_labels"]):
