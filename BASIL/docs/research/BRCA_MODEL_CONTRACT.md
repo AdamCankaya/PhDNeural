@@ -169,6 +169,59 @@ Use the pinned project environment from the repository root. All inputs are inde
 
 The positive recipe uses a small repeated artificial pattern. It cannot certify full-scale assay order, eligibility, ancestry or the proposed class support. Atlas and Ada must bind the selected sample, aliquot and file to the upstream source and prove the UUID versus collection-time choice and no replacement after a chronology exclusion. Sentinel independently reconciles exact A/B/C inputs, candidate pins and the mandatory combined gate. Research requires frozen endpoint and partition rules, access and provenance clearance, leakage and eligibility verification, passing isolation and contamination controls, independent acceptance and explicit human permission.
 
+## R13 · Separate synthetic companion
+
+**Synthetic development only. No scientific evidence or research authorization.**
+C accepts the existing 20-case source only under its own four-fold recipe. That
+fixture cannot establish support for `a2-proposed-1`. In particular, it is invalid
+to reuse its receipt for a different assignment, even with identical source,
+endpoint and feature identities. A B-issued fold proves issuance for its own
+development population. C must also establish that the source and split are
+authorized together before it can accept the fold.
+
+### Reproduce the refusal checks
+
+Run from a checkout containing the A and B adapters and this C test module.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3 BASIL/tests/test_brca_model_integration.py -k r13
+```
+
+The first check changes only the split seed on the original synthetic source.
+B must stop it before issuing a development receipt. The second uses B's generic
+artificial classes and measurements as negative controls. Counts alone drive
+the proposal. With 131 in the larger class and fixture seed 72, 116 in the
+smaller class must stop, 117 and 124 permit four folds, and 125 permits five.
+C must reject each borrowed receipt on the unchanged original bundle.
+Each of the 13 B-verified folds must fail C under both receipts. Median
+imputation and dropping an empty column apply only to these generic controls.
+Neither test reads a holdout, fits a model or creates a new trusted source.
+
+### Positive replay prerequisites (pending)
+
+1. Atlas and Sentinel identify the independently verified synthetic source
+   and its canonical parent evidence. Preserve the retrospective A2 v1.0.0
+   order `pN0`, `pN1-3` with the second class positive. Exclude unassigned
+   archived projections. Never copy or relabel B's generic fixtures as A2.
+2. Ada binds the complete participant and specimen mapping, snapshot and
+   endpoint digest to a unique ordered versioned ENSG axis. Require complete,
+   finite, nonnegative TPM before preprocessing. Missing measurements stop
+   the replay pending an explicit policy. No zero filling or imputation.
+3. For each scenario Ada issues one common development receipt to both
+   models. Verify the exact case roster, ordered fold memberships, seed,
+   policy and live training-only transformation. Under the current proposal
+   the (117, 131) and (125, 131) examples leave (93, 104) and (100, 104)
+   development cases, respectively. Each validation fold must retain at least
+   20 per class and each training complement both classes.
+4. Once independently reviewed, bind each separate source and receipt in C.
+   Require B's live payload verification and independent C reconstruction.
+   Reject crossed sources, receipts, axes, labels and fitted states. Preserve
+   the existing controls. No caller-selected trust anchors or receipt bypass.
+5. Max verifies identical paired populations, exactly one validation prediction
+   per development participant, model and seed, and deterministic replay.
+   Sentinel independently replays the pinned candidate. A refusal pass alone
+   cannot establish positive interoperability or formal acceptance.
+
 ## Verification and integration
 
 ```powershell
