@@ -58,7 +58,7 @@ def install_fake_git(
     changes: str | None = None,
     old_tree: dict[str, str] | None = None,
     base_tree: dict[str, str] | None = None,
-    bad_ancestry: tuple[str, str] | None = None,
+    failed_query: int | None = None,
 ) -> None:
     """Install fabricated history, tree metadata and exact candidate deltas."""
     previous = {
@@ -108,9 +108,9 @@ def install_fake_git(
         assert args[0] == "merge-base"
         pair = (args[1], args[2])
         if pair == (previous, VERIFY.SUCCESSOR_BASE):
-            answer = bad_ancestry[0] if bad_ancestry else previous
+            answer = "0" * 40 if failed_query == 0 else previous
         elif pair == (VERIFY.SUCCESSOR_BASE, successor):
-            answer = bad_ancestry[1] if bad_ancestry else VERIFY.SUCCESSOR_BASE
+            answer = "0" * 40 if failed_query == 1 else VERIFY.SUCCESSOR_BASE
         else:
             pytest.fail(f"unexpected ancestry query {args!r}")
         return f"{answer}\n".encode()
@@ -198,9 +198,7 @@ def test_successor_rejects_substituted_revision_or_baseline(
 def test_successor_requires_both_explicit_ancestry_edges(
     monkeypatch: pytest.MonkeyPatch, track: str, failed_query: int
 ) -> None:
-    bad = ["bad", "bad"]
-    bad[failed_query] = "0" * 40
-    install_fake_git(monkeypatch, track, bad_ancestry=(bad[0], bad[1]))
+    install_fake_git(monkeypatch, track, failed_query=failed_query)
 
     with pytest.raises(ValueError, match="unexpected successor ancestry"):
         VERIFY.successor_changes(track, VERIFY.SUCCESSORS[track], VERIFY.GOVERNANCE)
