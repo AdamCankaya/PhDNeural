@@ -1,5 +1,21 @@
 # Current A1/A2 integrated verification
 
+## A2/B1/B2 successor candidate - 29 December 2026
+
+This candidate extends the historical verification below. The earlier hosted results apply only to their original inputs. The endpoint remains provisional and the [five mandatory conditions](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) still apply.
+
+| Owner | Pinned public input | Boundary |
+|---|---|---|
+| 01 Atlas | [#594](https://github.com/AdamCankaya/PhDNeural/pull/594#issuecomment-8177041916) at 91b32d907a7bd8d6cd1a81f7066266af57871867 | Eight paths. Preserve UUID-first selection before timing exclusion. |
+| 02 Ada | [#595](https://github.com/AdamCankaya/PhDNeural/pull/595#issuecomment-8177699585) at fe5153375735153256537a76686ff59d6fb51071 | Twelve paths. Preserve the selected tuple and provenance of the entire fabricated candidate set. |
+| 03 Max | [#596](https://github.com/AdamCankaya/PhDNeural/pull/596/commits/4d5c2669ff91eef4761f534090111ca7a6929b5e) at 4d5c2669ff91eef4761f534090111ca7a6929b5e | Seven paths. Verify live issuance before independent reconstruction. Require exact-head review and owner confirmation before acceptance. |
+
+The latest [B refusal](https://github.com/AdamCankaya/PhDNeural/actions/runs/52469676134/job/162318038768) and [C refusal](https://github.com/AdamCankaya/PhDNeural/actions/runs/52470888325/job/162322017909) occurred before tests against the older pins. The [C review](https://github.com/AdamCankaya/PhDNeural/actions/runs/52470888127/job/162322016242) exhausted quota without a verdict. The combined gate requires the named R12 upstream binding case as well as cross-track replay. Archived projections remain unassigned and cannot enter B2 or C. External source completeness and research approval remain open.
+
+The three historical failures stopped at [endpoint.md](https://github.com/AdamCankaya/PhDNeural/actions/runs/52449402352/job/162251524804), [b_provenance.py](https://github.com/AdamCankaya/PhDNeural/actions/runs/52467955171/job/162312436236) and [brca_bridge.py](https://github.com/AdamCankaya/PhDNeural/actions/runs/52467920263/job/162312324214). The predecessor pins correctly refused divergent inputs. Keep the existing recovery chains and require unchanged historical owner blobs at 717af58fa2c43d03a6e8129c94346f6261687b8e. Check exact successor parents, path sets, statuses and content. Only the historical base or the corresponding reviewed content may supply an inherited input. A newly proposed file cannot displace an unrelated file.
+
+Run the locked Python interpreter with `-I BASIL/scripts/verify_candidate.py` from a clean, full-history checkout containing all pinned Git objects. Require the complete synthetic suite, fail-closed rejection tests, all six probes and separate hosted isolation checks. Any changed head, missing object or divergent path requires reconciliation before acceptance. After authorized integration verify the actual main revision again. This candidate does not authorize protected replay, clinical use, endpoint freeze, partitioning research data, training research models, holdout access or release.
+
 ## Hosted verification · 24 December 2026 UTC
 
 [Recorded disposition](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8021033261) for [548702d](https://github.com/AdamCankaya/PhDNeural/commit/548702d9ae6621ff1f87b627de47211b06585ef2). [Push](https://github.com/AdamCankaya/PhDNeural/actions/runs/51509535418/job/159187383381) and [PR rehearsal](https://github.com/AdamCankaya/PhDNeural/actions/runs/51509543758/job/159187407511) each rebuilt 151 files and passed 235 tests, 532 subtests, no skips and six probes. Both valid controls passed. Missing, empty, synthetic and unknown origins failed closed offline and on restart (8/8) without repair. [Push isolation](https://github.com/AdamCankaya/PhDNeural/actions/runs/51509535418/job/159187383006) and [PR isolation](https://github.com/AdamCankaya/PhDNeural/actions/runs/51509543758/job/159187407150) passed. The Windows project suite passed 339 tests and 486 subtests. Two technical audits left no High/Medium implementation findings in that scope.

@@ -47,20 +47,35 @@ class IntegrityChecks(unittest.TestCase):
     def test_missing_or_skipped_replay_is_a_failure(self):
         with tempfile.TemporaryDirectory() as temp:
             document = Path(temp) / "suite.xml"
-            for tag in ("<skipped/>", "<error/>", "<failure/>", ""):
-                document.write_text('<testsuite><testcase classname="test_brca_model_integration.C" '
-                                    'name="test_synthetic_replay">' + tag + '</testcase></testsuite>')
-                if tag:
-                    with self.assertRaises(ValueError):
-                        check_results(document, {"test_brca_model_integration"})
-                else:
-                    check_results(document, {"test_brca_model_integration"})
-                    with self.assertRaises(ValueError):
-                        check_results(document, {"test_brca_model_integration", "test_missing"})
-                    document.write_text('<testsuite><testcase classname="other.C" '
-                                        'name="test_synthetic_replay"/></testsuite>')
-                    with self.assertRaises(ValueError):
-                        check_results(document, {"other"})
+            required = {
+                "test_brca_model_integration": "test_synthetic_replay",
+                "test_p0_r12_chronology": "test_r12_complete_upstream_binding",
+            }
+            modules = set(required)
+            for target in modules:
+                for tag in ("<skipped/>", "<error/>", "<failure/>", ""):
+                    with self.subTest(target=target, tag=tag):
+                        cases = "".join(
+                            f'<testcase classname="{module}.C" name="{name}">'
+                            f'{tag if module == target else ""}</testcase>'
+                            for module, name in required.items()
+                        )
+                        document.write_text(f"<testsuite>{cases}</testsuite>")
+                        if tag:
+                            with self.assertRaises(ValueError):
+                                check_results(document, modules)
+                            continue
+                        check_results(document, modules)
+                        with self.assertRaises(ValueError):
+                            check_results(document, modules | {"test_missing"})
+                        # Keep both modules present but misattribute a required case.
+                        altered = cases.replace(f'{target}.C', 'other.C')
+                        document.write_text(
+                            f'<testsuite>{altered}<testcase classname="{target}.C" '
+                            'name="unrelated"/></testsuite>'
+                        )
+                        with self.assertRaises(ValueError):
+                            check_results(document, modules)
 
     def test_falsified_report_must_not_release(self):
         original = smoke_report()

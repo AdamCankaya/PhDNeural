@@ -14,6 +14,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 QA = "BASIL/verification"
 EXPECTED = {
+    "p0_successor_pins", "p0_r12_chronology", "brca_a2_boundaries", "brca_loader_acceptance",
+    "brca_loader_policy", "brca_loader_specimen", "brca_splitting_acceptance",
     "brca_loader_readiness", "brca_preprocessing_readiness", "brca_splitting_readiness",
     "p0_ab_boundaries", "p0_bc_boundaries",
     "brca_endpoint", "brca_inventory", "brca_research_audit", "brca_loader",
@@ -51,16 +53,22 @@ GOVERNANCE = "c29347ed81eded09c958b183931fb6f0495f5772"
 CONTRACTS = dict.fromkeys(("endpoint", "provenance", "archive", "fold", "evaluation"), "1.0.0")
 CONTRACTS.update(c_replay="1.1.0", completion="c-completion/1")
 # The authorized assembly inputs are independent of the caller's manifest.
+SUCCESSOR_BASE = "717af58fa2c43d03a6e8129c94346f6261687b8e"
+A_INTERIM = "8e5eaaf08e2309382a770c6679c8d82f35be424c"
+B_INTERIM = "d2bfbd69131d0af70b4b50d2b992335d5497f425"
+B_SECOND = "bdf8a471039bd59116c85256e8f80052b7d0c398"
+C_INTERIM = "8215e13e96b886fb89fa713398c9fd1894c6ff27"
+SUCCESSORS = {
+    "A": "91b32d907a7bd8d6cd1a81f7066266af57871867",
+    "B": "fe5153375735153256537a76686ff59d6fb51071",
+    "C": "4d5c2669ff91eef4761f534090111ca7a6929b5e",
+}
 REVIEWED_REVISIONS = {
     "main": "fbc09cf79fa6f9ffd9e3459f69f633a21451ec5a",
     "controls": "5c6b81519bf0f48afb8a463e8e0880eea12999f0",
     "base": "04c56753d59aca772ce1c71de789efb01d35f948",
     "governance": "c29347ed81eded09c958b183931fb6f0495f5772",
-    "tracks": {
-        "A": "9aa79615fac5a21e0a1edcc88379a4e1fab69ccf",
-        "B": "45733ec0a79fd0c9116429bd5f4ba286f30a656d",
-        "C": "f4e1d569a6756f944e326c7b441f17be4c56b50b",
-    },
+    "tracks": dict(SUCCESSORS),
 }
 CONTRACT_FILES = {"BASIL/experiments/brca/" + name for name in (
     "endpoint.md", "endpoint.schema.json", "endpoint.validation.schema.json", "precision_worksheet.json",
@@ -264,17 +272,84 @@ def ownership_checks(owners, head, peer, changed, landed, recovery, checkpoint=A
     return owners - inherited
 
 
+# Only these deltas may extend the previously landed ownership sets.
+SUCCESSOR_PATHS = {
+    "A": {
+        "BASIL/docs/data/brca_B1_upstream.md": "A",
+        "BASIL/docs/data/brca_feature_register.md": "M",
+        "BASIL/experiments/brca/A2_FLOW.md": "A",
+        "BASIL/experiments/brca/A2_READINESS.md": "A",
+        "BASIL/experiments/brca/endpoint.md": "M",
+        "BASIL/src/data/adapters/brca/endpoint.py": "M",
+        "BASIL/tests/test_brca_a2_boundaries.py": "A",
+        "BASIL/tests/test_brca_research_audit.py": "M"
+    },
+    "B": {
+        "BASIL/docs/research/BRCA_DATA_CONTRACT.md": "M",
+        "BASIL/docs/research/BRCA_DATA_PIPELINE.md": "M",
+        "BASIL/src/data/adapters/brca/b_provenance.py": "M",
+        "BASIL/src/data/adapters/brca/provisional.py": "M",
+        "BASIL/src/data/adapters/brca/research_loader.py": "M",
+        "BASIL/src/data/adapters/brca/retrospective.py": "M",
+        "BASIL/src/data/splitting/brca.py": "M",
+        "BASIL/tests/test_brca_loader_acceptance.py": "A",
+        "BASIL/tests/test_brca_loader_combined.py": "M",
+        "BASIL/tests/test_brca_loader_policy.py": "A",
+        "BASIL/tests/test_brca_loader_specimen.py": "A",
+        "BASIL/tests/test_brca_splitting_acceptance.py": "A"
+    },
+    "C": {
+        "BASIL/docs/research/BRCA_MODEL_CONTRACT.md": "M",
+        "BASIL/src/evaluation/brca.py": "M",
+        "BASIL/src/models/brca_baselines.py": "M",
+        "BASIL/src/models/brca_bridge.py": "M",
+        "BASIL/tests/test_brca_baselines.py": "M",
+        "BASIL/tests/test_brca_evaluation.py": "M",
+        "BASIL/tests/test_brca_model_integration.py": "M"
+    }
+}
+
+
+def successor_changes(track, revision, baseline):
+    """Carry over only proven peer ownership, never the full shared main tree."""
+    if track not in SUCCESSORS or revision != SUCCESSORS[track] or baseline != GOVERNANCE:
+        raise ValueError("unreviewed successor")
+    previous = {"A": A_RECOVERY, "B": B_PROBE, "C": C_REPLAY}[track]
+    for parent, tip in ((previous, SUCCESSOR_BASE), (SUCCESSOR_BASE, revision)):
+        if git("merge-base", parent, tip).decode().strip() != parent:
+            raise ValueError("unexpected successor ancestry")
+    original = dict(parse_delta(recovery_changes(previous, baseline, track)))
+    old, base = tree_entries(previous), tree_entries(SUCCESSOR_BASE)
+    if any(p not in old or old[p] != base.get(p) for p in original):
+        raise ValueError("divergent historical owner input")
+    changes = list(parse_delta(changes_since(SUCCESSOR_BASE, revision)))
+    if len(changes) != len(SUCCESSOR_PATHS[track]) or dict(changes) != SUCCESSOR_PATHS[track]:
+        raise ValueError("unexpected successor delta")
+    for path, status in changes:
+        if (status == "M" and path not in original) or (status == "A" and path in base):
+            raise ValueError("successor outside historical ownership")
+        original.setdefault(path, status)
+    return "".join(f"{status}\t{path}\n" for path, status in original.items())
+
+
 def verify_revisions(spec):
     """Reject substituted commits, including another valid-looking branch tip."""
     validate_manifest(spec)
     if any(spec[key] != expected for key, expected in REVIEWED_REVISIONS.items()):
         raise ValueError("unreviewed source revision")
-    # Only these two exact, unmerged pins may overlay their landed parents.
-    # recovery_changes separately checks exact parent chains, checkpoints and deltas.
+    # Historical recoveries and reviewed successors have distinct parent rules.
     overlays = {("A", A_RECOVERY): A_RECOVERY_BASE, ("B", B_PROBE): B_PROBE_BASE}
     required = {key: spec[key] for key in ("main", "controls", "base", "governance")}
     for track, pin in spec["tracks"].items():
-        required[track] = overlays.get((track, pin), pin)
+        if SUCCESSORS.get(track) == pin:
+            interim = {"A": [A_INTERIM], "B": [B_SECOND, B_INTERIM], "C": [C_INTERIM]}
+            chain = [pin, *interim[track], SUCCESSOR_BASE]
+            for child, parent in zip(chain[:-1], chain[1:], strict=True):
+                if git("show", "-s", "--format=%P", child).decode().split() != [parent]:
+                    raise ValueError("unexpected successor parent")
+            required[track] = SUCCESSOR_BASE
+        else:
+            required[track] = overlays.get((track, pin), pin)
     for key, parent in required.items():
         if git("merge-base", parent, "HEAD").decode().strip() != parent:
             raise ValueError("integration lacks reviewed " + key)
@@ -308,12 +383,19 @@ def assemble(directory):
         baseline = peer_ownership_base(track, sha, ownership_base(base, sha))
         print(f"{track} ownership baseline {baseline}", flush=True)
         recovery = (track, sha) in {("A", A_RECOVERY), ("B", B_PROBE), ("C", C_REPLAY)}
-        changed = recovery_changes(sha, baseline, track) if recovery else changes_since(baseline, sha)
+        successor = SUCCESSORS.get(track) == sha
+        if successor:
+            changed = successor_changes(track, sha, baseline)
+        else:
+            changed = recovery_changes(sha, baseline, track) if recovery else changes_since(baseline, sha)
         # Once a pin lands, deletion of a peer addition can disappear from the
         # baseline-to-HEAD diff. Check the complete pinned tree in that case.
         landed = git("merge-base", sha, "HEAD").decode().strip() == sha
-        touched = ownership_checks(owners, trees["HEAD"], trees[sha], changed, landed, recovery,
-                                   {"A": A_CHECKPOINT, "B": B_CHECKPOINT, "C": C_CHECKPOINT}[track])
+        checkpoint = SUCCESSOR_BASE if successor else {
+            "A": A_CHECKPOINT, "B": B_CHECKPOINT, "C": C_CHECKPOINT,
+        }[track]
+        touched = ownership_checks(owners, trees["HEAD"], trees[sha], changed, landed,
+                                   recovery or successor, checkpoint)
         assign_peer(changed, sha, touched, assigned, trees["HEAD"], trees[sha], documents,
                     policy_copy=track == "C")
     if assigned.get(A_ENDPOINT) != refs["A"]:
@@ -356,6 +438,9 @@ def check_results(xml, modules):
     if not cases or any(c.find(tag) is not None for c in cases
                         for tag in ("skipped", "failure", "error")) or not modules <= actual:
         raise ValueError("skipped, failed or absent mandatory tests")
+    if not any(c.get("name") == "test_r12_complete_upstream_binding" and
+               "test_p0_r12_chronology" in c.get("classname", "").split(".") for c in cases):
+        raise ValueError("combined R12 evidence missing")
     if not any(c.get("name") == "test_synthetic_replay" and
                "test_brca_model_integration" in c.get("classname", "").split(".") for c in cases):
         raise ValueError("cross-track replay missing")
