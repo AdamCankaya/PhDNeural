@@ -57,9 +57,28 @@ Unmatched records and unmapped or missing labels raise `ValueError` by default. 
 
 ### M1 archived characterization
 
-Use `retrospective.synthetic_decision(scenario)` for the four artificial scenarios `missing`, `same_day`, `unknown` and `observed`. They exercise A's selection and eligibility flow against one of the verified example vectors. `project_retrospective(candidate, assessment="archived_expression_readout", synthetic=True)` reconstructs and compares the complete selection, eligibility decision, source, timing and assay. Its result preserves the verified label and ordered numeric expression vector separately from the timing metadata.
+Use `retrospective.synthetic_decision(scenario)` for the four single-specimen fixtures `missing`, `same_day`, `unknown` and `observed`, or the two synthetic pairs below. Pass `example_index=0` (default) or `example_index=1` to replay a complete verified artificial example with its own label and expression vector. These are independent scenarios, never additional observations for a cohort. Atlas selects by canonical UUID before screening treatment. B replays that decision against the complete candidate set, timing, source and assay. A different eligible file cannot inherit the selected expression vector.
 
-Retain nullable procedure and receipt offsets independently. Preserve the ordered treatment offsets including nulls. Compute flags for missing procurement, missing receipt, and absence of any dated treatment. Exclude invalid, negative, reversed and earlier-than-procedure treatment offsets. Equal days carry no intraday ordering. Missing treatment dates cannot establish absence of treatment. The assessment is a logical event. No retrospective input provides an assay timestamp, prospective prediction or permission to use an actual audit parent. An extra follow-up, date, identifier or target component in the projection fails exact comparison.
+| Scenario | Upstream selection | B outcome |
+| --- | --- | --- |
+| `multiple` | The lowest UUID belongs to the day 4 specimen. Receipt is on day 6 and treatment on day 9. | Preserve the day 4 specimen, verified label and ordered vector. Keep timing separate from predictors. |
+| `timing_conflict` | The same specimen is selected. Treatment on day 3 precedes its procurement. | Retain the exclusion and selected IDs without a label or expression vector. Refuse projection even though the day 2 specimen passes on its own. |
+
+On success, `project_retrospective(candidate, assessment="archived_expression_readout", synthetic=True)` returns `ArchivedProjection` with `case_id`, `diagnosis_id`, `sample_id`, `aliquot_id` and `file_id` from the verified A decision. `sample_id` identifies the specimen. The issued lineage operation is `archived-characterization/2` and remains unassigned. It cannot enter B2 or C. The strict dated loader remains separate. The endpoint and B-to-C versions are unchanged. No research approval follows from this replay.
+
+### What the R12 replay binds
+
+For the two paired scenarios B checks the complete declared case and two distinct sample, aliquot and file paths before accepting the upstream decision. The earlier unused assay remains in the input. A duplicate, missing link, conflicting case or reused descendant fails even if the selected tuple is unchanged. A raw ancestry check separately exercises Atlas’s `assay.link` with fabricated metadata. The B fixture starts from linked tuples and does not ingest a raw archive.
+
+The selection parent is SHA-256 over the full canonical list in specimen order, including diagnosis, treatment offsets and specimen metadata. The replay checks it before and after A’s flow. A selected singleton has a different parent from a pair with the same winner. An eligible projection binds that parent, the exact decision fingerprint and the complete reconstructed candidate digest. The live issuance check also verifies object identity and content, including selected IDs and the vector. An exclusion cannot issue an observation.
+
+These checks establish integrity relative to the pinned artificial generator and verified expression example. They cannot attest completeness of an independently supplied cohort, source authenticity or clinical eligibility. There is no trusted research candidate-set receipt. A production interface would require Atlas and Sentinel to agree on trusted enumeration, linked ancestry, assay membership and decision evidence before any implementation or protected use.
+
+### B2 feasibility and authority
+
+Arithmetic alone determines whether a proposed allocation can meet its stated support constraints. Under the provisional per-class ceiling of one fifth, at least 93 remaining participants per class and at least 20 per validation fold, the smaller class must start at 117 for four folds or 125 for five. Two or three folds cannot rescue the pooled floor. These are count checks with unrestricted participant groups. Site or batch restrictions could make an otherwise feasible design impossible.
+
+The proposed ordering chooses the largest feasible candidate once, before fitting. The reservation guard checks the grouped roster and refuses a changed K. No statistical or clinical approval follows from those calculations. A research policy still requires a frozen eligible roster, approved estimand and precision rationale, stratification constraints, seed, failure rule, human sign-off and separate reservation authority. See the [synthetic boundary matrix](BRCA_DATA_PIPELINE.md#b2-coverage).
 
 ## Replay compatibility with C 1.1.0
 
