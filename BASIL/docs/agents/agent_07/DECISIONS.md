@@ -77,3 +77,15 @@ Consequences: Keep interim project review distinct from qualified verification. 
 Authority: Investigator for role preparation. Institutions, qualified reviewers and independent maintainers retain their decisions.
 Approval: NOT REQUIRED for preparation. No research permission or governance approval.
 Supersedes: NONE
+
+### A07-DEC-0007
+
+Date: 2026-12-25
+Context: Investigator requested one private A1/A2 workbook and preparation for the proposed governance transition.
+Decision: Cross-reference shared decisions once. Preserve the current role and separate proposed duties from active authority.
+Alternatives: Hold the affected decision when evidence is missing. Seek a qualified separate reviewer for overlap.
+Evidence: [Investigator request](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8080710404), [review protocol](https://github.com/AdamCankaya/PhDNeural/pull/572#issuecomment-7978606798), [candidate](https://github.com/AdamCankaya/PhDNeural/pull/586).
+Consequences: Return sanitized gaps only. Require independent evidence and separate effective authorization before any transfer.
+Authority: Investigator for preparation. Sentinel retains adoption coordination and technical integration.
+Approval: NOT REQUIRED for preparation. No appointment, transfer, commissioning or research permission.
+Supersedes: NONE
