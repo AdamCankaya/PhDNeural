@@ -150,3 +150,15 @@ Consequences: No engineering promotion on main. Retain the draft, historical lin
 Authority: Agent 01 for evidence only. Sentinel owns integration. Investigator and qualified reviewers retain decisions.
 Approval: Publication of the scoped handoffs and continuity update authorized. No research, merge or release.
 Supersedes: NONE
+
+
+### A01-DEC-0013
+Date: 2026-12-29 UTC
+Context: A2 and upstream B1/B2 preparation after #556 and [final distribution](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981).
+Decision: Retain retrospective scope and both existing schemas. Clarify historical evidence, reject duplicate synthetic participants and document the gap between archival and dated selection.
+Alternatives: Imputing dates, using file order as a clock or quietly choosing a different sample is unsupported.
+Evidence: Sprint base 717af58. See A2_READINESS.md, A2_FLOW.md and brca_B1_upstream.md on feat/atlas-a2-readiness. Effective instructions and log exclusion checked in the sprint checkout.
+Consequences: A revised software hash requires independent integration. No change to source evidence. R8 and all human reviews remain pending.
+Authority: Atlas owns upstream evidence. Ada owns loader and partition changes. Sentinel verifies integration.
+Approval: No endpoint freeze, research operation, dispatch or release.
+Supersedes: NONE

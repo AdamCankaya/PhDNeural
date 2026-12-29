@@ -2,17 +2,17 @@
 
 ## Identity
 Agent: 01
-Updated: 2026-12-25T00:25:56Z
+Updated: 2026-12-29T04:08:17Z
 Role: 01 — BASIL | Data Acquisition & Clinical Endpoints (A)
-Status: ACTIVE, #556 exact-head Gemini approval and synthetic retest verified. Engineering on main in progress. A2 provisional. Research BLOCKED.
+Status: ACTIVE. #556 merged at 56fd696. A2 synthetic readiness review in progress. Formal acceptance pending. Research BLOCKED.
 
 ## Assignment
 Milestone: S1 A1–A2 for the 30 April 2027 BRCA research preview. Verify open access, assay, eligibility and endpoint feasibility. Preserve completed work.
 Logical workspaces are acquisition and Agent 01 continuity. See [ROLE.md](ROLE.md) and [DECISIONS.md](DECISIONS.md).
 
 ## Revision
-Branch: feat/brca-atlas-recovery
-VERIFIED [draft #556](https://github.com/AdamCankaya/PhDNeural/pull/556) at 9aa79615fac5a21e0a1edcc88379a4e1fab69ccf. Replaces abb0900 with STAR origin validation, offline and restart refusals, file identity checks, regression tests and updated A1 recovery and source guidance.
+Branch: feat/atlas-a2-readiness
+VERIFIED [merged #556](https://github.com/AdamCankaya/PhDNeural/pull/556) at 9aa79615fac5a21e0a1edcc88379a4e1fab69ccf. Replaces abb0900 with STAR origin validation, offline and restart refusals, file identity checks, regression tests and updated A1 recovery and source guidance.
 [Original #519](https://github.com/AdamCankaya/PhDNeural/pull/519) at 9cce3e6dd25daee856235e51484beb0041553807 merged at 273d9b1. Follow-up based on main 1ed142a128df182ca0daec5a51eeb42b797e0f13 including #521, #522 and #533.
 Continuity on docs/continuity-agent-01 follows merged [#531](https://github.com/AdamCankaya/PhDNeural/pull/531) at 3c6face. [GOV-2026-001 receipt](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937034963) remains pending independent acceptance. No role transfer.
 Keep [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) open. Peer PRs B #522, C #521 and Integration #523.
@@ -45,13 +45,13 @@ Investigator owns institutional use, ethics, retention, security and disclosure 
 Preserve all private evidence. No placeholders, prospective claims, real reservation, fitting, release or research merge. Use independently fabricated inputs only for engineering. No ACK or CI pass grants permission.
 
 ## Next action
-Action: Verify the separate documentation review at the #557 head and check #520 for Sentinel responses to [A1-01](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8050741202) and [BRCA-REV-004](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8050754291). Requests acknowledged. Retain the investigator hold on #556. No duplicate review.
-[Current review gate](https://github.com/AdamCankaya/PhDNeural/blob/7c0466b85024526f84eb38ba2ebbc383ad1de287/AGENTS.md#adversarial-review-gate) includes documentation. MCP reads verified. Comment POST denied (403). Check access before writes and confirm exact action with Adam. See A01-DEC-0012.
-Retain manual custody. The original acquisition checkout now shows a separate governance branch. Preserve it in place. Use the separate Atlas worktree for #556. No unpublished edits. Check #520 every five minutes during active work.
+Action: Check [Sentinel handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8174025562) and [draft #594](https://github.com/AdamCankaya/PhDNeural/pull/594). P0 rejected endpoint.md against the older candidate. Require independent integration of [the sprint head](https://github.com/AdamCankaya/PhDNeural/commit/8e5eaaf08e2309382a770c6679c8d82f35be424c), CI, exact verdict and #520 responses before relying on it. See BASIL/experiments/brca/A2_READINESS.md and A2_FLOW.md on the sprint branch. No production projection or research allocation.
+[GOV-2026-007](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981) effective at 717af58. Shared root differs. Sprint checkout matches. Keep continuity checkout local-only for triage because it lacks the log exclusion. Use MCP for reads and confirm GitHub writes.
+Retain incumbent custody. Previous #556 checkout absent. Existing branch preserved. Use the isolated sprint worktree. No protected access or release. Check #520 every five minutes during active work.
 [Sage #555](https://github.com/AdamCankaya/PhDNeural/pull/555) merged at fb12933 separates R8 independent protected roster and two-order flow reconciliation, R9 supervisor scope and R10 publication. All remain unresolved. Investigator and custodian must authorize and appoint a reviewer before any private checks. Aim for A1 review by 8 January and A2 by 22 January 2027.
-No unpublished implementation dependency. The role-only records are submitted separately. No shared checkpoint write, transfer, acquisition, research permission or dispatch. Recovery of unpublished private evidence requires the original approved custodian.
+[Final governance receipt](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8173879187) posted. Initial full run 411 tests + 708 subtests. Both audits found no High or Medium issues. After two minor fixes, 17 tests + 51 subtests passed. Consult the sprint PR for the final full run. Hosted sprint tests passed. Continuity branch 210 tests and 106 subtests passed. Preserve both branches and verify the current gates. No new authority.
 
-[A2-01](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8050826534) supplement at 9aa7961 passed 42 tests + 62 subtests (endpoint, research audit, provisional and combined loader). Check #520 for confirmed publication to Sage and Sentinel before replying.
+[Sage received A2-01](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8051017815). [Sentinel received A1-01](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081151901). Recheck software identity when endpoint.py changes. Historical source counts pending independent confirmation.
 
 ## Recovery
 Recover from GitHub and approved infrastructure. A clean checkout supports offline synthetic checks after recreating the project environment. Private source files, manifests, credentials and institutional decisions are not in Git. A replacement cannot presume access. If unavailable, retain the published evidence, defer protected replay and do not reacquire.
