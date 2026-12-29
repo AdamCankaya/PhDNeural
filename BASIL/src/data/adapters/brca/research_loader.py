@@ -76,6 +76,8 @@ def read_snapshot(path: Path) -> dict:
 def _schema(data: dict, policy: Policy, synthetic: bool) -> Schema:
     if synthetic is not True:
         raise ValueError("research loader disabled pending trusted acquisition and authorization")
+    if not isinstance(policy, Policy):
+        raise ValueError("invalid loader policy")
     fields(data, {"recipe", "warning", "schema_version", "snapshot_id", "is_synthetic", "time_unit", "clinical", "assays"})
     if type(synthetic) is not bool or data["is_synthetic"] is not synthetic:
         raise ValueError("wrong execution mode")
@@ -88,10 +90,13 @@ def _schema(data: dict, policy: Policy, synthetic: bool) -> Schema:
     if type(policy.allow_unmatched) is not bool or type(policy.exclude_invalid_labels) is not bool:
         raise ValueError("invalid exclusion policy")
     labels = names(policy.class_labels, 2)
-    if not isinstance(policy.label_map, dict) or set(policy.label_map.values()) != set(labels):
+    if not isinstance(policy.label_map, dict):
         raise ValueError("label mapping must cover declared classes exactly")
-    for source in policy.label_map:
+    for source, target in policy.label_map.items():
         identifier(source)
+        identifier(target)
+    if set(policy.label_map.values()) != set(labels):
+        raise ValueError("label mapping must cover declared classes exactly")
     if not isinstance(policy.required_descriptors, dict):
         raise ValueError("missing specimen policy")
     for key, val in policy.required_descriptors.items():

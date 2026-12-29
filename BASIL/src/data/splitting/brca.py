@@ -54,16 +54,35 @@ class SplitPolicy:
             raise ValueError("incompatible provisional A2 split policy")
 
 
+def a2_proposal(counts: dict[str, int], *, seed: int) -> SplitPolicy:
+    """Evaluate the pinned binary synthetic proposal. Never reduce an existing policy."""
+    if len(counts) != 2 or any(type(n) is not int or n < 1 for n in counts.values()):
+        raise ValueError("invalid participant counts")
+    fraction, pooled, valid = Decimal("0.2"), 93, 20
+    minimum = min(n - math.ceil(n * fraction) for n in counts.values())
+    for k in (5, 4, 3, 2):
+        if minimum >= max(pooled, valid * k):
+            return SplitPolicy("a2-proposed-1", seed, k, float(fraction), True,
+                               1, 1, valid, pooled, "ceil_per_class")
+    raise ValueError("no feasible provisional candidate")
+
+
 def _groups(rows: tuple[Observation, ...], schema: Schema) -> dict[str, str]:
     """Collapse repeated observations for assignment, never for estimation."""
     labels = names(schema.class_labels, 2)
     groups, people, cases = {}, {}, {}
+    specimens, aliquots = set(), set()
     for row in rows:
         key, person = identifier(row.case_id), identifier(row.participant_id)
         if people.setdefault(person, key) != key or cases.setdefault(key, person) != person:
             raise ValueError("overlapping participant identities")
         if row.label not in labels or groups.setdefault(key, row.label) != row.label:
             raise ValueError("unknown or conflicting participant label")
+        specimen, aliquot = identifier(row.specimen_id), identifier(row.aliquot_id)
+        if specimen in specimens or aliquot in aliquots:
+            raise ValueError("duplicate specimen or aliquot")
+        specimens.add(specimen)
+        aliquots.add(aliquot)
     if set(groups.values()) != set(labels):
         raise ValueError("missing class")
     return groups
@@ -249,6 +268,10 @@ def reserve_once(cohort: Cohort, policy: SplitPolicy, directory: SyntheticArchiv
     if evidence_for(cohort) != schema.origin:
         raise ValueError("invalid source lineage")
     groups = _groups(cohort.rows, schema)
+    if policy.split_version == "a2-proposed-1":
+        expected = a2_proposal(Counter(groups.values()), seed=policy.seed)
+        if policy != expected:
+            raise ValueError("A2 proposal does not match the frozen roster's largest feasible fold count")
     assignment = _assign(groups, schema.class_labels, policy)
     if len(groups) != len(cohort.rows):
         raise ValueError("apply approved specimen selection before reservation")

@@ -16,7 +16,10 @@ FIXTURE_PARENT = "c0745dbce7310463c9c8b8601cedc1760325ff0b27d4b3c83885e680f10cf6
 
 def shared_digest(value) -> str:
     """A's shared encoding includes default separators and one terminal LF."""
-    encoded = json.dumps(value, sort_keys=True, ensure_ascii=True, allow_nan=False) + "\n"
+    try:
+        encoded = json.dumps(value, sort_keys=True, ensure_ascii=True, allow_nan=False) + "\n"
+    except (TypeError, ValueError, OverflowError, RecursionError):
+        raise ValueError("invalid canonical provenance input") from None
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 

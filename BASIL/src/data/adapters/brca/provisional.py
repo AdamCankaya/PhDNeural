@@ -2,13 +2,11 @@
 from __future__ import annotations
 
 import re
-from decimal import Decimal
-from math import ceil
 from types import MappingProxyType
 from uuid import UUID
 
-from ...splitting.brca import SplitPolicy
-from .b_provenance import REBUILD, _issue, verified_a
+from ...splitting.brca import SplitPolicy, a2_proposal
+from .b_provenance import ENDPOINT, REBUILD, _issue, shared_digest, verified_a
 from .research_loader import Schema
 from .validation import fields, identifier, names, value_for
 
@@ -69,41 +67,48 @@ def synthetic_projection(spec: dict, example: dict, *, companion=REBUILD,
 
 def select_uuid(eligible: list[tuple[str, str, str]]) -> tuple[str, str, str]:
     """Select before reading labels from one case's pre-verified sample/aliquot/file links."""
+    if not isinstance(eligible, (list, tuple)) or not eligible:
+        raise ValueError("expected a nonempty sequence of assay links")
     seen_files, parent = set(), {}
-    for sample, aliquot, file in eligible:
+    for link in eligible:
+        if not isinstance(link, tuple) or len(link) != 3:
+            raise ValueError("expected a sample, aliquot and file tuple")
+        sample, aliquot, file = link
         if any(str(UUID(identifier(key))) != key for key in (sample, aliquot, file)):
             raise ValueError("expected canonical UUID")
         if file in seen_files or parent.setdefault(aliquot, sample) != sample:
             raise ValueError("duplicate file or ambiguous aliquot")
         seen_files.add(file)
-    if not eligible:
-        raise ValueError("no eligible assay")
     return min(eligible)
 
 
 def propose_split(spec: dict, counts: dict[str, int], *, seed: int) -> SplitPolicy:
     """Return a proposal for explicit review only. Never reserves data or retries a split."""
-    _check(spec)
+    # The small legacy planning fixture cannot be used for projection. Any
+    # expanded contract must match Atlas's independently pinned endpoint in full.
+    legacy = {"version", "research_training_allowed", "edition", "feature_allowlist",
+              "class_labels", "label_field", "label_mapping", "split"}
+    if not isinstance(spec, dict) or not isinstance(spec.get("split"), dict):
+        raise ValueError("missing provisional split policy")
     split = spec["split"]
+    if set(spec) == legacy:
+        fields(split, {"version", "independent_test_fraction", "min_development_per_class",
+                       "min_validation_per_class_per_fold", "allocation", "unit", "development_folds"})
+    elif shared_digest(spec) != ENDPOINT:
+        raise ValueError("unverified provisional contract")
+    _check(spec)
     if (split["version"] != "a2-proposed-1"
             or split["independent_test_fraction"] != .20
+            or type(split["min_development_per_class"]) is not int
+            or type(split["min_validation_per_class_per_fold"]) is not int
             or split["min_development_per_class"] != 93
             or split["min_validation_per_class_per_fold"] != 20
             or split["allocation"] != "ceil per class to sealed test once after freeze"
-            or split["unit"] != "case_id" or split["development_folds"] != [5, 4, 3, 2]):
+            or split["unit"] != "case_id" or split["development_folds"] != [5, 4, 3, 2]
+            or any(type(k) is not int for k in split["development_folds"])):
         raise ValueError("unrecognized split rule")
     fields(counts, set(spec["class_labels"]))
-    if any(type(n) is not int or n < 1 for n in counts.values()):
-        raise ValueError("invalid participant counts")
-    fraction = split["independent_test_fraction"]
-    minimum = min(n - ceil(n * Decimal(str(fraction))) for n in counts.values())
-    valid = split["min_validation_per_class_per_fold"]
-    pooled = split["min_development_per_class"]
-    for k in split["development_folds"]:
-        if minimum >= max(pooled, valid * k):
-            return SplitPolicy(split["version"], seed, k, fraction, True, 1, 1, valid,
-                               pooled, "ceil_per_class")
-    raise ValueError("no feasible approved candidate")
+    return a2_proposal(counts, seed=seed)
 
 
 def replay_a_cohort():

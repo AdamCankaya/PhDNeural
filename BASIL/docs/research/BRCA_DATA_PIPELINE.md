@@ -121,3 +121,72 @@ On the isolated candidate with A, B and C present, run `tests.test_brca_loader_c
 R1 still needs protected source replay, clinical review of case selection, timing and labels, confirmed assay identity, institutional permissions and explicit approval. The M1 adapter exercises artificial A decisions only. Keep the signed-off scientific policy and actual patient data outside this development environment.
 
 Before R2, freeze the split seed, fold count, input units and any preprocessing policy, including treatment of low expression, normalization and potential site or batch effects. Review institutional permissions and pathology assumptions. The integrator must bind the verified A1/A2 snapshot and manifest to the runner, confirm the registry and entry points, restrict access, lock dependencies and record resource use. C must validate the exact endpoint specification, ordered model outputs and paired evaluation. Require independent reproduction on the approved cohort before claiming either research criterion.
+
+## BRCA B1 and B2 synthetic acceptance
+
+Ada 02 · Base `717af58` · Related issues #492 and #520 · Synthetic engineering only
+
+The merged #522 and #570 behavior remains the baseline. The tests below exercise artificial inputs, in-memory derivatives and explicit denials. Passing them cannot establish acquisition authenticity, research eligibility or scientific acceptance. No new A2 or C contract is issued.
+
+### B1 coverage
+
+Test references are under `BASIL/tests/test_brca_`. Each row names a module suffix and a representative test without the `test_` prefix.
+
+| Requirement | Evidence | Expected behavior |
+| --- | --- | --- |
+| Participant, case, specimen and aliquot cardinality | loader · identity_cardinality_and_modes, loader_acceptance · malformed_tables_and_many_to_many_join | Reject missing, duplicate or contradictory identities, malformed axes and many-to-many joins before output. |
+| Multiple samples, ordering and lineage | loader · explicit_selection_and_flow, loader_acceptance · feature_map_order_preserves_axis_and_verified_lineage | Explicit synthetic selection, rejection on ambiguity. Shuffling rows and mapping keys preserves selected values, flow and source evidence. Reordering the declared feature axis fails. |
+| Atlas eligible assay links | loader_provisional · eligible_order_and_ambiguous_link, loader_policy · selector_requires_ordered_links, a2_uuid_selection_disagrees_with_earliest_specimen | R12 pairs the lowest sample UUID with the later eligible specimen. Both input orders choose it, while the dated fixture chooses the earlier specimen. Require ordered canonical sample, aliquot and file UUID triples from one case. Resolve the minimum tuple without labels. The helper does not certify eligibility. |
+| Missing, extra or forbidden columns and types | loader · leakage_and_dimensions, loader_readiness · hidden_target_in_an_allowed_feature_fails_source_replay, loader_acceptance · unserializable_and_nonfinite_measurements | Preserve declared missing values. Reject schema drift, concealed target substitutions, invalid types and nonfinite values with a value-free input error. |
+| Policy and labels | loader_acceptance · malformed_policy_is_rejected_as_input_error, loader · unknown_and_missing_endpoint, loader_readiness · pinned_a2_contract_requires_review_on_change | Reject malformed policies, unknown mappings and endpoint drift. Keep exclusion decisions explicit. |
+| Temporal consistency | loader · dates_and_time_axis, loader_integrity · m1_timing_rules_and_research_denial, loader_combined · verified_archived_timing_replay | Dated inputs retain unit, order and availability checks. Archived characterization preserves unavailable offsets and treatment uncertainty. Never substitute receipt for collection or infer prospective availability. |
+| Provenance, receipts and research isolation | loader_integrity · h1_record_measurement_and_label_substitutions, h2_reverse_contamination_and_cache, h4_replay_rejects_missing_lineage_and_mutations | Require the verified fixture parent or regenerated B source. Reject altered records, relabelled fixtures, crossed origins and missing evidence. No research reader or protected cache. |
+
+The pinned Atlas v1 proposal uses AJCC 7th edition pathologic N, ordered classes `pN0`, `pN1-3`, and only `tpm_unstranded` on the verified versioned gene axis. Neither clinical fields nor future information may become predictors. The full planning document must match the reviewed endpoint digest. The exact legacy eight-field stub still supports count arithmetic alone. It cannot project data or authorize a split.
+
+### B2 coverage
+
+| Requirement | Evidence | Expected behavior |
+| --- | --- | --- |
+| One assignment per participant | splitting_readiness · case_conflicts_duplicates_and_repeated_observations, splitting_acceptance · grouping_rejects_duplicate_specimen_or_aliquot_across_people | Enforce a participant to case bijection. Group distinct observations for counting, reject conflicting labels and duplicate assay identities, and require one selected observation before reservation. |
+| Determinism and changes | splitting_readiness · replay_is_invariant_to_full_input_shuffle_and_seed_sensitive, changed_parent_ids_labels_and_values_are_rejected | Same source and seed replay the same assignment under permutation. Seed, eligibility, policy and source identity remain bound to the derivative. |
+| Explicit support and policy | loader_policy · planner_rejects_same_version_drift, splitting_acceptance · named_policy_unequal_support_and_exact_ceiling, reservation_rejects_manually_lowered_feasible_fold_count, binary_proposal_rejects_multiclass_even_with_support | Check the binary rule again on grouped counts. Reject stale K, a lower feasible K and wrong class cardinality. Never silently adapt a supplied policy. |
+| Development folds and seal | splitting_readiness · fold_overlap_support_and_holdout_denial, splitting · research_gate, independent_development_replay_requires_exact_projection | Disjoint participant sets, one validation turn per development participant, no test fold access, fabricated approvals or substituted receipts. Only an ephemeral synthetic archive. |
+| Preprocessing boundary | preprocessing_readiness · changed_sealed_or_validation_source_never_changes_training, each_fold_replays_only_its_own_state | Train within each fold. Validation and sealed perturbations cannot change fitted statistics or selected features. Reject cross-fold state. |
+
+#### Decision fixtures, not a policy selection
+
+For `a2-proposed-1` only, compute the proposed ceiling of 20% separately per class. The smaller remaining class must meet the pooled floor of 93 and supply 20 per validation fold with both classes present in training. Evaluate 5, 4, 3, 2 in that order before fitting. For feasible rows, the fabricated larger class contains 131 and leaves 104. Rejection at 116 uses a different sufficient majority size.
+
+| Smaller class | Proposed exclusion from development | Remaining | Count-only outcome |
+| ---: | ---: | ---: | --- |
+| 116 | 24 | 92 | Block |
+| 117 | 24 | 93 | 4 folds |
+| 124 | 25 | 99 | 4 folds |
+| 125 | 25 | 100 | 5 folds |
+
+Three and two folds are unreachable under these simultaneous floors because 93 already supports four. Changing the precision target, floors, candidate order, allocation or fallback requires a new reviewed version. Generic synthetic split policies remain separate. Count arithmetic cannot identify a roster. Verified parent and membership evidence bind the actual synthetic derivative.
+
+### Handoff and reproduction
+
+Run from the repository root in PowerShell with the project environment.
+
+```powershell
+$tests = (Get-ChildItem BASIL/tests/test_brca*.py | Where-Object { $_.Name -match '^test_brca_(loader|splitting|preprocessing)' }).FullName
+.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3 @tests
+.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3
+.venv\Scripts\python.exe -m compileall -q BASIL/src BASIL/scripts BASIL/tests
+```
+
+The [B-to-C contract](BRCA_DATA_CONTRACT.md) remains at 1.0.0. Max retains the eight-input verifier and the reviewed 20-row C fixture. Generic B stress cohorts and the counts above are outside that bridge. Sentinel should replay the unchanged fixture on the exact candidate revision and verify rejection of changed parents and receipts. Review evidence belongs to that revision only.
+
+### Activation checklist after approval
+
+All items remain open for research. Stop on any mismatch or missing evidence.
+
+1. Atlas and the investigator must close A1 with trusted source, authorization, snapshot, checksums, parent links and reconciliation. Require a verified acquisition service and record-level membership.
+2. Freeze A2 after qualified clinical and scientific review. Pin the endpoint digest, exclusions, timing uncertainty, treatment handling, label mapping, gene order and eligibility policy. Obtain human approval for the analysis and split policy including support, seed, precision and infeasibility rules.
+3. Sentinel must independently demonstrate lifecycle and storage isolation, runtime identity, access and release controls, negative tests and required CI enforcement. Obtain explicit permission for the exact protected operation before accessing data.
+4. In a separately reviewed implementation, enforce the trusted service and approved versions, rebuild eligibility and reconcile source totals. Freeze the roster digest. Independently verify counts and feasibility before any reservation. A failed check goes back to review.
+5. Only with explicit reservation authority, seal once under the approved custodian, bind the assignment receipt, verify zero overlap and expose development membership alone. Require a separate training authorization before fitting fold-specific transformations.
+6. Max and Sentinel must independently replay the authorized development handoff. Preserve the sealed test boundary until a separate investigator-approved evaluation and release decision. No step here enables research through a flag, approval string or synthetic receipt.
