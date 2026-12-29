@@ -59,16 +59,35 @@ class ArchivedProjection(Ephemeral):
     lineage: Lineage
 
 
+# Exact synthetic ancestry. These are fixture identities, not clinical rules.
+_PRIMARY = tuple(str(UUID(int=i)) for i in (3, 4, 5))
+_ALTERNATE = tuple(str(UUID(int=i)) for i in (6, 7, 8))
+_PAIRED = frozenset(("multiple", "timing_conflict"))
+
+
 def _fixture_links(case, sample, aliquot, file, scenario):
     links = [(case, sample, aliquot, file)]
-    if scenario in ("multiple", "timing_conflict"):
+    if scenario in _PAIRED:
         # The other assay is earlier and would pass even when treatment
         # predates the UUID-first specimen. It has no verified expression vector.
-        other = dict(sample, sample_id=str(UUID(int=6)), days_to_sample_procurement=2,
+        other = dict(sample, sample_id=_ALTERNATE[0], days_to_sample_procurement=2,
                      submitter_id=sample["submitter_id"][:-1] + "B")
-        links.insert(0, (case, other, dict(aliquot, aliquot_id=str(UUID(int=7))),
-                         dict(file, file_id=str(UUID(int=8)))))
+        links.insert(0, (case, other, dict(aliquot, aliquot_id=_ALTERNATE[1]),
+                         dict(file, file_id=_ALTERNATE[2])))
     return links
+
+
+def _selection_parent(linked, case, scenario, specimen_order):
+    """Require the complete fixture graph before hashing, including unused links."""
+    expected = (_PRIMARY, _ALTERNATE) if scenario in _PAIRED else (_PRIMARY,)
+    try:
+        ordered = sorted(linked, key=specimen_order)
+        if (tuple(map(specimen_order, ordered)) != expected
+                or any(row[0] != case for row in ordered)):
+            raise ValueError("incomplete or contradictory fixture ancestry")
+    except (KeyError, TypeError, IndexError):
+        raise ValueError("malformed specimen links") from None
+    return shared_digest(ordered)
 
 
 def _replay(scenario, example_index):
@@ -97,19 +116,21 @@ def _replay(scenario, example_index):
     case = dict(case_id=str(UUID(int=2)), index_date="Diagnosis",
                 diagnoses=[dx], tissue_source_site={"code": "artificial"})
     # A validates the sample barcode syntax. Generate an artificial syntax-only key.
-    sample = dict(sample_id=str(UUID(int=3)), sample_type="Primary Tumor", tissue_type="Tumor",
+    sample = dict(sample_id=_PRIMARY[0], sample_type="Primary Tumor", tissue_type="Tumor",
                   tumor_descriptor="Primary", preservation_method="Unknown",
                   submitter_id="-".join(("TCGA", "ZZ", "FAKE", "01A")),
                   days_to_sample_procurement=procurement, days_to_collection=receipt)
-    aliquot = {"aliquot_id": str(UUID(int=4))}
-    file = dict(file_id=str(UUID(int=5)), analysis={"workflow_version": "synthetic"})
+    aliquot = {"aliquot_id": _PRIMARY[1]}
+    file = dict(file_id=_PRIMARY[2], analysis={"workflow_version": "synthetic"})
     linked = _fixture_links(case, sample, aliquot, file, scenario)
     # A alone selects. Bind the complete candidate set (including treatment
     # history) in canonical order and require the exact assay carrying the vector.
-    parent = shared_digest(sorted(linked, key=specimen_order))
+    parent = _selection_parent(linked, case, scenario, specimen_order)
     assay = {"case_id": case["case_id"], "sample_id": sample["sample_id"],
              "aliquot_id": aliquot["aliquot_id"], "file_id": file["file_id"]}
     result = flow([case], linked)
+    if parent != _selection_parent(linked, case, scenario, specimen_order):
+        raise ValueError("upstream candidate evidence changed during selection")
     decision, = result["decisions"]
     if any(decision.get(key) != value for key, value in assay.items()):
         raise ValueError("unexpected upstream specimen identity")

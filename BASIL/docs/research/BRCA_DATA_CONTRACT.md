@@ -66,6 +66,20 @@ Use `retrospective.synthetic_decision(scenario)` for the four single-specimen fi
 
 On success, `project_retrospective(candidate, assessment="archived_expression_readout", synthetic=True)` returns `ArchivedProjection` with `case_id`, `diagnosis_id`, `sample_id`, `aliquot_id` and `file_id` from the verified A decision. `sample_id` identifies the specimen. The issued lineage operation is `archived-characterization/2` and remains unassigned. It cannot enter B2 or C. The strict dated loader remains separate. The endpoint and B-to-C versions are unchanged. No research approval follows from this replay.
 
+### What the R12 replay binds
+
+For the two paired scenarios B checks the complete declared case and two distinct sample, aliquot and file paths before accepting the upstream decision. The earlier unused assay remains in the input. A duplicate, missing link, conflicting case or reused descendant fails even if the selected tuple is unchanged. A raw ancestry check separately exercises Atlas’s `assay.link` with fabricated metadata. The B fixture starts from linked tuples and does not ingest a raw archive.
+
+The selection parent is SHA-256 over the full canonical list in specimen order, including diagnosis, treatment offsets and specimen metadata. The replay checks it before and after A’s flow. A selected singleton has a different parent from a pair with the same winner. An eligible projection binds that parent, the exact decision fingerprint and the complete reconstructed candidate digest. The live issuance check also verifies object identity and content, including selected IDs and the vector. An exclusion cannot issue an observation.
+
+These checks establish integrity relative to the pinned artificial generator and verified expression example. They cannot attest completeness of an independently supplied cohort, source authenticity or clinical eligibility. There is no trusted research candidate-set receipt. A production interface would require Atlas and Sentinel to agree on trusted enumeration, linked ancestry, assay membership and decision evidence before any implementation or protected use.
+
+### B2 feasibility and authority
+
+Arithmetic alone determines whether a proposed allocation can meet its stated support constraints. Under the provisional per-class ceiling of one fifth, at least 93 remaining participants per class and at least 20 per validation fold, the smaller class must start at 117 for four folds or 125 for five. Two or three folds cannot rescue the pooled floor. These are count checks with unrestricted participant groups. Site or batch restrictions could make an otherwise feasible design impossible.
+
+The proposed ordering chooses the largest feasible candidate once, before fitting. The reservation guard checks the grouped roster and refuses a changed K. No statistical or clinical approval follows from those calculations. A research policy still requires a frozen eligible roster, approved estimand and precision rationale, stratification constraints, seed, failure rule, human sign-off and separate reservation authority. See the [synthetic boundary matrix](BRCA_DATA_PIPELINE.md#b2-coverage).
+
 ## Replay compatibility with C 1.1.0
 
 C's synthetic extension continues to consume B-to-C/1.0.0. Keep all existing fields and their order. Pass the exact Python string receipt, typed split policy and issued payload. A NumPy scalar or array comparing equal to the receipt is invalid. Replay verifies the live evidence of each of the four arrays in feature and label order for train, then validation, and checks the ordered parent hashes against the receipt and fitted state. A detached array copy fails even when its bytes match. Rebuild the verified development projection and refit after process loss. No disk cache or serialized fold can restore trust.
