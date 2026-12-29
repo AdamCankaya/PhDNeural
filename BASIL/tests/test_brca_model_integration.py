@@ -149,6 +149,34 @@ class IntegrationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verified_fold(**{**item, "development": cohort})
 
+        def test_refuses_unissued_copies_before_reconstruction(self):
+            from src.data.preprocessing.brca import fit
+
+            item = fixture_inputs(ROOT / "experiments/brca")[0]
+            state = item["fitted"]
+            original = item["payload"]
+            fold = verified_fold(**item)
+            self.assertEqual(fold.feature_names, original.feature_names)
+            self.assertEqual(fold.valid_participant_ids, original.valid_participant_ids)
+
+            copies = {
+                "fitted": {"fitted": replace(state)},
+                "payload": {"payload": replace(original)},
+            }
+            for field in ("X_train", "y_train", "X_valid", "y_valid"):
+                # Keep the issued wrapper so only the array loses its identity.
+                payload = state.payload(item["development"])
+                object.__setattr__(payload, field, getattr(payload, field).copy())
+                copies[field] = {"payload": payload}
+
+            for field, change in copies.items():
+                with self.subTest(copied=field), patch(
+                    "src.data.preprocessing.brca.fit", wraps=fit
+                ) as refit:
+                    with self.assertRaises(ValueError):
+                        verified_fold(**{**item, **change})
+                    refit.assert_not_called()
+
         def test_synthetic_replay(self):
             replay(ROOT / "experiments/brca")
             self.assertGreaterEqual(hostile_replay(ROOT / "experiments/brca"), 15)
