@@ -2,18 +2,18 @@
 
 ## Identity
 Agent: 02
-Updated: 2026-12-27T19:46:47Z
+Updated: 2026-12-29T04:26:39Z
 Role: 02 — BASIL | Data Engineering & Preprocessing · B · Ada
-Status: ACTIVE · Ada 02 retains manual custody. Only the #563 worktree is present. The absence of a worktree conveys no release, replacement, dispatch or research authority.
+Status: ACTIVE · Ada 02 retains manual custody of #563 and the B1/B2 sprint. No transfer, replacement, automatic execution or research authority.
 
 ## Assignment
 Milestone: [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) synthetic readiness for B1 loader, B2 patient partitions and B3 preprocessing by 5, 12 and 19 February 2027 respectively. Preserve H1, H2, H4 and M1.
-The 2026-12-23 UTC reassignment covers #522, #570 and #563. [Owner evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7976828114) grants no replacement rights. Both engineering branches remain at their published heads. Preserve them without recreating worktrees.
+The investigator reassigned #522, #570 and #563. [Owner evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7976828114). Preserve both merged engineering branches at their published heads. The new follow-up starts at main 717af58.
 
 ## Revision
-Branch: feat/brca-b-synthetic-readiness
+Branch: feat/brca-b-12-acceptance
 - Preserve `feat/brca-b-infrastructure` 4472be7c426c5d558656b3f75d020d0ad28c324a, [#522](https://github.com/AdamCankaya/PhDNeural/pull/522) merged at 2cf410a. No replacement branch created.
-- Continuity `docs/continuity-agent-02` retains #526 and [#563](https://github.com/AdamCankaya/PhDNeural/pull/563). The [db8d9a8 review](https://github.com/AdamCankaya/PhDNeural/pull/563#issuecomment-8081540456) covers the previous checkpoint only. This update changes HANDOFF.md alone.
+- Continuity `docs/continuity-agent-02` preserves #526 and [#563](https://github.com/AdamCankaya/PhDNeural/pull/563). [Review](https://github.com/AdamCankaya/PhDNeural/pull/563#issuecomment-8129070019) covered 29e1ea6 only. This update changes HANDOFF.md alone.
 - `feat/brca-b-synthetic-readiness` [#570](https://github.com/AdamCankaya/PhDNeural/pull/570) 45733ec0a79fd0c9116429bd5f4ba286f30a656d merged at 23d8c5c between #556 56fd696 and #523 e5a2b2e6674594ec438fe1a4eb5808a471981aef. No unpublished code.
 ## Progress
 - Loader 172991b, partitions d233e77, preprocessing 79a9864, alias and policy fixes 66a5624, original guide cb33b9a. See BASIL/docs/research/BRCA_B_PROGRESS.md on #522.
@@ -24,6 +24,7 @@ Branch: feat/brca-b-synthetic-readiness
 - [GOV-2026-001 ACK](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7938268925) covers 8b5f3c2c862678b3613a3cd234cbcac0c9510142. [Step 2 completed](https://github.com/AdamCankaya/PhDNeural/pull/526#issuecomment-7938255960). [Commons evidence](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7938219841) supplied. Preserve existing numeric replies.
 
 ## Verification
+- [B1/B2 #595](https://github.com/AdamCankaya/PhDNeural/pull/595) d2bfbd69131d0af70b4b50d2b992335d5497f425. Malformed input, R12 UUID counterexample, named K and group checks. See BRCA_DATA_PIPELINE.md and [#520 evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8174193219). Full pytest 423 + 716 subtests, targeted 69 + 83, compilation passed, Ruff absent. Both read-only audits clear. P0 stopped on b_provenance.py against pin 45733ec locally and in CI. Live copies rejected by B 6/6, accepted for C replay 6/6.
 - VERIFIED 2026-12-22 #522 full pytest 85 passed plus 34 subtests. Compilation and both published unit jobs passed. Ruff unavailable.
 - Two read-only B audits reported no actionable P0 findings. Original High treatment alias and Medium mapping drift fixed at 66a5624. Agent 04 results follow.
 - [Agent 04](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7938573810) verified the earlier owner blobs, decision prefix and both merge orders. Verify this successor separately. [Prior handoff](https://github.com/AdamCankaya/PhDNeural/blob/1f31a4ef937a2401ce9991e356e245743c0c0f52/BASIL/docs/agents/agent_02/HANDOFF.md) retains #553 evidence.
@@ -41,7 +42,7 @@ Branch: feat/brca-b-synthetic-readiness
 - [B response to 05](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7928625259) proposes exact coverage, training-only replay and private site and workflow imbalance checks. Reassess after eligibility changes. No protected assessment yet.
 - [Sage](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081385003) reconciled D05/D18 for the toy recipe only. [Max](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081427256) confirmed fold 1.0.0 and C replay 1.1.0 compatibility. [Integrated checks](https://github.com/AdamCankaya/PhDNeural/actions/runs/51877290686) at e5a2b2e passed. The earlier eight denials passed on corrected A inputs. No protected verification inferred.
 ## Blockers
-- GOV-2026-007 [session receipt](https://github.com/AdamCankaya/PhDNeural/pull/559#issuecomment-8102903548), [proposal ACK](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8102908390) and [2026-12-27-PRECHECK ACK](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8128792762) are separate from adoption. The recheck found a local Git exclusion for the untracked triage log. Verify each checkout independently.
+- GOV-2026-007 [initial receipt](https://github.com/AdamCankaya/PhDNeural/pull/559#issuecomment-8102903548), [proposal](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8102908390), [precheck](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8128792762) and [merged ACK](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8173884089) are separate. Effective main 717af58fa2c43d03a6e8129c94346f6261687b8e checked. Recheck ignored, untracked, writable logging per checkout. 04 verifies adoption.
 - [Dispatch ACK](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7936881874) recorded once. No dispatch trial or activation by B. Manual custody only. [Checklist](../DISPATCH_ADOPTION.md) applies.
 - [P0](https://github.com/AdamCankaya/PhDNeural/blob/e5a2b2e6674594ec438fe1a4eb5808a471981aef/BASIL/verification/READINESS.md) remains gated. 04 owns combined verification and enforcement. Require R8, institutional scope, clinical and timing review, approved roster, named policy without fallback, site/workflow overlap and separate release.
 - [005](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8049851017) supplemented for Sage 8050826534 and 8081218662. ACK 8081214128, [04 handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081375221), [07 evidence](https://github.com/AdamCankaya/PhDNeural/pull/558#issuecomment-8081379607). No empirical proxy, precision or transport claim.
@@ -50,9 +51,9 @@ Branch: feat/brca-b-synthetic-readiness
 SYNTHETIC · DEVELOPMENT ONLY · INELIGIBLE FOR SCIENTIFIC EVIDENCE. No private inputs, real reservations, persistence, research fitting, test release or merge. ACK and ordinary CI grant no authority.
 
 ## Next action
-Action: Check #563 current-head review and #520 every five minutes while active. Reconcile the effective #591 revision when 04 distributes it. Recheck D05/D18 only on changes. Keep 03 ownership and require an approved G2 scope, revision and effective time before charter changes.
+Action: Check #563 and #595 current-head reviews plus #520 every five minutes while active. 03 to enforce verify_payload before independent replay. 04 to reconcile pins and retest. Require approved A1/A2, policy and permissions before protected work. Preserve D05/D18 and G2 ownership.
 
 ## Recovery
 Read current AGENTS.md, the shared checkpoint, [role](ROLE.md), [decisions](DECISIONS.md), registry, matrices, plans and [runbook](../RECOVERY_RUNBOOK.md). Apply the #591 amendment now. Check size, privacy and local log exclusion before eligible triage. Keep restricted material and code off external services.
 A replacement needs explicit release and receiving confirmation or investigator reassignment before writing. Inspect worktrees, processes, refs and drafts. Preserve all work and escalate collisions to 04 and the investigator.
-Replacement prompt: Recover Ada 02 from #563. Inspect the retained #522 and #570 refs, #520, #567, #586 and #591. Verify custody and compare main with the tested e5a2b2e. Preserve 04 accountability. No research, dispatch or release.
+Replacement prompt: Recover Ada 02 from #563 and draft #595. Check custody, status, reviews and #520 receipt 8174193219. Rerun synthetic checks from the pipeline guide at d2bfbd6. No unsaved dependency, research, dispatch, release or merge.
