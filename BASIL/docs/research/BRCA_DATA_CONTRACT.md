@@ -57,9 +57,14 @@ Unmatched records and unmapped or missing labels raise `ValueError` by default. 
 
 ### M1 archived characterization
 
-Use `retrospective.synthetic_decision(scenario)` for the four artificial scenarios `missing`, `same_day`, `unknown` and `observed`. They exercise A's selection and eligibility flow against one of the verified example vectors. `project_retrospective(candidate, assessment="archived_expression_readout", synthetic=True)` reconstructs and compares the complete selection, eligibility decision, source, timing and assay. Its result preserves the verified label and ordered numeric expression vector separately from the timing metadata.
+Use `retrospective.synthetic_decision(scenario)` for the four single-specimen fixtures `missing`, `same_day`, `unknown` and `observed`, or the two synthetic pairs below. Pass `example_index=0` (default) or `example_index=1` to replay a complete verified artificial example with its own label and expression vector. These are independent scenarios, never additional observations for a cohort. Atlas selects by canonical UUID before screening treatment. B replays that decision against the complete candidate set, timing, source and assay. A different eligible file cannot inherit the selected expression vector.
 
-Retain nullable procedure and receipt offsets independently. Preserve the ordered treatment offsets including nulls. Compute flags for missing procurement, missing receipt, and absence of any dated treatment. Exclude invalid, negative, reversed and earlier-than-procedure treatment offsets. Equal days carry no intraday ordering. Missing treatment dates cannot establish absence of treatment. The assessment is a logical event. No retrospective input provides an assay timestamp, prospective prediction or permission to use an actual audit parent. An extra follow-up, date, identifier or target component in the projection fails exact comparison.
+| Scenario | Upstream selection | B outcome |
+| --- | --- | --- |
+| `multiple` | The lowest UUID belongs to the day 4 specimen. Receipt is on day 6 and treatment on day 9. | Preserve the day 4 specimen, verified label and ordered vector. Keep timing separate from predictors. |
+| `timing_conflict` | The same specimen is selected. Treatment on day 3 precedes its procurement. | Retain the exclusion and selected IDs without a label or expression vector. Refuse projection even though the day 2 specimen passes on its own. |
+
+On success, `project_retrospective(candidate, assessment="archived_expression_readout", synthetic=True)` returns `ArchivedProjection` with `case_id`, `diagnosis_id`, `sample_id`, `aliquot_id` and `file_id` from the verified A decision. `sample_id` identifies the specimen. The issued lineage operation is `archived-characterization/2` and remains unassigned. It cannot enter B2 or C. The strict dated loader remains separate. The endpoint and B-to-C versions are unchanged. No research approval follows from this replay.
 
 ## Replay compatibility with C 1.1.0
 

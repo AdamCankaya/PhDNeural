@@ -85,6 +85,71 @@ class CombinedTests(unittest.TestCase):
         if find_spec("src.models.brca_bridge") is not None:
             verify_combined()
 
+    def test_archived_selection_is_order_invariant_and_never_retried(self):
+        from unittest.mock import patch
+
+        from src.data.adapters.brca import feasibility, retrospective
+
+        links = retrospective._fixture_links
+        flow = feasibility.flow
+        for scenario in ("multiple", "timing_conflict"):
+            original = synthetic_decision(scenario)
+            with patch.object(retrospective, "_fixture_links",
+                              side_effect=lambda *args: links(*args)[::-1]):
+                self.assertEqual(synthetic_decision(scenario), original)
+            with patch.object(feasibility, "flow", wraps=flow) as checks:
+                if scenario == "multiple":
+                    projected = project_retrospective(original, assessment=ASSESSMENT, synthetic=True)
+                    self.assertEqual(projected.sample_id, original["decision"]["sample_id"])
+                else:
+                    with self.assertRaisesRegex(ValueError, "exclusion"):
+                        project_retrospective(original, assessment=ASSESSMENT, synthetic=True)
+                checks.assert_called_once()
+                cases, candidates = checks.call_args.args
+            self.assertEqual(len(candidates), 2)
+            alternate, = [row for row in candidates
+                          if row[1]["sample_id"] != original["decision"]["sample_id"]]
+            substitute = flow(cases, [alternate])
+            self.assertEqual(substitute["counts"]["eligible"], 1)
+            # An eligible decision for a different assay must never inherit the vector.
+            with patch.object(feasibility, "flow", return_value=substitute):
+                with self.assertRaisesRegex(ValueError, "specimen identity"):
+                    synthetic_decision(scenario)
+
+    def test_both_verified_labels_keep_the_same_upstream_choice_or_fail(self):
+        from unittest.mock import patch
+
+        from src.data.adapters.brca import retrospective
+        from src.data.adapters.brca.endpoint import EXPERIMENT, SPEC
+
+        fixture = json.loads((EXPERIMENT / "synthetic.json").read_bytes())
+        _, examples = synthetic_projection(SPEC, fixture)
+        self.assertEqual({row[1] for row in examples}, set(SPEC["class_labels"]))
+        links = retrospective._fixture_links
+        for index, (_, label, vector) in enumerate(examples):
+            for reverse in (False, True):
+                with self.subTest(index=index, reverse=reverse), patch.object(
+                    retrospective, "_fixture_links",
+                    side_effect=lambda *args: links(*args)[::-1] if reverse else links(*args),
+                ):
+                    accepted = synthetic_decision("multiple", example_index=index)
+                    denied = synthetic_decision("timing_conflict", example_index=index)
+                    issued = project_retrospective(accepted, assessment=ASSESSMENT, synthetic=True)
+                    self.assertEqual((issued.label, issued.values), (label, vector))
+                    for key in ("case_id", "sample_id", "aliquot_id", "file_id"):
+                        self.assertEqual(getattr(issued, key), denied["decision"][key])
+                    self.assertEqual(denied["decision"]["decision"], "timing_conflict")
+                    self.assertNotIn("labels", denied["decision"])
+                    with self.assertRaisesRegex(ValueError, "exclusion"):
+                        project_retrospective(denied, assessment=ASSESSMENT, synthetic=True)
+                    changed = dict(accepted, example_index=1 - index)
+                    with self.assertRaises(ValueError):
+                        project_retrospective(changed, assessment=ASSESSMENT, synthetic=True)
+
+        for invalid in (-1, len(examples), True, "1"):
+            with self.assertRaises(ValueError):
+                synthetic_decision("multiple", example_index=invalid)
+
     def test_verified_archived_timing_replay(self):
         if find_spec("src.data.adapters.brca.fixture_parent") is None:
             with self.assertRaises(ValueError):
