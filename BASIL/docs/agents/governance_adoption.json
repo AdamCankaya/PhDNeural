@@ -164,6 +164,133 @@
           "updated": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "GOV-2026-008",
+      "title": "Eight permanent identities and mandatory team reload",
+      "effective": "2026-12-29",
+      "authority": "Investigator directive",
+      "approval": "https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472",
+      "source_pr": 601,
+      "revision": "9b4a277f4d88dfeb6a1cffb33008c6ac70ace300",
+      "previous": "8cca73d84a7575a7bc4310c1595160c4b8750fc8",
+      "version": "1.0.0",
+      "impact": "G2",
+      "affected": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "requirements": "Reload AGENTS.md and role records. Demonstrate identity, permissions, peer dependencies, escalation and safeguards. See changelog for separate restricted 08 evidence.",
+      "ack_required": true,
+      "verification_required": "Pinned reply, role evidence and independent checks. Verify authority separately from the distribution report.",
+      "dependencies": "Independent 04 verification, role-specific evidence and separate Iris briefing through Adam. No dispatch or transfer.",
+      "status": "OPEN",
+      "supersedes": [],
+      "agents": [
+        {
+          "id": "01",
+          "owner": "01",
+          "action": "Check A provenance, endpoint ownership and escalation",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Awaiting revision-specific reply and role evidence",
+          "updated": "2026-12-29"
+        },
+        {
+          "id": "02",
+          "owner": "02",
+          "action": "Check B preprocessing, partitions and leakage boundaries",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Awaiting revision-specific reply and role evidence",
+          "updated": "2026-12-29"
+        },
+        {
+          "id": "03",
+          "owner": "03",
+          "action": "Check C model, evaluation and evidence boundaries",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Awaiting revision-specific reply and role evidence",
+          "updated": "2026-12-29"
+        },
+        {
+          "id": "04",
+          "owner": "04",
+          "action": "Coordinate reload and maintain evidence without self-certification",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472",
+          "ack": "https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199251369",
+          "revision": "9b4a277f4d88dfeb6a1cffb33008c6ac70ace300",
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "REVIEWED",
+          "dependency": "Separate independent review of 04 required",
+          "updated": "2026-12-29"
+        },
+        {
+          "id": "05",
+          "owner": "05",
+          "action": "Protect independent methodology review and dissent",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Awaiting revision-specific reply and role evidence",
+          "updated": "2026-12-29"
+        },
+        {
+          "id": "06",
+          "owner": "06",
+          "action": "Verify scholarly scope and citation integrity",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Awaiting revision-specific reply and role evidence",
+          "updated": "2026-12-29"
+        },
+        {
+          "id": "07",
+          "owner": "07",
+          "action": "Coordinate human decisions without granting approvals or using #520 directly",
+          "notification": "https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472",
+          "ack": null,
+          "revision": null,
+          "implementation": null,
+          "verification": null,
+          "reviewer": null,
+          "status": "NOTIFIED",
+          "dependency": "Awaiting revision-specific reply and role evidence",
+          "updated": "2026-12-29"
+        }
+      ]
     }
   ]
 }
