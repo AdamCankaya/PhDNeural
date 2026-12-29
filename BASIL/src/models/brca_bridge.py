@@ -38,7 +38,7 @@ def verified_fold(*, spec, companion, example, parent, development, receipt,
     synthetic receipt covers the complete restricted development rows, features,
     versioned schema, split policy, membership and validation assignments.
     """
-    from src.data.preprocessing.brca import DevelopmentFold, Fitted, Options, fit
+    from src.data.preprocessing.brca import DevelopmentFold, Fitted, Options, fit, verify_payload
     from src.data.splitting.brca import Development
 
     verified = verify_source(spec, companion, example, parent)
@@ -50,6 +50,8 @@ def verified_fold(*, spec, companion, example, parent, development, receipt,
             or development.schema.snapshot_id != verified["snapshot_id"]
             or development.schema.endpoint_version != verified["endpoint_version"]):
         raise ValueError("incompatible snapshot or endpoint")
+    # B checks live issuance, including each array. C still replays its pinned policy below.
+    verify_payload(development, receipt, fitted, payload)
     train, valid = development.partition(payload.fold_id)
     mapping = tuple((r.case_id, r.participant_id) for r in (*train, *valid))
     if len(set(v for _, v in mapping)) != len(mapping):

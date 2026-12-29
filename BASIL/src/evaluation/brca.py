@@ -313,22 +313,42 @@ def _within_fold(entry):
     """Descriptive only. Weight each same-fit positive-negative pair equally."""
     pairs = 0
     twice_correct = {"elastic_net": 0, "mlp": 0}
+    if not entry["folds"]:
+        raise ValueError("missing diagnostic folds")
     for fold in entry["folds"]:
         negatives, positives = map(sum, fold["elastic_net"]["confusion_counts"])
+        if (negatives, positives) != tuple(map(sum, fold["mlp"]["confusion_counts"])):
+            raise ValueError("inconsistent paired class support")
         weight = positives * negatives
-        if weight == 0:
+        if min(negatives, positives) <= 0:
             raise ValueError("missing diagnostic class support")
         pairs += weight
         for name in twice_correct:
             # AUROC awards half credit for ties. Recover integer half-pair counts
             # before summing so an exact tie cannot become a directional change.
-            twice_correct[name] += round(2 * weight * fold[name]["metrics"]["auroc"])
+            auroc = fold[name]["metrics"]["auroc"]
+            if auroc is None or not 0 <= auroc <= 1:
+                raise ValueError("invalid diagnostic AUROC")
+            twice_correct[name] += round(2 * weight * auroc)
     weighted = {k: v / (2 * pairs) for k, v in twice_correct.items()}
     contrast = (twice_correct["mlp"] - twice_correct["elastic_net"]) / (2 * pairs)
     pooled = entry["pooled"]["mlp_minus_elastic_net"]["metrics"]["auroc"]
+    if pooled is None or not -1 <= pooled <= 1:
+        raise ValueError("missing pooled diagnostic support")
+    if pooled == 0 and contrast == 0:
+        relationship = "double_tie"
+    elif pooled == 0:
+        relationship = "pooled_only_tie"
+    elif contrast == 0:
+        relationship = "within_fold_only_tie"
+    elif (pooled < 0) != (contrast < 0):
+        relationship = "reversal"
+    else:
+        relationship = "agreement"
     return {
         **dict(entry["pooled"]["provenance"]), "same_fold_pairs": pairs, **weighted,
         "mlp_minus_elastic_net": contrast, "pooled_contrast": pooled,
+        "relationship": relationship,
         "unstable": pooled * contrast <= 0, "diagnostic_only": True,
     }
 

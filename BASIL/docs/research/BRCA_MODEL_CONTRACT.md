@@ -134,6 +134,41 @@ Use an isolated project environment from the repository root with the dependenci
 
 The named positive replay and hostile tests exercise the C-owned entry point. Shared `scripts/run_brca_preview.py` and `experiments/brca/preview.yaml` were absent at main `30cd374`. [Agent 04 retains these paths](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946505603). Review the candidate again when B's development receipt, A's fixture or the shared execution interface changes.
 
+## Live B-to-C verification and fixed recipes · synthetic revision 1.2.0
+
+This C evidence revision keeps the **B-to-C/1.0.0** inputs, **A2 v1.0.0** provisional endpoint and `c-completion/1` format. It adds receipt configuration fields and a private diagnostic relationship. Earlier run hashes cannot be reused. The research gates stay closed. No cached or copied object becomes an issued artifact by recomputing a checksum.
+
+### Population and provenance
+
+1. Atlas owns eligibility and chronology. The proposal concerns retrospective archived primary tumor characterization, AJCC seventh-edition regional nodal status. It carries no prospective or pre-staging claim. Ada supplies one selected observation per case with a one-to-one participant cross-check. C uses ordered case keys, preserves the mapping and never reselects samples, infers treatment status or fills missing observations. An archived specimen decision alone is insufficient input.
+2. Authenticate the reviewed source, companion, label source, snapshot, endpoint, split and development receipt. Refuse independent-test assignments and any other origin. B's `verify_payload(development, receipt, fitted, payload)` must accept the live state, wrapper and all four array parents before C reconstructs anything. B validates issuance before its own transform replay. A failure raises and produces no C fold, fit or summary.
+3. Refit the **fixed** standardization policy on the ordered training complement. Independently compare fitted statistics, feature selection, transformation lineage, labels, feature order and dimensions with the rebuilt fold. Only rebuilt arrays enter C. Even a valid B issuance under another policy fails. Missing retained values and all-missing columns fail. No imputation, alternate feature selection or batch adjustment is enabled here.
+4. Verify a complete independent roster before training. Both fixed models share the same fold and seed. Require one paired probability row per case per seed with class columns `pN0`, `pN1-3`. Reject nonfinite or invalid probabilities, missing classes, labels inconsistent with the case key, duplicate or incomplete folds, missing seeds, changed order or foreign artifacts. Any failed model invalidates the comparison. Preserve the failure privately. Do not substitute cases, folds or seeds.
+5. Keep the permanent synthetic warning, parent identities and research, evidence and publication denials through training, predictions, summaries and completion. No holdout access, real-data support, persistence or scientific release follows from passing these checks.
+
+### Baselines and interpretation
+
+The roadmap groups both fixed models under C1 and paired execution under C2. The engineering work packages also verify elastic net and the MLP separately. No model settings are selected using outer predictions.
+
+- `elastic-net/1` uses logistic loss and a mixed L1/L2 penalty. The pinned scikit-learn 1.10 implementation uses regularization strength alpha 1, corresponding to inverse strength C 1 on earlier supported versions. Record which argument is used. SAGA receives the explicit model seed and convergence warnings are fatal.
+- `fixed-mlp/1` uses fresh CPU float64 linear layers with PyTorch default initialization under the model seed, input width from the verified axis, 32 ReLU hidden units and two logits for this endpoint. Full-batch Adam starts with fresh state on each fold and seed. Cross-entropy uses logits and integer targets. Softmax yields ordered probabilities after epoch 40. No validation-driven checkpointing, stopping or tuning. Replays target the pinned software stack. Cross-platform bit equality is unproven.
+- Report pooled out-of-fold AUROC per prespecified seed and MLP minus elastic net. Higher AUROC is preferable. Keep fold metrics descriptive. Do not select a model, setting, estimand or seed by these results. A threshold of 0.50 inclusive for the second column is provisional and lacks clinical validation. Calibration bins are descriptive. A lower Brier score is preferable.
+- The private same-fit diagnostic compares pooled and within-fold signs using `agreement`, `reversal`, `pooled_only_tie`, `within_fold_only_tie` or `double_tie`. Support must match across models. Treat all but agreement as unstable. Do not infer superiority even on agreement. No extra interval. The reporting rule remains with Sage and qualified reviewers.
+- Per seed the proposed conditional interval uses identical participant resampling indices for both fixed prediction vectors and labels. Use 2,000 draws, seed 492, linear percentile bounds at 2.5% and 97.5%, with a 1,900-valid-draw minimum separately for each measure and paired difference. An undefined denominator invalidates that estimate. Two available marginal intervals do not guarantee an available contrast. Visits, folds and seeds never inflate the participant count. Refitting, split, site and model-selection uncertainty are outside this calculation. Precision planning is not statistical power.
+
+### Independent reproduction
+
+Use the pinned project environment from the repository root. All inputs are independently fabricated. The first command checks four accepted control folds and six distinct equal-content refusals in each. The refusal controls cover the fitted state, payload wrapper, training and validation feature arrays and training and validation label arrays. Each copied array is substituted inside a fresh issued wrapper. No real data or participant output is needed.
+
+```powershell
+.venv/Scripts/python.exe -m pytest -q --tb=short --maxfail=3 BASIL/tests/test_brca_model_integration.py -k unissued
+.venv/Scripts/python.exe -m pytest -q --tb=short --maxfail=3 BASIL/tests/test_brca_baselines.py BASIL/tests/test_brca_model_integration.py BASIL/tests/test_brca_evaluation.py BASIL/tests/test_brca_model_provenance.py
+.venv/Scripts/python.exe -I BASIL/verification/companion.py
+.venv/Scripts/python.exe -I BASIL/verification/replay.py
+```
+
+The positive recipe uses a small repeated artificial pattern. It cannot certify full-scale assay order, eligibility, ancestry or the proposed class support. Atlas and Ada must bind the selected sample, aliquot and file to the upstream source and prove the UUID versus collection-time choice and no replacement after a chronology exclusion. Sentinel independently reconciles exact A/B/C inputs, candidate pins and the mandatory combined gate. Research requires frozen endpoint and partition rules, access and provenance clearance, leakage and eligibility verification, passing isolation and contamination controls, independent acceptance and explicit human permission.
+
 ## Verification and integration
 
 ```powershell

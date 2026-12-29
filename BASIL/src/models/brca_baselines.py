@@ -222,8 +222,10 @@ def _elastic_net(x: np.ndarray, y: np.ndarray, valid: np.ndarray, seed: int, k: 
         **kwargs,
     )
     model.brca_training = _training(fold, seed, "elastic_net", {
-        "solver": "saga", "l1_ratio": 0.5, "C": 1.0, "tol": 1e-4, "max_iter": 2000,
+        "recipe": "elastic-net/1", "solver": model.solver, "l1_ratio": model.l1_ratio,
+        "C": 1.0, "tol": model.tol, "max_iter": model.max_iter,
         "regularization_argument": "alpha" if "alpha" in kwargs else "C",
+        "fit_intercept": model.fit_intercept,
     })
     with warnings.catch_warnings():
         warnings.simplefilter("error", ConvergenceWarning)
@@ -243,12 +245,14 @@ def _mlp(x: np.ndarray, y: np.ndarray, valid: np.ndarray, seed: int, k: int, fol
             nn.ReLU(),
             nn.Linear(32, k, dtype=torch.float64, device="cpu"),
         )
-    model.brca_training = _training(fold, seed, "mlp", {
-        "hidden": 32, "activation": "relu", "epochs": 40, "optimizer": "Adam", "lr": 0.01,
-    })
-    optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
-    inputs, target = torch.from_numpy(x), torch.from_numpy(y)
     epochs = 40
+    optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+    model.brca_training = _training(fold, seed, "mlp", {
+        "recipe": "fixed-mlp/1", "hidden": model[0].out_features, "activation": "relu",
+        "epochs": epochs, "optimizer": "Adam", "lr": optimizer.defaults["lr"],
+        "batch_size": len(y), "loss": "cross_entropy", "initialization": "torch.nn.Linear",
+    })
+    inputs, target = torch.from_numpy(x), torch.from_numpy(y)
     for _ in range(epochs):
         optimizer.zero_grad()
         loss = nn.functional.cross_entropy(model(inputs), target)

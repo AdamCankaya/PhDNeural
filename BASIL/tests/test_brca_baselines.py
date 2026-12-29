@@ -42,6 +42,15 @@ class BaselineTests(unittest.TestCase):
                     self.assertTrue(np.isfinite(fit.train_loss))
                     self.assertGreater(fit.iterations, 0)
                 self.assertEqual(pair.mlp.iterations, 40)
+                elastic = pair.elastic_net.receipt["configuration"]
+                self.assertEqual(elastic["recipe"], "elastic-net/1")
+                self.assertEqual((elastic["solver"], elastic["C"], elastic["l1_ratio"]),
+                                 ("saga", 1.0, 0.5))
+                mlp = pair.mlp.receipt["configuration"]
+                self.assertEqual(mlp["recipe"], "fixed-mlp/1")
+                self.assertEqual(mlp["batch_size"], len(fold.y_train))
+                self.assertEqual((mlp["hidden"], mlp["optimizer"], mlp["lr"], mlp["epochs"]),
+                                 (32, "Adam", 0.01, 40))
 
     def test_rebuild_from_scratch_no_validation_feedback_or_rng_changes(self):
         fold = synthetic_fold()
@@ -50,6 +59,8 @@ class BaselineTests(unittest.TestCase):
         changed = synthetic_fold(perturb=True)
         second = fit_pair(changed, model_seed=22)
         self.assertEqual(first.mlp.train_loss, second.mlp.train_loss)
+        for initial, repeated in ((first.mlp, second.mlp), (first.elastic_net, second.elastic_net)):
+            self.assertEqual(initial.receipt["configuration"], repeated.receipt["configuration"])
         self.assertEqual(first.elastic_net.train_loss, second.elastic_net.train_loss)
         other = fit_pair(fold, model_seed=19)
         self.assertFalse(np.array_equal(other.mlp.probabilities, first.mlp.probabilities))
