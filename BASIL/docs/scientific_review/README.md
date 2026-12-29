@@ -1,5 +1,11 @@
 # BRCA scientific review • Agent 05
 
+**A2 decision review** · [Three states and 18 deliverables](A2_WORKING_GROUP.md) · [Decision worksheet for Adam](A2_INVESTIGATOR_DECISIONS.md) · [Methods and sources](A2_METHODS_RECONCILIATION.md) · [R1–R21 update](A2_RISK_DISPOSITIONS.md) · [Held advisory request](A2_IRIS_REQUEST.md)
+
+**24 December 2026 UTC · [A1-05 independent determination](A1_INDEPENDENT_DETERMINATION.md)** supersedes earlier engineering status only. All eight R11 synthetic origin refusals and both valid controls passed on #523 at 548702d with Atlas 9aa7961. The old failure is historical. R8 and R11 remain blocked for source acceptance. #570 addresses specific R13, R15 and R16 synthetic checks. Preserve all study holds, prior findings and closure conditions.
+
+**23 December follow-up** · [B1–C3 dispositions, current pins and checks](BRCA_B1_C3_ASSESSMENT.md) · [R11–R21](SCIENTIFIC_RISK_REGISTER.md). The dated A2 assessment below remains provisional.
+
 22 December 2026 · Independent advice for #492 and #520 · No research authorization
 
 **[Conditional proceed](A2_INDEPENDENT_RECOMMENDATION.md)** for review of an archival benchmark. Start with the [supervisor decisions and defense questions](SUPERVISOR_DECISION_PACKAGE.md). The [risk register](SCIENTIFIC_RISK_REGISTER.md) assigns each material concern, decision and closure test.
