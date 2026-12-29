@@ -2,16 +2,16 @@
 
 ## Identity
 Agent: 01
-Updated: 2026-12-29T07:17:04Z
+Updated: 2026-12-29T23:16:06Z
 Role: 01 — BASIL | Data Acquisition & Clinical Endpoints (A)
-Status: ACTIVE. Synthetic A2 evidence supplement published. Formal acceptance pending. Research BLOCKED.
+Status: ACTIVE. Atlas R13 synthetic source published. Independent verification pending. Research BLOCKED.
 
 ## Assignment
 Milestone: S1 A1–A2 for the 30 April 2027 BRCA research preview. Verify open access, assay, eligibility and endpoint feasibility. Preserve completed work.
 Logical workspaces are acquisition and Agent 01 continuity. See [ROLE.md](ROLE.md) and [DECISIONS.md](DECISIONS.md).
 VERIFIED [supplement #597](https://github.com/AdamCankaya/PhDNeural/pull/597) at b51f11a2bfd24189a6103e3bd94c997886d50b3b. Clean at push. Keep approved [#594](https://github.com/AdamCankaya/PhDNeural/pull/594) at 91b32d907a7bd8d6cd1a81f7066266af57871867 unchanged.
 ## Revision
-Branch: feat/atlas-a2-evidence
+Branch: feat/atlas-r13-source on 9b4a277. [Draft #603](https://github.com/AdamCankaya/PhDNeural/pull/603) at 4786950c2c733be3a25a036c689baca8ae374e5f. Four Atlas files, clean at push. R13_SOURCE.md v1.0.0 and brca_R13_identifiers.md. Offline, no private inputs. 15 targeted, 514 full + 811 subtests, compile and two audits passed. Ruff absent.
 VERIFIED [merged #556](https://github.com/AdamCankaya/PhDNeural/pull/556) at 9aa79615fac5a21e0a1edcc88379a4e1fab69ccf. Replaces abb0900 with STAR origin validation, offline and restart refusals, file identity checks, regression tests and updated A1 recovery and source guidance.
 [Original #519](https://github.com/AdamCankaya/PhDNeural/pull/519) at 9cce3e6dd25daee856235e51484beb0041553807 merged at 273d9b1. Follow-up based on main 1ed142a128df182ca0daec5a51eeb42b797e0f13 including #521, #522 and #533.
 Continuity on docs/continuity-agent-01 follows merged [#531](https://github.com/AdamCankaya/PhDNeural/pull/531) at 3c6face. [GOV-2026-001 receipt](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7937034963) remains pending independent acceptance. No role transfer.
@@ -45,9 +45,9 @@ Investigator owns institutional use, ethics, retention, security and disclosure 
 Preserve all private evidence. No placeholders, prospective claims, real reservation, fitting, release or research merge. Use independently fabricated inputs only for engineering. No ACK or CI pass grants permission.
 
 ## Next action
-Action: Check #520 and #597 for Sentinel independent pin reconciliation and synthetic replay. Use A2_VERIFICATION.md. Confirm Ada and Max named-policy coverage and Sage R19/R20 disposition. No research execution.
+Action: Read #520/8203067936. Check #603 review, Sentinel independent #597 replay and both R13 scenarios with Ada receipts and Max rebuild. Keep #594 and #597 unchanged. Sage #520/8202849638 supersedes historical R19 conflation for tested code. Reporting and qualified R19/R20 decisions pending. No research.
 [GOV-2026-007](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8130325981) effective at 717af58. Shared root differs. Sprint checkout matches. Keep continuity checkout local-only for triage because it lacks the log exclusion. Use MCP for reads and confirm GitHub writes.
-Retain incumbent custody. Previous #556 checkout absent. Existing branch preserved. Use the isolated sprint worktree. No protected access or release. Check #520 every five minutes during active work.
+GOV-2026-008 ACK #601/8199598959 at 9b4a277. Retain incumbent custody. Previous #556 checkout absent. Existing branch preserved. Use the isolated sprint worktree. No protected access or release. Check #520 every five minutes during active work.
 [Sage #555](https://github.com/AdamCankaya/PhDNeural/pull/555) merged at fb12933 separates R8 independent protected roster and two-order flow reconciliation, R9 supervisor scope and R10 publication. All remain unresolved. Investigator and custodian must authorize and appoint a reviewer before any private checks. Aim for A1 review by 8 January and A2 by 22 January 2027.
 [Final governance receipt](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8173879187) posted. Supplement 434 tests + 731 subtests and compile passed. Two audits, Medium fixed with archived test pin. R12 and 500 synthetic R13 comparisons passed on B fe51533. No formal acceptance.
 

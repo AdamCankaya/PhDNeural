@@ -173,3 +173,14 @@ Consequences: Request independent combined replay, named-policy B/C testing and 
 Authority: Atlas owns the synthetic evidence and proposed estimands. Sentinel owns pin reconciliation. Qualified reviewers and investigator decide.
 Approval: Pending. No research use, freeze, reservation, training, dispatch or release.
 Supersedes: NONE
+
+### A01-DEC-0015
+Date: 2026-12-29 UTC
+Context: R13 requires independent common inputs for both support boundaries without changing the dated B1 loader.
+Decision: Bind six upstream IDs and ordered synthetic source and parent hashes per scenario. Keep four B1 identifiers. Do not infer dates or reuse receipts.
+Alternatives: Extending B1 or borrowing the legacy parent would change the approved interface or misstate ancestry.
+Evidence: #603 4786950c2c733be3a25a036c689baca8ae374e5f on 9b4a277. See R13_SOURCE.md v1.0.0, #520/8202651079, Ada 8202763819 and Sage 8202858439. Separate owner replay of #597 b51f11a over main passed R12 and 21 tests plus 8 subtests.
+Consequences: Ada issues B receipts. Max verifies each independently. Sentinel reconciles pins and independent acceptance. Historical R19 interpretation superseded per 8202849638. R19/R20 reporting and human decisions remain open.
+Authority: Adam assigned synthetic source and verification only to incumbent Atlas.
+Approval: Pending. No research, training, dispatch or release.
+Supersedes: NONE
