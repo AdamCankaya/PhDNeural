@@ -304,6 +304,70 @@ class EvaluationTests(unittest.TestCase):
         self.assertAlmostEqual(tied["elastic_net"], 2.5 / 3)
         self.assertTrue(tied["unstable"])
 
+    def test_within_fold_contrast_relationship_labels_and_missing_support(self):
+        def diagnostic(pooled, elastic_auc, mlp_auc, counts=((2, 2), (2, 2)), mlp_counts=None):
+            fold = {
+                name: {"confusion_counts": counts, "metrics": {"auroc": auc}}
+                for name, auc in (("elastic_net", elastic_auc), ("mlp", mlp_auc))
+            }
+            if mlp_counts is not None:
+                fold["mlp"]["confusion_counts"] = mlp_counts
+            return _within_fold({
+                "folds": [fold],
+                "pooled": {
+                    "provenance": {"is_synthetic": True},
+                    "mlp_minus_elastic_net": {"metrics": {"auroc": pooled}},
+                },
+            })
+
+        cases = (
+            (0.0, 0.25, "pooled_only_tie"),
+            (0.25, 0.0, "within_fold_only_tie"),
+            (0.0, 0.0, "double_tie"),
+            (0.25, -0.25, "reversal"),
+            (0.25, 0.25, "agreement"),
+        )
+        for pooled, within, expected in cases:
+            with self.subTest(expected=expected):
+                result = diagnostic(pooled, 0.5, 0.5 + within)
+                self.assertEqual(result["relationship"], expected)
+                self.assertTrue(result["diagnostic_only"])
+                self.assertEqual(result["unstable"], expected != "agreement")
+        with self.assertRaisesRegex(ValueError, "missing diagnostic class support"):
+            diagnostic(0.0, 0.5, 0.5, counts=((0, 0), (2, 2)))
+        with self.assertRaisesRegex(ValueError, "inconsistent paired class support"):
+            diagnostic(0.0, 0.5, 0.5, mlp_counts=((1, 2), (2, 3)))
+        with self.assertRaisesRegex(ValueError, "missing diagnostic folds"):
+            _within_fold({"folds": []})
+        for unsupported in (None, np.nan, np.inf):
+            with self.assertRaisesRegex(ValueError, "invalid diagnostic AUROC"):
+                diagnostic(0.0, 0.5, unsupported)
+            with self.assertRaisesRegex(ValueError, "missing pooled diagnostic support"):
+                diagnostic(unsupported, 0.5, 0.5)
+
+    def test_paired_ppv_requires_joint_support_even_when_marginals_pass(self):
+        # Each model calls three different positions positive. A draw must
+        # include a positive call from both sets to define the PPV difference.
+        y = np.tile([False, True], 8)
+        a, b = np.zeros(16), np.zeros(16)
+        a[:3], b[3:6] = 1.0, 1.0
+        policy = synthetic_policy()
+        scores = _summary(y, {"elastic_net": a, "mlp": b}, policy, True)
+        indices = np.random.default_rng(492).integers(16, size=(2000, 16))
+        first = (indices < 3).any(axis=1)
+        second = ((indices >= 3) & (indices < 6)).any(axis=1)
+        for name, mask in (("elastic_net", first), ("mlp", second),
+                           ("mlp_minus_elastic_net", first & second)):
+            interval = scores[name]["intervals"]["positive_predictive_value"]
+            self.assertEqual(interval["valid"], mask.sum())
+            self.assertEqual(interval["undefined"], (~mask).sum())
+            if name == "mlp_minus_elastic_net":
+                self.assertLess(mask.sum(), 1900)
+                self.assertIsNone(interval["bounds"])
+            else:
+                self.assertGreaterEqual(mask.sum(), 1900)
+                self.assertIsNotNone(interval["bounds"])
+
     def test_paired_draws_against_direct_participant_resampling(self):
         y = np.array([False, True, False, True, False, True, False, True])
         a = np.array([0.1, 0.7, 0.7, 0.4, 0.6, 0.5, 0.8, 0.9])

@@ -101,16 +101,33 @@ def hostile_replay(endpoint_dir: Path):
         {"parent": {**parent, "fallback_used": True}},
         {"companion": {**item["companion"], "endpoint_sha256": "0" * 64}},
         {"fitted": other["fitted"]}, {"payload": other["payload"]},
+        {"payload": replace(payload, X_train=payload.X_valid, X_valid=payload.X_train)},
+        {"payload": replace(payload, y_train=payload.y_valid, y_valid=payload.y_train)},
+        {"payload": replace(payload, y_train=payload.y_train[::-1])},
+        {"payload": replace(payload, y_valid=payload.y_valid[::-1])},
+        {"payload": replace(payload, train_participant_ids=payload.train_participant_ids[::-1])},
+        {"payload": replace(payload, valid_participant_ids=("foreign-case", *payload.valid_participant_ids[1:]))},
+        {"payload": replace(payload, feature_names=payload.feature_names[:-1],
+                            X_train=payload.X_train[:, :-1], X_valid=payload.X_valid[:, :-1])},
+        {"payload": replace(payload, lineage=other["payload"].lineage)},
+        # A non-development assignment must never enter the model projection.
+        {"development": replace(dev, validation_folds=(-1, *dev.validation_folds[1:]))},
         {"payload": replace(payload, valid_participant_ids=payload.valid_participant_ids[::-1])},
         {"payload": replace(payload, train_participant_ids=payload.valid_participant_ids)},
         {"payload": replace(payload, y_train=payload.y_train[:1].copy())},
         {"receipt": "fake"}, {"development": replace(dev, rows=(mutated, *dev.rows[1:]))},
         {"fitted": replace(fitted, training_hash="fake")},
         {"fitted": replace(fitted, means=tuple(m + 1 for m in fitted.means))},
+        {"fitted": replace(fitted, selected=fitted.selected[::-1])},
+        {"fitted": replace(fitted, options=replace(fitted.options, standardize=False))},
         {"payload": replace(payload, is_synthetic=False)},
         {"payload": replace(payload, y_valid=payload.y_valid[::-1].copy(), seed=0)},
         {"payload": replace(payload, X_train=payload.X_train + 1)},
         {"payload": replace(payload, feature_names=payload.feature_names[::-1])},
+        {"payload": replace(payload, class_labels=payload.class_labels[::-1])},
+        {"payload": replace(payload, snapshot_id="counterfeit-snapshot")},
+        {"development": replace(dev, validation_folds=dev.validation_folds[::-1])},
+        {"development": replace(dev, policy=replace(dev.policy, seed=dev.policy.seed + 1))},
     )
     for change in cases:
         try:
@@ -150,32 +167,79 @@ class IntegrationTests(unittest.TestCase):
                 verified_fold(**{**item, "development": cohort})
 
         def test_refuses_unissued_copies_before_reconstruction(self):
-            from src.data.preprocessing.brca import fit
+            from src.data.preprocessing.brca import fit, verify_payload
+
+            for item in fixture_inputs(ROOT / "experiments/brca"):
+                state = item["fitted"]
+                original = item["payload"]
+                with self.subTest(fold=original.fold_id):
+                    fold = verified_fold(**item)
+                    self.assertIs(verify_payload(item["development"], item["receipt"],
+                                                 state, original), original.lineage)
+                    self.assertEqual(fold.feature_names, original.feature_names)
+                    self.assertEqual(fold.valid_participant_ids, original.valid_participant_ids)
+
+                copies = {
+                    "fitted": {"fitted": replace(state)},
+                    "payload": {"payload": replace(original)},
+                }
+                for field in ("X_train", "y_train", "X_valid", "y_valid"):
+                    # Keep the issued wrapper so only the array loses its identity.
+                    payload = state.payload(item["development"])
+                    object.__setattr__(payload, field, getattr(payload, field).copy())
+                    copies[field] = {"payload": payload}
+
+                for field, change in copies.items():
+                    with self.subTest(fold=original.fold_id, copied=field), patch(
+                        "src.data.preprocessing.brca.fit", wraps=fit
+                    ) as refit:
+                        with self.assertRaises(ValueError):
+                            verify_payload(item["development"], item["receipt"],
+                                           change.get("fitted", state),
+                                           change.get("payload", original))
+                        refit.assert_not_called()
+                        with self.assertRaises(ValueError):
+                            verified_fold(**{**item, **change})
+                        refit.assert_not_called()
+
+        def test_upstream_denial_is_final_even_for_a_matching_replay(self):
+            item = fixture_inputs(ROOT / "experiments/brca")[0]
+            with (
+                patch("src.data.preprocessing.brca.verify_payload",
+                      side_effect=ValueError("upstream denial")) as verify,
+                patch("src.data.preprocessing.brca.fit") as refit,
+                patch("src.data.preprocessing.brca.Fitted.transform") as transform,
+                patch("src.evaluation.brca_oof.fit_pair") as train,
+                patch("src.evaluation.brca.evaluate") as evaluate_run,
+            ):
+                with self.assertRaisesRegex(ValueError, "upstream denial"):
+                    verified_fold(**item)
+                verify.assert_called_once_with(item["development"], item["receipt"],
+                                               item["fitted"], item["payload"])
+                for operation in (refit, transform, train, evaluate_run):
+                    operation.assert_not_called()
+
+        def test_issued_alternate_transformation_still_fails_c_policy(self):
+            from src.data.preprocessing.brca import Options, fit, verify_payload
 
             item = fixture_inputs(ROOT / "experiments/brca")[0]
-            state = item["fitted"]
-            original = item["payload"]
+            dev = item["development"]
+            state = fit(dev, 0, Options(standardize=False),
+                        train_participant_ids=item["payload"].train_participant_ids)
+            alternate = state.payload(dev)
+            verify_payload(dev, item["receipt"], state, alternate)
+            with self.assertRaisesRegex(ValueError, "unverified preprocessing state"):
+                verified_fold(**{**item, "fitted": state, "payload": alternate})
+
+        def test_verified_fold_is_detached_from_later_payload_mutation(self):
+            item = fixture_inputs(ROOT / "experiments/brca")[0]
             fold = verified_fold(**item)
-            self.assertEqual(fold.feature_names, original.feature_names)
-            self.assertEqual(fold.valid_participant_ids, original.valid_participant_ids)
-
-            copies = {
-                "fitted": {"fitted": replace(state)},
-                "payload": {"payload": replace(original)},
-            }
-            for field in ("X_train", "y_train", "X_valid", "y_valid"):
-                # Keep the issued wrapper so only the array loses its identity.
-                payload = state.payload(item["development"])
-                object.__setattr__(payload, field, getattr(payload, field).copy())
-                copies[field] = {"payload": payload}
-
-            for field, change in copies.items():
-                with self.subTest(copied=field), patch(
-                    "src.data.preprocessing.brca.fit", wraps=fit
-                ) as refit:
-                    with self.assertRaises(ValueError):
-                        verified_fold(**{**item, **change})
-                    refit.assert_not_called()
+            before = fold.X_train.copy()
+            object.__setattr__(item["payload"], "X_train", item["payload"].X_train.copy())
+            item["payload"].X_train[:] = -999
+            self.assertEqual(fold.X_train.tolist(), before.tolist())
+            with self.assertRaises(ValueError):
+                verified_fold(**item)
 
         def test_synthetic_replay(self):
             replay(ROOT / "experiments/brca")
