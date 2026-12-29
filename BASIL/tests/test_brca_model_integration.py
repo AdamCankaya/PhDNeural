@@ -166,6 +166,79 @@ class IntegrationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verified_fold(**{**item, "development": cohort})
 
+        def _assert_foreign_issuance_refused(self, original, dev, options):
+            from src.data.preprocessing.brca import fit, verify_payload
+
+            self.assertNotEqual(dev.receipt, original["receipt"])
+            for i in range(dev.policy.folds):
+                train, _ = dev.partition(i)
+                fitted = fit(dev, i, options,
+                             train_participant_ids=tuple(row.case_id for row in train))
+                payload = fitted.payload(dev)
+                self.assertIs(verify_payload(dev, dev.receipt, fitted, payload), payload.lineage)
+                foreign = dict(original, development=dev, fitted=fitted, payload=payload)
+                # Both authentic receipts must fail here. Neither can authorize
+                # the foreign bundle under C's pinned source and split recipe.
+                for receipt in (dev.receipt, original["receipt"]):
+                    with (
+                        self.subTest(fold=i, borrowed=receipt == original["receipt"]),
+                        patch("src.data.preprocessing.brca.verify_payload") as verify,
+                        patch("src.data.preprocessing.brca.fit") as refit,
+                    ):
+                        with self.assertRaisesRegex(ValueError, "unverified development or partition receipt"):
+                            verified_fold(**dict(foreign, receipt=receipt))
+                        verify.assert_not_called()
+                        refit.assert_not_called()
+
+        def test_r13_same_source_different_split_is_not_authorized(self):
+            from src.data.adapters.brca.provisional import replay_a_cohort
+            from src.data.splitting.brca import reserve_once
+            from src.data.splitting.private_archive import SyntheticArchive
+
+            item = fixture_inputs(ROOT / "experiments/brca")[0]
+            verified_fold(**item)
+            policy = item["development"].policy
+            with self.assertRaisesRegex(ValueError, "unsupported C fixture recipe or split"):
+                reserve_once(replay_a_cohort(), replace(policy, seed=policy.seed + 1),
+                             SyntheticArchive())
+
+        def test_r13_support_does_not_authorize_generic_fixture(self):
+            from src.data.adapters.brca.development_fixtures import synthetic
+            from src.data.adapters.brca.endpoint import SPEC
+            from src.data.adapters.brca.provisional import propose_split
+            from src.data.adapters.brca.research_loader import load_cohort
+            from src.data.preprocessing.brca import Options
+            from src.data.splitting.brca import reserve_once
+            from src.data.splitting.private_archive import SyntheticArchive
+
+            item = fixture_inputs(ROOT / "experiments/brca")[0]
+            verified_fold(**item)
+
+            # Count-only proposal. Never relabel the generic cohort as A2.
+            def proposal(n):
+                counts = dict(zip(SPEC["class_labels"], (n, 131), strict=True))
+                return propose_split(SPEC, counts, seed=72)
+
+            with self.assertRaises(ValueError):
+                proposal(116)
+            for n, k in ((117, 4), (124, 4), (125, 5)):
+                with self.subTest(smaller_class=n):
+                    policy = proposal(n)
+                    self.assertEqual(policy.folds, k)
+                    data, rules = synthetic((n, 131))
+                    cohort = load_cohort(data, rules, synthetic=True)
+                    dev = reserve_once(cohort, policy, SyntheticArchive())
+                    self.assertNotEqual(dev.schema.snapshot_id, item["development"].schema.snapshot_id)
+                    self.assertNotEqual(dev.schema.class_labels, item["payload"].class_labels)
+                    # Isolate a borrowed receipt on the otherwise unchanged C bundle.
+                    with patch("src.data.preprocessing.brca.verify_payload") as verify:
+                        with self.assertRaisesRegex(ValueError, "unverified development or partition receipt"):
+                            verified_fold(**dict(item, receipt=dev.receipt))
+                        verify.assert_not_called()
+                    # This missingness recipe belongs only to B's generic fixture.
+                    options = Options(impute="median", all_missing="drop", standardize=True)
+                    self._assert_foreign_issuance_refused(item, dev, options)
+
         def test_refuses_unissued_copies_before_reconstruction(self):
             from src.data.preprocessing.brca import fit, verify_payload
 
