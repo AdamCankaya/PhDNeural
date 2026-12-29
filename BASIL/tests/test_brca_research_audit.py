@@ -255,6 +255,27 @@ class ResearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             assay.link([self.case], [self.row])
 
+    def test_no_substitution_after_treatment_timing_conflict(self):
+        self.dx["treatments"] = [{"days_to_treatment_start": 3}]
+        case, sample, aliquot, file = assay.link([self.case], [self.row])[0]
+
+        def candidate(rank, procurement):
+            return (case, dict(sample, sample_id=uid(rank), days_to_sample_procurement=procurement,
+                               days_to_collection=6),
+                    dict(aliquot, aliquot_id=uid(200 + rank)), dict(file, file_id=uid(500 + rank)))
+
+        first, alternate = candidate(1, 4), candidate(2, 2)
+        for label in ("N0", "N1"):
+            self.dx["ajcc_pathologic_n"] = label
+            self.assertEqual(flow([case], [alternate])["counts"]["eligible"], 1)
+            for rows in ([first, alternate], [alternate, first]):
+                with self.subTest(label=label, first_ranked_input=rows[0] is first):
+                    result = flow([case], rows)
+                    decision, = result["decisions"]
+                    self.assertEqual(decision["sample_id"], uid(1))
+                    self.assertEqual(decision["decision"], "timing_conflict")
+                    self.assertEqual(result["counts"]["eligible"], 0)
+
     def test_deterministic_eligible_specimen(self):
         row, = assay.link([self.case], [self.row])
         other = copy.deepcopy(row)
