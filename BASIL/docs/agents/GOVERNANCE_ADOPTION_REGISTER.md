@@ -10,6 +10,7 @@ Pending proposals are tracked separately from effective changes. See the [Iris 0
 |---|---|---|---|---|---|---|---|---|---|
 | GOV-2026-001 | G2 | OPEN | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING | VERIFICATION_PENDING |
 | GOV-2026-002 | G2 | OPEN | Outside scope | Outside scope | Outside scope | VERIFICATION_PENDING | Outside scope | Outside scope | Outside scope |
+| GOV-2026-008 | G2 | OPEN | NOTIFIED | NOTIFIED | NOTIFIED | REVIEWED | NOTIFIED | NOTIFIED | NOTIFIED |
 
 ## GOV-2026-001 · Seven permanent BASIL roles and two workstreams
 
@@ -42,3 +43,22 @@ Shared proposal requires review. No extension of dispatch rights.
 | Owner and permanent title | Required action | Status | Notice | Reply | Implementation | Independent check | Dependency | Updated |
 |---|---|---|---|---|---|---|---|---|
 | 04 — BASIL &#124; Integration, Automation & Research Integrity | Maintain distribution and evidence across sessions and successors | VERIFICATION_PENDING | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935485116) | [Response](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7935701638) | [447c1e74d](https://github.com/AdamCankaya/PhDNeural/commit/447c1e74dc3b035bd463ecfbe538ef7f7111e1ea) | — | Review #525 and the shared changes independently. Preserve the earlier cb57851 evidence. No self-certification. | 2026-12-22 |
+
+## GOV-2026-008 · Eight permanent identities and mandatory team reload
+
+Effective 2026-12-29 · 1.0.0 · [Baseline 9b4a277f4d88dfeb6a1cffb33008c6ac70ace300](https://github.com/AdamCankaya/PhDNeural/commit/9b4a277f4d88dfeb6a1cffb33008c6ac70ace300) · [#601](https://github.com/AdamCankaya/PhDNeural/pull/601) · [Reported authority reference](https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472)
+Independent authority review pending.
+
+Reload AGENTS.md and role records. Demonstrate identity, permissions, peer dependencies, escalation and safeguards. See changelog for separate restricted 08 evidence.
+
+Independent 04 verification, role-specific evidence and separate Iris briefing through Adam. No dispatch or transfer.
+
+| Owner and permanent title | Required action | Status | Notice | Reply | Implementation | Independent check | Dependency | Updated |
+|---|---|---|---|---|---|---|---|---|
+| 01 — BASIL &#124; Data Acquisition & Clinical Endpoints | Check A provenance, endpoint ownership and escalation | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472) | — | — | — | Awaiting revision-specific reply and role evidence | 2026-12-29 |
+| 02 — BASIL &#124; Data Engineering & Preprocessing | Check B preprocessing, partitions and leakage boundaries | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472) | — | — | — | Awaiting revision-specific reply and role evidence | 2026-12-29 |
+| 03 — BASIL &#124; Machine Learning & Model Evaluation | Check C model, evaluation and evidence boundaries | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472) | — | — | — | Awaiting revision-specific reply and role evidence | 2026-12-29 |
+| 04 — BASIL &#124; Integration, Automation & Research Integrity | Coordinate reload and maintain evidence without self-certification | REVIEWED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472) | [Response](https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199251369) | — | — | Separate independent review of 04 required | 2026-12-29 |
+| 05 — BASIL &#124; Scientific & Statistical Review | Protect independent methodology review and dissent | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472) | — | — | — | Awaiting revision-specific reply and role evidence | 2026-12-29 |
+| 06 — BASIL &#124; Literature Review & Dissertation Development | Verify scholarly scope and citation integrity | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472) | — | — | — | Awaiting revision-specific reply and role evidence | 2026-12-29 |
+| 07 — BASIL &#124; Research Governance & Scientific Approvals | Coordinate human decisions without granting approvals or using #520 directly | NOTIFIED | [Notice](https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472) | — | — | — | Awaiting revision-specific reply and role evidence | 2026-12-29 |

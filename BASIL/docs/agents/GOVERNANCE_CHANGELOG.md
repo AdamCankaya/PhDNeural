@@ -16,6 +16,23 @@ The investigator confirmed 07 registration directly. The original bootstrap text
 
 04 must preserve current responsibilities, distribute approved changes once, validate replies, retain history, escalate gaps and transfer open obligations through replacement. Require independent review of the role changes and shared implementation. No prior safety rule is superseded. The proposed workflow and templates still require reviewed adoption. This mandate authorizes neither an additional merge nor paid execution. Record any future substantive adoption of new procedures separately.
 
+## GOV-2026-008 | Team directory and mandatory identity reload
+
+Effective 2026-12-29. Adam approved G2 in session for [#601](https://github.com/AdamCankaya/PhDNeural/pull/601) at 08283b724c68ff5de89c1b099554bbeec1818493. [Effective instructions](https://github.com/AdamCankaya/PhDNeural/blob/9b4a277f4d88dfeb6a1cffb33008c6ac70ace300/AGENTS.md) replace the directory wording at 8cca73d84a7575a7bc4310c1595160c4b8750fc8. This affects all roles. Preserve prior evidence and controls. The distribution report is a reference to the investigator directive, not independent proof of authority.
+
+[Distribution and reported authority](https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199225472). Review the pinned root instructions, charter, personality, handoff, decisions and both matrices. Return a revision-specific explanation and evidence. Verify custody, peer dependencies, sender limits, reporting, independent challenge, confidentiality, P0 and tool rules. Separate declared understanding from implementation and independent verification. Agent 04 needs a non-producing reviewer. No transfer under #586 is assumed. PhD Q&A stays outside the roster.
+
+| Agent | Particular check | Delivery or dependency |
+|---|---|---|
+| 01 | Check A provenance, endpoint ownership and escalation | Notified, reply pending |
+| 02 | Check B preprocessing, partitions and leakage boundaries | Notified, reply pending |
+| 03 | Check C model, evaluation and evidence boundaries | Notified, reply pending |
+| 04 | Coordinate reload and maintain evidence without self-certification | [Reviewed](https://github.com/AdamCankaya/PhDNeural/pull/601#issuecomment-8199251369), independent check pending |
+| 05 | Protect independent methodology review and dissent | Notified, reply pending |
+| 06 | Verify scholarly scope and citation integrity | Notified, reply pending |
+| 07 | Coordinate human decisions without granting approvals or using #520 directly | Notified, reply pending |
+| 08 Iris | Protected advisory intake and escalation only | RESTRICTED. Awaiting Adam's private briefing and attributable response. No direct posting, API test or dispatch. |
+
 ## Open dependencies
 
 See the [living matrix](GOVERNANCE_ADOPTION_REGISTER.md) for evidence and blockers. Reconcile the current #532 and #538 proposals against the landed tree before integration. The proposed Commons identity layer, agent dispatch, scientific judgments and the P0 research authorization decision each have independent acceptance requirements.
