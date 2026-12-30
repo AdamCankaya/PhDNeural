@@ -115,7 +115,16 @@ verify_payload(development, development.receipt, state, payload)
 
 Max must check a fresh reconstruction of the same scenario against the issued receipt, then verify the original live state, payload and arrays before independent transformation replay. The legacy C verifier continues to accept only its own receipt. Sentinel owns the combined candidate, verification and any integration pins.
 
-Run `.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3 BASIL/tests/test_brca_loader_identifiers.py BASIL/tests/test_brca_splitting_r13.py BASIL/tests/test_brca_splitting_r13_source.py` from the repository root. The two Atlas-dependent tests require the dedicated source module. Skips are **not** positive integration evidence. Require both the substitution controls and all nine issued folds to pass in an independently assembled candidate. Clinical eligibility, scientific policy, institutional authorization and separate execution and release decisions remain outstanding.
+Run `.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3 BASIL/tests/test_brca_loader_identifiers.py BASIL/tests/test_brca_splitting_r13.py BASIL/tests/test_brca_splitting_r13_source.py` from the repository root. Without #603 the standalone run checks that missing and partial providers cannot issue either scenario. With the provider present the suite exercises parent substitution and all nine training-only folds. No test skips are permitted. Standalone refusal is insufficient for combined acceptance.
+
+For an isolated combined replay, add only the reviewed source module from Atlas #603 at `4786950c2c733be3a25a036c689baca8ae374e5f` to the B candidate and **require** the provider in the test process. From a fresh PowerShell session run
+
+```powershell
+$env:BASIL_R13_REQUIRE_ATLAS = "1"
+.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3 BASIL/tests/test_brca_splitting_r13_source.py
+```
+
+Require four passes with zero skips in that process. Without Atlas this command must fail. The variable affects test expectations only and cannot enable issuance. Clinical eligibility, scientific policy, institutional authorization and separate execution and release decisions remain outstanding.
 
 ## Replay compatibility with C 1.1.0
 

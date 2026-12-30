@@ -1,6 +1,7 @@
 """R13 issuance controls. Only the independently pinned A module enables positive replay."""
 from __future__ import annotations
 
+import os
 import sys
 from collections import Counter
 from copy import deepcopy
@@ -21,9 +22,17 @@ from src.data.preprocessing.brca import Options, fit, verify_payload
 from src.data.splitting.r13 import _records, r13_development
 
 PROVIDER = "src.data.adapters.brca.r13_source"
-requires_atlas = pytest.mark.skipif(
-    find_spec(PROVIDER) is None, reason="Requires the separate Atlas R13 source candidate",
-)
+REQUIRE_ATLAS = "BASIL_R13_REQUIRE_ATLAS"
+
+
+def _atlas_available():
+    # A combined run must fail on a missing provider, never switch to standalone evidence.
+    required = os.environ.get(REQUIRE_ATLAS)
+    assert required in (None, "1"), f"set {REQUIRE_ATLAS}=1 or leave unset"
+    available = find_spec(PROVIDER) is not None
+    if required:
+        assert available, "combined R13 requires the Atlas source module"
+    return available
 
 
 def test_r13_never_falls_back_or_accepts_a_self_declared_source():
@@ -79,8 +88,19 @@ def test_r13_row_checks_precede_any_issuance():
             _records(dict(source, feature_names=bad_axis), (1, 1))
 
 
-@requires_atlas
-def test_r13_wrong_scenario_parent_and_changed_measurement_fail():
+def test_r13_source_boundary_rejects_unverified_parents():
+    if not _atlas_available():
+        # A partial provider cannot issue even if it can manufacture a source and parent.
+        partial = SimpleNamespace(r13_source=lambda scenario: {}, r13_parent=lambda source: {})
+        with patch.dict(sys.modules, {PROVIDER: partial}):
+            for scenario in ("k4", "k5"):
+                with pytest.raises(ValueError, match="verifier unavailable"):
+                    r13_development(scenario)
+        return
+    _check_atlas_substitutions()
+
+
+def _check_atlas_substitutions():
     from src.data.adapters.brca import r13_source as a
 
     from src.data.splitting.r13 import _PARENT_PINS
@@ -111,8 +131,19 @@ def test_r13_wrong_scenario_parent_and_changed_measurement_fail():
                 r13_development("k5")
 
 
-@requires_atlas
-def test_r13_reproducible_receipts_and_nine_training_only_folds():
+def test_r13_issuance_requires_complete_verified_source():
+    if not _atlas_available():
+        # Exercise the actual standalone installation without injecting an import failure.
+        with patch("src.data.splitting.r13.reserve_once") as issue:
+            for scenario in ("k4", "k5"):
+                with pytest.raises(ValueError, match="verifier unavailable"):
+                    r13_development(scenario)
+            issue.assert_not_called()
+        return
+    _check_nine_training_only_folds()
+
+
+def _check_nine_training_only_folds():
     from src.data.adapters.brca.r13_source import r13_parent, r13_source
 
     four, five = (r13_development(s) for s in ("k4", "k5"))
