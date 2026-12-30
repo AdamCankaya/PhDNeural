@@ -20,6 +20,12 @@ _PINS = {
     "k4": "ee61a20b691997baa5c991a195a3193331ad6f01a3f9adbda60d5ad33c4bc4b2",
     "k5": "b9fd97ec41146dd704b327f8c833fb32bf4d8b75ed256a9544822f85f5f97161",
 }
+# Independent full-parent pins from Atlas #603 at 4786950, in addition to
+# reconstructing and comparing the parent from the source below.
+_PARENT_PINS = {
+    "k4": "e14b3dfa0bbd263cd20399264c81ff87235daec5412df509e6994f91685f528e",
+    "k5": "ec15ae9e56bd2cc93c09c1952a01806960d48bcec12678082a19a55efdd849f2",
+}
 _IDS = ("case_id", "participant_id", "diagnosis_id", "specimen_id", "aliquot_id", "file_id")
 _FIELDS = {*_IDS, "edition", "ajcc_pathologic_n", "label", "tpm_unstranded"}
 
@@ -74,9 +80,13 @@ def r13_development(scenario: str) -> Development:
     except ImportError as error:
         raise ValueError("R13 source verifier unavailable") from error
 
-    source = r13_source(scenario)
-    parent = r13_parent(source)
-    checked = verify_r13_parent(source, parent)
+    try:
+        source = r13_source(scenario)
+        parent = r13_parent(source)
+        checked = verify_r13_parent(source, parent)
+    except Exception as error:
+        # External provider boundary only. Preserve the cause and never issue on failure.
+        raise ValueError("R13 source verification failed") from error
     snapshot = _PINS[scenario]
     if shared_digest(source) != snapshot:
         raise ValueError("unverified R13 scenario or source")
@@ -95,12 +105,13 @@ def r13_development(scenario: str) -> Development:
         snapshot_id=snapshot, parent_artifact_ids=list(parents), synthetic_record_count=len(rows),
         records=[dict(record_sha256=r, measurement_sha256=m, label_sha256=y) for r, m, y in checks],
     )
-    if (type(checked) is not dict or shared_digest(checked) != shared_digest(parent)
-            or shared_digest(checked) != shared_digest(expected)):
+    parent_digest = _PARENT_PINS[scenario]
+    if (type(checked) is not dict or shared_digest(checked) != parent_digest
+            or shared_digest(parent) != parent_digest or shared_digest(expected) != parent_digest):
         raise ValueError("inconsistent R13 parent")
     origin = Origin(
         checked["source"], snapshot, checked["label_origin"], checked["measurement_origin"],
-        SPEC["version"], ENDPOINT, len(rows), (*parents, shared_digest(checked)), checks,
+        SPEC["version"], ENDPOINT, len(rows), (*parents, parent_digest), checks,
     )
     schema = Schema(origin.snapshot_id, origin.endpoint_version, True, tuple(SPEC["class_labels"]),
                     tuple((gene, "numeric") for gene in axis), origin=origin)

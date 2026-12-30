@@ -4,6 +4,7 @@ from __future__ import annotations
 import sys
 from collections import Counter
 from copy import deepcopy
+from dataclasses import replace
 from importlib.util import find_spec
 from pathlib import Path
 from types import SimpleNamespace
@@ -40,6 +41,12 @@ def test_r13_never_falls_back_or_accepts_a_self_declared_source():
     with patch.dict(sys.modules, {PROVIDER: fake}):
         with pytest.raises(ValueError, match="unverified R13"):
             r13_development("k5")
+        with patch.object(fake, "verify_r13_parent", side_effect=RuntimeError("unavailable")), \
+                patch("src.data.splitting.r13.reserve_once") as issue:
+            with pytest.raises(ValueError, match="verification failed") as exc:
+                r13_development("k4")
+            assert isinstance(exc.value.__cause__, RuntimeError)
+            issue.assert_not_called()
 
 
 def test_r13_row_checks_precede_any_issuance():
@@ -76,6 +83,13 @@ def test_r13_row_checks_precede_any_issuance():
 def test_r13_wrong_scenario_parent_and_changed_measurement_fail():
     from src.data.adapters.brca import r13_source as a
 
+    from src.data.splitting.r13 import _PARENT_PINS
+
+    # Even internally consistent A evidence must match B's independent parent pin.
+    with patch.dict(_PARENT_PINS, k5=_PARENT_PINS["k4"]):
+        with pytest.raises(ValueError, match="inconsistent R13 parent"):
+            r13_development("k5")
+
     source = a.r13_source("k5")
     parent = a.r13_parent(source)
     with patch.object(a, "r13_source", return_value=source):
@@ -108,6 +122,9 @@ def test_r13_reproducible_receipts_and_nine_training_only_folds():
     ):
         source = r13_source(scenario)
         assert r13_development(scenario).receipt == dev.receipt
+        changed = ((dev.validation_folds[0] + 1) % k, *dev.validation_folds[1:])
+        with pytest.raises(ValueError):
+            replace(dev, validation_folds=changed).partition(0)
         assert dev.policy.split_version == "a2-proposed-1" and dev.policy.seed == 72
         assert dev.policy.folds == k
         assert dev.schema.class_labels == ("pN0", "pN1-3")
@@ -142,6 +159,8 @@ def test_r13_reproducible_receipts_and_nine_training_only_folds():
             verify_payload(dev, dev.receipt, state, payload)
             with pytest.raises(ValueError):
                 verify_payload(dev, other.receipt, state, payload)
+            with pytest.raises(ValueError, match="receipt"):
+                verify_payload(dev, dev.receipt + "0", state, payload)
         assert appearances == {r.participant_id: 1 for r in dev.rows}
         expected = [(23, 26)] * 3 + [(24, 26)] if k == 4 else [(20, 20)] + [(20, 21)] * 4
         assert sorted(sizes) == expected
