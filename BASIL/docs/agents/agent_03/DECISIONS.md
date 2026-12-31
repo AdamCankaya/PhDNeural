@@ -150,3 +150,100 @@ Consequences: Coordinate with 01, 05 and 07 before drafting statistical plan mat
 Authority: Agent 04 owns the shared correction and proposed regression test. The investigator and applicable qualified humans retain all decisions.
 Approval: BLOCKED for affected decisions. No agent can grant scientific, clinical or institutional approval.
 Supersedes: NONE
+
+### A03-DEC-0013
+
+Date: 2026-12-22
+Context: After #521 and #528 merged, the investigator reassigned the stopped session to Max for C1–C3 synthetic engineering.
+Decision: Preserve both histories. Use feat/brca-c-synthetic-replay from 30cd374 and the separate role-only branch. Adopt Max under COMMONS-ADOPTION-1.0 at 97556de. Defer public discussion activity pending authorization.
+Alternatives: Reusing the closed implementation PR or mixing continuity into C would obscure the verified baseline.
+Evidence: [Reassignment receipt](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946413880) and [profile ACK](https://github.com/AdamCankaya/PhDNeural/pull/535#issuecomment-7946399679).
+Consequences: Coordinate fixture changes with Ada, shared execution with Sentinel and interpretation with Sage. Recheck any revised candidate. All P0 and manual custody restrictions persist.
+Authority: Investigator reassignment for synthetic development only.
+Approval: NOT REQUIRED for the implementation branch choice under existing ownership. Scientific approval remains pending.
+Supersedes: NONE
+
+
+### A03-DEC-0014
+
+Date: 2026-12-22
+Context: The merged 1.0.0 interfaces support fixture replay. A fit can finish before scoring, and pooled scores can compare participants evaluated by different fits.
+Decision: Keep existing inputs and pooled per-seed evaluation. Require a verified training parent, recomputed summary and attempt-specific completion for the new live replay path. Add a separate within-fold, pair-weighted AUROC check with half credit for ties and an instability flag. Use identical participant draws across models and restart seed 492 for each initialization.
+Alternatives: Treating a training receipt as final would hide failed evaluations. Changing the primary estimand, fitting on the sealed partition or selecting a winner would exceed the assignment.
+Evidence: [C revision](https://github.com/AdamCankaya/PhDNeural/commit/f4e1d569a6756f944e326c7b441f17be4c56b50b), [Sentinel boundary](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946505603) and [Sage request](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7946497883).
+Consequences: Use the additive 1.1.0 replay extension for fabricated fixtures only. A missing completion invalidates an attempt. Existing C 1.0.0 summary remains private. Conditional intervals omit refits, split, site and selection uncertainty.
+Authority: Investigator assigned synthetic engineering to 03. Shared execution belongs to 04. Independent scientific review belongs to 05.
+Approval: PENDING for scientific adoption, qualified statistical review, human authorization and independent integration verification.
+Supersedes: NONE
+
+### A03-DEC-0015
+
+Date: 2026-12-26
+Context: Sentinel requested the original 006 briefing and corrected A/B replay. Sage requested A2-03. The investigator reassigned Max and authorized a separate continuity update.
+Decision: Preserve the SAP as a proposal. Report both pooled and pair-weighted within-fold estimates and distinguish two ties, one tie and reversal before any directional interpretation. Keep a failed attempt separate from a completed comparison.
+Alternatives: Choosing the favorable summary, counting repeated seeds as people or treating fixture support as research precision would change the question.
+Evidence: [Original](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081371794), [A2 evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081415252), [replay](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8081415977).
+Consequences: Synthetic arithmetic and lineage checks only. No SAP, operating point, cohort, training policy or endpoint change.
+Authority: 03 supplies engineering evidence. 05 coordinates methodology, 04 integration and 07 human decisions.
+Approval: PENDING investigator and qualified review. All research restrictions remain.
+Supersedes: NONE
+
+### A03-DEC-0016
+
+Date: 2026-12-26
+Context: Proposed Iris interpretation boundary and incumbent charter review precede any governance transition.
+Decision: Keep existing C1–C3 ownership and the 04 coordination route. Request explicit baseline path reconciliation with 02 before any transfer. Keep prediction separate from mechanism.
+Alternatives: Applying an inert patch, interpreting a review as adoption or assuming gateway readiness would bypass the human gates.
+Evidence: [GOV-2026-006 review](https://github.com/AdamCankaya/PhDNeural/pull/574#issuecomment-8081322515), [charter-03 review](https://github.com/AdamCankaya/PhDNeural/pull/585#issuecomment-8081323009), [conditional transfer](https://github.com/AdamCankaya/PhDNeural/pull/586).
+Consequences: No authority, routing or pilot changes. Recheck any effective G2 revision and return a separate receipt.
+Authority: Incumbent owner review only. Sentinel retains accountability until a verified cutover.
+Approval: PENDING independent assessments, release, receipt and investigator decision.
+Supersedes: NONE
+
+### A03-DEC-0017
+
+Date: 2026-12-27
+Context: The investigator applied the December 27 precheck while GOV-2026-007 remained proposed. The initial checkout lacked an ignore rule for the local triage log.
+Decision: Check ignore and index status in the actual checkout before eligible delegation. Skip missing or empty inputs. Measure combined bytes and count lines including blanks. Use Flash first for eligible public-safe bulk triage at 10,000 bytes or 200 lines, inclusive. Exclude confidential content, restricted inputs and code handling them regardless of size. Keep small edits and domain decisions local. Handle smaller inputs directly.
+Alternatives: Assuming the root rule applies to every checkout could expose a local log. File size alone cannot establish permission to share content.
+Evidence: [Original session receipt](https://github.com/AdamCankaya/PhDNeural/pull/559#issuecomment-8102902133), [initial proposal](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8102904412), [amendment](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8128120437), [blocker](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8128787951) and [local recheck](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8128950534).
+Consequences: The local exclusion is clone-specific. Preserve confidentiality for data and code handling restricted material. Keep architecture, leakage checks, scientific judgment and final patches on the primary model. Inspect only flagged ambiguities after a summary. Fall back silently and log each qualifying call or fallback once using the measured positive byte count. Follow the linked amendment format for date, repository, task, raw_bytes, fallback and reread_raw. Never track the log.
+Authority: Investigator instructions govern the current session. Sentinel coordinates publication and verification.
+Approval: PENDING formal adoption at a verified effective revision. No change to custody, research gates or spending authority.
+Supersedes: NONE
+
+### A03-DEC-0018
+
+Date: 2026-12-29
+Context: B rejected six equal-content substitutions that C accepted during independent reconstruction. Ada confirmed the discrepancy on #520.
+Decision: Enforce B's authoritative live verification first. Keep the independent C replay. Preserve the v1.0.0 input contract and version the synthetic fixed recipes and private diagnostic metadata.
+Alternatives: Comparing digests alone cannot establish issuance. Accepting any issued policy would weaken C's independent constraints.
+Evidence: [Ada's evidence](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8174193219), [C implementation](https://github.com/AdamCankaya/PhDNeural/commit/4d5c2669ff91eef4761f534090111ca7a6929b5e), [interim handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8177326375).
+Consequences: Copied state, payload and four arrays fail before refit. Preserve conditional participant-level draws, joint support suppression and explicit tie and reversal diagnostics. Earlier run hashes are ineligible for reuse.
+Authority: Investigator-directed synthetic engineering. 02 owns payload issuance and 04 retains independent candidate reconciliation.
+Approval: PENDING independent integration, scientific review and human decisions. No research permission.
+Supersedes: NONE
+
+### A03-DEC-0019
+
+Date: 2026-12-29
+Context: The merged instructions replaced the December 27 proposal. The role continuity branch predates that revision.
+Decision: Apply the authoritative instructions at 717af58fa2c43d03a6e8129c94346f6261687b8e, including the portable precheck and permanent confidentiality exclusions.
+Alternatives: Depending on the local branch alone would miss the effective safeguards.
+Evidence: [Effective governance receipt](https://github.com/AdamCankaya/PhDNeural/pull/591#issuecomment-8173944593).
+Consequences: Measure eligible public text using project Python including blank lines. Use the 10,000-byte or 200-line threshold. On failure continue silently on primary. Stop external attempts for the session on 401 or 402 and mark the corresponding suffix on the same local fallback record.
+Authority: Merged #591 and Sentinel's distribution.
+Approval: Adopted in this session. Independent governance verification remains with 04 and 05.
+Supersedes: A03-DEC-0017
+
+### A03-DEC-0020
+
+Date: 2026-12-29
+Context: [Integration](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8178234512) requested a separate R13 companion. [Atlas](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8195396268) confirmed support and the complete feature contract.
+Decision: Keep the original issuance locked. Assert B refuses a new seed for the existing source. C refuses borrowed receipts and foreign bundles even when B verified all their folds.
+Alternatives: Relabeling the generic source or accepting its imputed features would change the endpoint and bypass source review.
+Evidence: R13 tests and model contract at 7b8cb7a18d489ccb0acc238e5fee64c936d630a8. See [routing request](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8195353629).
+Consequences: Require separately verified synthetic source evidence, complete finite nonnegative TPM on a unique ordered versioned ENSG axis and a common development receipt per scenario. Recheck B issuance, reconstruction and paired populations at the agreed pins.
+Authority: Agent 03 owns model-side checks. 02 owns B issuance. 04 coordinates source ownership and independent replay.
+Approval: Pending positive interoperability, scientific review and human decisions. No protected execution or release.
+Supersedes: NONE
