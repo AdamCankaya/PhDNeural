@@ -1,5 +1,7 @@
 # A1 and A2 engineering disposition
 
+> **2 January 2027 - A1 formal acceptance ON HOLD.** Adam deferred sign-off pending qualified independent human review. Engineering evidence stands. Continue A2 preparation and synthetic checks only. No protected replay, endpoint freeze or research authorization. The [current decision and restart criteria](READINESS.md) supersede earlier scheduling and status notes below.
+
 **24 December 2026 UTC · 8 January target at risk.** [Canonical A1 reporting](READINESS.md) separates engineering IN PROGRESS, scientific and governance acceptance PENDING EVIDENCE, and research execution BLOCKED. Release is independently blocked. The [exact synthetic candidate](INTEGRATED_REPLAY.md) passed. Await Atlas handoff and approved final-main verification. The existing milestone definition remains in force.
 
 **Order.** [Review snapshot and dependencies](READINESS.md#review-snapshot-and-integration-order). [Private decision materials](A1_REVIEW_PACKET.md). Keep #492 and #520 open. Continue synthetic A2, B1–B3 and C1–C3 work independently. Prior assessments below retain their original dates and scope.

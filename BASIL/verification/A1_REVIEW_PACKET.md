@@ -1,5 +1,7 @@
 # Adam’s A1 completion package
 
+> **2 January 2027 - A1 formal acceptance ON HOLD.** Adam deferred sign-off pending qualified independent human review. Engineering evidence stands. Continue A2 preparation and synthetic checks only. No protected replay, endpoint freeze or research authorization. The [current decision and restart criteria](READINESS.md) supersede earlier scheduling and status notes below.
+
 **Coordination draft · 24 December 2026 UTC · No protected operation authorized.** Keep completed forms, source identifiers, records, locations, conflict disclosures and signatures under approved private custody. Publish only cleared references and aggregate dispositions. This packet supports a single determination process alongside the [A1 register](READINESS.md). It does not replace the governing records.
 
 Use [Section G](#g--personal-action-checklist) first. This is a working packet prepared by 04. Atlas, Sage and Clara have been asked for missing evidence. Sage acknowledged the review and retains the [stacked ledger](https://github.com/AdamCankaya/PhDNeural/pull/567). No scientific decision or signature is presumed. See [the live owner record](READINESS.md#a1-coordination--24-december-2026-utc).
