@@ -21,3 +21,5 @@ Resume Iris 08 only after [runtime checks](READINESS.md) and an authorized hando
 ## BRCA activities 1–5 · 2026-12-24 UTC
 
 04 maintains the [assignment tracker](../../biological_review/BRCA_REVIEW_TRACKER.md). Five Wave 1 requests posted. Check numeric replies before follow-up. The initial queue above remains historical. Use [current source pins](../../biological_review/evidence/BRCA_REVIEW_SOURCE_MANIFEST.md). Hold BRCA-REV-007 pending independent runtime evidence. No activation or posting exception.
+
+04 maintains the [commissioning checklist](../IRIS_COMMISSIONING.md). Recover only public context in a newly verified isolated session. Never restore an earlier grant. No fallback to an incumbent writer.

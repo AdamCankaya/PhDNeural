@@ -1,4 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import sqlite3
+from contextlib import closing
 
 import sys
 import unittest
@@ -59,3 +62,31 @@ class IrisLedgerTests(unittest.TestCase):
                         ledger.reserve(value)
                     with self.assertRaises(ValueError):
                         ledger.complete("a" * 64, "not-a-node")
+
+    def test_reservation_records_only_hashed_grant_and_confirmation(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "private.sqlite"
+            ledger = Ledger(path)
+            ledger.enable()
+            nonce = "c" * 64
+            digest = "a" * 64
+            with self.assertRaises(PermissionError):
+                ledger.reserve(digest, nonce=nonce)
+            ledger.consume(nonce, 1)
+            ledger.reserve(digest, nonce=nonce)
+            for wrong in (None, "d" * 64):
+                with self.assertRaises(PermissionError):
+                    ledger.complete(digest, "DC_12345678", nonce=wrong)
+            self.assertIsNone(ledger.audit_record(digest)[3])
+            ledger.complete(digest, "DC_12345678", nonce=nonce)
+            self.assertEqual(ledger.audit_record(digest)[4], "DC_12345678")
+            with closing(sqlite3.connect(path)) as db:
+                row = db.execute(
+                    "SELECT grant_hash,digest,generation,confirmed,remote_id "
+                    "FROM grant_events"
+                ).fetchone()
+            self.assertEqual(row[0], hashlib.sha256(nonce.encode()).hexdigest())
+            self.assertNotEqual(row[0], nonce)
+            self.assertEqual(row[1:3], (digest, 1))
+            self.assertIsInstance(row[3], float)
+            self.assertEqual(row[4], "DC_12345678")

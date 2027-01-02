@@ -38,8 +38,8 @@ class Fake:
     def __init__(self):
         self.calls = []
         self.proof = dict(app=1, installation=2, bot=BOT, suspended=False, selection="selected",
-                          repositories=[g.NUMBER], token_repositories=[g.NUMBER],
-                          permissions=g.PERMISSIONS.copy(), token_permissions=g.PERMISSIONS.copy())
+                          repositories=[g.NUMBER],
+                          permissions=g.PERMISSIONS.copy())
         self.repo = dict(id=g.NODE, nameWithOwner=g.REPO, visibility="PUBLIC", isArchived=False)
         self.node = dict(repository=self.repo, id=g.TOPICS["journal"][0], number=543,
                          category=dict(id=g.GENERAL), closed=False, locked=False,
@@ -53,7 +53,7 @@ class Fake:
     def attestation(self):
         return self.proof
 
-    def execute(self, document, variables):
+    def execute(self, document, variables, *, expires):
         self.calls.append(document)
         assert document.count("{") == document.count("}")
         if document in (g.LOOKUP, g.PARENT):
@@ -78,7 +78,7 @@ class Fake:
                           title=g.TITLE, id="D_fabricated12", closed=False, locked=False)
             return {"data": {"createDiscussion": {"discussion": result}}}
         assert document == g.ADD and data["discussionId"] == self.node["id"]
-        result.update(id="DC_fabricated12", discussion=self.node,
+        result.update(id="DC_fabricated12", deletedAt=None, isMinimized=False, discussion=self.node,
                       replyTo={"id": data["replyToId"]} if "replyToId" in data else None)
         return {"data": {"addDiscussionComment": {"comment": result}}}
 
@@ -203,7 +203,7 @@ class IrisGatewayTests(unittest.TestCase):
     def test_duplicate_title(self):
         with TemporaryDirectory() as tmp:
             gateway, msg = make(Path(tmp))("create")
-            gateway.broker.titles = [{"title": "ðŸŒ¸ ASK IRIS!"}]
+            gateway.broker.titles = [{"title": "ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â¸ ASK IRIS!"}]
             with self.assertRaises(PermissionError):
                 send(gateway, msg)
             assert g.CREATE not in gateway.broker.calls

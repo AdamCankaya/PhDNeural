@@ -17,3 +17,7 @@ Adam proposed the permanent identity **Agent 08 — Biological Expert Advisor**,
 ## IRIS-004 · 2026-12-24 UTC · Review intake
 
 Adam assigned 04 to coordinate BRCA Activities 1–5. Preserve [review evidence](../../biological_review/BRCA_REVIEW_TRACKER.md) separately from decisions. Stage the requested model and medium effort outside discovery. Until effective isolation, scoped retrieval and a witnessed sample memo are verified, hold Assignment 01. No execution lease, delegation or posting.
+
+## IRIS-005 · 2026-12-26 UTC · Sentinel custody
+
+Adam authorized restricted implementation and review. Retain the [activation hold](../IRIS_COMMISSIONING.md) pending evidence and final authorization. Keep the reviewed desk and fixed cards only. No automatic dispatch or research permissions.

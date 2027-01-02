@@ -47,6 +47,8 @@ GOV-2026-006 · G3 · [draft #574](https://github.com/AdamCankaya/PhDNeural/pull
 
 Each row tracks this proposal only. Pending means no verified evidence yet. 04 prepared it and needs separate review. Record a dated link for each delivery, ACK, confirmed role and boundary understanding, and independent verification. Preserve historical responses across revisions.
 
+[Commissioning evidence](IRIS_COMMISSIONING.md) separates preliminary #574 replies from adoption of an effective revision. The existing rows below remain pending.
+
 | ID | Role-specific confirmation | Delivery | ACK | Revision | Boundary verified | Evidence or blocker |
 | --- | --- | --- | --- | --- | --- | --- |
 | 01 Atlas | Public cohort context | Pending | Pending | Pending | Pending | Awaiting approved revision |
