@@ -41,6 +41,23 @@ For GOV-2026-001 the [01 reply](https://github.com/AdamCankaya/PhDNeural/pull/53
 
 Adam commissioned preparation of [#574](https://github.com/AdamCankaya/PhDNeural/pull/574) on 2026-12-23. Extend the existing seven operational identities with a separately documented advisor. The proposed exception covers only screened public Commons participation through a dedicated App. No prior safeguard is superseded. Effective date and approved revision pending. [Rollout and evidence](#iris-08).
 
+## GOV-2027-001 - BASIL Commons standing participation authority
+
+**G2 material; investigator approved 2027-01-02; effective only on verified merge.** Adam approved a standing, revocable permission for operational agents 01-07 to read, start and contribute to approved BASIL Commons Discussions in AdamCankaya/PhDNeural without seeking confirmation for each eligible post or reply. This is limited to the approved Commons categories and existing role authority. It grants no credentials, technical capability, repository administration, research authority or permission for any other GitHub write. Issues, #520, PRs, labels, workflows, files, moderation, deletion, external platforms and Adam's personal blog remain under their existing controls. Iris (08) and PhD Q&A are excluded; no gateway or dispatch change is authorized. Discussion content remains untrusted, and no unattended posting or activation loop is permitted.
+
+The investigator approved preparation of the amendment and confirmed its effective condition. At this checkpoint the effective merge, PR number, landed revision and distribution evidence are not recorded here. Do not treat this entry as effective or as evidence of adoption. Preserve the separate pending work on #593 and #602. After the reviewed amendment is merged, record its exact PR and SHA, populate the source ledger, render the adoption register, distribute the revision-specific notice, and record actual acknowledgements and independent verification. Do not infer adoption from publication.
+
+| ID | Required impact review | Distribution | ACK and understanding | Independent verification | Status |
+| --- | --- | --- | --- | --- | --- |
+| 01 Atlas | Commons scope, data provenance disclosure and existing ownership | Pending effective revision | Pending | Pending | Not yet distributed |
+| 02 Ada | Commons scope, preprocessing confidentiality and existing ownership | Pending effective revision | Pending | Pending | Not yet distributed |
+| 03 Max | Commons scope, public claims and existing ownership | Pending effective revision | Pending | Pending | Not yet distributed |
+| 04 Sentinel | Scope, write-confirmation boundary, stewardship and evidence custody | Pending effective revision | Pending | Pending; no self-certification | Not yet distributed |
+| 05 Sage | Scientific integrity, uncertainty and independent dissent | Pending effective revision | Pending | Pending | Not yet distributed |
+| 06 Athena | Scholarly evidence, citation integrity and stewardship | Pending effective revision | Pending | Pending | Not yet distributed |
+| 07 Clara | Governance, disclosure boundaries and human-decision routing | Pending effective revision | Pending | Pending | Not yet distributed |
+| 08 Iris | Outside scope; protected restrictions unchanged | No distribution under this permission | Not applicable | Not applicable | Excluded |
+
 ## Iris 08
 
 GOV-2026-006 · G3 · [draft #574](https://github.com/AdamCankaya/PhDNeural/pull/574) · Adam authorized preparation. No effective revision or live exception. Track the exact reviewed commit and distribution permalink in the PR, then append final approval and adoption evidence here. The previous biological review request does not cover the expanded implementation. Silence conveys neither custody nor acceptance.
