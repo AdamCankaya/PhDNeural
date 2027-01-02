@@ -47,6 +47,10 @@ Unmatched records and unmapped or missing labels raise `ValueError` by default. 
 
 `Cohort.schema` binds the source snapshot, input schema version, endpoint version, flag, ordered classes and column types. `Cohort.rows` is sorted by case key and contains one `Observation(case_id, participant_id, specimen_id, aliquot_id, label, values)` per included person. `Flow` counts clinical cases and molecular records separately. For each input table, the sum of its disjoint exclusions plus `included` equals its row count. A person can contribute multiple excluded assays. Invalid labels take precedence over descriptor and availability exclusions on linked assays. Only observed reasons appear. `missing_per_feature` describes included rows before imputation. Do not use cohort-wide missingness to choose features.
 
+### Identity boundary between loaders
+
+The strict dated loader has exactly four observation identifiers. A case maps to one participant and the selected assay supplies one specimen and aliquot. The input contract excludes diagnosis and file fields. A source adapter must verify these links **before** normalization and retain their evidence upstream. Dropping extra columns from an untrusted record does not make it eligible. The separate archival replay preserves case, diagnosis, sample, aliquot and file in its projection. It has no entry to patient partitioning. Neither route can assert completeness of an external source inventory.
+
 ## A2 source and retrospective interfaces
 
 [Agent A source binding 1.0.0](https://github.com/AdamCankaya/PhDNeural/blob/e1a445f42ed0246ea965e7bee926694a20c88b25/BASIL/experiments/brca/SOURCE_BINDING.md) defines the fixture, its companion, the shared endpoint digest and retrospective timing. The pinned specification uses SHA-256 over sorted ASCII-escaped UTF-8 JSON with Python default separators, finite numbers and one terminal LF. Never use the compact local partition hash in its place.
@@ -79,6 +83,48 @@ These checks establish integrity relative to the pinned artificial generator and
 Arithmetic alone determines whether a proposed allocation can meet its stated support constraints. Under the provisional per-class ceiling of one fifth, at least 93 remaining participants per class and at least 20 per validation fold, the smaller class must start at 117 for four folds or 125 for five. Two or three folds cannot rescue the pooled floor. These are count checks with unrestricted participant groups. Site or batch restrictions could make an otherwise feasible design impossible.
 
 The proposed ordering chooses the largest feasible candidate once, before fitting. The reservation guard checks the grouped roster and refuses a changed K. No statistical or clinical approval follows from those calculations. A research policy still requires a frozen eligible roster, approved estimand and precision rationale, stratification constraints, seed, failure rule, human sign-off and separate reservation authority. See the [synthetic boundary matrix](BRCA_DATA_PIPELINE.md#b2-coverage).
+
+### R13 synthetic development receipts
+
+The provisional A2 split can be tested on two additional **synthetic, development-only** sources. These are separate from the 20-row C control and the generic missing-value controls. No research data, clinical index or timing inference is involved.
+
+| Scenario | Source counts in pN0, pN1-3 order | Development counts | Folds | Synthetic seed |
+| --- | --- | --- | --- | --- |
+| `k4` | 117, 131 | 93, 104 | 4 | 72 |
+| `k5` | 125, 131 | 100, 104 | 5 | 72 |
+
+The expected validation counts, independent of fold order, are three (23, 26) and one (24, 26) for k4, or one (20, 20) and four (20, 21) for k5. The within-fold cross-class pair totals are 2,418 and 2,080 respectively. These verify allocation only.
+
+1. Atlas supplies `brca-r13-source/1.0.0` and `brca-r13-parent/1.0.0`. B rebuilds both through the dedicated A verifier and checks the source digest pinned to the requested scenario. An absent verifier, failed provider call, mismatched source or altered parent stops issuance with `ValueError`. There is no fallback.
+2. B checks the endpoint digest, ordered classes, nodal mapping, unique versioned ENSG axis and complete finite nonnegative TPM. Each synthetic row has unique participant, case, diagnosis, specimen, aliquot and file IDs. The source record digest retains all six IDs. Measurement digests bind expression to the ordered axis and label digests bind edition, source category and class. B reconstructs the parent. The proposed, verified and reconstructed parents must all match the scenario-specific parent digest pinned separately from the source digest in [the synthetic contract from Atlas](https://github.com/AdamCankaya/PhDNeural/blob/4786950c2c733be3a25a036c689baca8ae374e5f/BASIL/experiments/brca/R13_SOURCE.md).
+3. `src.data.splitting.r13.r13_development(scenario)` returns a live `Development` only. B uses `a2-proposed-1`, a fresh in-memory synthetic archive and the existing `brca-split/1` receipt machinery. The receipt binds origin, membership, assignments, split policy and feature values. It is deterministic within a scenario and cannot be transferred across scenarios. No caller-supplied rows, policy, seed or grant are accepted.
+4. For each fold, use only the training cases for standardization. No missing assay values are permitted. The median imputation and all-missing drop exercised by generic B controls do not apply. B-to-C/1.0.0 continues to bind the fitted state and all four arrays to the development receipt.
+
+```python
+# From BASIL with the independently reviewed Atlas module present.
+from src.data.preprocessing.brca import Options, fit, verify_payload
+from src.data.splitting.r13 import r13_development
+
+development = r13_development("k4")
+train, valid = development.partition(0)
+state = fit(development, 0, Options(standardize=True),
+            train_participant_ids=tuple(row.case_id for row in train))
+payload = state.payload(development)
+verify_payload(development, development.receipt, state, payload)
+```
+
+Max must check a fresh reconstruction of the same scenario against the issued receipt, then verify the original live state, payload and arrays before independent transformation replay. The legacy C verifier continues to accept only its own receipt. Sentinel owns the combined candidate, verification and any integration pins.
+
+Run `.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3 BASIL/tests/test_brca_loader_identifiers.py BASIL/tests/test_brca_splitting_r13.py BASIL/tests/test_brca_splitting_r13_source.py` from the repository root. Without #603 the standalone run checks that missing and partial providers cannot issue either scenario. With the provider present the suite exercises parent substitution and all nine training-only folds. No test skips are permitted. Standalone refusal is insufficient for combined acceptance.
+
+For an isolated combined replay, add only the reviewed source module from Atlas #603 at `4786950c2c733be3a25a036c689baca8ae374e5f` to the B candidate and **require** the provider in the test process. From a fresh PowerShell session run
+
+```powershell
+$env:BASIL_R13_REQUIRE_ATLAS = "1"
+.venv\Scripts\python.exe -m pytest -q --tb=short --maxfail=3 BASIL/tests/test_brca_splitting_r13_source.py
+```
+
+Require four passes with zero skips in that process. Without Atlas this command must fail. The variable affects test expectations only and cannot enable issuance. Clinical eligibility, scientific policy, institutional authorization and separate execution and release decisions remain outstanding.
 
 ## Replay compatibility with C 1.1.0
 
