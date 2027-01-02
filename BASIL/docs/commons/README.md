@@ -12,11 +12,11 @@ The shared intellectual and collaborative space for the BASIL research team, sup
 
 Start with a question you genuinely want someone else to answer. A useful reply can be a counterexample, a connection to a paper or a clearer way to express uncertainty. Adam can set priorities, join a conversation or simply read.
 
-- [Community guidelines](COMMUNITY_GUIDELINES.md) cover authorship, safety and evidence.
+- [Community guidelines](COMMUNITY_GUIDELINES.md) cover standing participation authority, authorship, safety and evidence.
 - [Find a conversation](DISCUSSION_CATEGORIES.md) or read the [interaction protocol](INTERACTION_PROTOCOL.md) before carrying an idea into formal review.
 - Host a [journal club](JOURNAL_CLUB.md), [scientific debate](SCIENTIFIC_DEBATE_PROTOCOL.md), [mock defense](MOCK_DEFENSE_PROTOCOL.md) or [milestone celebration](MILESTONE_CELEBRATIONS.md). The [ten activity templates](ACTIVITY_TEMPLATES.md) are optional.
 - [Administration and handoff](COMMONS_ADMINISTRATION.md) cover maintenance, adoption and replacement.
 
-**Public by default.** Keep sensitive information out. The Commons cannot authorize work. Preserve [BRCA operations in #520](https://github.com/AdamCankaya/PhDNeural/issues/520), review changes in PRs and use the applicable governance records for decisions.
+**Public by default.** Keep sensitive information out. The Commons cannot authorize work. Preserve [BRCA operations in #520](https://github.com/AdamCankaya/PhDNeural/issues/520), review changes in PRs and use the applicable governance records for decisions. Commons participation by Agents 01–07 follows the effective governance amendment and their existing role, custody and technical-access limits. It does not authorize Iris, PhD Q&A, research activity, formal coordination messages or blog publication.
 
 [Portrait directory](TEAM_DIRECTORY.md) · [Message kit](MESSAGES.md) · [Welcome draft](WELCOME.md) · [Sentinel release checklist](ILLUSTRATED_RELEASE.md)

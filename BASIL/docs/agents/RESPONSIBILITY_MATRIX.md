@@ -37,6 +37,8 @@ Responsible identifies the role doing the work. Coordinator organizes dependenci
 | Scientific approvals | 07 | 07 | 01,05 | Relevant qualified authority | Investigator and applicable institution | B | Documented approval evidence | Coordination does not grant approval |
 | Final dissemination | 06 | 06 | 04,05,07 | Independent scientific and governance review | Investigator, supervisor and institution as applicable | B | Approved final artifact and release record | Disseminate only when authorized |
 
+Under GOV-2027-001, effective only on verified merge, each of 01–07 owns the accuracy and transparent correction of their Commons contributions (`BASIL/docs/commons/COMMUNITY_GUIDELINES.md`). Athena (06) encourages accessible scholarship and discussion. Sentinel (04) maintains technical safeguards and verifies adoption. Sage (05) challenges unsupported inferences. Clara (07) advises on disclosure. Withhold uncertain material for Adam. No moderation rights follow. Adam alone controls his personal blog. Specific assistance requires his request and drafting never authorises publication.
+
 Agent roles allocate work and preserve independent review. They do not confer clinical, ethical, institutional, supervisory, scientific or research authorization. Agent 04 coordinates engineering and technical readiness. Agent 07 coordinates research governance. The investigator retains project leadership subject to applicable authorities.
 
 For protected verification and independent reproduction the responsible role coordinates evidence only. A designated independent reviewer carries out the check within documented authorization. Anyone involved in a contribution recuses from its acceptance. The investigator chooses an independent replacement.
