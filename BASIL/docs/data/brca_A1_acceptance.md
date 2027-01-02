@@ -1,5 +1,7 @@
 # A1 acceptance report · TCGA-BRCA
 
+> **2 January 2027 - A1 formal acceptance ON HOLD.** Adam deferred sign-off pending qualified independent human review. Engineering evidence stands. Continue A2 preparation and synthetic checks only. No protected replay, endpoint freeze or research authorization. The [current decision and restart criteria](../../verification/READINESS.md) supersede earlier scheduling and status notes below.
+
 **23 December 2026 · A1 target 8 January 2027 · Engineering evidence submitted for review · Institutional use and independent acceptance pending**
 
 For [A1 and R1](../plans/RESEARCH_PREVIEW_2027-04-30.md) and [#492](https://github.com/AdamCankaya/PhDNeural/issues/492). [P0](https://github.com/AdamCankaya/PhDNeural/issues/520) remains open. The authorized task was acquisition and feasibility verification. Training, research partitioning and release remain disabled.

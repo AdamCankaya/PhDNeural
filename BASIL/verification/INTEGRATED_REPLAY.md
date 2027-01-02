@@ -1,5 +1,7 @@
 # Current A1/A2 integrated verification
 
+> **2 January 2027 - A1 formal acceptance ON HOLD.** Adam deferred sign-off pending qualified independent human review. Engineering evidence stands. Continue A2 preparation and synthetic checks only. No protected replay, endpoint freeze or research authorization. The [current decision and restart criteria](READINESS.md) supersede earlier scheduling and status notes below.
+
 ## A2/B1/B2 successor candidate - 29 December 2026
 
 This candidate extends the historical verification below. The earlier hosted results apply only to their original inputs. The endpoint remains provisional and the [five mandatory conditions](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-7904482795) still apply.

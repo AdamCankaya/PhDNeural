@@ -1,13 +1,15 @@
-# BASIL research readiness · 24 December 2026 UTC
+# BASIL research readiness - 2 January 2027
 
 ## A1 reporting dashboard · 8 January 2027
 
-**At risk.** This register is the A1 reporting view for [#492](https://github.com/AdamCankaya/PhDNeural/issues/492). Keep the original definition, deadline and roadmap intact. No new gate substitutes for formal acceptance. No roadmap regeneration, closure or change of authority. The [investigator packet](A1_REVIEW_PACKET.md) holds the personal actions and blank private records.
+**ON HOLD - formal A1 acceptance.** Adam deferred sign-off on 2 January 2027 until qualified human experts independent of acquisition can participate. The original 8 January target remains historical. No replacement date or waiver. Keep [#492](https://github.com/AdamCankaya/PhDNeural/issues/492) and [#520](https://github.com/AdamCankaya/PhDNeural/issues/520) open. A2 endpoint design, literature review and synthetic checks are now the priority. No endpoint freeze, patient processing, research partitions, fitting, holdout access or release.
+
+Use the [single R8 acceptance matrix](R8.md) for A1 and the source component of R11. Resume when Clara documents qualified independent coverage and the applicable authority and custodian confirm scope and access. Atlas identifies original evidence, Sentinel coordinates isolated reconciliation under the [review packet](A1_REVIEW_PACKET.md), Sage reassesses exceptions and Adam records the decision. Preserve originals now. Do not substitute a new digest or matching totals for independent evidence. See [Atlas](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8311764151), [Sage](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8311751266) and [Clara](https://github.com/AdamCankaya/PhDNeural/pull/587#issuecomment-8311841180).
 
 | Completion state | Status | What remains |
 |---|---|---|
-| 1 · A1 ENGINEERING COMPLETE | IN PROGRESS | Verified candidate. Obtain final Atlas handoff, exact-head decisions, integrate reviewed changes and prove the actual main revision. |
-| 2 · A1 SCIENTIFIC AND GOVERNANCE ACCEPTANCE | PENDING EVIDENCE | Scientific disposition, applicable permissions, independence and reconciled original evidence, then recorded acceptance. |
+| 1 · A1 ENGINEERING COMPLETE | COMPLETE | Main verification and handoff recorded in E08–E10. Reassess changed inputs. |
+| 2 · A1 SCIENTIFIC AND GOVERNANCE ACCEPTANCE | BLOCKED | On hold pending independent human review, source reconciliation and applicable determinations. |
 | 3 · RESEARCH EXECUTION AUTHORIZED | BLOCKED | All five P0 conditions, approved policies, people, environment, exact scope and independent assurance. |
 | Separate export, publication and release | BLOCKED | New eligibility and disclosure review for each intended output. |
 
@@ -26,9 +28,9 @@ All E evidence uses the [candidate and hosted checks](INTEGRATED_REPLAY.md), [A1
 | E05 Separation and contamination controls | 02 + 03 + 04 / PI | COMPLETE | Fabricated inputs only. Six probes, paired controls, lineage denials and container isolation on the pinned candidate. Recheck changed mounts, tracks or fixtures. |
 | E06 Combined tests and independent audits | 04 / independent technical reviewers | COMPLETE | [Recorded run](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8021033261), no outstanding High/Medium findings for that scope. Reopen on relevant diff. M3 enforcement remains separate. |
 | E07 Exact-head adversarial review | PR owners + 04 / repository merge gate | COMPLETE | Six verdicts and checks in the dated snapshot below. Any push immediately invalidates the affected head’s eligibility until fresh results are verified. |
-| E08 Documentation and handoff | 01 + 04 / PI | PENDING EVIDENCE | Existing implementation and [prior handoff](https://github.com/AdamCankaya/PhDNeural/pull/556#issuecomment-7979165613). Confirm final software fingerprints, safe historical pointers, discrepancies and reviewer instructions. |
-| E09 Integration into main | 04 / Adam | PENDING HUMAN DECISION | Main lacks the reviewed changes. After owner evidence and reviews, decide exact promotions and merges individually. No blanket approval. |
-| E10 Verification of integrated main | 04 / independent technical reviewers | PENDING EVIDENCE | No final merge SHA. Verify tree and pinned interface parity, applicable hosted jobs, regression, isolation and findings after landing. Stop dependent merges on regression. |
+| E08 Documentation and handoff | 01 + 04 / PI | COMPLETE | [Atlas technical handoff](https://github.com/AdamCankaya/PhDNeural/issues/520#issuecomment-8050741202). Original evidence remains under G04. |
+| E09 Integration into main | 04 / Adam | COMPLETE | [#556](https://github.com/AdamCankaya/PhDNeural/pull/556), [#570](https://github.com/AdamCankaya/PhDNeural/pull/570) and [#523](https://github.com/AdamCankaya/PhDNeural/pull/523) landed in order. |
+| E10 Verification of integrated main | 04 / independent technical reviewers | COMPLETE | Main e5a2b2e passed [tests](https://github.com/AdamCankaya/PhDNeural/actions/runs/51877290665), [P0](https://github.com/AdamCankaya/PhDNeural/actions/runs/51877290686) and [governance](https://github.com/AdamCankaya/PhDNeural/actions/runs/51877290669). Synthetic scope only. |
 | G01 Scientific methodology and suitability | 05 / PI and qualified reviewer | PENDING EVIDENCE | See A1-05 below. Obtain qualified source reconciliation and reassess factual suitability and selection bias. Record material objections or accepted limits. |
 | G02 Participant, specimen and clinical linkage | 01 + 05 / qualified reviewer | PENDING EVIDENCE | Reconcile repeats, missingness, exclusions, ambiguous chronology and linkage limitations. Distinguish documented selection from A2 freeze. |
 | G03 Reviewer eligibility | 07 / competent appointing authority | PENDING EVIDENCE | Nomination recorded. Confirm qualifications, involvement and conflicts, independent-of-acquisition status and permitted scope. Use another qualified reviewer if incompatible. |
@@ -42,7 +44,9 @@ All E evidence uses the [candidate and hosted checks](INTEGRATED_REPLAY.md), [A1
 | X03 Five P0 conditions and exact-run authorization | 04 / independent reviewer, PI and custodian | BLOCKED | Require verified protected isolation and lineage, zero contamination, negative controls, private machine-readable audit and explicit scope approval for every run. Recheck before first benchmark. |
 | R01 Publication, export and release | 04 + 07 / PI and applicable disclosure authority | BLOCKED | Independently validate each traceable research aggregate and clearance. Exclude demonstrations. No patient record or sensitive evidence export. |
 
-### Review snapshot and integration order
+### Historical review snapshot and integration order
+
+The following December decisions and merge instructions are preserved for traceability. The dashboard above supersedes their statuses.
 
 All six target main. After the [earlier snapshot 7c0466b85024526f84eb38ba2ebbc383ad1de287](https://github.com/AdamCankaya/PhDNeural/commit/7c0466b85024526f84eb38ba2ebbc383ad1de287), [main bb44a68](https://github.com/AdamCankaya/PhDNeural/commit/bb44a68dacbc9fa7b2ea0d8b6ff85b7886d822a1) added only the team operating model proposal. Rechecked all six against that revision. Git ancestry was checked independently of PR display metadata. Each simulated cleanly **in isolation**. No unresolved Gemini findings, no changes-requested verdicts, all applicable non-skipped head checks passed, zero formal GitHub reviews recorded. The active main ruleset requires GitHub Actions `review`, not all four proposed P0 contexts. See [enforcement](CI_ENFORCEMENT.md). Human approvals remain required. Obsolete request labels removed from #556 and #570 only. Rows describe the reviewed baseline before this report revision. Consult each live PR and the [#520 record](https://github.com/AdamCankaya/PhDNeural/issues/520) for successor heads. Never transfer verdicts between commits.
 
@@ -106,7 +110,7 @@ All dates are 2027 targets from the [preview plan](../docs/plans/RESEARCH_PREVIE
 
 | Target | Owner and source | Implementation and independent synthetic evidence | Open decision and exact next action |
 |---|---|---|---|
-| A1 · 8 Jan | Atlas · 9aa7961 | [Candidate verification](INTEGRATED_REPLAY.md) passed. | At risk. Obtain handoff, verify final main and independently reconcile the original evidence under applicable authority. See the three states above. |
+| A1 · 8 Jan | Atlas · 9aa7961 | Engineering complete through e5a2b2e. | Formal acceptance on hold pending independent human review. |
 | A2 · 22 Jan | Atlas · 9aa7961 | Digest and retrospective timing checks passed. Endpoint provisional. | Investigator and qualified clinical reviewer must settle index, outcome, timing and eligibility before freeze. |
 | B1 · 5 Feb | Ada · 45733ec | Fabricated loader ordering, exclusions and lineage passed. | Resolve A1 trust, verify source and timestamp policy, then recheck corrected A with B. |
 | B2 · 12 Feb | Ada · 45733ec | Deterministic grouped folds and synthetic reserve denials passed. | Approve population and split policy. Provide independent roster custody and enforced holdout denials. No reservation. |
